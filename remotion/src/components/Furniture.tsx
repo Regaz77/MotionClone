@@ -1,109 +1,128 @@
 import React from 'react';
-import {AbsoluteFill, Img, staticFile, useCurrentFrame} from 'remotion';
-import {C, E, G} from '../theme';
+import {AbsoluteFill, Img, interpolate, staticFile, useCurrentFrame} from 'remotion';
+import {C, CHAPTERS, E, F, FILM_END} from '../theme';
 import {inOut} from './anim';
 
-/** Persistent brand mark, top right — replaces the original burned-in watermark. */
-export const CornerMark: React.FC<{dark?: boolean; opacity?: number}> = ({
-  dark = true,
-  opacity = 1,
-}) => {
+/** A small outlined lancet — the film's one recurring glyph. */
+export const Lancet: React.FC<{w?: number; h?: number; color?: string; thick?: number; style?: React.CSSProperties}> = ({
+  w = 14,
+  h = 22,
+  color = C.gold,
+  thick = 1.5,
+  style,
+}) => (
+  <div
+    style={{
+      width: w,
+      height: h,
+      boxSizing: 'border-box',
+      border: `${thick}px solid ${color}`,
+      borderBottom: 'none',
+      borderRadius: `${w / 2}px ${w / 2}px 0 0`,
+      ...style,
+    }}
+  />
+);
+
+/** Brand mark, top right — stands where the original's burned watermark was. */
+export const CornerMark: React.FC<{opacity?: number}> = ({opacity = 1}) => (
+  <div
+    style={{
+      position: 'absolute',
+      top: 50,
+      right: 96,
+      display: 'flex',
+      alignItems: 'center',
+      gap: 16,
+      opacity,
+    }}
+  >
+    <Lancet w={13} h={22} />
+    <Img src={staticFile('img/mark_wordmark.png')} style={{height: 22, opacity: 0.92}} />
+  </div>
+);
+
+const STATION_Y = [150, 306, 462, 618, 774, 930];
+
+/**
+ * The spine: a hairline down the left edge that fills with gold as the
+ * film moves through its six chapters. Numerals only — no new words.
+ * Rendered once at the top level, so it reads the film's own frame.
+ */
+export const Spine: React.FC<{opacity?: number}> = ({opacity = 1}) => {
   const f = useCurrentFrame();
-  const p = inOut(f, 6, 34, E.out);
+  const fillY = interpolate(f, [...CHAPTERS, FILM_END], [...STATION_Y, 962], {
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+  });
+  const x = 70;
   return (
-    <div
-      style={{
-        position: 'absolute',
-        top: 52,
-        right: G.M,
-        display: 'flex',
-        alignItems: 'center',
-        gap: 16,
-        opacity: p * opacity,
-      }}
-    >
+    <AbsoluteFill style={{opacity, pointerEvents: 'none'}}>
       <div
         style={{
-          width: 2,
-          height: 26,
-          backgroundColor: C.accent,
-          transform: `scaleY(${p})`,
-          transformOrigin: 'center',
+          position: 'absolute',
+          left: 0,
+          top: 0,
+          bottom: 0,
+          width: 190,
+          background: 'linear-gradient(90deg, rgba(4,6,10,0.42) 0%, rgba(4,6,10,0) 100%)',
         }}
       />
-      <Img
-        src={staticFile('img/mark_wordmark.png')}
+      <div style={{position: 'absolute', left: x, top: 150, width: 1, height: 812, background: C.ivory4}} />
+      <div style={{position: 'absolute', left: x - 0.25, top: 150, width: 1.5, height: fillY - 150, background: C.gold}} />
+      {STATION_Y.map((y, i) => {
+        const passed = f >= CHAPTERS[i];
+        return (
+          <React.Fragment key={i}>
+            <div
+              style={{
+                position: 'absolute',
+                left: x,
+                top: y,
+                width: passed ? 16 : 9,
+                height: 1,
+                background: passed ? C.gold : C.ivory3,
+              }}
+            />
+            <div
+              style={{
+                position: 'absolute',
+                left: x + 26,
+                top: y - 8,
+                fontFamily: F.sans,
+                fontVariationSettings: "'wdth' 118",
+                fontWeight: 500,
+                fontSize: 12,
+                letterSpacing: '0.24em',
+                color: passed ? C.goldHi : C.ivory3,
+                fontVariantNumeric: 'tabular-nums',
+              }}
+            >
+              {`0${i + 1}`}
+            </div>
+          </React.Fragment>
+        );
+      })}
+      <div
         style={{
-          height: 22,
-          filter: dark ? 'none' : 'invert(1)',
-          opacity: dark ? 0.9 : 0.62,
+          position: 'absolute',
+          left: x - 3,
+          top: fillY - 3,
+          width: 7,
+          height: 7,
+          borderRadius: 7,
+          background: C.goldHi,
+          boxShadow: '0 0 12px rgba(243,221,168,0.9)',
         }}
       />
-    </div>
-  );
-};
-
-/** Hairline frame + corner ticks: quiet structure under everything. */
-export const FrameFurniture: React.FC<{
-  dark?: boolean;
-  delay?: number;
-  inset?: number;
-  opacity?: number;
-}> = ({dark = true, delay = 0, inset = 56, opacity = 1}) => {
-  const f = useCurrentFrame();
-  const p = inOut(f, delay, delay + 34, E.io);
-  const line = dark ? 'rgba(255,255,255,0.14)' : 'rgba(19,23,32,0.14)';
-  const T = 34;
-  const tick = (s: React.CSSProperties) => (
-    <div style={{position: 'absolute', backgroundColor: line, ...s}} />
-  );
-  return (
-    <AbsoluteFill style={{opacity: p * opacity, pointerEvents: 'none'}}>
-      {tick({left: inset, top: inset, width: T * p, height: 1})}
-      {tick({left: inset, top: inset, width: 1, height: T * p})}
-      {tick({right: inset, top: inset, width: T * p, height: 1})}
-      {tick({right: inset, top: inset, width: 1, height: T * p})}
-      {tick({left: inset, bottom: inset, width: T * p, height: 1})}
-      {tick({left: inset, bottom: inset, width: 1, height: T * p})}
-      {tick({right: inset, bottom: inset, width: T * p, height: 1})}
-      {tick({right: inset, bottom: inset, width: 1, height: T * p})}
     </AbsoluteFill>
   );
 };
 
-/** Bottom scrim that carries lower-third type and hides the cleaned plate patch. */
-export const Scrim: React.FC<{opacity?: number; height?: number}> = ({
-  opacity = 1,
-  height = 560,
-}) => (
-  <div
-    style={{
-      position: 'absolute',
-      left: 0,
-      right: 0,
-      bottom: 0,
-      height,
-      background:
-        'linear-gradient(180deg, rgba(5,7,11,0) 0%, rgba(5,7,11,0.34) 34%, rgba(5,7,11,0.72) 68%, rgba(5,7,11,0.88) 100%)',
-      opacity,
-      pointerEvents: 'none',
-    }}
-  />
-);
-
-/** Left-edge wash — gives the lower third a stable ground on busy footage. */
-export const EdgeWash: React.FC<{opacity?: number}> = ({opacity = 1}) => (
-  <div
-    style={{
-      position: 'absolute',
-      left: 0,
-      top: 0,
-      bottom: 0,
-      width: 1150,
-      background:
-        'linear-gradient(90deg, rgba(5,7,11,0.70) 0%, rgba(5,7,11,0.42) 38%, rgba(5,7,11,0) 100%)',
-      opacity,
-      pointerEvents: 'none',
-    }}
-  />
-);
+/** Fade helper for furniture that is hidden across a set of frame ranges. */
+export const visibility = (f: number, show: [number, number], hide: Array<[number, number]> = []) => {
+  const a = inOut(f, show[0], show[0] + 18, E.out) * (1 - inOut(f, show[1] - 14, show[1], E.in));
+  let h = 1;
+  for (const [s, e] of hide) h = Math.min(h, 1 - inOut(f, s - 6, s + 4, E.io) * (1 - inOut(f, e - 4, e + 6, E.io)));
+  return a * h;
+};

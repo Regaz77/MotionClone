@@ -66,7 +66,7 @@ export const FullPlate: React.FC<{
   const f = useCurrentFrame();
   const z = zoomTo === undefined ? zoom : zoom + (zoomTo - zoom) * (f / Math.max(1, durationInFrames));
   return (
-    <AbsoluteFill style={{overflow: 'hidden', backgroundColor: C.ink}}>
+    <AbsoluteFill style={{overflow: 'hidden', backgroundColor: C.night}}>
       <OffthreadVideo
         src={PLATE()}
         startFrom={startFrom}

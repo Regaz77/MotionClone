@@ -1,108 +1,103 @@
 import React from 'react';
-import {AbsoluteFill, Img, Sequence, staticFile, useCurrentFrame} from 'remotion';
-import {C, E, F, G} from '../theme';
-import {inOut, maskInset} from './anim';
-import {MaskLine, Rule, headStyle, kickerStyle} from './Type';
-import {PlateCrop} from './Plate';
+import {AbsoluteFill, Img, OffthreadVideo, Sequence, staticFile, useCurrentFrame} from 'remotion';
+import {C, E, F} from '../theme';
+import {inOut} from './anim';
+import {Nave} from './Nave';
+import {Flash} from './Plate';
+import {Hairline, Words, accent} from './Type';
+
+/** A hairline arch that rises from its sill — the Portal's echo, on its own. */
+const ArchLine: React.FC<{rect: [number, number, number, number]; delay: number; alpha: number; radius: number}> = ({
+  rect,
+  delay,
+  alpha,
+  radius,
+}) => {
+  const f = useCurrentFrame();
+  const [x, y, w, h] = rect;
+  const e = inOut(f, delay, delay + 34, E.io);
+  return (
+    <div
+      style={{
+        position: 'absolute',
+        left: x,
+        top: y,
+        width: w,
+        height: h,
+        boxSizing: 'border-box',
+        border: `1px solid rgba(217,180,108,${alpha})`,
+        borderBottom: 'none',
+        borderRadius: `${radius}px ${radius}px 0 0`,
+        clipPath: `inset(${(1 - e) * 100}% -3px 0 -3px)`,
+      }}
+    />
+  );
+};
 
 /* ---------------------------------------------------------------- *
- *  Opening hero title, centred over the establishing shot.
+ *  Opening — the establishing shot, held soft, under a doorway of
+ *  three hairline arches. The original's burned title is repaired in
+ *  fix_open.mp4; the new title is set inside the arches.
  * ---------------------------------------------------------------- */
-export const HeroTitle: React.FC<{
-  head: string;
-  sub: string;
-  dur: number;
-  headSize?: number;
-}> = ({head, sub, dur, headSize = 86}) => {
+export const Hero: React.FC = () => {
   const f = useCurrentFrame();
-  const outAt = dur - 20;
-  const track = inOut(f, 8, 64, E.out);
+  const k = inOut(f, 0, 70, E.soft);
+  const blur = 8.4 - 3.4 * k;
+  const bright = 0.62 + 0.1 * k;
   return (
-    <AbsoluteFill style={{alignItems: 'center', justifyContent: 'center'}}>
-      <div
+    <AbsoluteFill style={{overflow: 'hidden', backgroundColor: C.night}}>
+      <OffthreadVideo
+        src={staticFile('fix_open.mp4')}
+        muted
         style={{
-          position: 'absolute',
-          inset: 0,
-          background:
-            'radial-gradient(84% 62% at 50% 54%, rgba(4,6,10,0.52) 0%, rgba(4,6,10,0.18) 58%, rgba(4,6,10,0) 100%)',
-          opacity: inOut(f, 0, 24, E.out) * (1 - inOut(f, outAt, dur, E.in)),
+          width: 1920,
+          height: 1080,
+          transform: `scale(${1.06 + 0.02 * k})`,
+          filter: `blur(${blur}px) saturate(0.8) contrast(1.05) brightness(${bright})`,
         }}
       />
-      <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
-        <Rule width={300} thickness={2} delay={6} dur={34} outAt={outAt} origin="center" style={{marginBottom: 40}} />
-        <MaskLine delay={10} outAt={outAt} rise={30} dur={30}>
-          <div
+      <AbsoluteFill
+        style={{
+          background:
+            'radial-gradient(70% 62% at 50% 52%, rgba(4,6,10,0.5) 0%, rgba(4,6,10,0.16) 62%, rgba(4,6,10,0) 100%)',
+          opacity: inOut(f, 0, 22, E.out),
+        }}
+      />
+      <ArchLine rect={[400, 150, 1120, 830]} delay={4} alpha={0.62} radius={340} />
+      <ArchLine rect={[352, 126, 1216, 854]} delay={10} alpha={0.3} radius={364} />
+      <ArchLine rect={[300, 100, 1320, 880]} delay={16} alpha={0.14} radius={390} />
+      <AbsoluteFill style={{alignItems: 'center', justifyContent: 'center'}}>
+        <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', marginTop: 40}}>
+          <Words
+            text="FAITH HARVEST CHURCH"
+            delay={10}
+            per={7}
+            dur={26}
+            rise={38}
+            blur={18}
             style={{
-              ...headStyle(true, headSize, 700),
-              letterSpacing: `${0.10 - 0.082 * track}em`,
-              textShadow: '0 6px 46px rgba(0,0,0,0.55)',
+              fontFamily: F.serif,
+              fontWeight: 560,
+              fontSize: 88,
+              letterSpacing: '0.07em',
+              color: C.ivory,
+              lineHeight: 1.05,
+              textShadow: '0 6px 50px rgba(0,0,0,0.6)',
             }}
-          >
-            {head}
-          </div>
-        </MaskLine>
-        <MaskLine delay={22} outAt={outAt + 3} rise={16} dur={26}>
-          <div
-            style={{
-              ...kickerStyle(true),
-              fontSize: 25,
-              letterSpacing: '0.56em',
-              color: C.onInk,
-              marginTop: 32,
-              paddingLeft: '0.56em',
-            }}
-          >
-            {sub}
-          </div>
-        </MaskLine>
-      </div>
+          />
+          <Hairline width={300} delay={34} dur={28} origin="center" style={{marginTop: 30}} />
+          <Words text="Kohima" delay={38} per={5} dur={26} rise={28} blur={14} style={{...accent(64), marginTop: 22}} />
+        </div>
+      </AbsoluteFill>
     </AbsoluteFill>
   );
 };
 
 /* ---------------------------------------------------------------- *
- *  Centred name card over a cinematic band (the pastor beat).
+ *  Archive — the building of the church, told in quick frames.
+ *  Each frame holds until the next has wiped fully across it.
  * ---------------------------------------------------------------- */
-export const NameCard: React.FC<{head: string; sub: string; dur: number}> = ({head, sub, dur}) => {
-  const outAt = dur - 18;
-  const f = useCurrentFrame();
-  const track = inOut(f, 6, 56, E.out);
-  return (
-    <div
-      style={{
-        position: 'absolute',
-        left: 0,
-        right: 0,
-        bottom: 96,
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'center',
-      }}
-    >
-      <Rule width={220} thickness={2} delay={4} dur={30} outAt={outAt} origin="center" style={{marginBottom: 30}} />
-      <MaskLine delay={8} outAt={outAt} rise={26} dur={28}>
-        <div
-          style={{
-            ...headStyle(false, 70, 700),
-            letterSpacing: `${0.08 - 0.064 * track}em`,
-          }}
-        >
-          {head}
-        </div>
-      </MaskLine>
-      <MaskLine delay={18} outAt={outAt + 2} rise={14} dur={24}>
-        <div style={{...kickerStyle(false), fontSize: 21, letterSpacing: '0.40em', marginTop: 24, paddingLeft: '0.40em'}}>
-          {sub}
-        </div>
-      </MaskLine>
-    </div>
-  );
-};
-
-/* ---------------------------------------------------------------- *
- *  Archive strip — the build of the church, told in fast frames.
- * ---------------------------------------------------------------- */
-export const ArchiveShot: React.FC<{src: string; dur: number; dir: number}> = ({src, dur, dir}) => {
+const ArchiveShot: React.FC<{src: string; dur: number; dir: number}> = ({src, dur, dir}) => {
   const f = useCurrentFrame();
   const p = inOut(f, 0, 8, E.io);
   const k = f / Math.max(1, dur);
@@ -112,8 +107,7 @@ export const ArchiveShot: React.FC<{src: string; dur: number; dir: number}> = ({
         style={{
           position: 'absolute',
           inset: 0,
-          clipPath: maskInset(p, dir > 0 ? 'left' : 'right'),
-          willChange: 'clip-path',
+          clipPath: dir > 0 ? `inset(0 ${(1 - p) * 100}% 0 0)` : `inset(0 0 0 ${(1 - p) * 100}%)`,
         }}
       >
         <Img
@@ -122,23 +116,39 @@ export const ArchiveShot: React.FC<{src: string; dur: number; dir: number}> = ({
             width: '100%',
             height: '100%',
             objectFit: 'cover',
-            transform: `scale(${1.04 + 0.05 * k}) translateX(${dir * (1 - k) * 10}px)`,
-            filter: 'saturate(0.86) contrast(1.08) brightness(0.97)',
+            transform: `scale(${1.05 + 0.06 * k}) translateX(${dir * (1 - k) * 14}px)`,
+            filter: 'saturate(0.84) contrast(1.08) brightness(0.94)',
+          }}
+        />
+        <div
+          style={{
+            position: 'absolute',
+            inset: 0,
+            background: 'linear-gradient(180deg, rgba(4,6,10,0.3) 0%, rgba(4,6,10,0) 28%, rgba(4,6,10,0) 64%, rgba(4,6,10,0.5) 100%)',
           }}
         />
       </div>
+      {/* a blade of light rides each cut */}
+      {p > 0.001 && p < 0.999 ? (
+        <div
+          style={{
+            position: 'absolute',
+            top: 0,
+            bottom: 0,
+            width: 6,
+            left: dir > 0 ? `${p * 100}%` : `${(1 - p) * 100}%`,
+            background: 'linear-gradient(180deg, rgba(243,221,168,0) 0%, rgba(243,221,168,0.95) 50%, rgba(243,221,168,0) 100%)',
+            filter: 'blur(1px)',
+          }}
+        />
+      ) : null}
     </AbsoluteFill>
   );
 };
 
-export const ArchiveStrip: React.FC<{shots: string[]; starts: number[]; total: number}> = ({
-  shots,
-  starts,
-  total,
-}) => (
-  <AbsoluteFill style={{backgroundColor: C.ink}}>
+export const ArchiveStrip: React.FC<{shots: string[]; starts: number[]; total: number}> = ({shots, starts, total}) => (
+  <AbsoluteFill style={{backgroundColor: C.night}}>
     {shots.map((s, i) => {
-      // each frame holds until the next one has wiped fully across it
       const until = i === shots.length - 1 ? total : starts[i + 1] + 9;
       return (
         <Sequence key={i} from={starts[i]} durationInFrames={until - starts[i]} layout="none">
@@ -146,178 +156,54 @@ export const ArchiveStrip: React.FC<{shots: string[]; starts: number[]; total: n
         </Sequence>
       );
     })}
+    <Flash at={0} len={5} peak={0.3} />
   </AbsoluteFill>
 );
 
 /* ---------------------------------------------------------------- *
- *  End mark.
+ *  End mark — the nave one last time, and the mark stepping into it.
  * ---------------------------------------------------------------- */
 export const Outro: React.FC<{dur: number}> = ({dur}) => {
   const f = useCurrentFrame();
-  const reveal = inOut(f, 6, 40, E.io);
-  const settle = inOut(f, 6, 70, E.out);
-  const rule = inOut(f, 26, 64, E.io);
-  const fade = 1 - inOut(f, dur - 12, dur - 1, E.in);
+  const m = inOut(f, 6, 46, E.out);
+  const fadeIn = inOut(f, 0, 10, E.out);
+  const fadeOut = 1 - inOut(f, dur - 14, dur - 1, E.in);
   return (
-    <AbsoluteFill
-      style={{
-        background: 'radial-gradient(90% 90% at 50% 46%, #11161F 0%, #05070B 62%, #000000 100%)',
-        alignItems: 'center',
-        justifyContent: 'center',
-        opacity: fade,
-      }}
-    >
-      <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
-        <div style={{overflow: 'hidden', clipPath: maskInset(reveal, 'left')}}>
+    <AbsoluteFill style={{opacity: fadeIn * fadeOut}}>
+      <Nave intensity={1.15} cycle={300} offset={90} vy={500} />
+      <AbsoluteFill style={{alignItems: 'center', justifyContent: 'center'}}>
+        <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', marginTop: -10}}>
           <Img
             src={staticFile('img/mark_sk.png')}
             style={{
-              width: 560,
-              transform: `scale(${0.96 + 0.04 * settle})`,
-              filter: 'drop-shadow(0 10px 60px rgba(0,0,0,0.6))',
+              width: 520,
+              opacity: m,
+              transform: `scale(${0.93 + 0.07 * m})`,
+              filter: `blur(${(1 - m) * 18}px) drop-shadow(0 0 34px rgba(217,180,108,0.28))`,
             }}
           />
-        </div>
-        <div style={{height: 1, width: 560 * rule, backgroundColor: 'rgba(255,255,255,0.22)', marginTop: 44}} />
-        <div
-          style={{
-            marginTop: 30,
-            opacity: inOut(f, 40, 74, E.out),
-            fontFamily: F.micro,
-            fontWeight: 500,
-            fontSize: 19,
-            letterSpacing: '0.52em',
-            color: 'rgba(255,255,255,0.72)',
-            paddingLeft: '0.52em',
-          }}
-        >
-          FAITH HARVEST CHURCH
-        </div>
-      </div>
-      <div style={{position: 'absolute', bottom: 92, opacity: inOut(f, 52, 84, E.out)}}>
-        <div style={{...kickerStyle(true), fontSize: 15, letterSpacing: '0.40em', color: C.onInkFaint}}>
-          KOHIMA · NAGALAND
-        </div>
-      </div>
-    </AbsoluteFill>
-  );
-};
-
-/* ---------------------------------------------------------------- *
- *  Pastor card.
- *
- *  The original cut laid its own title straight across the speaker's
- *  frame, so the only unobstructed read of this shot is the band above
- *  the burned type. It is used here as a wide monochrome plate with the
- *  name set beneath it — the same words, given room.
- * ---------------------------------------------------------------- */
-export const PastorCard: React.FC<{
-  kicker: string;
-  head: string;
-  sub: string;
-  dur: number;
-  startFrom: number;
-  playbackRate?: number;
-  src?: string;
-}> = ({kicker, head, sub, dur, startFrom, playbackRate = 0.65, src}) => {
-  const f = useCurrentFrame();
-  const outAt = dur - 16;
-  const reveal = inOut(f, 2, 32, E.io);
-  const drift = inOut(f, 0, dur, E.soft);
-  const track = inOut(f, 10, 60, E.out);
-
-  const X = 200;
-  const Y = 168;
-  const W = 1520;
-  const H = 438;
-
-  return (
-    <AbsoluteFill
-      style={{
-        background: 'radial-gradient(120% 110% at 50% 4%, #19202D 0%, #0C1119 50%, #06080D 100%)',
-      }}
-    >
-      <div
-        style={{
-          position: 'absolute',
-          left: X - 26,
-          top: Y - 26,
-          width: W,
-          height: H,
-          border: '1px solid rgba(255,255,255,0.16)',
-          opacity: inOut(f, 8, 44, E.out) * (1 - inOut(f, outAt, dur, E.in)),
-        }}
-      />
-      <div
-        style={{
-          position: 'absolute',
-          left: X,
-          top: Y,
-          width: W,
-          height: H,
-          overflow: 'hidden',
-          clipPath: maskInset(Math.max(0.0001, reveal - inOut(f, outAt, dur, E.in)), 'up'),
-          willChange: 'clip-path',
-          backgroundColor: '#0C1119',
-        }}
-      >
-        <div style={{width: '100%', height: '100%', transform: `scale(${1 + 0.05 * drift})`}}>
-          <PlateCrop
-            crop={[700, 200, 920, 265]}
-            startFrom={startFrom}
-            playbackRate={playbackRate}
-            cw={W}
-            ch={H}
-            src={src}
-            filter="grayscale(1) contrast(1.14) brightness(1.04)"
-          />
-        </div>
-        {/* edge falloff: keeps the eye on the subject */}
-        <div
-          style={{
-            position: 'absolute',
-            inset: 0,
-            background:
-              'linear-gradient(90deg, rgba(8,10,15,0.72) 0%, rgba(8,10,15,0) 26%,' +
-              ' rgba(8,10,15,0) 68%, rgba(8,10,15,0.70) 100%)',
-          }}
-        />
-      </div>
-
-      <div style={{position: 'absolute', left: X, top: Y + H + 70}}>
-        <MaskLine delay={14} outAt={outAt} rise={12} dur={20}>
-          <div style={{...kickerStyle(true), fontSize: 22, letterSpacing: '0.44em'}}>{kicker}</div>
-        </MaskLine>
-        <MaskLine delay={19} outAt={outAt} rise={28} dur={26}>
-          <div
+          <Hairline width={520} delay={30} dur={34} origin="center" style={{marginTop: 44}} />
+          <Words
+            text="FAITH HARVEST CHURCH"
+            delay={42}
+            per={4}
+            dur={24}
+            rise={16}
+            blur={8}
             style={{
-              ...headStyle(true, 96, 700),
-              letterSpacing: `${0.06 - 0.05 * track}em`,
-              marginTop: 22,
-            }}
-          >
-            {head}
-          </div>
-        </MaskLine>
-      </div>
-      <div style={{position: 'absolute', right: 200, top: Y + H + 112, textAlign: 'right'}}>
-        <MaskLine delay={28} outAt={outAt + 2} rise={16} dur={24}>
-          <div
-            style={{
-              fontFamily: F.display,
+              fontFamily: F.sans,
+              fontVariationSettings: "'wdth' 118",
               fontWeight: 500,
-              fontSize: 30,
-              letterSpacing: '0.12em',
-              color: C.onInkMute,
+              fontSize: 21,
+              letterSpacing: '0.5em',
+              color: C.ivory2,
+              marginTop: 30,
+              paddingLeft: '0.5em',
             }}
-          >
-            {sub}
-          </div>
-        </MaskLine>
-        <div style={{display: 'flex', justifyContent: 'flex-end', marginTop: 22}}>
-          <Rule width={240} thickness={2} delay={34} dur={28} outAt={outAt} origin="right" />
+          />
+          <Words text="Kohima, Nagaland" delay={58} per={5} dur={24} rise={14} blur={8} style={{...accent(32), marginTop: 20}} />
         </div>
-      </div>
+      </AbsoluteFill>
     </AbsoluteFill>
   );
 };

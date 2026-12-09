@@ -1,350 +1,248 @@
 import React from 'react';
 import {AbsoluteFill, Img, staticFile, useCurrentFrame} from 'remotion';
-import {C, E, F, G} from '../theme';
-import {inOut, maskInset} from './anim';
-import {MaskLine, Rule, headStyle, kickerStyle} from './Type';
+import {C, G} from '../theme';
+import {Nave} from './Nave';
+import {Portal, Rect} from './Portal';
 import {PlateCrop} from './Plate';
+import {Hairline, Words, accent, head, lead} from './Type';
+import {ChyronText, Floor} from './LowerThird';
 
 /* ------------------------------------------------------------------ *
- *  Page transition — a travelling panel wipe with an amber leading edge.
- *  Every section change in the film uses this one device.
+ *  Designed pages — every place the original edit replaced the picture
+ *  with a graphic card. Same words, same order, same timing; rebuilt in
+ *  the Nave language. Exits are not animated: each page is consumed by
+ *  the doorway that opens through it (see Door).
  * ------------------------------------------------------------------ */
-export const PageIn: React.FC<{
-  dir?: 'left' | 'right' | 'up' | 'down';
-  dur?: number;
-  edge?: boolean;
-  /**
-   * Ground laid down fast, under the wipe. Used where the original edit still
-   * has its own graphic on screen behind the hand-off: the page's own canvas
-   * arrives first, then its content wipes on over it.
-   */
-  veil?: 'paper' | 'ink';
-  children: React.ReactNode;
-}> = ({dir = 'left', dur = 20, edge = true, veil, children}) => {
-  const f = useCurrentFrame();
-  const p = inOut(f, 0, dur, E.io);
-  const v = (1 - p) * 100;
-  const clip =
-    dir === 'left'
-      ? `inset(0% ${v}% 0% 0%)`
-      : dir === 'right'
-      ? `inset(0% 0% 0% ${v}%)`
-      : dir === 'up'
-      ? `inset(${v}% 0% 0% 0%)`
-      : `inset(0% 0% ${v}% 0%)`;
 
-  const horiz = dir === 'left' || dir === 'right';
-  const pos = dir === 'left' ? `${p * 100}%` : dir === 'right' ? `${100 - p * 100}%` : undefined;
-  const posV = dir === 'up' ? `${100 - p * 100}%` : dir === 'down' ? `${p * 100}%` : undefined;
-
-  const veilBg =
-    veil === 'paper'
-      ? `linear-gradient(168deg, #F7F4ED 0%, ${C.paper} 46%, #E9E4DA 100%)`
-      : veil === 'ink'
-      ? 'radial-gradient(130% 110% at 14% 6%, #1A2130 0%, #0D121B 46%, #070A10 100%)'
-      : undefined;
-
-  return (
-    <AbsoluteFill>
-      {veilBg ? (
-        <AbsoluteFill style={{background: veilBg, opacity: inOut(f, 0, 6, E.io)}} />
-      ) : null}
-      <AbsoluteFill style={{clipPath: clip, willChange: 'clip-path'}}>{children}</AbsoluteFill>
-      {edge && p > 0.001 && p < 0.999 ? (
-        <div
-          style={
-            horiz
-              ? {position: 'absolute', top: 0, bottom: 0, left: pos, width: 3, backgroundColor: C.accent}
-              : {position: 'absolute', left: 0, right: 0, top: posV, height: 3, backgroundColor: C.accent}
-          }
-        />
-      ) : null}
-    </AbsoluteFill>
-  );
-};
-
-/* ------------------------------------------------------------------ *
- *  Paper canvas — the "origins" act.
- * ------------------------------------------------------------------ */
-export const Paper: React.FC<{ghost?: string; children: React.ReactNode}> = ({ghost, children}) => {
-  const f = useCurrentFrame();
-  return (
-    <AbsoluteFill
-      style={{background: `linear-gradient(168deg, #F7F4ED 0%, ${C.paper} 46%, #E9E4DA 100%)`}}
-    >
-      {ghost ? (
-        <div
-          style={{
-            position: 'absolute',
-            left: 54,
-            bottom: -62,
-            fontFamily: F.display,
-            fontWeight: 700,
-            fontSize: 290,
-            letterSpacing: '-0.04em',
-            color: 'rgba(19,23,32,0.055)',
-            transform: `translateX(${inOut(f, 0, 110, E.soft) * -40}px)`,
-            whiteSpace: 'pre',
-          }}
-        >
-          {ghost}
-        </div>
-      ) : null}
-      {children}
-    </AbsoluteFill>
-  );
-};
-
-/** A framed image panel with the offset-frame motif and a slow drift. */
-export const Panel: React.FC<{
-  rect: [number, number, number, number];
-  delay?: number;
-  dir?: 'up' | 'down' | 'left' | 'right';
-  dark?: boolean;
-  drift?: number;
-  children: React.ReactNode;
-}> = ({rect, delay = 0, dir = 'up', dark = false, drift = 0.035, children}) => {
-  const f = useCurrentFrame();
-  const [x, y, w, h] = rect;
-  const p = inOut(f, delay, delay + 30, E.io);
-  const k = inOut(f, delay, delay + 240, E.soft);
-  return (
-    <>
-      <div
-        style={{
-          position: 'absolute',
-          left: x - 26,
-          top: y - 26,
-          width: w,
-          height: h,
-          border: `1px solid ${dark ? 'rgba(255,255,255,0.18)' : C.onPaperFaint}`,
-          opacity: inOut(f, delay + 6, delay + 42, E.out),
-        }}
-      />
-      <div
-        style={{
-          position: 'absolute',
-          left: x,
-          top: y,
-          width: w,
-          height: h,
-          overflow: 'hidden',
-          clipPath: maskInset(p, dir),
-          willChange: 'clip-path',
-          backgroundColor: dark ? C.ink2 : C.paper2,
-        }}
-      >
-        <div
-          style={{
-            width: '100%',
-            height: '100%',
-            transform: `scale(${1 + drift * k})`,
-            transformOrigin: 'center',
-          }}
-        >
-          {children}
-        </div>
-      </div>
-    </>
-  );
-};
-
-export const CoverImg: React.FC<{src: string; filter?: string}> = ({src, filter}) => (
-  <Img
-    src={staticFile(src)}
-    style={{width: '100%', height: '100%', objectFit: 'cover', filter}}
-  />
+const cover = (src: string, filter?: string): React.ReactNode => (
+  <Img src={staticFile(src)} style={{width: '100%', height: '100%', objectFit: 'cover', filter}} />
 );
 
-/** Small editorial index mark. */
-export const IndexMark: React.FC<{n: string; dark?: boolean; delay?: number}> = ({
-  n,
-  dark = false,
-  delay = 0,
-}) => {
-  const f = useCurrentFrame();
-  const p = inOut(f, delay, delay + 26, E.out);
-  return (
-    <div
-      style={{
-        position: 'absolute',
-        left: G.M,
-        top: 112,
-        display: 'flex',
-        alignItems: 'center',
-        gap: 14,
-        opacity: p,
-      }}
-    >
-      <div style={{width: 26 * p, height: 1, backgroundColor: C.accent}} />
-      <div
-        style={{
-          fontFamily: F.micro,
-          fontWeight: 600,
-          fontSize: 15,
-          letterSpacing: '0.34em',
-          color: dark ? C.onInkMute : C.onPaperMute,
-        }}
-      >
-        {n}
-      </div>
-    </div>
-  );
-};
-
-/* ------------------------------------------------------------------ *
- *  Editorial statement page: image panel one side, statement the other.
- * ------------------------------------------------------------------ */
-export const EditorialPage: React.FC<{
-  index: string;
-  kicker?: string;
-  head: string;
-  tail?: string;
-  img?: string;
-  imgFilter?: string;
-  panelRect: [number, number, number, number];
-  textLeft: number;
-  textWidth: number;
-  headSize?: number;
-  ghost?: string;
-  dur: number;
-  children?: React.ReactNode;
-}> = ({
-  index,
-  kicker,
-  head,
-  tail,
-  img,
-  imgFilter,
-  panelRect,
-  textLeft,
-  textWidth,
-  headSize = 62,
-  ghost,
-  dur,
-  children,
-}) => {
-  const outAt = Math.max(10, dur - 16);
-  return (
-    <Paper ghost={ghost}>
-      <IndexMark n={index} delay={6} />
-      <Panel rect={panelRect} delay={2} dir="up">
-        {children ?? (img ? <CoverImg src={img} filter={imgFilter} /> : null)}
-      </Panel>
-
-      <div style={{position: 'absolute', left: textLeft, top: 0, bottom: 0, width: textWidth, display: 'flex', flexDirection: 'column', justifyContent: 'center'}}>
-        {kicker ? (
-          <MaskLine delay={14} outAt={outAt} rise={12} dur={20}>
-            <div style={{...kickerStyle(false), fontSize: 19, marginBottom: 26}}>{kicker}</div>
-          </MaskLine>
-        ) : null}
-        <MaskLine delay={18} outAt={outAt} rise={28} dur={26}>
-          <div style={{...headStyle(false, headSize, 600), whiteSpace: 'pre-wrap'}}>{head}</div>
-        </MaskLine>
-        <Rule width={textWidth * 0.52} thickness={2} delay={28} dur={30} outAt={outAt} style={{marginTop: 34}} />
-        {tail ? (
-          <MaskLine delay={34} outAt={outAt} rise={16} dur={24}>
-            <div
-              style={{
-                fontFamily: F.display,
-                fontWeight: 500,
-                fontSize: 34,
-                letterSpacing: '0.30em',
-                color: C.onPaper,
-                marginTop: 32,
-                whiteSpace: 'pre',
-              }}
-            >
-              {tail}
-            </div>
-          </MaskLine>
-        ) : null}
-      </div>
-    </Paper>
-  );
-};
-
-/* ------------------------------------------------------------------ *
- *  Dark caption page used for the mosaic beats.
- * ------------------------------------------------------------------ */
-export const DarkPage: React.FC<{children: React.ReactNode}> = ({children}) => (
-  <AbsoluteFill
+/** Left- or right-hand text column, vertically centred. */
+const Column: React.FC<{left: number; width: number; children: React.ReactNode}> = ({left, width, children}) => (
+  <div
     style={{
-      background:
-        'radial-gradient(130% 110% at 14% 6%, #1A2130 0%, #0D121B 46%, #070A10 100%)',
+      position: 'absolute',
+      left,
+      top: 0,
+      bottom: 0,
+      width,
+      display: 'flex',
+      flexDirection: 'column',
+      justifyContent: 'center',
     }}
   >
     {children}
+  </div>
+);
+
+/* ---- 2.7 s · "Started from a fellowship of 20 young men and women in 2002" ---- */
+export const PageOrigins: React.FC = () => (
+  <AbsoluteFill>
+    <Nave offset={40} />
+    <Portal rect={[1090, 120, 660, 810]}>
+      {cover('img/ph_2002.jpg', 'grayscale(1) sepia(0.3) contrast(1.1) brightness(1.04)')}
+    </Portal>
+    <Column left={G.M} width={880}>
+      <Words text="Started from a fellowship of" delay={16} per={3} dur={22} rise={22} blur={10} style={lead(44)} />
+      <Words text="20 young men and women" delay={26} per={4} dur={24} style={{...head(74), marginTop: 22}} />
+      <Hairline width={440} delay={52} dur={34} style={{marginTop: 34}} />
+      <Words text="in 2002" delay={60} per={5} dur={26} rise={44} blur={18} style={{...accent(138), marginTop: 22}} />
+    </Column>
   </AbsoluteFill>
 );
 
-export const Caption: React.FC<{
-  lines: string[];
-  dur: number;
-  size?: number;
-  top?: number;
-}> = ({lines, dur, size = 44, top = 116}) => {
-  const outAt = Math.max(10, dur - 16);
-  return (
-    <div style={{position: 'absolute', left: G.M, top, right: G.M}}>
-      <Rule width={120} thickness={2} delay={2} dur={24} outAt={outAt} style={{marginBottom: 26}} />
-      {lines.map((l, i) => (
-        <MaskLine key={i} delay={8 + i * 6} outAt={outAt + i * 2} rise={22} dur={24}>
-          <div
-            style={{
-              ...headStyle(true, size, 500),
-              lineHeight: 1.22,
-              whiteSpace: 'pre',
-            }}
-          >
-            {l}
-          </div>
-        </MaskLine>
-      ))}
-    </div>
-  );
-};
-
-/** Grid tile with a masked reveal, used by the mosaic pages. */
-export const Tile: React.FC<{
-  rect: [number, number, number, number];
-  delay: number;
-  dir?: 'up' | 'down' | 'left' | 'right';
-  outAt?: number;
-  children: React.ReactNode;
-}> = ({rect, delay, dir = 'up', outAt, children}) => {
-  const f = useCurrentFrame();
-  const [x, y, w, h] = rect;
-  const p = inOut(f, delay, delay + 26, E.io);
-  const q = outAt === undefined ? 0 : inOut(f, outAt, outAt + 14, E.in);
-  const k = inOut(f, delay, delay + 260, E.soft);
-  return (
-    <div
-      style={{
-        position: 'absolute',
-        left: x,
-        top: y,
-        width: w,
-        height: h,
-        overflow: 'hidden',
-        clipPath: maskInset(Math.max(0.0001, p - q), dir),
-        willChange: 'clip-path',
-        backgroundColor: '#0C1119',
-      }}
-    >
-      <div style={{width: '100%', height: '100%', transform: `scale(${1 + 0.05 * k})`}}>
-        {children}
-      </div>
-    </div>
-  );
-};
-
-/** Convenience: a plate crop that fills a tile. */
-export const TileVideo: React.FC<{
-  crop: [number, number, number, number];
-  startFrom: number;
-  w: number;
-  h: number;
-}> = ({crop, startFrom, w, h}) => (
-  <PlateCrop crop={crop} startFrom={startFrom} cw={w} ch={h} />
+/* ---- 5.95 s · "in the City of Kohima, Nagaland" ---- */
+export const PageCity: React.FC = () => (
+  <AbsoluteFill>
+    <Nave offset={170} />
+    <Portal rect={[170, 120, 640, 810]}>
+      <PlateCrop crop={[44, 136, 628, 624]} startFrom={223} playbackRate={0.34} cw={640} ch={810} />
+    </Portal>
+    <Column left={960} width={860}>
+      <Words text="in the City of" delay={16} per={4} dur={22} style={lead(60)} />
+      <Words text="Kohima, Nagaland" delay={28} per={6} dur={26} rise={40} blur={16} style={{...head(94), marginTop: 20}} />
+      <Hairline width={420} delay={58} dur={34} style={{marginTop: 38}} />
+    </Column>
+  </AbsoluteFill>
 );
+
+/* ---- 8.8 s · "PASTOR SHAN KIKON — The Church grew rapidly" ---- */
+export const PagePastor: React.FC = () => (
+  <AbsoluteFill>
+    <Nave offset={260} />
+    <Portal rect={[300, 130, 1320, 440]} echoes={2}>
+      <PlateCrop
+        crop={[700, 200, 920, 265]}
+        src="fix_pastor.mp4"
+        startFrom={30}
+        playbackRate={0.65}
+        cw={1320}
+        ch={440}
+        filter="grayscale(1) contrast(1.12) brightness(1.06)"
+      />
+      <AbsoluteFill style={{background: 'linear-gradient(90deg, rgba(4,6,10,0.7) 0%, rgba(4,6,10,0) 26%, rgba(4,6,10,0) 74%, rgba(4,6,10,0.7) 100%)'}} />
+    </Portal>
+    <div style={{position: 'absolute', left: 0, right: 0, top: 650, display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
+      <Words
+        text="PASTOR SHAN KIKON"
+        delay={18}
+        per={7}
+        dur={26}
+        rise={36}
+        blur={16}
+        style={{fontFamily: "'Archivo', sans-serif", fontVariationSettings: "'wdth' 115", fontWeight: 700, fontSize: 84, letterSpacing: '0.02em', color: C.ivory, lineHeight: 1.05}}
+      />
+      <Hairline width={340} delay={42} dur={28} origin="center" style={{marginTop: 28}} />
+      <Words text="The Church grew rapidly" delay={44} per={5} dur={24} rise={24} blur={12} style={{...accent(50), marginTop: 26}} />
+    </div>
+  </AbsoluteFill>
+);
+
+/* ---- 15.4 s · "Through a radical message of / of GRACE and FAITH" ---- */
+export const PageGrace: React.FC = () => (
+  <AbsoluteFill>
+    <Nave offset={380} />
+    <Portal rect={[1090, 120, 660, 810]}>
+      {cover('img/ph_grace.jpg', 'grayscale(1) sepia(0.25) contrast(1.12) brightness(1.04)')}
+    </Portal>
+    <Column left={G.M} width={900}>
+      <Words text="Through a radical message of" delay={16} per={3} dur={22} rise={22} blur={10} style={lead(52)} />
+      <Words text="of GRACE and FAITH" delay={30} per={6} dur={26} rise={42} blur={16} style={{...head(86), marginTop: 22}} />
+      <Hairline width={440} delay={60} dur={34} style={{marginTop: 38}} />
+    </Column>
+  </AbsoluteFill>
+);
+
+/* ---- 18.6 s · "The Manifestation of the Power" (a one-second beat) ---- */
+export const PagePower: React.FC = () => (
+  <AbsoluteFill>
+    <Nave offset={520} />
+    <Portal rect={[1000, 190, 740, 620]} dur={16} echoes={1}>
+      {cover('img/ph_power.jpg', 'saturate(0.9) contrast(1.06)')}
+    </Portal>
+    <Column left={G.M} width={880}>
+      <Words text="The Manifestation" delay={6} per={2} dur={13} rise={26} blur={10} style={head(82)} />
+      <Hairline width={400} delay={12} dur={16} style={{marginTop: 28}} />
+      <Words text="of the Power" delay={14} per={3} dur={14} rise={28} blur={10} style={{...accent(88), marginTop: 18}} />
+    </Column>
+  </AbsoluteFill>
+);
+
+/* ---- 21.8 s · "Evangelism and Missions" — five panes in one arched window ---- */
+const EV: Array<[string, number, number, number, number, number]> = [
+  // src, x, y, w, h (in source-mosaic units), delay
+  ['img/ev1.jpg', 0, 0, 497, 200, 12],
+  ['img/ev2.jpg', 500, 0, 239, 400, 17],
+  ['img/ev3.jpg', 0, 203, 240, 395, 22],
+  ['img/ev4.jpg', 243, 203, 254, 197, 27],
+  ['img/ev5.jpg', 243, 403, 496, 195, 32],
+];
+
+export const PageEvangelism: React.FC = () => {
+  const f = useCurrentFrame();
+  const s = 1.46;
+  const mw = 739 * s;
+  const mh = 598 * s;
+  const rect: Rect = [900, 130, 920, 880];
+  return (
+    <AbsoluteFill>
+      <Nave offset={640} />
+      <Portal rect={rect} radius={300} drift={0.03}>
+        <div style={{position: 'absolute', left: -(mw - rect[2]) / 2, top: -(mh - rect[3]) / 2 + 20, width: mw, height: mh}}>
+          {EV.map(([src, x, y, w, h, d], i) => {
+            const p = Math.max(0, Math.min(1, (f - d) / 22));
+            const e = 1 - Math.pow(1 - p, 3);
+            return (
+              <div
+                key={i}
+                style={{
+                  position: 'absolute',
+                  left: x * s + 4,
+                  top: y * s + 4,
+                  width: w * s - 8,
+                  height: h * s - 8,
+                  overflow: 'hidden',
+                  clipPath: `inset(${(1 - e) * 100}% 0 0 0)`,
+                }}
+              >
+                <Img
+                  src={staticFile(src)}
+                  style={{width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${1.12 - 0.12 * e})`, filter: 'saturate(0.95) contrast(1.05)'}}
+                />
+              </div>
+            );
+          })}
+        </div>
+      </Portal>
+      <Column left={G.M} width={700}>
+        <Words text="Evangelism" delay={14} per={4} dur={26} rise={44} blur={16} style={head(112)} />
+        <Hairline width={380} delay={34} dur={30} style={{marginTop: 30}} />
+        <Words text="and Missions" delay={38} per={6} dur={26} rise={30} blur={12} style={{...accent(76), marginTop: 18}} />
+      </Column>
+    </AbsoluteFill>
+  );
+};
+
+/* ---- 33.5 s · "Today, the ministry extends to 5 campuses in Nagaland" ---- */
+export const PageCampus: React.FC = () => {
+  const base = 1000;
+  const cells: Array<{crop: Rect; rect: Rect; d: number}> = [
+    {crop: [64, 199, 654, 370], rect: [150, 290, 540, 320], d: 22},
+    {crop: [772, 204, 664, 362], rect: [714, 290, 680, 320], d: 26},
+    {crop: [1491, 404, 392, 458], rect: [1418, 290, 352, 678], d: 30},
+    {crop: [62, 642, 654, 380], rect: [150, 634, 540, 334], d: 34},
+    {crop: [770, 650, 668, 372], rect: [714, 634, 680, 334], d: 38},
+  ];
+  return (
+    <AbsoluteFill>
+      <Nave offset={760} intensity={0.8} />
+      <div style={{position: 'absolute', left: G.M, top: 118}}>
+        <Words text="Today, the ministry extends to 5 campuses in Nagaland" delay={10} per={3} dur={22} rise={26} blur={10} style={lead(54)} />
+        <Hairline width={420} delay={30} dur={30} style={{marginTop: 24}} />
+      </div>
+      {cells.map((c, i) => (
+        <Portal key={i} rect={c.rect} delay={c.d} dur={28} radius={84} echoes={0} glow={false} drift={0.04}>
+          <PlateCrop crop={c.crop} startFrom={base - 14} cw={c.rect[2]} ch={c.rect[3]} />
+        </Portal>
+      ))}
+    </AbsoluteFill>
+  );
+};
+
+/* ---- 38.6 s · "40 branch churches and mission works in India, Nepal, and Myanmar." ---- */
+export const PageBranch: React.FC = () => (
+  <AbsoluteFill>
+    <Nave offset={900} intensity={0.8} />
+    <div style={{position: 'absolute', left: G.M, top: 100}}>
+      <Words text="40 branch churches and mission works" delay={10} per={3} dur={22} rise={26} blur={10} style={lead(48)} />
+      <Words text="in India, Nepal, and Myanmar." delay={22} per={3} dur={22} rise={26} blur={10} style={{...lead(48), marginTop: 2}} />
+    </div>
+    <Portal rect={[290, 292, 1340, 724]} radius={130} echoes={1} drift={0.045}>
+      {cover('img/mosaic40.jpg')}
+    </Portal>
+  </AbsoluteFill>
+);
+
+/* ---- 82.2 s · "LEADERSHIP SCHOOLS" — a four-up over the floor ---- */
+export const PageLeader: React.FC<{dur: number}> = ({dur}) => {
+  const base = 2459;
+  const cells: Array<{crop: Rect; rect: Rect; d: number}> = [
+    {crop: [306, 62, 693, 266], rect: [150, 96, 830, 238], d: 16},
+    {crop: [1046, 86, 863, 376], rect: [1004, 96, 766, 238], d: 20},
+    {crop: [376, 454, 623, 228], rect: [150, 358, 830, 234], d: 24},
+    {crop: [1046, 614, 863, 366], rect: [1004, 358, 766, 234], d: 28},
+  ];
+  return (
+    <AbsoluteFill>
+      <Nave offset={1000} intensity={0.7} />
+      {cells.map((c, i) => (
+        <Portal key={i} rect={c.rect} delay={c.d} dur={26} radius={70} echoes={0} glow={false} drift={0.04}>
+          <PlateCrop crop={c.crop} startFrom={base - 14} cw={c.rect[2]} ch={c.rect[3]} />
+        </Portal>
+      ))}
+      <Floor dur={dur + 200} fadeOut={1} />
+      <ChyronText lines={['LEADERSHIP', 'SCHOOLS']} dur={dur + 200} />
+    </AbsoluteFill>
+  );
+};

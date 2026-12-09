@@ -1,54 +1,52 @@
 /** ------------------------------------------------------------------
- *  SHAN KIKON — broadcast package
- *  Design tokens: one palette, one type pair, one motion language.
+ *  SHAN KIKON — "Nave"
+ *  A church-nave world: light falls in tall columns, a corridor of arches
+ *  recedes into depth, footage lives in arched windows, and scenes open
+ *  through arch-shaped irises. Midnight, ivory and champagne gold.
  *  ------------------------------------------------------------------ */
 
 export const C = {
-  ink:        '#090C11',
-  ink2:       '#111823',
-  inkSoft:    'rgba(9,12,17,0.72)',
-  paper:      '#F3F0E9',
-  paper2:     '#E8E3D9',
-  white:      '#FFFFFF',
-  accent:     '#E2A33C',
-  accentDeep: '#B8801F',
-  onInk:      'rgba(255,255,255,0.94)',
-  onInkMute:  'rgba(255,255,255,0.58)',
-  onInkFaint: 'rgba(255,255,255,0.26)',
-  onPaper:    '#131720',
-  onPaperMute:'rgba(19,23,32,0.56)',
-  onPaperFaint:'rgba(19,23,32,0.18)',
+  night: '#04060A',
+  midnight: '#0A0F1A',
+  indigo: '#101828',
+  steel: '#1B2740',
+
+  ivory: '#F4EFE4',
+  ivory2: 'rgba(244,239,228,0.74)',
+  ivory3: 'rgba(244,239,228,0.42)',
+  ivory4: 'rgba(244,239,228,0.16)',
+
+  gold: '#D9B46C',
+  goldHi: '#F3DDA8',
+  goldLo: '#8F7036',
+  hair: 'rgba(217,180,108,0.62)',
+  hair2: 'rgba(217,180,108,0.26)',
 };
 
 export const F = {
-  display: "'Archivo', 'Helvetica Neue', Arial, sans-serif",
-  micro:   "'Inter', 'Helvetica Neue', Arial, sans-serif",
+  /** statements, sentences, numerals */
+  serif: "'Fraunces', 'Iowan Old Style', Georgia, serif",
+  /** captions, names, small caps work — set wide with font-variation 'wdth' */
+  sans: "'Archivo', 'Helvetica Neue', Arial, sans-serif",
 };
 
-/** Layout grid — 1920×1080, 96px margin, 12 columns, 32px gutter */
-export const G = {
-  W: 1920,
-  H: 1080,
-  M: 112,
-  col: (n: number) => (1920 - 112 * 2 - 32 * 11) * (n / 12) + 32 * (n - 1) / 1,
-};
+/** Layout grid — 1920×1080 */
+export const G = {W: 1920, H: 1080, M: 150, VX: 960, VY: 560};
 
-/** Motion language — every entrance and exit uses one of these. */
+type Bez = [number, number, number, number];
+
+/** Motion language — every move in the film uses one of these four. */
 export const E = {
-  /** signature entrance: fast settle, long tail */
-  out:  [0.16, 1, 0.3, 1] as [number, number, number, number],
-  /** exits: accelerate away */
-  in:   [0.55, 0, 1, 0.45] as [number, number, number, number],
-  /** travelling masks / wipes */
-  io:   [0.76, 0, 0.24, 1] as [number, number, number, number],
-  /** gentle drift for imagery */
-  soft: [0.4, 0, 0.2, 1] as [number, number, number, number],
+  /** arrivals: quick, long settle */
+  out: [0.16, 1, 0.3, 1] as Bez,
+  /** departures: accelerate away */
+  in: [0.55, 0, 1, 0.45] as Bez,
+  /** irises, doors, anything that opens */
+  io: [0.76, 0, 0.24, 1] as Bez,
+  /** slow drift for light and imagery */
+  soft: [0.4, 0, 0.2, 1] as Bez,
 };
 
-/** Standard beats (frames @ 29.97) */
-export const B = {
-  in: 22,      // standard entrance
-  inFast: 14,
-  out: 13,     // standard exit
-  stagger: 5,  // line-to-line stagger
-};
+/** The film's six chapters, as the first frame of each. */
+export const CHAPTERS = [0, 373, 641, 1000, 1313, 2980] as const;
+export const FILM_END = 4195;

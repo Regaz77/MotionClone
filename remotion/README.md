@@ -35,20 +35,25 @@ bash tools/build_plate.sh
 python3 tools/extract_stills.py
 ```
 
-## Design system
+## Design system — "Nave"
 
-* `src/theme.ts` — palette (ink / paper / amber), the Archivo + Inter pairing,
-  the 112 px margin grid, and four named easing curves. Nothing in the film
-  uses an ease that is not one of those four.
-* `src/components/Type.tsx` — `MaskLine` is the single text entrance in the
-  film: a travelling clip-path reveal with a short settle. `Rule` and `Stem`
-  are the only decorative marks.
-* `src/components/Pages.tsx` — `PageIn` is the single transition: a travelling
-  panel wipe with an amber leading edge.
-* `src/components/LowerThird.tsx` — `ChyronBand` is one persistent graded band
-  per chapter; `ChyronText` changes inside it. Captions never pop their own box.
-* `src/components/Plate.tsx` — `PlateCrop` frames a rectangle of the cleaned
-  plate; `Grade` is the one vignette / split-tone / grain pass over everything.
+The v2 language is a lit nave: tall light columns, a corridor of gold hairline
+arches that always recedes, and arched windows through which the footage is
+seen. Serif (Fraunces) carries the voice; an extended grotesque (Archivo,
+width axis) carries names and captions. Palette: midnight, ivory, champagne gold.
+
+* `src/theme.ts` — palette, fonts, 150 px margin grid, four named easing curves
+  (nothing in the film uses another ease), chapter stations.
+* `src/components/Nave.tsx` — the backdrop: light columns + receding arch corridor.
+* `src/components/Portal.tsx` — an arched window that rises open, with hairline echoes.
+* `src/components/Door.tsx` — the one transition: an arch iris that opens a page
+  and closes via an arch-shaped hole onto the next footage.
+* `src/components/Type.tsx` — `Words` (per-word blur-rise, the single text
+  entrance), `Hairline` (gold rule with a glint).
+* `src/components/LowerThird.tsx` — `Floor` plinth with a gold horizon, `ChyronText`, `StatFloor`.
+* `src/components/Furniture.tsx` — `Spine` chapter progress hairline (01–06) and the corner mark.
+* `src/components/Pages.tsx`, `Moments.tsx` — the page scenes, hero, archive strip, outro.
+* `src/components/Plate.tsx` — `PlateCrop` frames a region of the cleaned plate; `Grade` is the one vignette / split-tone / grain pass.
 
 ## Render
 
