@@ -1,0 +1,10 @@
+node_modules/
+out/
+.remotion/
+
+# Derived media, rebuilt by tools/ from the original master.
+# plate.mp4 is ~210 MB; keep it out of git.
+public/plate.mp4
+public/fix_open.mp4
+public/fix_pastor.mp4
+public/audio.m4a
