@@ -164,10 +164,10 @@ const CampusPage: React.FC<{dur: number}> = ({dur}) => {
 const BranchPage: React.FC<{dur: number}> = ({dur}) => {
   const f = useCurrentFrame();
   const outAt = dur - 18;
-  const W = 1240;
-  const H = 670;
+  const W = 1340;
+  const H = 724;
   const X = (1920 - W) / 2;
-  const Y = 300;
+  const Y = 268;
   const push = 1 + 0.045 * inOut(f, 0, dur, E.soft);
   const leave = inOut(f, outAt, dur, E.in);
   return (
@@ -336,7 +336,7 @@ export const Film: React.FC = () => {
 
       {/* ---- 02 · origins ---- */}
       <Sequence from={T.page1[0]} durationInFrames={T.page1[1] - T.page1[0]} layout="none">
-        <PageIn dir="left" dur={20}>
+        <PageIn dir="left" dur={20} veil="paper">
           <EditorialPage
             index="01"
             kicker="Started from a fellowship of"
@@ -356,7 +356,7 @@ export const Film: React.FC = () => {
 
       {/* ---- 03 · the city ---- */}
       <Sequence from={T.page2[0]} durationInFrames={T.page2[1] - T.page2[0]} layout="none">
-        <PageIn dir="right" dur={20}>
+        <PageIn dir="left" dur={20}>
           <EditorialPage
             index="02"
             head="in the City of"
@@ -447,7 +447,7 @@ export const Film: React.FC = () => {
 
       {/* ---- 10 · evangelism and missions ---- */}
       <Sequence from={T.evang[0]} durationInFrames={T.evang[1] - T.evang[0]} layout="none">
-        <PageIn dir="up" dur={22}>
+        <PageIn dir="up" dur={22} veil="ink">
           <EvangelismPage dur={T.evang[1] - T.evang[0]} />
         </PageIn>
       </Sequence>
@@ -462,14 +462,14 @@ export const Film: React.FC = () => {
 
       {/* ---- 12 · five campuses ---- */}
       <Sequence from={T.campus[0]} durationInFrames={T.campus[1] - T.campus[0]} layout="none">
-        <PageIn dir="left" dur={20}>
+        <PageIn dir="left" dur={20} veil="ink">
           <CampusPage dur={T.campus[1] - T.campus[0]} />
         </PageIn>
       </Sequence>
 
       {/* ---- 13 · branch churches ---- */}
       <Sequence from={T.branch[0]} durationInFrames={T.branch[1] - T.branch[0]} layout="none">
-        <PageIn dir="right" dur={20}>
+        <PageIn dir="right" dur={20} veil="ink">
           <BranchPage dur={T.branch[1] - T.branch[0]} />
         </PageIn>
       </Sequence>
@@ -492,7 +492,7 @@ export const Film: React.FC = () => {
 
       {/* leadership schools sits inside the chapter as a full page */}
       <Sequence from={T.leader[0]} durationInFrames={T.leader[1] - T.leader[0]} layout="none">
-        <PageIn dir="up" dur={16}>
+        <PageIn dir="up" dur={16} veil="ink">
           <LeaderPage dur={T.leader[1] - T.leader[0]} />
         </PageIn>
       </Sequence>

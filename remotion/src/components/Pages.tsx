@@ -13,8 +13,14 @@ export const PageIn: React.FC<{
   dir?: 'left' | 'right' | 'up' | 'down';
   dur?: number;
   edge?: boolean;
+  /**
+   * Ground laid down fast, under the wipe. Used where the original edit still
+   * has its own graphic on screen behind the hand-off: the page's own canvas
+   * arrives first, then its content wipes on over it.
+   */
+  veil?: 'paper' | 'ink';
   children: React.ReactNode;
-}> = ({dir = 'left', dur = 20, edge = true, children}) => {
+}> = ({dir = 'left', dur = 20, edge = true, veil, children}) => {
   const f = useCurrentFrame();
   const p = inOut(f, 0, dur, E.io);
   const v = (1 - p) * 100;
@@ -31,8 +37,18 @@ export const PageIn: React.FC<{
   const pos = dir === 'left' ? `${p * 100}%` : dir === 'right' ? `${100 - p * 100}%` : undefined;
   const posV = dir === 'up' ? `${100 - p * 100}%` : dir === 'down' ? `${p * 100}%` : undefined;
 
+  const veilBg =
+    veil === 'paper'
+      ? `linear-gradient(168deg, #F7F4ED 0%, ${C.paper} 46%, #E9E4DA 100%)`
+      : veil === 'ink'
+      ? 'radial-gradient(130% 110% at 14% 6%, #1A2130 0%, #0D121B 46%, #070A10 100%)'
+      : undefined;
+
   return (
     <AbsoluteFill>
+      {veilBg ? (
+        <AbsoluteFill style={{background: veilBg, opacity: inOut(f, 0, 6, E.io)}} />
+      ) : null}
       <AbsoluteFill style={{clipPath: clip, willChange: 'clip-path'}}>{children}</AbsoluteFill>
       {edge && p > 0.001 && p < 0.999 ? (
         <div
