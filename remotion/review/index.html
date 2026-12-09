@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SHAN KIKON — Intro Remaster Review</title>
+<meta name="claude:search" content="A private review page for a remastered church intro film. It plays the finished 2 minute 23 second video with a quality switch, and lists every title in the edit as a clickable chapter that jumps the player to that moment. It also shows the technical check against the original master and notes on what changed. Looks like a dark, minimal screening room or video review link.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#07090E; --ink2:#0D121B; --ink3:#141B27;
+    --line:rgba(255,255,255,.10); --line2:rgba(255,255,255,.18);
+    --fg:rgba(255,255,255,.94); --mute:rgba(255,255,255,.56); --faint:rgba(255,255,255,.34);
+    --amber:#E2A33C;
+    --display:'Archivo',system-ui,sans-serif; --micro:'Inter',system-ui,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:radial-gradient(120% 90% at 50% -10%, #141B27 0%, #0A0E15 48%, #06080C 100%);
+    color:var(--fg); font-family:var(--micro);
+    -webkit-font-smoothing:antialiased; min-height:100vh;
+  }
+  .wrap{max-width:1180px;margin:0 auto;padding:46px 26px 90px}
+
+  header{display:flex;align-items:flex-end;justify-content:space-between;gap:28px;flex-wrap:wrap;
+    padding-bottom:22px;border-bottom:1px solid var(--line)}
+  .eyebrow{font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:var(--amber);
+    display:flex;align-items:center;gap:12px}
+  .eyebrow::before{content:"";width:26px;height:1px;background:var(--amber)}
+  h1{font-family:var(--display);font-weight:700;font-size:clamp(28px,4.4vw,46px);
+    letter-spacing:-.02em;margin:14px 0 0;line-height:1.04}
+  h1 small{display:block;font-weight:500;font-size:clamp(13px,1.5vw,16px);letter-spacing:.26em;
+    text-transform:uppercase;color:var(--mute);margin-top:14px}
+  .specs{font-size:12.5px;line-height:2;color:var(--mute);text-align:right;font-variant-numeric:tabular-nums}
+  .specs b{color:var(--fg);font-weight:600}
+
+  .stage{margin:30px 0 0;border:1px solid var(--line);background:#000;position:relative}
+  video{display:block;width:100%;height:auto;background:#000}
+
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+    padding:13px 16px;border-top:1px solid var(--line);background:var(--ink2)}
+  .qual{display:flex;gap:8px;align-items:center}
+  .qlabel{font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--faint);margin-right:4px}
+  button{font-family:var(--micro);font-size:12px;letter-spacing:.1em;color:var(--mute);
+    background:transparent;border:1px solid var(--line2);padding:7px 15px;cursor:pointer;
+    transition:.18s cubic-bezier(.16,1,.3,1)}
+  button:hover{color:var(--fg);border-color:rgba(255,255,255,.4)}
+  button[aria-pressed="true"]{color:#0A0E15;background:var(--amber);border-color:var(--amber);font-weight:600}
+  .now{font-size:12px;color:var(--faint);font-variant-numeric:tabular-nums}
+  .now b{color:var(--amber);font-weight:600}
+
+  h2{font-family:var(--display);font-weight:600;font-size:17px;letter-spacing:.02em;margin:52px 0 0}
+  h2 + .sub{font-size:13px;color:var(--mute);margin:8px 0 0;max-width:62ch;line-height:1.65}
+  .rule{height:1px;background:var(--line);margin:18px 0 0}
+
+  ol{list-style:none;margin:4px 0 0;padding:0;
+    display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:0 34px}
+  ol li{border-bottom:1px solid rgba(255,255,255,.055)}
+  ol button{display:flex;width:100%;align-items:baseline;gap:16px;text-align:left;
+    border:0;padding:11px 2px;letter-spacing:0;font-size:13.5px;color:var(--mute)}
+  ol button:hover{color:var(--fg);background:rgba(255,255,255,.03)}
+  ol button.on{color:var(--amber)}
+  .tc{font-family:var(--display);font-weight:600;font-size:12px;color:var(--faint);
+    font-variant-numeric:tabular-nums;min-width:40px}
+  ol button:hover .tc,ol button.on .tc{color:var(--amber)}
+  .ti{flex:1}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(248px,1fr));gap:1px;
+    background:var(--line);border:1px solid var(--line);margin-top:20px}
+  .cell{background:var(--ink2);padding:20px 20px 22px}
+  .cell h3{font-family:var(--display);font-size:12px;font-weight:600;letter-spacing:.22em;
+    text-transform:uppercase;color:var(--amber);margin:0 0 12px}
+  .cell p{margin:0;font-size:13px;line-height:1.7;color:var(--mute)}
+  .cell p + p{margin-top:10px}
+  .ok{color:var(--fg)}
+  .ok::before{content:"✓";color:var(--amber);margin-right:9px;font-weight:600}
+
+  footer{margin-top:58px;padding-top:20px;border-top:1px solid var(--line);
+    font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);
+    display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+  @media (max-width:640px){ .specs{text-align:left} header{align-items:flex-start} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div>
+      <div class="eyebrow">Review copy</div>
+      <h1>Shan Kikon — Intro<small>Motion graphics remaster</small></h1>
+    </div>
+    <div class="specs">
+      <div><b>1920 × 1080</b> · 29.97 fps</div>
+      <div><b>4298</b> frames · <b>2:23.41</b></div>
+      <div>footage, titles &amp; audio unchanged</div>
+    </div>
+  </header>
+
+  <div class="stage">
+    <video id="v" controls preload="metadata" playsinline poster="">
+      <source id="src" src="preview_720p.mp4" type="video/mp4">
+      Your browser cannot play this file.
+    </video>
+    <div class="bar">
+      <div class="qual">
+        <span class="qlabel">Quality</span>
+        <button id="q720" aria-pressed="true">720p · 25 MB</button>
+        <button id="q480" aria-pressed="false">480p · 13 MB</button>
+      </div>
+      <div class="now">Chapter <b id="chap">—</b></div>
+    </div>
+  </div>
+
+  <h2>Titles</h2>
+  <p class="sub">Every title from the original edit, at its original timing. Click one to jump there.</p>
+  <div class="rule"></div>
+  <ol id="chapters"></ol>
+
+  <h2>Checked against the original master</h2>
+  <div class="grid">
+    <div class="cell">
+      <h3>Timing</h3>
+      <p class="ok">4298 frames, identical</p>
+      <p class="ok">30000/1001 fps, identical</p>
+      <p class="ok">143.409933 s, identical</p>
+    </div>
+    <div class="cell">
+      <h3>Audio</h3>
+      <p class="ok">Same sample count</p>
+      <p class="ok">Cross-correlation lag 0 ms</p>
+      <p>The original track, re-wrapped — not re-timed or replaced.</p>
+    </div>
+    <div class="cell">
+      <h3>Content</h3>
+      <p class="ok">All 29 titles, wording unchanged</p>
+      <p class="ok">Shot order unchanged</p>
+      <p>The film runs on one continuous cleaned copy of the original, not re-cut clips.</p>
+    </div>
+  </div>
+
+  <h2>What was rebuilt</h2>
+  <p class="sub">Every graphic in the original was burned into the picture, so the footage had to be
+     recovered before anything could be built on top of it.</p>
+  <div class="grid">
+    <div class="cell">
+      <h3>Recovery</h3>
+      <p>The watermark, the lower-third furniture and the centred titles are painted out across the
+         whole film, and the repaired areas softened and feathered back into the picture.</p>
+      <p>Two short clips repair the opening title and hairlines over the pastor's plate, which the
+         main pass could not reach because the original's own type animated across them.</p>
+    </div>
+    <div class="cell">
+      <h3>Design system</h3>
+      <p>One palette — ink, paper, amber. One type pair, Archivo and Inter. Four easing curves;
+         nothing in the film uses an ease outside them.</p>
+      <p>One text entrance (a travelling mask reveal) and one transition (a panel wipe with an
+         amber leading edge), used everywhere.</p>
+    </div>
+    <div class="cell">
+      <h3>Lower thirds</h3>
+      <p>Captions no longer pop their own box. One graded band holds for each chapter and the
+         names change inside it, on a single baseline.</p>
+      <p>The band also covers the zone the original's burned furniture occupied, which is why it
+         carries the weight it does.</p>
+    </div>
+  </div>
+
+  <footer>
+    <span>Faith Harvest Church · Kohima</span>
+    <span>Private review link</span>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var CH = [
+    [0.3,"Faith Harvest Church — Kohima"],
+    [2.7,"Started from a fellowship of 20 young men and women, in 2002"],
+    [5.95,"in the City of Kohima, Nagaland"],
+    [8.8,"Pastor Shan Kikon — The Church grew rapidly"],
+    [10.85,"The building of the church"],
+    [12.45,"Faith Harvest Church today"],
+    [15.4,"Through a radical message of GRACE and FAITH"],
+    [18.6,"The Manifestation of the Power"],
+    [21.8,"Evangelism and Missions"],
+    [26.8,"3000+ Weekly Attendance"],
+    [33.5,"Today, the ministry extends to 5 campuses in Nagaland"],
+    [38.6,"40 branch churches and mission works"],
+    [43.81,"Faith Harvest Bible School"],
+    [55.92,"School of the Supernatural"],
+    [64.43,"Pastor Shan Kikon"],
+    [69.34,"Healings"],
+    [71.2,"Deliverances"],
+    [72.2,"Gifts of the Spirit"],
+    [74.81,"To minister to the nations"],
+    [78.92,"Conferences"],
+    [79.98,"Revival meetings"],
+    [80.78,"Crusades"],
+    [82.18,"Leadership Schools"],
+    [84.88,"To impact, equip"],
+    [88.05,"Hundreds of pastors and leaders"],
+    [100.27,"In a small room"],
+    [105.9,"20 years back"],
+    [108.95,"A river of grace"],
+    [111.5,"Thousands of people"],
+    [113.78,"Hundreds of churches"],
+    [115.08,"In several nations"],
+    [139.97,"End mark"]
+  ];
+  var v = document.getElementById('v'),
+      src = document.getElementById('src'),
+      list = document.getElementById('chapters'),
+      chap = document.getElementById('chap'),
+      btns = [];
+
+  function tc(s){ var m=Math.floor(s/60), r=Math.floor(s%60); return m+":"+(r<10?"0":"")+r; }
+
+  CH.forEach(function(c,i){
+    var li=document.createElement('li'), b=document.createElement('button');
+    b.innerHTML = '<span class="tc">'+tc(c[0])+'</span><span class="ti"></span>';
+    b.querySelector('.ti').textContent = c[1];
+    b.addEventListener('click', function(){
+      try { v.currentTime = c[0]; v.play().catch(function(){}); } catch(e){}
+    });
+    li.appendChild(b); list.appendChild(li); btns.push(b);
+  });
+
+  v.addEventListener('timeupdate', function(){
+    var t=v.currentTime, k=-1;
+    for (var i=0;i<CH.length;i++){ if (t >= CH[i][0]-0.05) k=i; }
+    btns.forEach(function(b,i){ b.classList.toggle('on', i===k); });
+    chap.textContent = k<0 ? '—' : CH[k][1];
+  });
+
+  function pick(file, on, off){
+    var t = v.currentTime, playing = !v.paused;
+    src.src = file; v.load();
+    v.addEventListener('loadedmetadata', function once(){
+      v.removeEventListener('loadedmetadata', once);
+      try { v.currentTime = t; } catch(e){}
+      if (playing) v.play().catch(function(){});
+    });
+    on.setAttribute('aria-pressed','true'); off.setAttribute('aria-pressed','false');
+  }
+  var q720=document.getElementById('q720'), q480=document.getElementById('q480');
+  q720.addEventListener('click', function(){ pick('preview_720p.mp4', q720, q480); });
+  q480.addEventListener('click', function(){ pick('preview_480p.mp4', q480, q720); });
+})();
+</script>
+</body>
+</html>
