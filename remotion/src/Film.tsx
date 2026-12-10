@@ -19,7 +19,7 @@ import {
   PagePower,
 } from './components/Pages';
 import {Hero, Outro} from './components/Moments';
-import {FootagePrint, PRINT, printRect} from './components/FootagePrint';
+import {FootagePrint, printRect} from './components/FootagePrint';
 import {PastorOriginal} from './components/PastorOriginal';
 
 /* ==================================================================
@@ -126,6 +126,13 @@ const PANEL_SPANS: Array<[number, number]> = [
   [1313, 2848],
   [3005, 3557],
 ];
+/**
+ * The "3000+" scene plays edge to edge, as the original did: its own burned
+ * figure sits under our paper strip only at full size. The print grows to
+ * full frame under the closing evangelism page and is hung again under the
+ * opening campus page, so the change is never seen.
+ */
+const fullFrame = (f: number) => inOut(f, T.evang[1] - 10, T.evang[1], E.io) * (1 - inOut(f, T.campus[0] + 4, T.campus[0] + 14, E.io));
 const crop = (f: number) =>
   PANEL * Math.max(0, ...PANEL_SPANS.map(([a, b]) => inOut(f, a - 10, a, E.io) * (1 - inOut(f, b, b + 10, E.io))));
 
@@ -137,7 +144,8 @@ export const Film: React.FC = () => {
   // the original pastor scene carries its own mark: ours steps out before it
   const furniture = visibility(frame, [84, T.tail[1]], [[T.pastor[0] - 4, T.archive[1]]]);
   const c = crop(frame);
-  const r = printRect(c);
+  const full = fullFrame(frame);
+  const r = printRect(c, full);
   const ink = onPaper(frame);
   const originals = frame >= T.pastor[0] && frame < T.archive[1] ? 1 : 0;
 
@@ -148,7 +156,7 @@ export const Film: React.FC = () => {
       <Audio src={staticFile('audio.m4a')} />
 
       {/* ---- the footage: one framed print on the paper, 1:1 with the original cut ---- */}
-      <FootagePrint crop={c}>
+      <FootagePrint crop={c} full={full}>
         <Sequence from={0} durationInFrames={T.outro[0]} layout="none">
           <OffthreadVideo src={staticFile('plate.mp4')} muted style={{width: 1920, height: 1080, filter: FOOTAGE_FILTER}} />
         </Sequence>
@@ -231,7 +239,7 @@ export const Film: React.FC = () => {
         style={{
           pointerEvents: 'none',
           transformOrigin: '0 0',
-          transform: `translate(${(1 - ink) * (r.x - c * PRINT.scale)}px, ${(1 - ink) * r.y}px) scale(${1 - (1 - ink) * (1 - PRINT.scale)})`,
+          transform: `translate(${(1 - ink) * (r.x - c * r.s)}px, ${(1 - ink) * r.y}px) scale(${1 - (1 - ink) * (1 - r.s)})`,
         }}
       >
         <CornerMark opacity={furniture} ink={ink} />
