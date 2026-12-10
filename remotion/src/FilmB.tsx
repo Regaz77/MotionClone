@@ -6,6 +6,7 @@ import {PastorOriginal} from './components/PastorOriginal';
 import {Grain} from './cine/Light';
 import {DRONES_LEN, END_LEN, END_MARK, FINALE, LEAD, LOWER_THIRDS, PANEL, T, TAIL, panel} from './timeline';
 import {B, PUNCH} from './bold/look';
+import {camera} from './bold/camera';
 import {CaptionB, StatB} from './bold/Caption';
 import {
   PageBranchB,
@@ -55,6 +56,7 @@ export const FilmB: React.FC = () => {
   const frame = useCurrentFrame();
   const c = panel(frame);
   const s = 1920 / (1920 - PANEL * c);
+  const cam = camera(frame);
   const chrome = visibility(frame, [6, END_MARK + END_LEN - 14], [[T.pastor[0] - 4, T.archive[1] + 4]]);
 
   return (
@@ -65,17 +67,11 @@ export const FilmB: React.FC = () => {
       {/* ---- the cleaned footage, edge to edge, 1:1 with the original cut ---- */}
       <Sequence from={0} durationInFrames={FINALE} layout="none">
         <AbsoluteFill style={{overflow: 'hidden'}}>
-          <OffthreadVideo
-            src={staticFile('plate.mp4')}
-            muted
-            style={{
-              width: 1920,
-              height: 1080,
-              transformOrigin: '0 50%',
-              transform: `translateX(${-PANEL * c * s}px) scale(${s})`,
-              filter: PUNCH,
-            }}
-          />
+          <div style={{width: 1920, height: 1080, transformOrigin: '0 50%', transform: `translateX(${-PANEL * c * s}px) scale(${s})`}}>
+            <div style={{width: 1920, height: 1080, transformOrigin: `50% ${cam.oy * 100}%`, transform: `translateX(${cam.x}px) scale(${cam.z})`}}>
+              <OffthreadVideo src={staticFile('plate_b.mp4')} muted style={{width: 1920, height: 1080, filter: PUNCH}} />
+            </div>
+          </div>
           <AbsoluteFill style={{background: 'radial-gradient(120% 100% at 50% 45%, rgba(0,0,0,0) 60%, rgba(0,0,0,0.32) 100%)'}} />
         </AbsoluteFill>
       </Sequence>

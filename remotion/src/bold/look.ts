@@ -35,3 +35,6 @@ export const fitHead = (lines: string[], base: number, max: number) => {
   const longest = Math.max(...lines.map((l) => l.replace(/[[\]]/g, '').length));
   return Math.min(base, Math.floor(max / (longest * HEAD_EM)));
 };
+
+/** Look B plays the graded copies of the footage (tools/grade_b.sh). */
+export const graded = (src: string) => src.replace(/\.mp4$/, '_b.mp4');

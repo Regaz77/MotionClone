@@ -78,28 +78,56 @@ with a red edge.
 * `src/bold/Caption.tsx`: `CaptionB`, `StatB`.
 * `src/bold/Pages.tsx`: the chapter pages.
 * `src/bold/Moments.tsx`: opening, church-building section, drones, end mark, chapter chrome, `Wipe`.
+* `src/bold/camera.ts`: the slow push or pull on footage shots that hold still.
+* `src/bold/blur.tsx`: motion blur.
 
-## Sound effects for look B (test)
+### B v2: grade, motion blur, camera
+
+* **Colour grade.** `tools/grade_b.sh` bakes look B's grade into copies of the
+  footage (`public/plate_b.mp4`, `fix_open_b.mp4`, `drone{1,2,3}_b.mp4`, x264
+  CRF 12–14). The grade is a gentle S-curve, cool shadows, warm mids and a little
+  vibrance. Remotion's WebGL effects render blank in the headless renderer
+  here, so the grade is done in ffmpeg instead. The pastor scene and the
+  church-building section are originals and are not graded.
+* **Motion blur.** Every move in look B is along one axis, so its blur is
+  computed from its own motion: how far it travels in half a frame (a 180°
+  shutter). Moving elements get an SVG Gaussian along that axis. Moving hard
+  edges (wipes, photo reveals) get a soft mask ramp of that length. The red
+  wipe bar is drawn as its own smear. At rest nothing changes. Remotion's
+  `<HtmlInCanvasMotionBlur>` draws nothing in this renderer, and stacking
+  sub-frame copies banded in dark gradients, so neither is used.
+* **Camera.** The footage shots that hold still (found by frame difference)
+  push in or pull back at a constant speed, cut to cut. They alternate, and
+  the nine stills before the finale also drift sideways. The attendance shots
+  push in from the top edge, so the burned-in strip stays under the ink
+  floor. Photographs on pages pull back steadily for as long as the page holds.
+
+## Sound effects for look B
 
 `tools/build_sfx.py` designs a sound-effects layer for look B and mixes it
-under the music into `public/audio_ext_sfx_b.m4a`. It has 66 cues, each
-rendered by [earshot](https://github.com/Leonxlnx/earshot) from its film
-sound bank with a fixed seed:
+under the music into `public/audio_ext_sfx_b.m4a`. Each cue is rendered by
+[earshot](https://github.com/Leonxlnx/earshot) from its film sound bank with
+a fixed seed.
 
-* a whoosh on every wipe, peaking as the red edge crosses the middle and panned left to right with it;
-* hits as key titles land;
-* a riser and impact as 3000+ counts up;
-* a riser and deep impact into the drone finale, with whooshes on the drone cuts;
-* a swell and a ringing hit on the end mark;
-* a small tick as the chapter number rolls over.
+Version 2 is smoother and about 5 dB quieter than the first test, and has no
+hard transients:
 
-Each cue's level is set against the music around it, and the music dips
-2–3 dB under the biggest hits. A gentle limiter holds the peak at −1.5 dBFS.
+* a slow pass of air on every wipe, peaking as the red edge crosses the middle and panned with it;
+* swells that bloom into the frame where key titles land, with soft low drops under the biggest ones;
+* a long rise and a deep, soft bloom into the drone finale, with air on the drone cuts;
+* a swell and a low bloom on the end mark;
+* no chapter ticks.
+
+Each cue's level is set against the music around it. Every effect is faded in
+(35 ms) and out, low-passed at 9 kHz, and sent to one shared synthetic room
+(1.8 s, about −9 dB). The music eases down 1–1.5 dB under the few big
+moments, over 150 ms, and recovers over about 0.9 s. A gentle limiter holds
+the peak at −1.5 dBFS.
 
 ```bash
 pip install "earshot @ git+https://github.com/Leonxlnx/earshot"
 python3 tools/build_sfx.py
-ffmpeg -i out/SHAN_KIKON_INTRO_B_editorial.mp4 -i public/audio_ext_sfx_b.m4a -map 0:v -map 1:a -c copy out/SHAN_KIKON_INTRO_B_sfx.mp4
+ffmpeg -i out/SHAN_KIKON_INTRO_B_v2.mp4 -i public/audio_ext_sfx_b.m4a -map 0:v -map 1:a -c copy out/SHAN_KIKON_INTRO_B_v2_sfx.mp4
 ```
 
 ## Drone finale and extended music
@@ -120,5 +148,6 @@ join, and the ending then plays as written.
 
 ```bash
 npx remotion render src/index.ts ShanKikon out/SHAN_KIKON_INTRO_remastered.mp4 --codec=h264 --crf=17
-npx remotion render src/index.ts ShanKikonB out/SHAN_KIKON_INTRO_B_editorial.mp4 --codec=h264 --crf=17
+tools/grade_b.sh   # once, after the plate and drones are built
+npx remotion render src/index.ts ShanKikonB out/SHAN_KIKON_INTRO_B_v2.mp4 --codec=h264 --crf=17
 ```

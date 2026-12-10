@@ -45,7 +45,7 @@ export const PageCityB: React.FC = () => (
   <AbsoluteFill>
     <Ink />
     <Shot rect={[0, 0, 960, 1080]} delay={0} dur={14} dir="left" drift={0.08}>
-      <PlateCrop crop={[44, 136, 628, 624]} startFrom={215} playbackRate={0.34} cw={960} ch={1080} filter="contrast(1.1) saturate(1.05)" />
+      <PlateCrop src="plate_b.mp4" crop={[44, 136, 628, 624]} startFrom={215} playbackRate={0.34} cw={960} ch={1080} filter="contrast(1.1) saturate(1.05)" />
     </Shot>
     <At x={1080} y={372}>
       <Label text="in the City of" size={26} color={B.soft} delay={10} />
@@ -149,7 +149,7 @@ export const PageCampusB: React.FC = () => {
       </At>
       {cells.map((c, i) => (
         <Shot key={i} rect={c.rect} delay={c.d} dur={14} dir={i % 2 ? 'up' : 'left'}>
-          <PlateCrop crop={c.crop} startFrom={base - 14} cw={c.rect[2]} ch={c.rect[3]} filter="contrast(1.1) saturate(1.04)" />
+          <PlateCrop src="plate_b.mp4" crop={c.crop} startFrom={base - 14} cw={c.rect[2]} ch={c.rect[3]} filter="contrast(1.1) saturate(1.04)" />
         </Shot>
       ))}
     </AbsoluteFill>
@@ -166,7 +166,7 @@ export const PageBranchB: React.FC = () => (
     <At x={M} y={176}>
       <Label text="in India, Nepal, and Myanmar." size={26} color={B.soft} delay={16} />
     </At>
-    <Shot rect={[M, 240, 1920 - 2 * M, 840]} src="img/mosaic40.jpg" filter={WARM_B} delay={4} dur={16} dir="up" drift={0.04} />
+    <Shot rect={[M, 240, 1920 - 2 * M, 840]} src="img/mosaic40.jpg" filter={WARM_B} delay={4} dur={16} dir="up" drift={0.06} />
   </AbsoluteFill>
 );
 
@@ -184,7 +184,7 @@ export const PageLeaderB: React.FC<{dur: number}> = ({dur}) => {
       <Ink />
       {cells.map((c, i) => (
         <Shot key={i} rect={c.rect} delay={c.d} dur={14} dir={i % 2 ? 'up' : 'left'}>
-          <PlateCrop crop={c.crop} startFrom={base - 14} cw={c.rect[2]} ch={c.rect[3]} filter="contrast(1.1) saturate(1.04)" />
+          <PlateCrop src="plate_b.mp4" crop={c.crop} startFrom={base - 14} cw={c.rect[2]} ch={c.rect[3]} filter="contrast(1.1) saturate(1.04)" />
         </Shot>
       ))}
       <CaptionB lines={['Leadership', 'Schools']} dur={dur + 200} delay={18} scrim={false} />

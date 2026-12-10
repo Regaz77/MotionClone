@@ -4,7 +4,8 @@ import {E} from '../theme';
 import {inOut} from '../components/anim';
 import {DRONE_CUTS} from '../timeline';
 import {Bar, Head, Label} from './Type';
-import {B, FB, M, PUNCH} from './look';
+import {B, FB, M, PUNCH, graded} from './look';
+import {barSmear, edgeMask, smear, useDirBlur} from './blur';
 
 /* ---------------------------------------------------------------- *
  *  OPENING — the church, held soft and dark behind; its name, huge,
@@ -14,7 +15,7 @@ export const HeroB: React.FC<{dur: number}> = ({dur}) => {
   const f = useCurrentFrame();
   const k = inOut(f, 0, dur, E.soft);
   const up = inOut(f, 0, 10, E.out);
-  const src = staticFile('fix_open.mp4');
+  const src = staticFile('fix_open_b.mp4');
   const move = `scale(${1.04 + 0.04 * k})`;
   return (
     <AbsoluteFill style={{overflow: 'hidden', backgroundColor: B.ink}}>
@@ -67,7 +68,7 @@ const DroneShotB: React.FC<{src: string; len: number; rate: number}> = ({src, le
   const k = inOut(f, 0, len, E.soft);
   return (
     <AbsoluteFill style={{overflow: 'hidden', backgroundColor: B.ink}}>
-      <OffthreadVideo src={staticFile(src)} muted playbackRate={rate} style={{width: 1920, height: 1080, transform: `scale(${1 + 0.04 * k})`, filter: `${PUNCH} contrast(1.03)`}} />
+      <OffthreadVideo src={staticFile(graded(src))} muted playbackRate={rate} style={{width: 1920, height: 1080, transform: `scale(${1 + 0.04 * k})`, filter: `${PUNCH} contrast(1.03)`}} />
     </AbsoluteFill>
   );
 };
@@ -104,7 +105,7 @@ export const EndMarkB: React.FC<{dur: number}> = ({dur}) => {
       <AbsoluteFill style={{opacity: out}}>
         <Freeze frame={last.len - 1}>
           <AbsoluteFill style={{transform: `scale(${1.04 + 0.05 * k})`}}>
-            <OffthreadVideo src={staticFile(last.src)} muted playbackRate={last.rate} style={{width: 1920, height: 1080, filter: `${PUNCH} brightness(${1 - 0.25 * floor})`}} />
+            <OffthreadVideo src={staticFile(graded(last.src))} muted playbackRate={last.rate} style={{width: 1920, height: 1080, filter: `${PUNCH} brightness(${1 - 0.25 * floor})`}} />
           </AbsoluteFill>
         </Freeze>
         <AbsoluteFill
@@ -163,18 +164,27 @@ export const ChromeB: React.FC<{frame: number; opacity: number}> = ({frame, opac
  * ---------------------------------------------------------------- */
 export const Wipe: React.FC<{inDur: number; outAt?: number; outDur: number; children: React.ReactNode}> = ({inDur, outAt, outDur, children}) => {
   const f = useCurrentFrame();
-  const p = inOut(f, 0, inDur, E.io);
-  const q = outAt === undefined ? 0 : inOut(f, outAt, outAt + outDur, E.io);
+  const P = (t: number) => inOut(t, 0, inDur, E.io);
+  const Q = (t: number) => (outAt === undefined ? 0 : inOut(t, outAt, outAt + outDur, E.io));
+  const p = P(f);
+  const q = Q(f);
   const BAR = 26;
-  const edgeIn = p > 0.001 && p < 0.999 ? p * (1920 + BAR) - BAR : null;
-  const edgeOut = q > 0.001 && q < 0.999 ? q * (1920 + BAR) - BAR : null;
+  const shift = (t: number) => (1 - P(t)) * -120 + Q(t) * 120;
+  const edge = (k: (t: number) => number) => (t: number) => k(t) * (1920 + BAR) - BAR;
+  const edgeIn = p > 0.001 && p < 0.999 ? edge(P)(f) : null;
+  const edgeOut = q > 0.001 && q < 0.999 ? edge(Q)(f) : null;
+  // motion blur: the page slides, its two edges sweep, the bar rides the edge
+  const blur = useDirBlur(smear(shift, f), 0);
+  const mask = edgeMask('x', q * 1920, smear((t) => Q(t) * 1920, f), p * 1920, smear((t) => P(t) * 1920, f));
+  const hard = mask.maskImage ? {} : {clipPath: `inset(0 ${(1 - p) * 100}% 0 ${q * 100}%)`};
   return (
     <>
-      <AbsoluteFill style={{clipPath: `inset(0 ${(1 - p) * 100}% 0 ${q * 100}%)`}}>
-        <AbsoluteFill style={{transform: `translateX(${(1 - p) * -120 + q * 120}px)`}}>{children}</AbsoluteFill>
+      <AbsoluteFill style={{...hard, ...mask}}>
+        {blur.defs}
+        <AbsoluteFill style={{transform: `translateX(${shift(f)}px)`, filter: blur.filter}}>{children}</AbsoluteFill>
       </AbsoluteFill>
-      {edgeIn !== null ? <div style={{position: 'absolute', top: 0, bottom: 0, left: edgeIn, width: BAR, background: B.red}} /> : null}
-      {edgeOut !== null ? <div style={{position: 'absolute', top: 0, bottom: 0, left: edgeOut, width: BAR, background: B.red}} /> : null}
+      {edgeIn !== null ? <div style={{position: 'absolute', top: 0, bottom: 0, ...barSmear(edgeIn, BAR, smear(edge(P), f), B.red)}} /> : null}
+      {edgeOut !== null ? <div style={{position: 'absolute', top: 0, bottom: 0, ...barSmear(edgeOut, BAR, smear(edge(Q), f), B.red)}} /> : null}
     </>
   );
 };

@@ -3,6 +3,7 @@ import {Img, staticFile, useCurrentFrame} from 'remotion';
 import {E} from '../theme';
 import {inOut} from '../components/anim';
 import {B, FB} from './look';
+import {edgeMask, smear, useDirBlur} from './blur';
 
 /* Text in square brackets is set in red: "3000[+]". */
 const parse = (s: string) =>
@@ -34,36 +35,60 @@ export const Head: React.FC<{
   const pad = size * 0.1;
   return (
     <div style={{display: 'flex', flexDirection: 'column', alignItems: align === 'center' ? 'center' : 'flex-start', ...style}}>
-      {lines.map((l, i) => {
-        const a = delay + i * per;
-        const p = inOut(f, a, a + dur, E.out);
-        const q = outAt === undefined ? 0 : inOut(f, outAt + i * 2, outAt + i * 2 + outDur, E.in);
-        return (
-          <div key={i} style={{overflow: 'hidden', padding: `${pad}px ${size * 0.04}px`, margin: `${-pad}px ${-size * 0.04}px`}}>
-            <div
-              style={{
-                fontFamily: FB.head,
-                fontWeight: weight,
-                fontStretch: `${width}%`,
-                fontSize: size,
-                lineHeight: lh,
-                letterSpacing: '-0.005em',
-                textTransform: 'uppercase',
-                whiteSpace: 'pre',
-                color,
-                fontVariantNumeric: 'lining-nums',
-                transform: `translateY(${(1 - p) * 118 - q * 118}%)`,
-              }}
-            >
-              {parse(l).map((s, j) => (
-                <span key={j} style={s.red ? {color: B.red} : undefined}>
-                  {s.t}
-                </span>
-              ))}
-            </div>
-          </div>
-        );
-      })}
+      {lines.map((l, i) => (
+        <HeadLine key={i} text={l} f={f} a={delay + i * per} dur={dur} outAt={outAt === undefined ? undefined : outAt + i * 2} outDur={outDur} size={size} pad={pad} lh={lh} weight={weight} width={width} color={color} />
+      ))}
+    </div>
+  );
+};
+
+/** one line of a HEAD in its slot, blurred along its rise while it moves */
+const HeadLine: React.FC<{
+  text: string;
+  f: number;
+  a: number;
+  dur: number;
+  outAt?: number;
+  outDur: number;
+  size: number;
+  pad: number;
+  lh: number;
+  weight: number;
+  width: number;
+  color: string;
+}> = ({text, f, a, dur, outAt, outDur, size, pad, lh, weight, width, color}) => {
+  // the line's rise in px: 118% of its own box (size × line height)
+  const y = (t: number) => {
+    const p = inOut(t, a, a + dur, E.out);
+    const q = outAt === undefined ? 0 : inOut(t, outAt, outAt + outDur, E.in);
+    return ((1 - p) * 1.18 - q * 1.18) * size * lh;
+  };
+  const blur = useDirBlur(0, smear(y, f));
+  return (
+    <div style={{overflow: 'hidden', padding: `${pad}px ${size * 0.04}px`, margin: `${-pad}px ${-size * 0.04}px`}}>
+      {blur.defs}
+      <div
+        style={{
+          fontFamily: FB.head,
+          fontWeight: weight,
+          fontStretch: `${width}%`,
+          fontSize: size,
+          lineHeight: lh,
+          letterSpacing: '-0.005em',
+          textTransform: 'uppercase',
+          whiteSpace: 'pre',
+          color,
+          fontVariantNumeric: 'lining-nums',
+          transform: `translateY(${y(f)}px)`,
+          filter: blur.filter,
+        }}
+      >
+        {parse(text).map((s, j) => (
+          <span key={j} style={s.red ? {color: B.red} : undefined}>
+            {s.t}
+          </span>
+        ))}
+      </div>
     </div>
   );
 };
@@ -162,17 +187,25 @@ export const Shot: React.FC<{
   dir?: 'left' | 'right' | 'up';
   drift?: number;
   children?: React.ReactNode;
-}> = ({rect, src, filter, delay = 0, dur = 14, dir = 'left', drift = 0.05, children}) => {
+}> = ({rect, src, filter, delay = 0, dur = 14, dir = 'left', drift = 0.07, children}) => {
   const f = useCurrentFrame();
   const [x, y, w, h] = rect;
-  const p = inOut(f, delay, delay + dur, E.io);
+  const P = (t: number) => inOut(t, delay, delay + dur, E.io);
+  const p = P(f);
+  // the camera: in fast as it is wiped on, then a steady pull back that
+  // carries on for as long as the page holds
   const settle = inOut(f, delay, delay + dur * 2.4, E.out);
-  const k = inOut(f, delay, delay + 420, E.soft);
+  const k = Math.min(1, Math.max(0, (f - delay) / 160));
   const r = (1 - p) * 100;
   const clip = dir === 'up' ? `inset(${r}% 0 0 0)` : dir === 'right' ? `inset(0 0 0 ${r}%)` : `inset(0 ${r}% 0 0)`;
+  // motion blur on the reveal: the hard edge sweeps, so it is softened by its own travel
+  const len = smear((t) => P(t) * (dir === 'up' ? h : w), f);
+  const mask =
+    dir === 'up' ? edgeMask('y', (r * h) / 100, len, h, 0) : dir === 'right' ? edgeMask('x', (r * w) / 100, len, w, 0) : edgeMask('x', 0, 0, (1 - r / 100) * w, len);
+  const cut = mask.maskImage ? mask : {clipPath: clip};
   return (
-    <div style={{position: 'absolute', left: x, top: y, width: w, height: h, overflow: 'hidden', backgroundColor: B.ink2, clipPath: clip}}>
-      <div style={{position: 'absolute', inset: 0, transform: `scale(${1.14 - 0.14 * settle + drift * k})`, transformOrigin: '50% 50%'}}>
+    <div style={{position: 'absolute', left: x, top: y, width: w, height: h, overflow: 'hidden', backgroundColor: B.ink2, ...cut}}>
+      <div style={{position: 'absolute', inset: 0, transform: `scale(${1.14 + drift - 0.14 * settle - drift * k})`, transformOrigin: '50% 50%'}}>
         {src ? <Img src={staticFile(src)} style={{width: '100%', height: '100%', objectFit: 'cover', filter}} /> : children}
       </div>
     </div>

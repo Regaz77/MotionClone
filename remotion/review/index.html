@@ -101,15 +101,16 @@
 
   <div class="stage">
     <video id="v" controls preload="metadata" playsinline poster="">
-      <source id="src" src="preview_720p.mp4" type="video/mp4">
+      <source id="src" src="preview_B2sfx_720p.mp4" type="video/mp4">
       Your browser cannot play this file.
     </video>
     <div class="bar">
       <div class="qual">
         <span class="qlabel">Look</span>
-        <button id="lA" aria-pressed="true">A · Cinematic Gold</button>
-        <button id="lB" aria-pressed="false">B · Editorial Bold</button>
-        <button id="lS" aria-pressed="false">B + sound effects</button>
+        <button id="lA" aria-pressed="false">A · Cinematic Gold</button>
+        <button id="lB" aria-pressed="false">B · first version</button>
+        <button id="lN" aria-pressed="false">B v2</button>
+        <button id="lS" aria-pressed="true">B v2 + sound effects</button>
       </div>
       <div class="qual">
         <span class="qlabel">Quality</span>
@@ -136,7 +137,7 @@
     <div class="cell">
       <h3>Audio</h3>
       <p class="ok">Original track, untouched up to 2:17.4</p>
-      <p>The music is extended by repeating one 12-second phrase (18 beats) at a picture cut, joined in 20 ms; the ending then plays as written. No added sound effects.</p>
+      <p>The music is extended by repeating one 12-second phrase (18 beats) at a picture cut, joined in 20 ms; the ending then plays as written. Looks A, B and B v2 have no added sound effects.</p>
     </div>
     <div class="cell">
       <h3>Content</h3>
@@ -171,9 +172,15 @@
       <p>Every page arrives and leaves through one hard-edged wipe with a red edge; footage cuts stay hard, on the beat.</p>
     </div>
     <div class="cell">
-      <h3>B + sound effects (test)</h3>
-      <p>66 cinematic effects under the original music, made with earshot's film sound bank: a whoosh on every wipe, panned with it left to right; hits as the key titles land; a riser and impact as 3000+ counts up; a long riser and a deep impact into the drone finale; a swell and a ringing hit on the end mark.</p>
-      <p>Each effect is set against the music at that moment, and the music dips 2–3 dB under the biggest hits. The music itself is unchanged.</p>
+      <h3>B v2</h3>
+      <p><b>Colour grade.</b> The footage is graded once, at full quality, before it reaches the edit: a gentle S-curve, cool shadows, warm mids and a little vibrance. The pastor scene and the building of the church stay original.</p>
+      <p><b>Motion blur.</b> Everything that moves is blurred along its own path, as a 180° film shutter would record it: the wipes and their red edge, titles rising out of their slots, photographs being revealed. At rest, everything is sharp.</p>
+      <p><b>Camera.</b> Footage shots that held still now push in or pull back slowly, cut to cut, including the run of nine stills before the drone finale. Photographs on the pages keep pulling back gently for as long as the page holds.</p>
+    </div>
+    <div class="cell">
+      <h3>B v2 + sound effects</h3>
+      <p>Softer and quieter than the first test, about 5 dB further under the music. There are no hard hits and no ticks. Titles are met by swells that bloom into the frame and soft low drops. The wipes are slow passes of air, panned with the edge.</p>
+      <p>Every effect fades in and out, has its top end rolled off, and shares one small reverb, so it sits inside the music. The music eases down only about 1 dB at a few big moments, and the music itself is unchanged.</p>
     </div>
     <div class="cell">
       <h3>Lower thirds</h3>
@@ -250,8 +257,9 @@
     chap.textContent = k<0 ? '—' : CH[k][1];
   });
 
-  var look='A', qual='720p';
-  function file(){ return look==='A' ? 'preview_'+qual+'.mp4' : look==='B' ? 'preview_B_'+qual+'.mp4' : 'preview_Bsfx_'+qual+'.mp4'; }
+  var look='S', qual='720p';
+  var NAME={A:'preview_', B:'preview_B_', N:'preview_B2_', S:'preview_B2sfx_'};
+  function file(){ return NAME[look]+qual+'.mp4'; }
   function load(){
     var t = v.currentTime, playing = !v.paused;
     src.src = file(); v.load();
@@ -262,7 +270,7 @@
     });
   }
   function group(ids, cur){ ids.forEach(function(id){ document.getElementById(id).setAttribute('aria-pressed', id===cur?'true':'false'); }); }
-  ['A','B','S'].forEach(function(k){ document.getElementById('l'+k).addEventListener('click', function(){ look=k; group(['lA','lB','lS'],'l'+k); load(); }); });
+  ['A','B','N','S'].forEach(function(k){ document.getElementById('l'+k).addEventListener('click', function(){ look=k; group(['lA','lB','lN','lS'],'l'+k); load(); }); });
   document.getElementById('q720').addEventListener('click', function(){ qual='720p'; group(['q720','q480'],'q720'); load(); });
   document.getElementById('q480').addEventListener('click', function(){ qual='480p'; group(['q720','q480'],'q480'); load(); });
 })();
