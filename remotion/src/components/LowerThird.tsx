@@ -15,55 +15,55 @@ import {Words, cap, kicker} from './Type';
  *  is also what keeps the cleaned-up footage zone out of sight.
  * ------------------------------------------------------------------ */
 
-export const SOLID = 624;
+export const SOLID = 850;
 
+/**
+ * A soft dark rise from the bottom edge — just enough under the words to
+ * keep them legible. Footage keeps the frame. With `solid`, the floor is
+ * opaque from that line down (used only where the original burned a panel).
+ */
 export const Floor: React.FC<{
   dur: number;
   solid?: number;
   fadeIn?: number;
   fadeOut?: number;
-}> = ({dur, solid = SOLID, fadeIn = 14, fadeOut = 14}) => {
+}> = ({dur, solid, fadeIn = 14, fadeOut = 14}) => {
   const f = useCurrentFrame();
   const v = inOut(f, 0, fadeIn, E.io) * (1 - inOut(f, dur - fadeOut, dur, E.io));
+  if (solid === undefined) {
+    return (
+      <AbsoluteFill style={{pointerEvents: 'none'}}>
+        <div
+          style={{
+            position: 'absolute', left: 0, right: 0, top: 790, bottom: 0, opacity: v,
+            background: 'linear-gradient(180deg, rgba(4,6,10,0) 0px, rgba(4,6,10,0.3) 90px, rgba(4,6,10,0.62) 190px, rgba(4,6,10,0.74) 290px)',
+          }}
+        />
+        <div
+          style={{
+            position: 'absolute', left: 0, top: 760, bottom: 0, width: 1100, opacity: v,
+            background: 'radial-gradient(60% 70% at 18% 100%, rgba(4,6,10,0.42) 0%, rgba(4,6,10,0) 100%)',
+          }}
+        />
+      </AbsoluteFill>
+    );
+  }
   const line = inOut(f, 2, 40, E.io);
-  const top = solid - 200;
   return (
     <AbsoluteFill style={{pointerEvents: 'none'}}>
       <div
         style={{
-          position: 'absolute',
-          left: 0,
-          right: 0,
-          top,
-          bottom: 0,
-          opacity: v,
-          transform: `translateY(${(1 - v) * 40}px)`,
-          background:
-            'linear-gradient(180deg, rgba(4,6,10,0) 0px, rgba(4,6,10,0.52) 110px, rgba(4,6,10,0.9) 182px, rgba(4,6,10,0.976) 200px, #04060A 270px)',
+          position: 'absolute', left: 0, right: 0, top: solid - 70, bottom: 0, opacity: v,
+          background: 'linear-gradient(180deg, rgba(4,6,10,0) 0px, rgba(4,6,10,0.85) 60px, #04060A 70px)',
         }}
       >
-        <div
-          style={{
-            position: 'absolute',
-            inset: 0,
-            background:
-              'radial-gradient(58% 60% at 18% 100%, rgba(217,180,108,0.11) 0%, rgba(217,180,108,0) 100%),' +
-              'radial-gradient(50% 55% at 86% 100%, rgba(146,184,238,0.07) 0%, rgba(146,184,238,0) 100%)',
-          }}
-        />
+        <div style={{position: 'absolute', inset: 0, background: 'radial-gradient(58% 80% at 18% 100%, rgba(217,180,108,0.1) 0%, rgba(217,180,108,0) 100%)'}} />
       </div>
       <div
         style={{
-          position: 'absolute',
-          left: 0,
-          right: 0,
-          top: solid - 1,
-          height: 1,
-          opacity: v,
-          transform: `scaleX(${line})`,
-          transformOrigin: '0% 50%',
-          background:
-            'linear-gradient(90deg, rgba(217,180,108,0) 0%, rgba(217,180,108,0.8) 12%, rgba(244,239,228,0.22) 48%, rgba(217,180,108,0) 100%)',
+          position: 'absolute', left: 0, right: 0, top: solid - 1, height: 1, opacity: v,
+          transform: `scaleX(${line})`, transformOrigin: '0% 50%',
+          background: 'linear-gradient(90deg, rgba(217,180,108,0) 0%, rgba(217,180,108,0.8) 12%, rgba(244,239,228,0.22) 48%, rgba(217,180,108,0) 100%)',
         }}
       />
     </AbsoluteFill>
@@ -77,7 +77,7 @@ export const ChyronText: React.FC<{
   dur: number;
   /** vertical centre of the block */
   centre?: number;
-}> = ({kicker: k, lines, dur, centre = 862}) => {
+}> = ({kicker: k, lines, dur, centre = 944}) => {
   const f = useCurrentFrame();
   const quick = dur < 46;
   const per = quick ? 2 : 4;
@@ -85,9 +85,9 @@ export const ChyronText: React.FC<{
   const outDur = quick ? 8 : 13;
   const outAt = Math.max(wdur + 4, dur - outDur - (quick ? 1 : 2));
 
-  const size = lines.length > 1 ? 62 : 72;
+  const size = lines.length > 1 ? 50 : 60;
   const lineH = Math.round(size * 1.06);
-  const blockH = (k ? 21 * 1.2 + 20 : 0) + lines.length * lineH;
+  const blockH = (k ? 19 * 1.2 + 16 : 0) + lines.length * lineH;
 
   const lp = inOut(f, 0, 22, E.io);
   const lq = inOut(f, outAt, outAt + outDur, E.in);
@@ -101,11 +101,11 @@ export const ChyronText: React.FC<{
         top: centre - blockH / 2,
         display: 'flex',
         alignItems: 'stretch',
-        gap: 36,
+        gap: 30,
       }}
     >
       <div style={{clipPath: `inset(${(1 - lv) * 100}% 0 0 0)`, display: 'flex'}}>
-        <Lancet w={30} h={blockH + 8} thick={1.5} style={{marginTop: 0}} />
+        <Lancet w={3} h={blockH + 6} thick={1.6} />
       </div>
       <div>
         {k ? (
@@ -118,7 +118,7 @@ export const ChyronText: React.FC<{
             blur={8}
             outAt={outAt}
             outDur={outDur}
-            style={{...kickerStyle(), marginBottom: 20}}
+            style={{...kickerStyle(), marginBottom: 16}}
           />
         ) : null}
         {lines.map((l, i) => (
@@ -132,7 +132,7 @@ export const ChyronText: React.FC<{
             blur={quick ? 8 : 14}
             outAt={outAt + i * 2}
             outDur={outDur}
-            style={{...cap(size, 700), lineHeight: `${lineH}px`, textShadow: '0 2px 30px rgba(0,0,0,0.55)'}}
+            style={{...cap(size, 700), lineHeight: `${lineH}px`, textShadow: '0 2px 24px rgba(0,0,0,0.6)'}}
           />
         ))}
       </div>
@@ -140,7 +140,7 @@ export const ChyronText: React.FC<{
   );
 };
 
-const kickerStyle = () => kicker(21);
+const kickerStyle = () => kicker(19);
 
 /** Self-contained lower third (floor + caption) for use over a designed page. */
 export const LowerThird: React.FC<{kicker?: string; lines: string[]; dur: number}> = ({

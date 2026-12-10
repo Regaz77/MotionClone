@@ -112,6 +112,7 @@ export const Film: React.FC = () => {
     <AbsoluteFill style={{backgroundColor: C.night}}>
       <Fonts />
       <Audio src={staticFile('audio.m4a')} />
+      <Audio src={staticFile('sfx.wav')} />
 
       {/* ---- the cleaned footage bed, 1:1 with the original cut ---- */}
       <Sequence from={0} durationInFrames={T.outro[0]} layout="none">

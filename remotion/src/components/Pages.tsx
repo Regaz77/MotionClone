@@ -40,7 +40,7 @@ const Column: React.FC<{left: number; width: number; children: React.ReactNode}>
 export const PageOrigins: React.FC = () => (
   <AbsoluteFill>
     <Nave offset={40} />
-    <Portal rect={[1090, 120, 660, 810]}>
+    <Portal rect={[820, 0, 1100, 1080]} feather={{l: 0.44}}>
       {cover('img/ph_2002.jpg', 'grayscale(1) sepia(0.3) contrast(1.1) brightness(1.04)')}
     </Portal>
     <Column left={G.M} width={880}>
@@ -56,10 +56,10 @@ export const PageOrigins: React.FC = () => (
 export const PageCity: React.FC = () => (
   <AbsoluteFill>
     <Nave offset={170} />
-    <Portal rect={[170, 120, 640, 810]}>
-      <PlateCrop crop={[44, 136, 628, 624]} startFrom={223} playbackRate={0.34} cw={640} ch={810} />
+    <Portal rect={[0, 0, 1100, 1080]} feather={{r: 0.44}}>
+      <PlateCrop crop={[44, 136, 628, 624]} startFrom={223} playbackRate={0.34} cw={1100} ch={1080} />
     </Portal>
-    <Column left={960} width={860}>
+    <Column left={1020} width={840}>
       <Words text="in the City of" delay={16} per={4} dur={22} style={lead(60)} />
       <Words text="Kohima, Nagaland" delay={28} per={6} dur={26} rise={40} blur={16} style={{...head(94), marginTop: 20}} />
       <Hairline width={420} delay={58} dur={34} style={{marginTop: 38}} />
@@ -71,17 +71,16 @@ export const PageCity: React.FC = () => (
 export const PagePastor: React.FC = () => (
   <AbsoluteFill>
     <Nave offset={260} />
-    <Portal rect={[300, 130, 1320, 440]} echoes={2}>
+    <Portal rect={[240, 70, 1440, 540]} feather={{l: 0.2, r: 0.2, t: 0.12, b: 0.32}}>
       <PlateCrop
         crop={[700, 200, 920, 265]}
         src="fix_pastor.mp4"
         startFrom={30}
         playbackRate={0.65}
-        cw={1320}
-        ch={440}
+        cw={1440}
+        ch={540}
         filter="grayscale(1) contrast(1.12) brightness(1.06)"
       />
-      <AbsoluteFill style={{background: 'linear-gradient(90deg, rgba(4,6,10,0.7) 0%, rgba(4,6,10,0) 26%, rgba(4,6,10,0) 74%, rgba(4,6,10,0.7) 100%)'}} />
     </Portal>
     <div style={{position: 'absolute', left: 0, right: 0, top: 650, display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
       <Words
@@ -103,7 +102,7 @@ export const PagePastor: React.FC = () => (
 export const PageGrace: React.FC = () => (
   <AbsoluteFill>
     <Nave offset={380} />
-    <Portal rect={[1090, 120, 660, 810]}>
+    <Portal rect={[820, 0, 1100, 1080]} feather={{l: 0.44}}>
       {cover('img/ph_grace.jpg', 'grayscale(1) sepia(0.25) contrast(1.12) brightness(1.04)')}
     </Portal>
     <Column left={G.M} width={900}>
@@ -118,7 +117,7 @@ export const PageGrace: React.FC = () => (
 export const PagePower: React.FC = () => (
   <AbsoluteFill>
     <Nave offset={520} />
-    <Portal rect={[1000, 190, 740, 620]} dur={16} echoes={1}>
+    <Portal rect={[860, 0, 1060, 1080]} dur={16} feather={{l: 0.42}}>
       {cover('img/ph_power.jpg', 'saturate(0.9) contrast(1.06)')}
     </Portal>
     <Column left={G.M} width={880}>
@@ -129,7 +128,7 @@ export const PagePower: React.FC = () => (
   </AbsoluteFill>
 );
 
-/* ---- 21.8 s · "Evangelism and Missions" — five panes in one arched window ---- */
+/* ---- 21.8 s · "Evangelism and Missions" — five panes bleeding off the right edge ---- */
 const EV: Array<[string, number, number, number, number, number]> = [
   // src, x, y, w, h (in source-mosaic units), delay
   ['img/ev1.jpg', 0, 0, 497, 200, 12],
@@ -141,15 +140,15 @@ const EV: Array<[string, number, number, number, number, number]> = [
 
 export const PageEvangelism: React.FC = () => {
   const f = useCurrentFrame();
-  const s = 1.46;
+  const s = 1.6;
   const mw = 739 * s;
   const mh = 598 * s;
-  const rect: Rect = [900, 130, 920, 880];
+  const rect: Rect = [840, 0, 1080, 1080];
   return (
     <AbsoluteFill>
       <Nave offset={640} />
-      <Portal rect={rect} radius={300} drift={0.03}>
-        <div style={{position: 'absolute', left: -(mw - rect[2]) / 2, top: -(mh - rect[3]) / 2 + 20, width: mw, height: mh}}>
+      <Portal rect={rect} feather={{l: 0.16}} drift={0.03}>
+        <div style={{position: 'absolute', left: 60, top: (rect[3] - mh) / 2, width: mw, height: mh}}>
           {EV.map(([src, x, y, w, h, d], i) => {
             const p = Math.max(0, Math.min(1, (f - d) / 22));
             const e = 1 - Math.pow(1 - p, 3);
@@ -202,7 +201,7 @@ export const PageCampus: React.FC = () => {
         <Hairline width={420} delay={30} dur={30} style={{marginTop: 24}} />
       </div>
       {cells.map((c, i) => (
-        <Portal key={i} rect={c.rect} delay={c.d} dur={28} radius={84} echoes={0} glow={false} drift={0.04}>
+        <Portal key={i} rect={c.rect} delay={c.d} dur={28} radius={3} drift={0.04}>
           <PlateCrop crop={c.crop} startFrom={base - 14} cw={c.rect[2]} ch={c.rect[3]} />
         </Portal>
       ))}
@@ -218,7 +217,7 @@ export const PageBranch: React.FC = () => (
       <Words text="40 branch churches and mission works" delay={10} per={3} dur={22} rise={26} blur={10} style={lead(48)} />
       <Words text="in India, Nepal, and Myanmar." delay={22} per={3} dur={22} rise={26} blur={10} style={{...lead(48), marginTop: 2}} />
     </div>
-    <Portal rect={[290, 292, 1340, 724]} radius={130} echoes={1} drift={0.045}>
+    <Portal rect={[0, 250, 1920, 830]} feather={{t: 0.14, l: 0.05, r: 0.05}} drift={0.045}>
       {cover('img/mosaic40.jpg')}
     </Portal>
   </AbsoluteFill>
@@ -228,16 +227,16 @@ export const PageBranch: React.FC = () => (
 export const PageLeader: React.FC<{dur: number}> = ({dur}) => {
   const base = 2459;
   const cells: Array<{crop: Rect; rect: Rect; d: number}> = [
-    {crop: [306, 62, 693, 266], rect: [150, 96, 830, 238], d: 16},
-    {crop: [1046, 86, 863, 376], rect: [1004, 96, 766, 238], d: 20},
-    {crop: [376, 454, 623, 228], rect: [150, 358, 830, 234], d: 24},
-    {crop: [1046, 614, 863, 366], rect: [1004, 358, 766, 234], d: 28},
+    {crop: [306, 62, 693, 266], rect: [150, 70, 836, 352], d: 16},
+    {crop: [1046, 86, 863, 376], rect: [1010, 70, 760, 352], d: 20},
+    {crop: [376, 454, 623, 228], rect: [150, 446, 836, 330], d: 24},
+    {crop: [1046, 614, 863, 366], rect: [1010, 446, 760, 330], d: 28},
   ];
   return (
     <AbsoluteFill>
       <Nave offset={1000} intensity={0.7} />
       {cells.map((c, i) => (
-        <Portal key={i} rect={c.rect} delay={c.d} dur={26} radius={70} echoes={0} glow={false} drift={0.04}>
+        <Portal key={i} rect={c.rect} delay={c.d} dur={26} radius={3} drift={0.04}>
           <PlateCrop crop={c.crop} startFrom={base - 14} cw={c.rect[2]} ch={c.rect[3]} />
         </Portal>
       ))}

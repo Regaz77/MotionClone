@@ -6,8 +6,8 @@ import {Nave} from './Nave';
 import {Flash} from './Plate';
 import {Hairline, Words, accent} from './Type';
 
-/** A hairline arch that rises from its sill — the Portal's echo, on its own. */
-const ArchLine: React.FC<{rect: [number, number, number, number]; delay: number; alpha: number; radius: number}> = ({
+/** (retired) hairline arch */
+export const ArchLine: React.FC<{rect: [number, number, number, number]; delay: number; alpha: number; radius: number}> = ({
   rect,
   delay,
   alpha,
@@ -63,9 +63,6 @@ export const Hero: React.FC = () => {
           opacity: inOut(f, 0, 22, E.out),
         }}
       />
-      <ArchLine rect={[400, 150, 1120, 830]} delay={4} alpha={0.62} radius={340} />
-      <ArchLine rect={[352, 126, 1216, 854]} delay={10} alpha={0.3} radius={364} />
-      <ArchLine rect={[300, 100, 1320, 880]} delay={16} alpha={0.14} radius={390} />
       <AbsoluteFill style={{alignItems: 'center', justifyContent: 'center'}}>
         <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', marginTop: 40}}>
           <Words

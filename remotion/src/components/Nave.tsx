@@ -56,7 +56,7 @@ const Columns: React.FC<{k: number; f: number}> = ({k, f}) => (
 
 const ARCHES = 9;
 
-const Corridor: React.FC<{k: number; f: number; vx: number; vy: number; cycle: number}> = ({
+export const Corridor: React.FC<{k: number; f: number; vx: number; vy: number; cycle: number}> = ({
   k,
   f,
   vx,
@@ -119,7 +119,6 @@ export const Nave: React.FC<{
           background: `radial-gradient(26% 36% at ${vx + dx}px ${vy}px, rgba(255,226,170,${0.17 * intensity}) 0%, rgba(255,226,170,0) 100%)`,
         }}
       />
-      <Corridor k={intensity} f={frame} vx={vx + dx} vy={vy} cycle={cycle} />
       {/* warm pool on the floor */}
       <AbsoluteFill
         style={{

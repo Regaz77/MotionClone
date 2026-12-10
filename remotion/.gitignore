@@ -8,6 +8,7 @@ public/plate.mp4
 public/fix_open.mp4
 public/fix_pastor.mp4
 public/audio.m4a
+public/sfx.wav
 
 # Compressed copies of the render, staged for the review page.
 review/*.mp4

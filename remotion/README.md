@@ -11,46 +11,42 @@ have been redesigned.
 ## How the original is reused
 
 The original edit had all of its graphics burned into the picture, so the
-footage had to be recovered before anything could be rebuilt on top of it.
-`tools/` does that:
+footage is recovered first. `tools/` does that:
 
 | file | what it makes | notes |
 |---|---|---|
-| `tools/build_plate.sh` | `public/plate.mp4` | the whole film with the burned-in watermark, lower-third furniture and centred titles painted out (`delogo`), the repaired zones softened and feathered back in |
-| `tools/extract_stills.py` | `public/img/*.jpg` | stills lifted from clean regions of the original (archive photographs, the mission mosaic, the evangelism tiles) |
-| `tools/timeline.json` | — | the authoritative list of every title with its in/out time, transcribed from the original |
+| `tools/build_plate_v3.py` | `public/plate.mp4` | the whole film; the burned lower-third captions are **inpainted pixel by pixel** (OpenCV Telea, caption mask detected per frame and widened ±10 frames), the watermark and centred titles are painted out with `delogo` |
+| `tools/make_sfx.py` | `public/sfx.wav` | the sound design: every effect synthesised (whooshes, air, ticks, riser, low hits, shimmer) and placed on the film's own frames |
+| `tools/extract_stills.py` | `public/img/*.jpg` | stills lifted from clean regions of the original |
+| `tools/timeline.json` | — | every title with its in/out time, transcribed from the original |
+| `tools/build_plate.sh` | — | the earlier blur-box plate (superseded) |
 
-Two short clips repair places the main pass could not reach because the
-original's own type animated across them:
-
-* `public/fix_open.mp4` — frames 0–79, the opening title over the glass facade
-* `public/fix_pastor.mp4` — frames 250–330, hairlines across the pastor's plate
-
-`public/audio.m4a` is the original audio, untouched.
-
-Rebuild the derived media with:
+`public/fix_open.mp4` and `public/fix_pastor.mp4` repair the opening title and
+the pastor's plate. `public/audio.m4a` is the original audio, untouched; the
+effects sit on their own track beneath it.
 
 ```bash
-bash tools/build_plate.sh
+python3 -m venv .venv && .venv/bin/pip install opencv-python-headless numpy scipy
+.venv/bin/python tools/build_plate_v3.py ORIGINAL.mp4 public/plate.mp4
+.venv/bin/python tools/make_sfx.py public/sfx.wav
 python3 tools/extract_stills.py
 ```
 
-## Design system — "Nave"
+## Design system — "Nave", v3
 
-The v2 language is a lit nave: tall light columns, a corridor of gold hairline
-arches that always recedes, and arched windows through which the footage is
-seen. Serif (Fraunces) carries the voice; an extended grotesque (Archivo,
+A lit hall of tall light columns. Pictures have no frames: they bleed off the
+edge of the screen and dissolve into the dark. No arches anywhere. Serif (Fraunces) carries the voice; an extended grotesque (Archivo,
 width axis) carries names and captions. Palette: midnight, ivory, champagne gold.
 
 * `src/theme.ts` — palette, fonts, 150 px margin grid, four named easing curves
   (nothing in the film uses another ease), chapter stations.
-* `src/components/Nave.tsx` — the backdrop: light columns + receding arch corridor.
-* `src/components/Portal.tsx` — an arched window that rises open, with hairline echoes.
-* `src/components/Door.tsx` — the one transition: an arch iris that opens a page
-  and closes via an arch-shaped hole onto the next footage.
+* `src/components/Nave.tsx` — the backdrop: light columns and a warm far light.
+* `src/components/Portal.tsx` — a frameless bleed panel (feathered edges, lens-settle entrance) or a crisp tile.
+* `src/components/Door.tsx` — the one transition: a vertical slit of light that
+  opens a page, and opens through it onto the next footage.
 * `src/components/Type.tsx` — `Words` (per-word blur-rise, the single text
   entrance), `Hairline` (gold rule with a glint).
-* `src/components/LowerThird.tsx` — `Floor` plinth with a gold horizon, `ChyronText`, `StatFloor`.
+* `src/components/LowerThird.tsx` — `Floor` (a soft dark rise along the bottom edge only), `ChyronText`, `StatFloor`.
 * `src/components/Furniture.tsx` — `Spine` chapter progress hairline (01–06) and the corner mark.
 * `src/components/Pages.tsx`, `Moments.tsx` — the page scenes, hero, archive strip, outro.
 * `src/components/Plate.tsx` — `PlateCrop` frames a region of the cleaned plate; `Grade` is the one vignette / split-tone / grain pass.

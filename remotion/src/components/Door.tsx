@@ -4,28 +4,22 @@ import {C, E} from '../theme';
 import {inOut} from './anim';
 
 /* ------------------------------------------------------------------ *
- *  DOOR — the one transition in the film.
+ *  DOOR — the one transition in the film: a slit of light.
  *
- *  A scene arrives by opening an arch-shaped doorway from the centre of
- *  the frame; a scene leaves the same way in reverse — a doorway opens
- *  *through* it onto whatever lies beneath. A gold hairline rides the edge.
+ *  A scene arrives through a vertical seam that opens from the centre of
+ *  the frame; a scene leaves the same way in reverse — a seam opens
+ *  *through* it onto whatever lies beneath. A gold light rides both edges.
  * ------------------------------------------------------------------ */
 
 const W = 1920;
 const H = 1080;
-
-/** Arch of openness a ∈ [0,1], anchored on the frame centre. */
-const arch = (a: number, cx = W / 2, ys = H / 2) => {
-  const w = 120 + a * 2520;
-  const r = w / 2;
-  const bottom = ys + 150 + a * 1200;
-  return `M ${cx - r} ${bottom} L ${cx - r} ${ys} A ${r} ${r} 0 0 1 ${cx + r} ${ys} L ${cx + r} ${bottom} Z`;
+const slit = (a: number) => {
+  const half = 4 + a * (W / 2 - 4);
+  return [W / 2 - half, W / 2 + half] as const;
 };
 
 export const Door: React.FC<{
-  /** frames the doorway takes to open as this scene arrives (0 = no arrival) */
   openDur?: number;
-  /** frame at which a doorway begins to open through this scene */
   closeAt?: number;
   closeDur?: number;
   children: React.ReactNode;
@@ -33,41 +27,49 @@ export const Door: React.FC<{
   const f = useCurrentFrame();
   const open = openDur > 0 ? inOut(f, 0, openDur, E.io) : 1;
   const close = closeAt === undefined ? 0 : inOut(f, closeAt, closeAt + closeDur, E.io);
-
   if (open <= 0.0005 || close >= 0.9995) return null;
 
   const opening = open < 0.9995;
   const closing = !opening && close > 0.0005;
   const a = opening ? open : close;
+  const [l, r] = slit(a);
 
   let clip: string | undefined;
-  if (opening) clip = `path('${arch(open)}')`;
-  else if (closing) clip = `path(evenodd, 'M 0 0 H ${W} V ${H} H 0 Z ${arch(close)}')`;
+  if (opening) clip = `inset(0 ${W - r}px 0 ${l}px)`;
+  else if (closing) clip = `path(evenodd, 'M 0 0 H ${W} V ${H} H 0 Z M ${l} 0 H ${r} V ${H} H ${l} Z')`;
 
-  const edge = Math.min(1, a / 0.05) * Math.min(1, (1 - a) / 0.07);
-  const scale = opening ? 1 + 0.1 * (1 - open) : 1 + 0.07 * close;
+  const edge = Math.min(1, a / 0.04) * Math.min(1, (1 - a) / 0.12);
+  const scale = opening ? 1 + 0.06 * (1 - open) : 1 + 0.04 * close;
+  const blade = (x: number, key: string) => (
+    <div
+      key={key}
+      style={{
+        position: 'absolute',
+        top: 0,
+        bottom: 0,
+        left: x - 70,
+        width: 140,
+        opacity: edge,
+        background:
+          'linear-gradient(90deg, rgba(243,221,168,0) 0%, rgba(243,221,168,0.16) 42%, rgba(255,246,222,0.95) 50%, rgba(243,221,168,0.16) 58%, rgba(243,221,168,0) 100%)',
+        WebkitMaskImage: 'linear-gradient(180deg, transparent 0%, #000 22%, #000 78%, transparent 100%)',
+        mixBlendMode: 'screen',
+      }}
+    />
+  );
 
   return (
     <AbsoluteFill>
       <AbsoluteFill style={{clipPath: clip}}>
-        <AbsoluteFill style={{transform: `scale(${scale})`, transformOrigin: '50% 50%'}}>
-          {children}
-        </AbsoluteFill>
+        <AbsoluteFill style={{transform: `scale(${scale})`, transformOrigin: '50% 50%'}}>{children}</AbsoluteFill>
       </AbsoluteFill>
       {(opening || closing) && edge > 0.001 ? (
-        <svg
-          width={W}
-          height={H}
-          style={{position: 'absolute', left: 0, top: 0, opacity: edge, overflow: 'visible'}}
-        >
-          <path
-            d={arch(a)}
-            fill="none"
-            stroke={C.goldHi}
-            strokeWidth={2.4}
-            style={{filter: 'drop-shadow(0 0 9px rgba(243,221,168,0.7))'}}
-          />
-        </svg>
+        <>
+          {blade(l, 'l')}
+          {blade(r, 'r')}
+          <div style={{position: 'absolute', top: 0, bottom: 0, left: l, width: 1.5, background: C.goldHi, opacity: edge * 0.9}} />
+          <div style={{position: 'absolute', top: 0, bottom: 0, left: r - 1.5, width: 1.5, background: C.goldHi, opacity: edge * 0.9}} />
+        </>
       ) : null}
     </AbsoluteFill>
   );

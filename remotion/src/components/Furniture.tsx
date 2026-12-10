@@ -11,17 +11,9 @@ export const Lancet: React.FC<{w?: number; h?: number; color?: string; thick?: n
   thick = 1.5,
   style,
 }) => (
-  <div
-    style={{
-      width: w,
-      height: h,
-      boxSizing: 'border-box',
-      border: `${thick}px solid ${color}`,
-      borderBottom: 'none',
-      borderRadius: `${w / 2}px ${w / 2}px 0 0`,
-      ...style,
-    }}
-  />
+  <div style={{width: w, height: h, display: 'flex', ...style}}>
+    <div style={{width: Math.max(2, thick * 1.6), height: '100%', background: `linear-gradient(180deg, ${color} 0%, ${color} 70%, rgba(217,180,108,0.25) 100%)`}} />
+  </div>
 );
 
 /** Brand mark, top right — stands where the original's burned watermark was. */
@@ -37,7 +29,7 @@ export const CornerMark: React.FC<{opacity?: number}> = ({opacity = 1}) => (
       opacity,
     }}
   >
-    <Lancet w={13} h={22} />
+    <Lancet w={3} h={20} />
     <Img src={staticFile('img/mark_wordmark.png')} style={{height: 22, opacity: 0.92}} />
   </div>
 );
