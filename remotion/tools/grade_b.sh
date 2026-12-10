@@ -8,12 +8,14 @@
 # the building-of-the-church section are originals and are not graded.
 #
 # The grade: a gentle S-curve (blacks lifted a hair, highlights held below clip),
-# cool shadows and warm mids, a little vibrance for skin and fabric.
+# cool shadows, mids only a touch warm, a little vibrance for skin and fabric.
+# v2: less warm. Measured as Cr minus Cb in the mid-tones (with look B's CSS
+# contrast and saturation): original +2.3, first grade +8.6, this grade +4.0.
 set -euo pipefail
 here="$(dirname "$0")/../public"
 G="curves=master='0/0.015 0.22/0.19 0.5/0.5 0.78/0.81 1/0.985'"
-G="$G,colorbalance=rs=-0.035:gs=-0.005:bs=0.045:rm=0.035:gm=0.005:bm=-0.03:rh=0.015:gh=0.01:bh=-0.01"
-G="$G,vibrance=intensity=0.16,eq=saturation=1.03"
+G="$G,colorbalance=rs=-0.035:gs=-0.005:bs=0.045:rm=0.012:gm=0.004:bm=-0.008:rh=0:gh=0.004:bh=0"
+G="$G,vibrance=intensity=0.12"
 grade() { # in out crf
   ffmpeg -v error -y -i "$here/$1" -an -vf "$G,format=yuv420p" \
     -c:v libx264 -preset medium -crf "$3" -x264-params keyint=30 -movflags +faststart "$here/$2"

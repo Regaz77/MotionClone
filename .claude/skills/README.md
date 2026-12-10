@@ -32,3 +32,12 @@ Copied from [charlie947/motion-graphics-skills](https://github.com/charlie947/mo
 * `title-sequence-3d`: a cinematic Three.js title sequence.
 * `reel-export`: any video to a clean 1080 × 1920 Reel or TikTok.
 * `launch-video`, `milestone-reveal`, `animated-chart`, `loop-cover`, `newsletter-promo`, `vox-explainer`, `apple-launch-film`, `model-showdown`: video formats.
+
+## HyperFrames skills
+
+Copied from [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) at commit 6f5856c,
+under its Apache 2.0 licence (`LICENSE-hyperframes.txt`). The skills are `hyperframes`, `hyperframes-cli`,
+`hyperframes-registry`, `media-use`, `remotion-to-hyperframes`, `reverse-any-video`, `slideshow`,
+`style-sampling` and `figma`. Each one runs the CLI through
+`node .claude/skills/hyperframes/scripts/plugin-cli.mjs <command>`, from a project folder.
+The bundled sound effects in `media-use/audio/assets/sfx/` are under the Pixabay Content License.

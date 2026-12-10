@@ -86,7 +86,10 @@ with a red edge.
 * **Colour grade.** `tools/grade_b.sh` bakes look B's grade into copies of the
   footage (`public/plate_b.mp4`, `fix_open_b.mp4`, `drone{1,2,3}_b.mp4`, x264
   CRF 12–14). The grade is a gentle S-curve, cool shadows, warm mids and a little
-  vibrance. Remotion's WebGL effects render blank in the headless renderer
+  vibrance. Since v2 the mids are only a touch warm. Measured as Cr minus Cb in
+  the mid-tones, the original reads +2.3, the first grade +8.6 and this one +4.0;
+  HyperFrames' footage analyzer flagged the warm (red) lean. Remotion's WebGL
+  effects render blank in the headless renderer
   here, so the grade is done in ffmpeg instead. The pastor scene and the
   church-building section are originals and are not graded.
 * **Motion blur.** Every move in look B is along one axis, so its blur is
@@ -129,6 +132,23 @@ python3 tools/slice_user_sfx.py MULTIPLE_SHUTTLE.wav GONE_FAST.wav DARK_GRAVEL_H
 python3 tools/build_sfx.py
 ffmpeg -i out/SHAN_KIKON_INTRO_B_v2.mp4 -i public/audio_ext_sfx_b.m4a -map 0:v -map 1:a -c copy out/SHAN_KIKON_INTRO_B_v2_sfx.mp4
 ```
+
+## Finishing in HyperFrames
+
+`../hyperframes-finish` is the film's finishing timeline as a
+[HyperFrames](https://github.com/heygen-com/hyperframes) project. It holds the
+picture from this Remotion render, the music with a ducking automation lane, and
+every sound effect as its own clip on an `sfx` bus with a room reverb.
+`tools/build_hf_finish.py` writes it from `tools/build_sfx.py`'s cues. HyperFrames
+renders the final file from it, and the sound can be re-timed or re-levelled
+clip by clip in the HyperFrames desktop app. See `../hyperframes-finish/README.md`.
+
+Version 5 of the cues adds whooshes on the transitions:
+
+* a quieter whoosh peaking on 25 hard cuts between footage shots that had no sound, at least about 1.7 s apart. Four takes rotate (HyperFrames' bundled short whoosh, the two passes of the snapshot woosh, and "Gone fast"), panned alternately;
+* HyperFrames' bundled cinematic whoosh, swelling into the two big section changes: the side panel giving way to full frame, and the run of stills.
+
+HyperFrames' sound effects are Pixabay-licensed and come with its `media-use` skill.
 
 ## Drone finale and extended music
 

@@ -131,17 +131,41 @@ cue(4435, U('gone_fast'), 'peak', db=-11, pan='lr', rate=1.07)
 # end mark: the gravel hit as the name rises
 cue(4563, U('gravel_hit'), 'peak', db=-9, duck=1.5)
 
+# Version 5: more whooshes on the transitions. A quieter whoosh peaks on hard
+# cuts between footage shots that had no sound, at least ~1.7 s apart; never
+# under the 3000+ count, the original pastor and church sections, or the stills
+# (they have shutters). Four takes rotate, panned alternately, so it never
+# reads as one sound on repeat. HyperFrames' bundled cinematic whoosh swells
+# into the two big section changes: the side panel giving way to full frame,
+# and the run of stills.
+H = lambda name: 'hf:' + name
+CUT_TAKES = [(H('whoosh-short'), 1.0), (U('woosh_a'), 1.07), (U('gone_fast'), 1.1), (U('woosh_b'), 1.07)]
+CUTS = [1373, 1429, 1503, 1577, 1772, 1857, 1908, 1996, 2326, 2618, 2701, 2758, 2820, 2898,
+        3095, 3147, 3319, 3491, 3574, 3643, 3720, 3787, 3841, 3896, 4137]
+for i, f in enumerate(CUTS):
+    snd, rate = CUT_TAKES[i % 4]
+    cue(f, snd, 'peak', db=-16, rate=rate, pan='lr' if i % 2 == 0 else 'rl')
+cue(2848, H('whoosh-cinematic'), 'peak', db=-12)            # the panel gives way to full frame
+cue(3941, H('whoosh-cinematic'), 'peak', db=-13)            # into the stills
+
 
 # ------------------------------------------------------------------ render
 USER = ROOT / 'sfx_user'
+# HyperFrames' bundled sound effects (Pixabay Content License), from its media-use skill
+HFSFX = ROOT.parent / '.claude' / 'skills' / 'media-use' / 'audio' / 'assets' / 'sfx'
 
 
 def render(c):
-    if c['sound'].startswith('user:'):
-        f = USER / (c['sound'][5:] + '.wav')
+    if c['sound'].startswith(('user:', 'hf:')):
+        f = USER / (c['sound'][5:] + '.wav') if c['sound'].startswith('user:') else HFSFX / (c['sound'][3:] + '.mp3')
         if not f.exists():
             sys.exit(f'{f} is missing: run tools/slice_user_sfx.py first')
-        x, sr = sf.read(f, always_2d=True)
+        if f.suffix == '.mp3':
+            r = subprocess.run(['ffmpeg', '-v', 'error', '-i', str(f), '-ar', str(SR), '-ac', '2', '-f', 'f32le', '-'],
+                               capture_output=True, check=True)
+            x, sr = np.frombuffer(r.stdout, np.float32).reshape(-1, 2).astype(float), SR
+        else:
+            x, sr = sf.read(f, always_2d=True)
         assert sr == SR
         if c.get('trim'):
             x = x[int(c['trim'] * SR):]
@@ -238,8 +262,8 @@ def main():
         i0 = int(round(start * SR))
         gain_db = music_db(music, at) + c['db'] - loudest_100ms_db(x)
         x = soften(x, c['align'], peak_time(x), c.get('fade')) * 10 ** (gain_db / 20)
-        if c.get('pan') == 'lr':
-            p = np.linspace(-0.5, 0.5, len(x))
+        if c.get('pan') in ('lr', 'rl'):
+            p = np.linspace(-0.5, 0.5, len(x)) * (1 if c['pan'] == 'lr' else -1)
             th = (p + 1) * np.pi / 4
             x = x.mean(1, keepdims=True) * np.stack([np.cos(th), np.sin(th)], 1) * np.sqrt(2)
         a, b = max(0, i0), min(n, i0 + len(x))

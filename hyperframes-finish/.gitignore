@@ -1,0 +1,6 @@
+# Rebuilt by ../remotion/tools/build_hf_finish.py: the rendered picture, the
+# music and the baked effects (the supplied sounds are not ours to redistribute).
+assets/
+renders/
+out/
+.hyperframes/
