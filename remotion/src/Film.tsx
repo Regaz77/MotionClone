@@ -14,6 +14,7 @@ import {
   PageEvangelism,
   PageGrace,
   PageLeader,
+  PageSupernatural,
   PageOrigins,
   PagePastor,
   PagePower,
@@ -120,6 +121,11 @@ export const Film: React.FC = () => {
           <OffthreadVideo src={staticFile('plate.mp4')} muted style={{width: 1920, height: 1080, filter: FOOTAGE_FILTER}} />
         </AbsoluteFill>
       </Sequence>
+
+      {/* ---- the original's two-photo card, rebuilt; captions ride above it ---- */}
+      <Page span={[1638, 1740]} lead={LEAD} tail={TAIL}>
+        <PageSupernatural />
+      </Page>
 
       {/* ---- floors and captions: under the pages, so every doorway reveals them ---- */}
       {FLOORS.map(([a, b, fo]) => (

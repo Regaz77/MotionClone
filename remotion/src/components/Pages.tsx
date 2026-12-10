@@ -245,3 +245,22 @@ export const PageLeader: React.FC<{dur: number}> = ({dur}) => {
     </AbsoluteFill>
   );
 };
+
+/* ---- 54.7 s · the original's two-photo card under "SCHOOL OF THE SUPERNATURAL" ----
+ * The caption itself is drawn by the film's lower-third layer, above this page. */
+export const PageSupernatural: React.FC = () => {
+  const cells: Array<{src: string; rect: Rect; d: number}> = [
+    {src: 'img/sup_left.jpg', rect: [150, 130, 860, 540], d: 16},
+    {src: 'img/sup_right.jpg', rect: [1070, 130, 700, 670], d: 21},
+  ];
+  return (
+    <AbsoluteFill>
+      <Nave offset={1240} intensity={0.75} />
+      {cells.map((c, i) => (
+        <Portal key={i} rect={c.rect} delay={c.d} dur={26} radius={3} drift={0.05}>
+          {cover(c.src, 'saturate(0.92) contrast(1.05)')}
+        </Portal>
+      ))}
+    </AbsoluteFill>
+  );
+};
