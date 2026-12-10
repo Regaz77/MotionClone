@@ -50,6 +50,7 @@ anamorphic flare. Where the original has a dark panel down the left side,
 the picture is enlarged to fill the frame. Earlier looks were "Nave" (v3–v4)
 and the cream "Gallery" (v5–v8).
 
+* `src/Film.tsx`: the film (look A). `src/timeline.ts`: the timeline both looks share.
 * `src/cine/look.ts`: the `K` palette, the gold and ivory fills, the type families and the footage grade.
 * `src/cine/Gold.tsx`: `GoldWords` (per-word rise out of a blur, gold fill, glint), `Kick` (tracked label), `GoldRule`, `Streak`, `Glow`.
 * `src/cine/Light.tsx`: `Night` (the dark stage), `Dust`, `CineGrade`, `Grain`, `Flare` (the cut flare).
@@ -59,6 +60,24 @@ and the cream "Gallery" (v5–v8).
 * `src/cine/Moments.tsx`: the opening title, the original church-building section (framed at 90%), the drone finale and the end mark.
 * `src/components/PastorOriginal.tsx`: the original pastor scene with light laid over it.
 * `src/components/Plate.tsx`: `PlateCrop` frames a region of the cleaned plate.
+
+## Look B — "Editorial Bold", composition `ShanKikonB`
+
+The same timeline (`src/timeline.ts`: cuts, titles, drone finale and music)
+in a second look. The footage runs edge to edge with a little more contrast
+and colour. Titles are heavy condensed capitals (Archivo 850 at width 68) in
+white with one red accent, and labels are tracked Inter. Pages are
+near-black, with photographs bleeding off the frame. A chapter number counts
+up in the top-left corner, and the opening title is cut out of the church
+footage itself. Every page arrives and leaves through one hard-edged wipe
+with a red edge.
+
+* `src/FilmB.tsx`: the film.
+* `src/bold/look.ts`: palette, type, grade.
+* `src/bold/Type.tsx`: `Head` (lines rising out of their own slots), `Label`, `Bar`, `Ink`, `Shot`.
+* `src/bold/Caption.tsx`: `CaptionB`, `StatB`.
+* `src/bold/Pages.tsx`: the chapter pages.
+* `src/bold/Moments.tsx`: opening, church-building section, drones, end mark, chapter chrome, `Wipe`.
 
 ## Drone finale and extended music
 
@@ -78,4 +97,5 @@ join, and the ending then plays as written.
 
 ```bash
 npx remotion render src/index.ts ShanKikon out/SHAN_KIKON_INTRO_remastered.mp4 --codec=h264 --crf=17
+npx remotion render src/index.ts ShanKikonB out/SHAN_KIKON_INTRO_B_editorial.mp4 --codec=h264 --crf=17
 ```

@@ -5,6 +5,8 @@ import {inOut} from '../components/anim';
 import {CineGrade, Dust, Flare, Night} from './Light';
 import {GoldRule, GoldWords, Glow, Kick, Streak} from './Gold';
 import {FILM_FILTER, K} from './look';
+import {DRONE_CUTS} from '../timeline';
+export {DRONE_CUTS, DRONES_LEN} from '../timeline';
 
 /* ---------------------------------------------------------------- *
  *  OPENING — the church, held soft and dark; the name arrives in gold
@@ -86,14 +88,6 @@ export const ArchiveFramed: React.FC<{dur: number}> = ({dur}) => {
  *  FINALE — the Jubilee from the air. Three drone shots, each eased
  *  a little slower than life and cut on the beat, under the film grade.
  * ---------------------------------------------------------------- */
-export const DRONE_CUTS: Array<{src: string; len: number; rate: number}> = [
-  // source lengths 1.56 s, 5.48 s, 3.40 s at 25 fps → 3, 9 and 6 beats of 20 frames
-  {src: 'drone1.mp4', len: 60, rate: 1.56 / (60 * 1001 / 30000)},
-  {src: 'drone2.mp4', len: 180, rate: 5.48 / (180 * 1001 / 30000)},
-  {src: 'drone3.mp4', len: 120, rate: 3.4 / (120 * 1001 / 30000)},
-];
-export const DRONES_LEN = DRONE_CUTS.reduce((a, c) => a + c.len, 0);
-
 const DroneShot: React.FC<{src: string; len: number; rate: number}> = ({src, len, rate}) => {
   const f = useCurrentFrame();
   const k = inOut(f, 0, len, E.soft);
