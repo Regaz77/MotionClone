@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """Sound design for look B ("Editorial Bold"), mixed under the music.
 
-The effects are the supplied sounds, cut into single sounds by
+The effects are the five supplied sounds, cut into single sounds by
 tools/slice_user_sfx.py (into sfx_user/). Cues named without "user:" are still
 rendered by earshot (https://github.com/Leonxlnx/earshot) from its film sound
 bank, as a fresh take with a fixed seed, so a run is repeatable.
 Each cue is placed by the frame of the picture it belongs to: slow whooshes peak
-on the middle of a wipe and pan with it left to right; the swell's hit lands
-on the frame a big title does, and single hits mark the smaller ones. Its level is set against the music playing at that moment,
+on the middle of a wipe and pan with it left to right; a camera shutter clicks
+as each photograph arrives; airy slices meet the captions; the gravel hit lands
+on the frame a big title does. Its level is set against the music playing at that moment,
 every effect is faded at both ends, low-passed and sent to one shared room, and
 the music eases down a dB or so under the few big moments.
 
@@ -46,63 +47,89 @@ CUES = []
 def cue(frame, sound, align='onset', db=0.0, **opts):
     CUES.append(dict(frame=frame, sound=sound, align=align, db=db, **opts))
 
-# Version 3: the supplied sounds (tools/slice_user_sfx.py cuts them into
-# sfx_user/): a double whoosh, a swell into a hit, a rising low boom and
-# single hits. Placed as version 2 was, and processed the same way: faded,
-# low-passed, one shared room, gentle ducking. Repeats of one whoosh are
-# played a little faster or slower (rate) so no two wipes sound the same.
+# Version 4: the five supplied sounds (tools/slice_user_sfx.py cuts them into
+# sfx_user/). A camera shutter as each photograph arrives; the snapshot woosh
+# on every wipe; the fast whoosh on the hard transitions; airy slices as the
+# captions rise; the dark gravel hit under the big moments. Processed as
+# before: faded, low-passed, one shared room, gentle ducking. Repeats of one
+# whoosh are played a little faster or slower (rate) so no two sound the same.
 U = lambda name: 'user:' + name
+SHUTTERS = [U(f'shutter_{i}') for i in range(1, 6)]
+_shot = [0]
+def shutter(frame, db=-12):
+    """a camera shutter, its first click on the frame the picture starts to appear"""
+    cue(frame, SHUTTERS[_shot[0] % 5], db=db, fade=0.002)
+    _shot[0] += 1
 
-# 01 · the opening title: the hit of the swell, landing as the letters rise
-cue(12, U('swell_hit'), 'peak', db=-8, trim=1.0, duck=1)
+# 01 · the opening title: the end of the gravel build, its hit as the letters rise
+cue(12, U('gravel_hit'), 'peak', db=-9, trim=0.7, duck=1)
 
-# the wipes: a whoosh each, peaking as the red edge crosses the middle, panned with it
+# the wipes: the snapshot woosh, peaking as the red edge crosses the middle, panned with it
 WIPE_IN = [63, 171, 441, 555, 634, 993, 1155, 1631, 2452]   # pages arriving
 WIPE_OUT = [594, 753, 1320, 1747, 2550]                      # pages leaving for footage
 RATES = (1.0, 0.93, 1.07)
 for i, f in enumerate(WIPE_IN):
-    cue(f, U('woosh_a' if i % 2 == 0 else 'woosh_b'), 'peak', db=-9, pan='lr', rate=RATES[i % 3])
+    cue(f, U('woosh_a' if i % 2 == 0 else 'woosh_b'), 'peak', db=-10, pan='lr', rate=RATES[i % 3])
 for i, f in enumerate(WIPE_OUT):
-    cue(f, U('woosh_a'), 'peak', db=-11, pan='lr', rate=RATES[(i + 1) % 3])
+    cue(f, U('woosh_a'), 'peak', db=-12, pan='lr', rate=RATES[(i + 1) % 3])
+
+# pictures arriving on the pages: a shutter for each (page start + the photo's delay + 1)
+shutter(59)                                  # 2002 photograph
+shutter(437)                                 # grace: the printed photograph
+shutter(550)                                 # power
+for f in (632, 635, 638, 641, 644):          # evangelism: five photographs, a burst
+    shutter(f, db=-13)
+for f in (1001, 1004, 1007, 1010, 1013):     # campus: five pictures of the campus
+    shutter(f, db=-14)
+shutter(1154)                                # branch: the forty-church mosaic
+shutter(1633)                                # supernatural: two photographs
+shutter(1637)
+for f in (2460, 2463, 2466, 2469):           # leader: four pictures
+    shutter(f, db=-14)
+# the run of nine stills before the finale: a shutter on every cut
+for f in (3941, 3961, 3981, 4001, 4021, 4041, 4061, 4081, 4099):
+    shutter(f, db=-14)
 
 # pages: the key words land
-cue(95, U('hit_2'), db=-14)                                  # in 2002
-cue(458, U('hit_3'), db=-14)                                 # GRACE · FAITH
+cue(95, U('slice_1'), 'peak', db=-15)                         # in 2002
+cue(458, U('slice_2'), 'peak', db=-15)                        # GRACE · FAITH
 
 # 04-05 · the original pastor scene's own glitch wipe; the finished church from the air
-cue(256, U('woosh_a'), 'peak', db=-13, rate=1.07)
+cue(256, U('gone_fast'), 'peak', db=-12)
 cue(330, U('woosh_b'), 'peak', db=-13)
-cue(379, U('swell_hit'), 'peak', db=-10, duck=1)
+cue(379, U('gravel_hit'), 'peak', db=-10, duck=1)
 
-# 09 · 3000+ : the number rises on a whoosh, the plus lands on the swell's hit
-cue(794, U('woosh_a'), 'peak', db=-12, rate=1.07)
-cue(831, U('swell_hit'), 'peak', db=-8, duck=1.5)
+# 09 · 3000+ : the number rises on an airy slice, the plus lands on the gravel hit
+cue(794, U('slice_long_1'), 'peak', db=-12)
+cue(831, U('gravel_hit'), 'peak', db=-8, duck=1.5)
 
 # captions over footage: names and the litany of the ministry
-cue(1683, U('woosh_b'), 'peak', db=-13, pan='lr')             # SCHOOL OF THE SUPERNATURAL
-cue(1941, U('swell_hit'), 'peak', db=-9, duck=1)              # PASTOR SHAN KIKON
-cue(2088, U('hit_2'), db=-14)                                 # HEALINGS
-cue(2139, U('hit_3'), db=-14)                                 # DELIVERANCES
-cue(2175, U('hit_4'), db=-13)                                 # GIFTS OF THE SPIRIT
+cue(1684, U('slice_long_2'), 'peak', db=-13, pan='lr')        # SCHOOL OF THE SUPERNATURAL
+cue(1941, U('gravel_hit'), 'peak', db=-9, duck=1)             # PASTOR SHAN KIKON
+cue(2088, U('slice_1'), 'peak', db=-13)                       # HEALINGS
+cue(2139, U('slice_2'), 'peak', db=-13)                       # DELIVERANCES
+cue(2175, U('slice_3'), 'peak', db=-12)                       # GIFTS OF THE SPIRIT
 cue(2253, U('woosh_b'), 'peak', db=-12)                       # TO MINISTER TO THE NATIONS
-cue(2370, U('hit_3'), db=-15)                                 # CONFERENCES
-cue(2401, U('hit_4'), db=-15)                                 # REVIVAL MEETINGS
-cue(2427, U('hit_2'), db=-13)                                 # CRUSADES
+cue(2370, U('slice_1'), 'peak', db=-14, rate=1.07)            # CONFERENCES
+cue(2401, U('slice_2'), 'peak', db=-14, rate=0.93)            # REVIVAL MEETINGS
+cue(2427, U('slice_long_1'), 'peak', db=-12)                  # CRUSADES
+cue(2556, U('slice_long_2'), 'peak', db=-14)                  # TO IMPACT, EQUIP
 cue(2650, U('woosh_a'), 'peak', db=-13, pan='lr', rate=0.93)  # HUNDREDS OF PASTORS
 cue(3016, U('woosh_b'), 'peak', db=-13, rate=0.93)            # IN A SMALL ROOM
-cue(3185, U('woosh_a'), 'peak', db=-13, pan='lr')             # 20 YEARS BACK
-cue(3277, U('swell_hit'), 'peak', db=-10)                     # A RIVER OF GRACE
-cue(3353, U('hit_3'), db=-15)                                 # THOUSANDS OF PEOPLE
-cue(3418, U('hit_4'), db=-15)                                 # HUNDREDS OF CHURCHES
-cue(3460, U('swell_hit'), 'peak', db=-9, duck=1)              # IN SEVERAL NATIONS
+cue(3185, U('slice_long_1'), 'peak', db=-13, pan='lr')        # 20 YEARS BACK
+cue(3277, U('gravel_hit'), 'peak', db=-10)                    # A RIVER OF GRACE
+cue(3353, U('slice_3'), 'peak', db=-14)                       # THOUSANDS OF PEOPLE
+cue(3418, U('slice_1'), 'peak', db=-14)                       # HUNDREDS OF CHURCHES
+cue(3460, U('gravel_hit'), 'peak', db=-9, duck=1)             # IN SEVERAL NATIONS
 
-# 20 · finale: the low boom rises into the first drone shot, whooshes on the cuts
-cue(4195, U('rise_boom'), 'peak', db=-7, duck=1.5)
+# 20 · finale: the fast whoosh and the gravel hit into the first drone shot, whooshes on the cuts
+cue(4195, U('gone_fast'), 'peak', db=-9)
+cue(4195, U('gravel_hit'), 'peak', db=-7, duck=1.5)
 cue(4255, U('woosh_b'), 'peak', db=-10, pan='lr')
-cue(4435, U('woosh_a'), 'peak', db=-10, pan='lr', rate=0.93)
+cue(4435, U('gone_fast'), 'peak', db=-11, pan='lr', rate=1.07)
 
-# end mark: the swell into the name
-cue(4563, U('swell_hit'), 'peak', db=-9, duck=1.5)
+# end mark: the gravel hit as the name rises
+cue(4563, U('gravel_hit'), 'peak', db=-9, duck=1.5)
 
 
 # ------------------------------------------------------------------ render
@@ -158,11 +185,13 @@ def loudest_100ms_db(x):
 LOWPASS = butter(2, 9000, 'low', fs=SR, output='sos')
 
 
-def soften(x, align, peak):
+def soften(x, align, peak, fade=None):
     """No edges: a fade in (longer for sounds that start on the frame), a fade
     out over the tail, and the top octave rolled off."""
     n = len(x)
-    a = min(n // 4, int((0.035 if align == 'onset' else 0.012) * SR))
+    if fade is None:
+        fade = 0.035 if align == 'onset' else 0.012
+    a = min(n // 4, int(fade * SR))
     r = max(0, min(n // 3, int(0.25 * SR), n - peak - int(0.03 * SR)))
     env = np.ones(n)
     if a:
@@ -208,7 +237,7 @@ def main():
         start = at - (peak_time(x) / SR if c['align'] == 'peak' else 0.0)
         i0 = int(round(start * SR))
         gain_db = music_db(music, at) + c['db'] - loudest_100ms_db(x)
-        x = soften(x, c['align'], peak_time(x)) * 10 ** (gain_db / 20)
+        x = soften(x, c['align'], peak_time(x), c.get('fade')) * 10 ** (gain_db / 20)
         if c.get('pan') == 'lr':
             p = np.linspace(-0.5, 0.5, len(x))
             th = (p + 1) * np.pi / 4

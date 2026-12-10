@@ -107,28 +107,25 @@ with a red edge.
 `tools/build_sfx.py` places a sound-effects layer for look B and mixes it
 under the music into `public/audio_ext_sfx_b.m4a`.
 
-Version 3 uses the supplied sounds. `tools/slice_user_sfx.py` cuts them into
-single sounds in `sfx_user/`, which is gitignored because the sounds are not
-ours to redistribute. The sounds come from two files:
+Version 4 uses the five supplied sounds. `tools/slice_user_sfx.py` cuts them
+into single sounds in `sfx_user/`, which is gitignored because the sounds are
+not ours to redistribute:
 
-* the 16-second "50 Free SFX" clip, which holds seven sounds back to back. The script keeps the rising low boom, the swell into a hit, and three single hits. It leaves out the error buzzer and the brush strokes, as requested. It also leaves out a short, descending, voice-like tone that does not suit the film. One more sound in the clip is the snapshot woosh again.
-* the snapshot woosh, which is cut into its two passes.
-
-The sounds are placed as follows:
-
-* a whoosh on every wipe, peaking as the red edge crosses the middle and panned with it, played slightly faster or slower each time so no two wipes sound the same;
-* the swell's hit on the opening title, the aerial church, 3000+, PASTOR SHAN KIKON, A RIVER OF GRACE, IN SEVERAL NATIONS and the end mark;
-* single hits on the smaller titles (HEALINGS, DELIVERANCES, CONFERENCES…);
-* the low boom rising into the drone finale, with whooshes on the drone cuts.
+* **Multiple shuttle**, a burst of camera shutters. It plays as each photograph arrives on a page: the 2002 photo, Grace, Power, the five Evangelism photos as a burst, the Campus pictures, the 40-church mosaic, the two Supernatural photos and the Leader pictures. It also clicks on every cut of the nine stills before the finale.
+* **Snapshot woosh**, on every wipe, peaking as the red edge crosses the middle and panned with it. Each repeat is played slightly faster or slower so no two wipes sound the same.
+* **Gone fast**, on the hard transitions: into the pastor scene, into the drone finale, and on the last drone cut.
+* **Airy slice**, as the captions and key words rise. The long slices go on names, the short ones on the litany (HEALINGS, DELIVERANCES…).
+* **Dark gravel hit**, under the big moments: the opening title, the aerial church, 3000+, PASTOR SHAN KIKON, A RIVER OF GRACE, IN SEVERAL NATIONS, the drone finale and the end mark.
 
 Each cue's level is set against the music around it. Every effect is faded in
 (35 ms) and out, low-passed at 9 kHz, and sent to one shared synthetic room
-(1.8 s, about −9 dB). The music eases down 1–1.5 dB under the big moments.
+(1.8 s, about −9 dB). Shutters keep their click: their fade-in is 2 ms. The
+music eases down 1–1.5 dB under the big moments.
 A gentle limiter holds the peak at −1.5 dBFS. Cues named without `user:` are
 rendered by [earshot](https://github.com/Leonxlnx/earshot) instead.
 
 ```bash
-python3 tools/slice_user_sfx.py PACK.mp3 SNAPSHOT_WOOSH.wav
+python3 tools/slice_user_sfx.py MULTIPLE_SHUTTLE.wav GONE_FAST.wav DARK_GRAVEL_HIT.wav AIRY_SLICE.wav SNAPSHOT_WOOSH.wav
 python3 tools/build_sfx.py
 ffmpeg -i out/SHAN_KIKON_INTRO_B_v2.mp4 -i public/audio_ext_sfx_b.m4a -map 0:v -map 1:a -c copy out/SHAN_KIKON_INTRO_B_v2_sfx.mp4
 ```
