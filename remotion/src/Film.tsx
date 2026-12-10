@@ -1,5 +1,5 @@
 import React from 'react';
-import {AbsoluteFill, Audio, OffthreadVideo, Sequence, staticFile, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Audio, Freeze, OffthreadVideo, Sequence, staticFile, useCurrentFrame} from 'remotion';
 import {E, P} from './theme';
 import {inOut} from './components/anim';
 import {Fonts} from './components/Fonts';
@@ -19,7 +19,7 @@ import {
   PagePower,
 } from './components/Pages';
 import {Hero, Outro} from './components/Moments';
-import {ArchiveOriginal} from './components/ArchiveOriginal';
+import {FootagePrint, PRINT, printRect} from './components/FootagePrint';
 import {PastorOriginal} from './components/PastorOriginal';
 
 /* ==================================================================
@@ -58,14 +58,23 @@ const Page: React.FC<{
   lead?: number;
   tail?: number;
   openDur?: number;
+  /** stay on, untouched, this many frames past the cut while the next page's doorway opens over it */
+  hold?: number;
   children: React.ReactNode;
-}> = ({span, lead = 0, tail = 0, openDur = 16, children}) => {
+}> = ({span, lead = 0, tail = 0, openDur = 16, hold = 0, children}) => {
   const from = span[0] - lead;
-  const dur = span[1] + tail - from;
+  const dur = span[1] + tail + hold - from;
   return (
     <Sequence from={from} durationInFrames={dur} layout="none">
       <Door openDur={openDur} closeAt={tail ? span[1] - from : undefined} closeDur={tail}>
-        {children}
+        {hold ? (
+          // held still on its last frame, so footage inside its prints never runs past the cut
+          <Freeze frame={span[1] - from - 1} active={(f) => f >= span[1] - from - 1}>
+            {children}
+          </Freeze>
+        ) : (
+          children
+        )}
       </Door>
     </Sequence>
   );
@@ -106,6 +115,20 @@ const PAPER: Array<[number, number]> = [
 const onPaper = (f: number) =>
   Math.max(0, ...PAPER.map(([a, b]) => inOut(f, a + 4, a + 14, E.io) * (1 - inOut(f, b - 12, b - 2, E.io))));
 
+/**
+ * The original's dark left-hand panel (x 0–293) runs under most of the
+ * ministry chapter. Through those stretches the print trims it away and
+ * narrows to the picture; across each cut to or from full-width footage
+ * the print eases between the two widths.
+ */
+const PANEL = 296;
+const PANEL_SPANS: Array<[number, number]> = [
+  [1313, 2848],
+  [3005, 3557],
+];
+const crop = (f: number) =>
+  PANEL * Math.max(0, ...PANEL_SPANS.map(([a, b]) => inOut(f, a - 10, a, E.io) * (1 - inOut(f, b, b + 10, E.io))));
+
 /* ================================ film ================================ */
 
 export const Film: React.FC = () => {
@@ -113,6 +136,10 @@ export const Film: React.FC = () => {
   const open = inOut(frame, 0, 18, E.out);
   // the original pastor scene carries its own mark: ours steps out before it
   const furniture = visibility(frame, [84, T.tail[1]], [[T.pastor[0] - 4, T.archive[1]]]);
+  const c = crop(frame);
+  const r = printRect(c);
+  const ink = onPaper(frame);
+  const originals = frame >= T.pastor[0] && frame < T.archive[1] ? 1 : 0;
 
 
   return (
@@ -120,12 +147,22 @@ export const Film: React.FC = () => {
       <Fonts />
       <Audio src={staticFile('audio.m4a')} />
 
-      {/* ---- the cleaned footage bed, 1:1 with the original cut ---- */}
-      <Sequence from={0} durationInFrames={T.outro[0]} layout="none">
-        <AbsoluteFill style={{overflow: 'hidden'}}>
+      {/* ---- the footage: one framed print on the paper, 1:1 with the original cut ---- */}
+      <FootagePrint crop={c}>
+        <Sequence from={0} durationInFrames={T.outro[0]} layout="none">
           <OffthreadVideo src={staticFile('plate.mp4')} muted style={{width: 1920, height: 1080, filter: FOOTAGE_FILTER}} />
-        </AbsoluteFill>
-      </Sequence>
+        </Sequence>
+        {/* the original pastor scene itself — its own wipe in, its own cut out — with light laid over it */}
+        <Sequence from={T.pastor[0]} durationInFrames={T.pastor[1] - T.pastor[0]} layout="none">
+          <PastorOriginal dur={T.pastor[1] - T.pastor[0]} />
+        </Sequence>
+        {/* the original building-of-the-church section, frame for frame */}
+        <Sequence from={T.archive[0]} durationInFrames={T.archive[1] - T.archive[0]} layout="none">
+          <OffthreadVideo src={staticFile('orig_archive.mp4')} muted style={{width: 1920, height: 1080}} />
+        </Sequence>
+        {/* the footage grade, on the picture only; the two original sections are left as they are */}
+        <Grade strength={0.22 * (1 - originals)} grain={0} />
+      </FootagePrint>
 
       {/* ---- the original's two-photo card, rebuilt; captions ride above it ---- */}
       <Page span={[1638, 1740]} lead={LEAD} tail={TAIL}>
@@ -148,24 +185,14 @@ export const Film: React.FC = () => {
       </Sequence>
 
       {/* ---- 02–04 · origins ---- */}
-      <Page span={T.origins} lead={LEAD}>
+      <Page span={T.origins} lead={LEAD} hold={16}>
         <PageOrigins />
       </Page>
       <Page span={T.city}>
         <PageCity />
       </Page>
-      {/* the original scene itself — its own wipe in, its own cut out — with light laid over it */}
-      <Sequence from={T.pastor[0]} durationInFrames={T.pastor[1] - T.pastor[0]} layout="none">
-        <PastorOriginal dur={T.pastor[1] - T.pastor[0]} />
-      </Sequence>
-
-      {/* ---- 05 · the building of the church ---- */}
-      <Sequence from={T.archive[0]} durationInFrames={T.archive[1] - T.archive[0]} layout="none">
-        <ArchiveOriginal dur={T.archive[1] - T.archive[0]} />
-      </Sequence>
-
       {/* ---- 07–08 · grace, and the power ---- */}
-      <Page span={T.grace} lead={LEAD}>
+      <Page span={T.grace} lead={LEAD} hold={10}>
         <PageGrace />
       </Page>
       <Page span={T.power} tail={TAIL} openDur={10}>
@@ -178,7 +205,7 @@ export const Film: React.FC = () => {
       </Page>
 
       {/* ---- 12–13 · campuses and branches ---- */}
-      <Page span={T.campus} lead={LEAD}>
+      <Page span={T.campus} lead={LEAD} hold={16}>
         <PageCampus />
       </Page>
       <Page span={T.branch} tail={TAIL}>
@@ -196,11 +223,18 @@ export const Film: React.FC = () => {
       </Sequence>
 
       {/* one grade over everything */}
-      <Grade strength={0.42 - 0.22 * Math.max(onPaper(frame), visibility(frame, [T.pastor[0] - 6, T.archive[1]]))} grain={0.035} />
+      <Grade strength={0.2} grain={0.035} />
 
       {/* the mark, top right */}
-      <AbsoluteFill style={{pointerEvents: 'none'}}>
-        <CornerMark opacity={furniture} ink={onPaper(frame)} />
+      {/* the mark, top right: in the print's corner over footage, in the page's corner on paper */}
+      <AbsoluteFill
+        style={{
+          pointerEvents: 'none',
+          transformOrigin: '0 0',
+          transform: `translate(${(1 - ink) * (r.x - c * PRINT.scale)}px, ${(1 - ink) * r.y}px) scale(${1 - (1 - ink) * (1 - PRINT.scale)})`,
+        }}
+      >
+        <CornerMark opacity={furniture} ink={ink} />
       </AbsoluteFill>
 
       {open < 1 ? <AbsoluteFill style={{backgroundColor: P.paper, opacity: 1 - open}} /> : null}
