@@ -1,5 +1,5 @@
 import React from 'react';
-import {AbsoluteFill, Freeze, OffthreadVideo, Sequence, staticFile, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Freeze, Img, OffthreadVideo, Sequence, staticFile, useCurrentFrame} from 'remotion';
 import {E} from '../theme';
 import {inOut} from '../components/anim';
 import {DRONE_CUTS} from '../timeline';
@@ -91,35 +91,61 @@ export const DronesB: React.FC = () => {
 };
 
 /* ---------------------------------------------------------------- *
- *  END MARK — the last drone frame held and pushing in, the name over
- *  it in heavy capitals, then out to black.
+ *  END MARK — the film is Pastor Shan Kikon's: the last drone frame held
+ *  and pushing in, darkened, and his SK mark wiped on in the centre
+ *  (motion-blurred, settling from a slight push), PASTOR / SHAN KIKON
+ *  under it, the church and city last; then out to black.
  * ---------------------------------------------------------------- */
+const SK_W = 470;
+const SK_H = Math.round((SK_W * 263) / 616);
+
 export const EndMarkB: React.FC<{dur: number}> = ({dur}) => {
   const f = useCurrentFrame();
   const k = inOut(f, 0, dur, E.soft);
   const floor = inOut(f, 0, 14, E.out);
   const out = 1 - inOut(f, dur - 16, dur - 1, E.in);
   const last = DRONE_CUTS[2];
+  // the mark: wiped on left to right, its edge softened by its own travel
+  const P = (t: number) => inOut(t, 3, 17, E.io);
+  const reveal = edgeMask('x', 0, 0, P(f) * (SK_W + 40) - 20, smear((t) => P(t) * (SK_W + 40), f));
+  const hard = reveal.maskImage ? {} : {clipPath: `inset(0 ${(1 - P(f)) * 100}% 0 0)`};
+  const settle = inOut(f, 3, 34, E.out);
   return (
     <AbsoluteFill style={{backgroundColor: '#000'}}>
       <AbsoluteFill style={{opacity: out}}>
         <Freeze frame={last.len - 1}>
           <AbsoluteFill style={{transform: `scale(${1.04 + 0.05 * k})`}}>
-            <OffthreadVideo src={staticFile(graded(last.src))} muted playbackRate={last.rate} style={{width: 1920, height: 1080, filter: `${PUNCH} brightness(${1 - 0.25 * floor})`}} />
+            <OffthreadVideo src={staticFile(graded(last.src))} muted playbackRate={last.rate} style={{width: 1920, height: 1080, filter: `${PUNCH} brightness(${1 - 0.45 * floor}) saturate(${1 - 0.3 * floor})`}} />
           </AbsoluteFill>
         </Freeze>
         <AbsoluteFill
           style={{
             opacity: floor,
-            background: 'linear-gradient(0deg, rgba(8,8,10,0.92) 0%, rgba(8,8,10,0.45) 36%, rgba(8,8,10,0) 60%)',
+            background: 'radial-gradient(62% 58% at 50% 46%, rgba(8,8,10,0.74) 0%, rgba(8,8,10,0.5) 55%, rgba(8,8,10,0.8) 100%)',
           }}
         />
-        <div style={{position: 'absolute', left: M - 4, top: 752}}>
-          <Head lines={['Faith Harvest Church']} size={166} delay={8} dur={18} />
+        <div
+          style={{
+            position: 'absolute',
+            left: (1920 - SK_W) / 2,
+            top: 238,
+            width: SK_W,
+            height: SK_H,
+            transform: `scale(${1.06 - 0.06 * settle})`,
+            ...hard,
+            ...reveal,
+          }}
+        >
+          <Img src={staticFile('img/mark_sk.png')} style={{width: SK_W, height: SK_H, display: 'block'}} />
         </div>
-        <Bar w={90} h={8} delay={22} style={{left: M, top: 932}} />
-        <div style={{position: 'absolute', left: M + 116, top: 922}}>
-          <Label text="Kohima, Nagaland" size={26} tracking={0.4} delay={26} />
+        <div style={{position: 'absolute', left: 0, right: 0, top: 506, display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
+          <Bar w={70} h={6} delay={14} dur={10} style={{position: 'relative'}} />
+          <div style={{height: 26}} />
+          <Label text="Pastor" size={26} tracking={0.5} delay={15} align="center" />
+          <div style={{height: 14}} />
+          <Head lines={['Shan Kikon']} size={150} align="center" delay={17} dur={16} />
+          <div style={{height: 34}} />
+          <Label text="Faith Harvest Church  ·  Kohima, Nagaland" size={22} tracking={0.32} color={B.soft} delay={28} align="center" />
         </div>
       </AbsoluteFill>
     </AbsoluteFill>

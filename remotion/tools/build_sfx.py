@@ -128,8 +128,9 @@ cue(4195, U('gravel_hit'), 'peak', db=-7, duck=1.5)
 cue(4255, U('woosh_b'), 'peak', db=-10, pan='lr')
 cue(4435, U('gone_fast'), 'peak', db=-11, pan='lr', rate=1.07)
 
-# end mark: the gravel hit as the name rises
-cue(4563, U('gravel_hit'), 'peak', db=-9, duck=1.5)
+# end mark: Pastor Shan Kikon's SK mark wipes on (a whoosh through it), the gravel hit as it lands
+cue(4565, U('woosh_a'), 'peak', db=-10, rate=1.07)
+cue(4571, U('gravel_hit'), 'peak', db=-9, duck=1.5)
 
 # Version 5: more whooshes on the transitions. A quieter whoosh peaks on hard
 # cuts between footage shots that had no sound, at least ~1.7 s apart; never
@@ -147,6 +148,12 @@ for i, f in enumerate(CUTS):
     cue(f, snd, 'peak', db=-16, rate=rate, pan='lr' if i % 2 == 0 else 'rl')
 cue(2848, H('whoosh-cinematic'), 'peak', db=-12)            # the panel gives way to full frame
 cue(3941, H('whoosh-cinematic'), 'peak', db=-13)            # into the stills
+
+# Version 6: every whoosh 3 dB louder (the wipes, the cuts, the swells, the fast transitions)
+WHOOSH_BOOST = 3.0
+for c in CUES:
+    if any(k in c['sound'] for k in ('woosh', 'whoosh', 'gone_fast')):
+        c['db'] += WHOOSH_BOOST
 
 
 # ------------------------------------------------------------------ render

@@ -77,7 +77,7 @@ with a red edge.
 * `src/bold/Type.tsx`: `Head` (lines rising out of their own slots), `Label`, `Bar`, `Ink`, `Shot`.
 * `src/bold/Caption.tsx`: `CaptionB`, `StatB`.
 * `src/bold/Pages.tsx`: the chapter pages.
-* `src/bold/Moments.tsx`: opening, church-building section, drones, end mark, chapter chrome, `Wipe`.
+* `src/bold/Moments.tsx`: opening, church-building section, drones, end mark, `Wipe`. The film is a promo for Pastor Shan Kikon, so look B ends on his SK mark (`public/img/mark_sk.png`, from the original). The mark wipes on in the centre over the held last drone frame, with PASTOR / SHAN KIKON under it and "Faith Harvest Church · Kohima, Nagaland" last.
 * `src/bold/camera.ts`: the slow push or pull on footage shots that hold still.
 * `src/bold/blur.tsx`: motion blur.
 
@@ -118,7 +118,7 @@ not ours to redistribute:
 * **Snapshot woosh**, on every wipe, peaking as the red edge crosses the middle and panned with it. Each repeat is played slightly faster or slower so no two wipes sound the same.
 * **Gone fast**, on the hard transitions: into the pastor scene, into the drone finale, and on the last drone cut.
 * **Airy slice**, as the captions and key words rise. The long slices go on names, the short ones on the litany (HEALINGS, DELIVERANCES…).
-* **Dark gravel hit**, under the big moments: the opening title, the aerial church, 3000+, PASTOR SHAN KIKON, A RIVER OF GRACE, IN SEVERAL NATIONS, the drone finale and the end mark.
+* **Dark gravel hit**, under the big moments: the opening title, the aerial church, 3000+, PASTOR SHAN KIKON, A RIVER OF GRACE, IN SEVERAL NATIONS, the drone finale and the SK mark landing on the end card.
 
 Each cue's level is set against the music around it. Every effect is faded in
 (35 ms) and out, low-passed at 9 kHz, and sent to one shared synthetic room
@@ -147,6 +147,8 @@ Version 5 of the cues adds whooshes on the transitions:
 
 * a quieter whoosh peaking on 25 hard cuts between footage shots that had no sound, at least about 1.7 s apart. Four takes rotate (HyperFrames' bundled short whoosh, the two passes of the snapshot woosh, and "Gone fast"), panned alternately;
 * HyperFrames' bundled cinematic whoosh, swelling into the two big section changes: the side panel giving way to full frame, and the run of stills.
+
+Version 6 makes every whoosh 3 dB louder (`WHOOSH_BOOST`) and adds a whoosh through the SK mark's wipe on the end card.
 
 HyperFrames' sound effects are Pixabay-licensed and come with its `media-use` skill.
 
