@@ -16,10 +16,10 @@ import {
   PageLeader,
   PageSupernatural,
   PageOrigins,
-  PagePastor,
   PagePower,
 } from './components/Pages';
 import {ArchiveStrip, Hero, Outro} from './components/Moments';
+import {PastorOriginal} from './components/PastorOriginal';
 
 /* ==================================================================
  *  TIMELINE
@@ -38,8 +38,8 @@ const T = {
   hero: [0, 70],
   origins: [70, 165],
   city: [165, 256],
-  pastor: [256, 325],
-  archive: [325, 373],
+  pastor: [256, 330],
+  archive: [330, 373],
   grace: [448, 549],
   power: [549, 581],
   evang: [641, 746],
@@ -71,10 +71,10 @@ const Page: React.FC<{
 };
 
 /** Lower thirds — frame ranges measured off the original edit. */
-type LT = {from: number; to: number; kicker?: string; lines: string[]};
+type LT = {from: number; to: number; kicker?: string; lines: string[]; sub?: boolean};
 const LOWER_THIRDS: LT[] = [
-  {from: 1313, to: 1630, kicker: 'RAISING UP LABOURERS FOR THE HARVEST OF SOULS', lines: ['FAITH HARVEST BIBLE SCHOOL']},
-  {from: 1676, to: 1908, kicker: 'TRAINING AND EQUIPPING LEADERS', lines: ['SCHOOL OF THE SUPERNATURAL']},
+  {from: 1313, to: 1630, kicker: 'RAISING UP LABOURERS FOR THE HARVEST OF SOULS', lines: ['FAITH HARVEST BIBLE SCHOOL'], sub: true},
+  {from: 1676, to: 1908, kicker: 'TRAINING AND EQUIPPING LEADERS', lines: ['SCHOOL OF THE SUPERNATURAL'], sub: true},
   {from: 1931, to: 2044, kicker: 'PASTOR', lines: ['SHAN KIKON']},
   {from: 2078, to: 2132, kicker: 'HIS MINISTRY IS CHARACTERISED BY', lines: ['HEALINGS']},
   {from: 2134, to: 2162, kicker: 'HIS MINISTRY IS CHARACTERISED BY', lines: ['DELIVERANCES']},
@@ -105,7 +105,8 @@ const FLOORS: Array<[number, number, number]> = [
 export const Film: React.FC = () => {
   const frame = useCurrentFrame();
   const open = inOut(frame, 0, 18, E.out);
-  const furniture = visibility(frame, [84, T.tail[1]], [[T.archive[0], T.archive[1] + TAIL]]);
+  // the original pastor scene carries its own mark: ours steps out before it
+  const furniture = visibility(frame, [84, T.tail[1]], [[T.pastor[0] - 4, T.archive[1] + TAIL]]);
 
   const archShots = [1, 2, 3, 4, 5, 6, 7, 8].map((n) => `img/con${n}.jpg`);
 
@@ -113,7 +114,6 @@ export const Film: React.FC = () => {
     <AbsoluteFill style={{backgroundColor: C.night}}>
       <Fonts />
       <Audio src={staticFile('audio.m4a')} />
-      <Audio src={staticFile('sfx.wav')} />
 
       {/* ---- the cleaned footage bed, 1:1 with the original cut ---- */}
       <Sequence from={0} durationInFrames={T.outro[0]} layout="none">
@@ -135,7 +135,7 @@ export const Film: React.FC = () => {
       ))}
       {LOWER_THIRDS.map((lt) => (
         <Sequence key={lt.from} from={lt.from} durationInFrames={lt.to - lt.from} layout="none">
-          <ChyronText kicker={lt.kicker} lines={lt.lines} dur={lt.to - lt.from} />
+          <ChyronText kicker={lt.kicker} lines={lt.lines} sub={lt.sub} dur={lt.to - lt.from} />
         </Sequence>
       ))}
       <Sequence from={T.stat[0]} durationInFrames={T.stat[1] - T.stat[0]} layout="none">
@@ -154,15 +154,16 @@ export const Film: React.FC = () => {
       <Page span={T.city}>
         <PageCity />
       </Page>
-      <Page span={T.pastor}>
-        <PagePastor />
-      </Page>
+      {/* the original scene itself — its own wipe in, its own cut out — with light laid over it */}
+      <Sequence from={T.pastor[0]} durationInFrames={T.pastor[1] - T.pastor[0]} layout="none">
+        <PastorOriginal dur={T.pastor[1] - T.pastor[0]} />
+      </Sequence>
 
       {/* ---- 05 · the building of the church ---- */}
       <Page span={T.archive} tail={TAIL} openDur={10}>
         <ArchiveStrip
           shots={archShots}
-          starts={[-8, 7, 14, 19, 25, 33, 38, 43]}
+          starts={[-13, 2, 9, 14, 20, 28, 33, 38]}
           total={T.archive[1] - T.archive[0] + TAIL}
         />
       </Page>
@@ -199,7 +200,7 @@ export const Film: React.FC = () => {
       </Sequence>
 
       {/* one grade over everything */}
-      <Grade strength={0.8} grain={0.04} />
+      <Grade strength={0.8 - 0.4 * visibility(frame, [T.pastor[0] - 6, T.pastor[1] + 14])} grain={0.04} />
 
       {/* furniture: the spine and the mark */}
       <Spine opacity={furniture} />

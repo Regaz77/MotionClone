@@ -63,29 +63,30 @@ export const Hero: React.FC = () => {
           opacity: inOut(f, 0, 22, E.out),
         }}
       />
-      <AbsoluteFill style={{alignItems: 'center', justifyContent: 'center'}}>
-        <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', marginTop: 40}}>
-          <Words
-            text="FAITH HARVEST CHURCH"
-            delay={10}
-            per={7}
-            dur={26}
-            rise={38}
-            blur={18}
-            style={{
-              fontFamily: F.serif,
-              fontWeight: 560,
-              fontSize: 88,
-              letterSpacing: '0.07em',
-              color: C.ivory,
-              lineHeight: 1.05,
-              textShadow: '0 6px 50px rgba(0,0,0,0.6)',
-            }}
-          />
-          <Hairline width={300} delay={34} dur={28} origin="center" style={{marginTop: 30}} />
-          <Words text="Kohima" delay={38} per={5} dur={26} rise={28} blur={14} style={{...accent(64), marginTop: 22}} />
-        </div>
-      </AbsoluteFill>
+      {/* where the original set them: centred, capitals 479–551 and 581–629 */}
+      <div style={{position: 'absolute', left: 0, right: 0, top: 483 - 0.1615 * 90, display: 'flex', justifyContent: 'center'}}>
+        <Words
+          text="FAITH HARVEST CHURCH"
+          delay={10}
+          per={7}
+          dur={26}
+          rise={38}
+          blur={18}
+          style={{
+            fontFamily: F.serif,
+            fontWeight: 560,
+            fontSize: 90,
+            letterSpacing: '0.02em',
+            color: C.ivory,
+            lineHeight: 1,
+            textShadow: '0 6px 50px rgba(0,0,0,0.6)',
+          }}
+        />
+      </div>
+      <div style={{position: 'absolute', left: 0, right: 0, top: 581 - 0.1615 * 68, display: 'flex', justifyContent: 'center'}}>
+        <Words text="Kohima" delay={38} per={5} dur={26} rise={28} blur={14} style={{...accent(68), lineHeight: 1, letterSpacing: '0.06em'}} />
+      </div>
+      <Hairline width={300} delay={44} dur={28} origin="center" style={{position: 'absolute', left: 960 - 150, top: 672}} />
     </AbsoluteFill>
   );
 };

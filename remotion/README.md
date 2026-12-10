@@ -16,21 +16,30 @@ footage is recovered first. `tools/` does that:
 | file | what it makes | notes |
 |---|---|---|
 | `tools/build_plate_v3.py` | `public/plate.mp4` | the whole film; the burned lower-third captions are **inpainted pixel by pixel** (OpenCV Telea, caption mask detected per frame and widened ±10 frames), the watermark and centred titles are painted out with `delogo` |
-| `tools/make_sfx.py` | `public/sfx.wav` | the sound design: every effect synthesised (whooshes, air, ticks, riser, low hits, shimmer) and placed on the film's own frames |
+| `tools/build_pastor.sh` | `public/orig_pastor.mp4` | the original pastor scene (frames 256–329), cut 1:1 and played untouched with light laid over it |
 | `tools/extract_stills.py` | `public/img/*.jpg` | stills lifted from clean regions of the original |
 | `tools/timeline.json` | — | every title with its in/out time, transcribed from the original |
 | `tools/build_plate.sh` | — | the earlier blur-box plate (superseded) |
 
-`public/fix_open.mp4` and `public/fix_pastor.mp4` repair the opening title and
-the pastor's plate. `public/audio.m4a` is the original audio, untouched; the
-effects sit on their own track beneath it.
+`public/fix_open.mp4` repairs the opening title. `public/audio.m4a` is the
+original audio, untouched; there are no added sound effects.
 
 ```bash
 python3 -m venv .venv && .venv/bin/pip install opencv-python-headless numpy scipy
 .venv/bin/python tools/build_plate_v3.py ORIGINAL.mp4 public/plate.mp4
-.venv/bin/python tools/make_sfx.py public/sfx.wav
+tools/build_pastor.sh ORIGINAL.mp4
 python3 tools/extract_stills.py
 ```
+
+## Text positions and the pastor scene (v4)
+
+Every title and caption stands where the same words stood in the original:
+lines are placed by the top of their capitals at positions measured off the
+original frames (lower thirds from x=440 inside the original's bar band,
+y 647–946; page titles at their original left/centre lines). The pastor scene
+("PASTOR SHAN KIKON — The Church grew rapidly") is the original itself, with
+its own wipe in and cut out; only a bloom, a warm light leak, a title glint
+and a faint streak are laid on top.
 
 ## Design system — "Nave", v3
 
