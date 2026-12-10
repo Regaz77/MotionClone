@@ -79,6 +79,29 @@ with a red edge.
 * `src/bold/Pages.tsx`: the chapter pages.
 * `src/bold/Moments.tsx`: opening, church-building section, drones, end mark, chapter chrome, `Wipe`.
 
+## Sound effects for look B (test)
+
+`tools/build_sfx.py` designs a sound-effects layer for look B and mixes it
+under the music into `public/audio_ext_sfx_b.m4a`. It has 66 cues, each
+rendered by [earshot](https://github.com/Leonxlnx/earshot) from its film
+sound bank with a fixed seed:
+
+* a whoosh on every wipe, peaking as the red edge crosses the middle and panned left to right with it;
+* hits as key titles land;
+* a riser and impact as 3000+ counts up;
+* a riser and deep impact into the drone finale, with whooshes on the drone cuts;
+* a swell and a ringing hit on the end mark;
+* a small tick as the chapter number rolls over.
+
+Each cue's level is set against the music around it, and the music dips
+2–3 dB under the biggest hits. A gentle limiter holds the peak at −1.5 dBFS.
+
+```bash
+pip install "earshot @ git+https://github.com/Leonxlnx/earshot"
+python3 tools/build_sfx.py
+ffmpeg -i out/SHAN_KIKON_INTRO_B_editorial.mp4 -i public/audio_ext_sfx_b.m4a -map 0:v -map 1:a -c copy out/SHAN_KIKON_INTRO_B_sfx.mp4
+```
+
 ## Drone finale and extended music
 
 `tools/build_finale.sh DRONE1 DRONE2 DRONE3` copies the three Jubilee drone
