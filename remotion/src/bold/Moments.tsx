@@ -4,7 +4,7 @@ import {E} from '../theme';
 import {inOut} from '../components/anim';
 import {DRONE_CUTS} from '../timeline';
 import {Bar, Head, Label} from './Type';
-import {B, FB, M, PUNCH, graded} from './look';
+import {B, M, PUNCH, graded} from './look';
 import {barSmear, edgeMask, smear, useDirBlur} from './blur';
 
 /* ---------------------------------------------------------------- *
@@ -123,38 +123,6 @@ export const EndMarkB: React.FC<{dur: number}> = ({dur}) => {
         </div>
       </AbsoluteFill>
     </AbsoluteFill>
-  );
-};
-
-/* ---------------------------------------------------------------- *
- *  CHROME — the chapter number top left (it rolls over as each chapter
- *  begins), the name top right.
- * ---------------------------------------------------------------- */
-export const CHAPTERS_B: Array<[number, number]> = [
-  [0, 1], [70, 2], [165, 3], [256, 4], [330, 5], [448, 6], [549, 7], [641, 8], [790, 9], [1000, 10],
-  [1149, 11], [1313, 12], [1638, 13], [1931, 14], [2078, 15], [2242, 16], [2459, 17], [2546, 18], [3005, 19], [4195, 20],
-];
-
-const NUM: React.CSSProperties = {fontFamily: FB.label, fontWeight: 500, fontSize: 18, letterSpacing: '0.18em', color: 'rgba(255,255,255,0.78)', lineHeight: '22px'};
-
-export const ChromeB: React.FC<{frame: number; opacity: number}> = ({frame, opacity}) => {
-  let idx = 0;
-  for (let i = 0; i < CHAPTERS_B.length; i++) if (frame >= CHAPTERS_B[i][0]) idx = i;
-  const [at, n] = CHAPTERS_B[idx];
-  const prev = idx > 0 ? CHAPTERS_B[idx - 1][1] : null;
-  const p = idx > 0 ? inOut(frame, at, at + 10, E.out) : 1;
-  const pad = (x: number) => String(x).padStart(2, '0');
-  return (
-    <div style={{position: 'absolute', inset: 0, opacity, pointerEvents: 'none'}}>
-      <div style={{position: 'absolute', left: M, top: 64, display: 'flex', alignItems: 'center', gap: 12}}>
-        <div style={{position: 'relative', height: 22, width: 28, overflow: 'hidden'}}>
-          {prev !== null && p < 1 ? <div style={{...NUM, position: 'absolute', transform: `translateY(${-p * 100}%)`}}>{pad(prev)}</div> : null}
-          <div style={{...NUM, position: 'absolute', transform: `translateY(${(1 - p) * 100}%)`}}>{pad(n)}</div>
-        </div>
-        <div style={{width: 28, height: 2, background: B.red}} />
-      </div>
-      <div style={{...NUM, position: 'absolute', right: M, top: 64}}>FAITH HARVEST CHURCH</div>
-    </div>
   );
 };
 

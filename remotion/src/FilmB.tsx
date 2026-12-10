@@ -1,7 +1,6 @@
 import React from 'react';
 import {AbsoluteFill, Audio, Freeze, OffthreadVideo, Sequence, staticFile, useCurrentFrame} from 'remotion';
 import {Fonts} from './components/Fonts';
-import {visibility} from './components/Furniture';
 import {PastorOriginal} from './components/PastorOriginal';
 import {Grain} from './cine/Light';
 import {DRONES_LEN, END_LEN, END_MARK, FINALE, LEAD, LOWER_THIRDS, PANEL, T, TAIL, panel} from './timeline';
@@ -19,7 +18,7 @@ import {
   PagePowerB,
   PageSupernaturalB,
 } from './bold/Pages';
-import {ArchiveB, ChromeB, DronesB, EndMarkB, HeroB, Wipe} from './bold/Moments';
+import {ArchiveB, DronesB, EndMarkB, HeroB, Wipe} from './bold/Moments';
 
 /* ==================================================================
  *  Look B, "Editorial Bold". Same timeline as look A (./timeline):
@@ -57,7 +56,6 @@ export const FilmB: React.FC = () => {
   const c = panel(frame);
   const s = 1920 / (1920 - PANEL * c);
   const cam = camera(frame);
-  const chrome = visibility(frame, [6, END_MARK + END_LEN - 14], [[T.pastor[0] - 4, T.archive[1] + 4]]);
 
   return (
     <AbsoluteFill style={{backgroundColor: B.ink}}>
@@ -136,7 +134,6 @@ export const FilmB: React.FC = () => {
         <EndMarkB dur={END_LEN} />
       </Sequence>
 
-      <ChromeB frame={frame} opacity={chrome} />
       <Grain amount={0.035} />
     </AbsoluteFill>
   );

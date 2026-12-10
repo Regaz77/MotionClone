@@ -67,9 +67,9 @@ The same timeline (`src/timeline.ts`: cuts, titles, drone finale and music)
 in a second look. The footage runs edge to edge with a little more contrast
 and colour. Titles are heavy condensed capitals (Archivo 850 at width 68) in
 white with one red accent, and labels are tracked Inter. Pages are
-near-black, with photographs bleeding off the frame. A chapter number counts
-up in the top-left corner, and the opening title is cut out of the church
-footage itself. Every page arrives and leaves through one hard-edged wipe
+near-black, with photographs bleeding off the frame. The frame carries no
+corner furniture (no chapter number, no name), and the opening title is cut
+out of the church footage itself. Every page arrives and leaves through one hard-edged wipe
 with a red edge.
 
 * `src/FilmB.tsx`: the film.
