@@ -42,6 +42,16 @@ const FACES = `
     src:url('${staticFile('fonts/Inter.woff2')}') format('woff2-variations'),
         url('${staticFile('fonts/Inter.woff2')}') format('woff2');
   }
+  @font-face{
+    font-family:'Bodoni Moda'; font-style:normal; font-weight:400 900; font-display:block;
+    src:url('${staticFile('fonts/BodoniModa.woff2')}') format('woff2-variations'),
+        url('${staticFile('fonts/BodoniModa.woff2')}') format('woff2');
+  }
+  @font-face{
+    font-family:'Bodoni Moda'; font-style:italic; font-weight:400 900; font-display:block;
+    src:url('${staticFile('fonts/BodoniModa-Italic.woff2')}') format('woff2-variations'),
+        url('${staticFile('fonts/BodoniModa-Italic.woff2')}') format('woff2');
+  }
   *{ -webkit-font-smoothing:antialiased; text-rendering:geometricPrecision; }
 `;
 
@@ -59,6 +69,9 @@ export const Fonts: React.FC = () => {
       document.fonts.load("italic 500 80px 'Cormorant'"),
       document.fonts.load("italic 600 80px 'Cormorant'"),
       document.fonts.load("600 30px 'Inter'"),
+      document.fonts.load("200 30px 'Inter'"),
+      document.fonts.load("600 80px 'Bodoni Moda'"),
+      document.fonts.load("italic 500 80px 'Bodoni Moda'"),
     ])
       .catch(() => undefined)
       .then(() => continueRender(handle));

@@ -1,12 +1,8 @@
 # SHAN KIKON — intro, motion-graphics remaster
 
 A Remotion rebuild of the existing intro film. **Every frame of footage, every
-title and the exact running time are the original's**; only the motion graphics
-have been redesigned.
-
-```
-1920 × 1080 · 30000/1001 fps (29.97) · 4298 frames · 143.41 s
-```
+title and the original's timing are kept**; the motion graphics are
+redesigned, and a drone finale is added at the end.
 
 ## How the original is reused
 
@@ -17,13 +13,13 @@ footage is recovered first. `tools/` does that:
 |---|---|---|
 | `tools/build_plate_v3.py` | `public/plate.mp4` | the whole film; the burned lower-third captions are **inpainted pixel by pixel** (OpenCV Telea, caption mask detected per frame and widened ±10 frames), the watermark and centred titles are painted out with `delogo` |
 | `tools/build_pastor.sh` | `public/orig_pastor.mp4` | the original pastor scene (frames 256–329), cut 1:1 and played untouched with light laid over it |
-| `tools/build_archive.sh` | `public/orig_archive.mp4` | the original church-building section (frames 330–389), cut 1:1 and hung untouched as a framed print on the paper |
+| `tools/build_archive.sh` | `public/orig_archive.mp4` | the original church-building section (frames 330–389), cut 1:1 and hung untouched at 90% on the dark stage |
 | `tools/extract_stills.py` | `public/img/*.jpg` | stills lifted from clean regions of the original |
 | `tools/timeline.json` | — | every title with its in/out time, transcribed from the original |
 | `tools/build_plate.sh` | — | the earlier blur-box plate (superseded) |
 
 `public/fix_open.mp4` repairs the opening title. `public/audio.m4a` is the
-original audio, untouched; there are no added sound effects.
+original audio; the film plays `public/audio_ext.m4a`, the same track extended for the finale; there are no added sound effects.
 
 ```bash
 python3 -m venv .venv && .venv/bin/pip install opencv-python-headless numpy scipy
@@ -43,28 +39,40 @@ y 647–946; page titles at their original left/centre lines). The pastor scene
 its own wipe in and cut out; only a bloom, a warm light leak, a title glint
 and a faint streak are laid on top.
 
-## Design system — "Gallery", v5
+## Design system — "Cinematic Gold", v9
 
-Warm paper-white pages, charcoal serif, ochre details. Photographs hang on
-the paper as framed prints (an off-white border and a soft warm shadow).
-Captions over footage sit on an ivory label with an ochre edge. Cormorant
-carries titles and names; Inter carries the small tracked labels. No dark
-bands anywhere. (v3–v4 "Nave" was the dark, gold version.)
+A deep velvet-black stage with soft beams of light and drifting dust. Titles
+are set in Bodoni Moda (optical size pinned at 11 so the hairlines hold on
+screen) with a brushed-gold gradient fill and a glint that crosses each title
+once. Small labels are tracked Inter. Footage is graded with a warm/cool
+split and finished with grain and a vignette. Chapter cuts land on a warm
+anamorphic flare. Where the original has a dark panel down the left side,
+the picture is enlarged to fill the frame. Earlier looks were "Nave" (v3–v4)
+and the cream "Gallery" (v5–v8).
 
-* `src/theme.ts` — `P` palette (paper, ink, ochre), fonts, four named easing curves.
-* `src/components/Paper.tsx` — the paper ground of every page; cap-line offsets
-  used to place each line where the original placed the same words.
-* `src/components/Portal.tsx` — a framed print that rises open (or a feathered bleed panel, unused).
-* `src/components/Door.tsx` — the one transition: a vertical slit of light that
-  opens a page, and opens through it onto the next footage.
-* `src/components/Type.tsx` — `Words` (per-word blur-rise, the single text
-  entrance), `Hairline` (ink rule with an ochre glint).
-* `src/components/LowerThird.tsx` — `ChyronText` (the ivory label), `StatFloor` (the paper strip under 3000+).
-* `src/components/Furniture.tsx` — the corner mark (white over footage, ink over paper).
-* `src/components/PastorOriginal.tsx` — the original pastor scene with light laid over it.
-* `src/components/Pages.tsx`, `Moments.tsx` — the page scenes, hero, outro.
-* `src/components/ArchiveOriginal.tsx` — the original church-building section, framed at 86% on the paper.
-* `src/components/Plate.tsx` — `PlateCrop` frames a region of the cleaned plate; `Grade` is the one vignette / split-tone / grain pass.
+* `src/cine/look.ts`: the `K` palette, the gold and ivory fills, the type families and the footage grade.
+* `src/cine/Gold.tsx`: `GoldWords` (per-word rise out of a blur, gold fill, glint), `Kick` (tracked label), `GoldRule`, `Streak`, `Glow`.
+* `src/cine/Light.tsx`: `Night` (the dark stage), `Dust`, `CineGrade`, `Grain`, `Flare` (the cut flare).
+* `src/cine/Photo.tsx`: a photograph developed in with a soft wipe and an exposure flash, then hung with a gold keyline.
+* `src/cine/Pages.tsx`: the chapter pages, from "Started from a fellowship of…" through "Leadership Schools".
+* `src/cine/Caption.tsx`: the lower-left caption system and the "3000+" count-up.
+* `src/cine/Moments.tsx`: the opening title, the original church-building section (framed at 90%), the drone finale and the end mark.
+* `src/components/PastorOriginal.tsx`: the original pastor scene with light laid over it.
+* `src/components/Plate.tsx`: `PlateCrop` frames a region of the cleaned plate.
+
+## Drone finale and extended music
+
+`tools/build_finale.sh DRONE1 DRONE2 DRONE3` copies the three Jubilee drone
+clips (video only) to `public/drone{1,2,3}.mp4` and writes
+`public/audio_ext.m4a`. The clips play after the original's last shot as
+60, 180 and 120 frames (3, 9 and 6 beats), retimed to fit. The music is
+lengthened by exactly those 360 frames: the 12-second phrase ending at
+frame 4119 (a picture cut) is played twice, with a 20 ms crossfade at the
+join, and the ending then plays as written.
+
+```
+1920 × 1080 · 30000/1001 fps (29.97) · 4658 frames · 155.42 s
+```
 
 ## Render
 

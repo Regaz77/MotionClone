@@ -1,12 +1,13 @@
 import React from 'react';
-import {AbsoluteFill, Audio, Freeze, OffthreadVideo, Sequence, staticFile, useCurrentFrame} from 'remotion';
-import {E, P} from './theme';
+import {AbsoluteFill, Audio, Freeze, Img, OffthreadVideo, Sequence, staticFile, useCurrentFrame} from 'remotion';
+import {E} from './theme';
 import {inOut} from './components/anim';
 import {Fonts} from './components/Fonts';
-import {FOOTAGE_FILTER, Grade} from './components/Plate';
-import {CornerMark, visibility} from './components/Furniture';
-import {ChyronText, StatFloor} from './components/LowerThird';
-import {Door} from './components/Door';
+import {visibility} from './components/Furniture';
+import {PastorOriginal} from './components/PastorOriginal';
+import {FILM_FILTER, K} from './cine/look';
+import {CineGrade, Flare, Grain} from './cine/Light';
+import {Caption, Stat} from './cine/Caption';
 import {
   PageBranch,
   PageCampus,
@@ -14,23 +15,26 @@ import {
   PageEvangelism,
   PageGrace,
   PageLeader,
-  PageSupernatural,
   PageOrigins,
   PagePower,
-} from './components/Pages';
-import {Hero, Outro} from './components/Moments';
-import {FootagePrint, printRect} from './components/FootagePrint';
-import {PastorOriginal} from './components/PastorOriginal';
+  PageSupernatural,
+} from './cine/Pages';
+import {ArchiveFramed, Drones, DRONES_LEN, EndMark, Hero} from './cine/Moments';
 
 /* ==================================================================
- *  TIMELINE
- *  Every boundary is the original cut, to the frame.
- *  1920×1080 · 30000/1001 fps · 4298 frames · 143.41 s
+ *  TIMELINE — "Cinematic Gold"
+ *  1920×1080 · 30000/1001 fps
  *
- *  A page that follows footage opens its doorway LEAD frames before the
- *  original cut, over footage that is still clean; a page that is
- *  followed by footage stays on for TAIL frames while a doorway opens
- *  through it onto the picture. Pages that follow pages need neither.
+ *  Up to frame 4195 every boundary is the original cut, to the frame.
+ *  Then the finale: the three Jubilee drone shots (360 frames, 18 beats),
+ *  then the end mark (the original's last 103 frames). The music is the
+ *  original track with 18 beats repeated at frame 4119 (see
+ *  tools/build_finale.sh), so the end mark plays on the original ending.
+ *
+ *  A page that follows footage fades up through a flare of light over
+ *  LEAD frames before the cut, while the footage is still clean; a page
+ *  followed by footage fades away over TAIL frames after it. A page that
+ *  follows a page fades up over the previous one, which is held still.
  * ================================================================== */
 const LEAD = 14;
 const TAIL = 14;
@@ -47,36 +51,47 @@ const T = {
   stat: [790, 1000],
   campus: [1000, 1149],
   branch: [1149, 1313],
+  supernatural: [1638, 1740],
   leader: [2459, 2543],
-  tail: [3575, 4195],
-  outro: [4195, 4298],
+  footageEnd: [0, 4195],
 } as const;
 
-/** One page, placed on the timeline with its doorway(s). */
+const FINALE = T.footageEnd[1];
+const END_MARK = FINALE + DRONES_LEN;
+const END_LEN = 103;
+export const FILM_LEN = END_MARK + END_LEN;
+
+/** One page on the timeline, faded in and out through light. */
 const Page: React.FC<{
   span: readonly [number, number];
   lead?: number;
   tail?: number;
-  openDur?: number;
-  /** stay on, untouched, this many frames past the cut while the next page's doorway opens over it */
   hold?: number;
   children: React.ReactNode;
-}> = ({span, lead = 0, tail = 0, openDur = 16, hold = 0, children}) => {
+}> = ({span, lead = 0, tail = 0, hold = 0, children}) => {
   const from = span[0] - lead;
   const dur = span[1] + tail + hold - from;
   return (
     <Sequence from={from} durationInFrames={dur} layout="none">
-      <Door openDur={openDur} closeAt={tail ? span[1] - from : undefined} closeDur={tail}>
+      <PageFade inDur={lead || 10} outAt={tail ? span[1] - from : undefined} outDur={tail}>
         {hold ? (
-          // held still on its last frame, so footage inside its prints never runs past the cut
           <Freeze frame={span[1] - from - 1} active={(f) => f >= span[1] - from - 1}>
             {children}
           </Freeze>
         ) : (
           children
         )}
-      </Door>
+      </PageFade>
     </Sequence>
+  );
+};
+
+const PageFade: React.FC<{inDur: number; outAt?: number; outDur: number; children: React.ReactNode}> = ({inDur, outAt, outDur, children}) => {
+  const f = useCurrentFrame();
+  const a = inOut(f, 0, inDur, E.io);
+  const b = outAt === undefined ? 0 : inOut(f, outAt, outAt + outDur, E.io);
+  return (
+    <AbsoluteFill style={{opacity: a * (1 - b), transform: `scale(${1.025 - 0.025 * a + 0.02 * b})`}}>{children}</AbsoluteFill>
   );
 };
 
@@ -103,107 +118,114 @@ const LOWER_THIRDS: LT[] = [
   {from: 3449, to: 3558, kicker: 'AND LEADERS', lines: ['IN SEVERAL NATIONS']},
 ];
 
-/** Frames where a paper page fills the picture (the corner mark prints in ink there). */
-const PAPER: Array<[number, number]> = [
-  [T.origins[0] - LEAD, T.city[1]],
-  [T.grace[0] - LEAD, T.power[1] + TAIL],
-  [T.evang[0] - LEAD, T.evang[1] + TAIL],
-  [T.campus[0] - LEAD, T.branch[1] + TAIL],
-  [1638 - LEAD, 1740 + TAIL],
-  [T.leader[0] - LEAD, T.leader[1] + TAIL],
-];
-const onPaper = (f: number) =>
-  Math.max(0, ...PAPER.map(([a, b]) => inOut(f, a + 4, a + 14, E.io) * (1 - inOut(f, b - 12, b - 2, E.io))));
-
 /**
  * The original's dark left-hand panel (x 0–293) runs under most of the
- * ministry chapter. Through those stretches the print trims it away and
- * narrows to the picture; across each cut to or from full-width footage
- * the print eases between the two widths.
+ * ministry chapter. There the picture is trimmed to x ≥ 296 and enlarged
+ * to fill the frame (≈9% of the height is lost top and bottom); across
+ * the cuts to and from full-width footage it eases between the two.
  */
 const PANEL = 296;
 const PANEL_SPANS: Array<[number, number]> = [
   [1313, 2848],
   [3005, 3557],
 ];
-/**
- * The "3000+" scene plays edge to edge, as the original did: its own burned
- * figure sits under our paper strip only at full size. The print grows to
- * full frame under the closing evangelism page and is hung again under the
- * opening campus page, so the change is never seen.
- */
-const fullFrame = (f: number) => inOut(f, T.evang[1] - 10, T.evang[1], E.io) * (1 - inOut(f, T.campus[0] + 4, T.campus[0] + 14, E.io));
-const crop = (f: number) =>
-  PANEL * Math.max(0, ...PANEL_SPANS.map(([a, b]) => inOut(f, a - 10, a, E.io) * (1 - inOut(f, b, b + 10, E.io))));
+const panel = (f: number) =>
+  Math.max(0, ...PANEL_SPANS.map(([a, b]) => inOut(f, a - 10, a, E.io) * (1 - inOut(f, b, b + 10, E.io))));
+
+/** Where the film passes through light. */
+const FLARES: Array<[number, number?, number?]> = [
+  [63, 18, 0.65],
+  [168, 14, 0.5],
+  [256, 12, 0.5],
+  [441, 18, 0.6],
+  [552, 12, 0.5],
+  [594, 16, 0.6],
+  [634, 18, 0.6],
+  [753, 16, 0.6],
+  [993, 18, 0.6],
+  [1152, 14, 0.5],
+  [1320, 16, 0.6],
+  [1631, 18, 0.6],
+  [1747, 16, 0.6],
+  [2452, 18, 0.6],
+  [2550, 16, 0.6],
+  [FINALE, 16, 0.7],
+  [END_MARK, 20, 0.55],
+];
 
 /* ================================ film ================================ */
 
 export const Film: React.FC = () => {
   const frame = useCurrentFrame();
-  const open = inOut(frame, 0, 18, E.out);
-  // the original pastor scene carries its own mark: ours steps out before it
-  const furniture = visibility(frame, [84, T.tail[1]], [[T.pastor[0] - 4, T.archive[1]]]);
-  const c = crop(frame);
-  const full = fullFrame(frame);
-  const r = printRect(c, full);
-  const ink = onPaper(frame);
-  const originals = frame >= T.pastor[0] && frame < T.archive[1] ? 1 : 0;
-
+  const c = panel(frame);
+  const s = 1920 / (1920 - PANEL * c);
+  const mark = visibility(frame, [84, FINALE], [[T.pastor[0] - 4, T.archive[1] + 4]]);
 
   return (
-    <AbsoluteFill style={{backgroundColor: P.paper}}>
+    <AbsoluteFill style={{backgroundColor: K.black}}>
       <Fonts />
-      <Audio src={staticFile('audio.m4a')} />
+      <Audio src={staticFile('audio_ext.m4a')} />
 
-      {/* ---- the footage: one framed print on the paper, 1:1 with the original cut ---- */}
-      <FootagePrint crop={c} full={full}>
-        <Sequence from={0} durationInFrames={T.outro[0]} layout="none">
-          <OffthreadVideo src={staticFile('plate.mp4')} muted style={{width: 1920, height: 1080, filter: FOOTAGE_FILTER}} />
-        </Sequence>
-        {/* the original pastor scene itself — its own wipe in, its own cut out — with light laid over it */}
-        <Sequence from={T.pastor[0]} durationInFrames={T.pastor[1] - T.pastor[0]} layout="none">
-          <PastorOriginal dur={T.pastor[1] - T.pastor[0]} />
-        </Sequence>
-        {/* the original building-of-the-church section, frame for frame */}
-        <Sequence from={T.archive[0]} durationInFrames={T.archive[1] - T.archive[0]} layout="none">
-          <OffthreadVideo src={staticFile('orig_archive.mp4')} muted style={{width: 1920, height: 1080}} />
-        </Sequence>
-        {/* the footage grade, on the picture only; the two original sections are left as they are */}
-        <Grade strength={0.22 * (1 - originals)} grain={0} />
-      </FootagePrint>
+      {/* ---- the cleaned footage, edge to edge, 1:1 with the original cut ---- */}
+      <Sequence from={0} durationInFrames={FINALE} layout="none">
+        <AbsoluteFill style={{overflow: 'hidden'}}>
+          <OffthreadVideo
+            src={staticFile('plate.mp4')}
+            muted
+            style={{
+              width: 1920,
+              height: 1080,
+              transformOrigin: '0 50%',
+              transform: `translateX(${-PANEL * c * s}px) scale(${s})`,
+              filter: FILM_FILTER,
+            }}
+          />
+          <CineGrade />
+        </AbsoluteFill>
+      </Sequence>
 
-      {/* ---- the original's two-photo card, rebuilt; captions ride above it ---- */}
-      <Page span={[1638, 1740]} lead={LEAD} tail={TAIL}>
+      {/* the original pastor scene — its own wipe in, its own cut out — with light laid over it */}
+      <Sequence from={T.pastor[0]} durationInFrames={T.pastor[1] - T.pastor[0]} layout="none">
+        <PastorOriginal dur={T.pastor[1] - T.pastor[0]} />
+      </Sequence>
+      {/* the original building-of-the-church section, framed in the night */}
+      <Sequence from={T.archive[0]} durationInFrames={T.archive[1] - T.archive[0]} layout="none">
+        <ArchiveFramed dur={T.archive[1] - T.archive[0]} />
+      </Sequence>
+
+      {/* ---- the two-photo page under "SCHOOL OF THE SUPERNATURAL" (its caption rides above) ---- */}
+      <Page span={T.supernatural} lead={LEAD} tail={TAIL}>
         <PageSupernatural />
       </Page>
 
-      {/* ---- captions: under the pages, so every doorway reveals them ---- */}
+      {/* ---- captions over footage ---- */}
       {LOWER_THIRDS.map((lt) => (
         <Sequence key={lt.from} from={lt.from} durationInFrames={lt.to - lt.from} layout="none">
-          <ChyronText kicker={lt.kicker} lines={lt.lines} sub={lt.sub} dur={lt.to - lt.from} />
+          <Caption kicker={lt.kicker} lines={lt.lines} sub={lt.sub} dur={lt.to - lt.from} />
         </Sequence>
       ))}
       <Sequence from={T.stat[0]} durationInFrames={T.stat[1] - T.stat[0]} layout="none">
-        <StatFloor value="3000+" label="Weekly Attendance" dur={T.stat[1] - T.stat[0]} />
+        <Stat value="3000+" label="Weekly Attendance" dur={T.stat[1] - T.stat[0]} />
       </Sequence>
 
       {/* ---- 01 · opening ---- */}
       <Sequence from={T.hero[0]} durationInFrames={T.hero[1] - T.hero[0]} layout="none">
-        <Hero />
+        <Hero dur={T.hero[1] - T.hero[0]} />
       </Sequence>
 
       {/* ---- 02–04 · origins ---- */}
-      <Page span={T.origins} lead={LEAD} hold={16}>
+      <Page span={T.origins} lead={LEAD} hold={12}>
         <PageOrigins />
       </Page>
       <Page span={T.city}>
         <PageCity />
       </Page>
+
       {/* ---- 07–08 · grace, and the power ---- */}
-      <Page span={T.grace} lead={LEAD} hold={10}>
+      <Page span={T.grace} lead={LEAD} hold={12}>
         <PageGrace />
       </Page>
-      <Page span={T.power} tail={TAIL} openDur={10}>
+      <Page span={T.power} tail={TAIL}>
         <PagePower />
       </Page>
 
@@ -213,39 +235,41 @@ export const Film: React.FC = () => {
       </Page>
 
       {/* ---- 12–13 · campuses and branches ---- */}
-      <Page span={T.campus} lead={LEAD} hold={16}>
+      <Page span={T.campus} lead={LEAD} hold={12}>
         <PageCampus />
       </Page>
       <Page span={T.branch} tail={TAIL}>
         <PageBranch />
       </Page>
 
-      {/* ---- 14 · leadership schools sits inside the ministry chapter ---- */}
+      {/* ---- 14 · leadership schools ---- */}
       <Page span={T.leader} lead={LEAD} tail={TAIL}>
         <PageLeader dur={T.leader[1] - T.leader[0] + LEAD + TAIL} />
       </Page>
 
-      {/* ---- 15 · end mark ---- */}
-      <Sequence from={T.outro[0]} durationInFrames={T.outro[1] - T.outro[0]} layout="none">
-        <Outro dur={T.outro[1] - T.outro[0]} />
+      {/* ---- 15 · finale: the Jubilee from the air ---- */}
+      <Sequence from={FINALE} durationInFrames={DRONES_LEN} layout="none">
+        <Drones />
+      </Sequence>
+      <Sequence from={END_MARK} durationInFrames={END_LEN} layout="none">
+        <EndMark dur={END_LEN} />
       </Sequence>
 
-      {/* one grade over everything */}
-      <Grade strength={0.2} grain={0.035} />
+      {/* the light the film passes through */}
+      {FLARES.map(([at, len, peak]) => (
+        <Flare key={at} at={at} len={len} peak={peak} />
+      ))}
 
-      {/* the mark, top right */}
-      {/* the mark, top right: in the print's corner over footage, in the page's corner on paper */}
-      <AbsoluteFill
-        style={{
-          pointerEvents: 'none',
-          transformOrigin: '0 0',
-          transform: `translate(${(1 - ink) * (r.x - c * r.s)}px, ${(1 - ink) * r.y}px) scale(${1 - (1 - ink) * (1 - r.s)})`,
-        }}
-      >
-        <CornerMark opacity={furniture} ink={ink} />
-      </AbsoluteFill>
+      {/* the mark, top right, in gold */}
+      <div style={{position: 'absolute', top: 54, right: 96, opacity: mark * 0.85, display: 'flex', alignItems: 'center', gap: 14}}>
+        <div style={{width: 2, height: 20, background: K.gold}} />
+        <Img
+          src={staticFile('img/mark_wordmark.png')}
+          style={{height: 20, filter: 'brightness(0) invert(0.88) sepia(0.55) saturate(2.2) hue-rotate(-4deg) drop-shadow(0 1px 6px rgba(0,0,0,0.6))'}}
+        />
+      </div>
 
-      {open < 1 ? <AbsoluteFill style={{backgroundColor: P.paper, opacity: 1 - open}} /> : null}
+      <Grain amount={0.045} />
     </AbsoluteFill>
   );
 };
