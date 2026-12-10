@@ -20,3 +20,15 @@ There are ten skills:
 * `explainer-video`, `animated-infographic`, `chart-animation`, `javascript-animation`, `talking-head-b-roll`, `repo-launch-video`: video formats.
 
 To update them, copy the `skills/` folder of a newer checkout over these.
+
+## Motion graphics skills
+
+Copied from [charlie947/motion-graphics-skills](https://github.com/charlie947/motion-graphics-skills)
+(by way of the fork Regaz77/motion-graphics-skills) at commit 229022e, under its MIT licence
+(`LICENSE-motion-graphics-skills.txt`). These are instruction files only, with no scripts:
+
+* `brand-intake`, `motion-brief-writer`, `motion-prompt-writer`, `reference-to-motion`: from an idea or references to a precise brief, in your own brand.
+* `motion-effects`: 16 premium motion effects as looping HTML.
+* `title-sequence-3d`: a cinematic Three.js title sequence.
+* `reel-export`: any video to a clean 1080 × 1920 Reel or TikTok.
+* `launch-video`, `milestone-reveal`, `animated-chart`, `loop-cover`, `newsletter-promo`, `vox-explainer`, `apple-launch-film`, `model-showdown`: video formats.
