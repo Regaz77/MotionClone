@@ -1,9 +1,8 @@
 import React from 'react';
-import {AbsoluteFill, Img, OffthreadVideo, Sequence, staticFile, useCurrentFrame} from 'remotion';
-import {C, E, F, P} from '../theme';
+import {AbsoluteFill, Img, OffthreadVideo, staticFile, useCurrentFrame} from 'remotion';
+import {E, F, P} from '../theme';
 import {inOut} from './anim';
 import {CAP, Paper} from './Paper';
-import {Flash} from './Plate';
 import {Hairline, Words, accent, kicker} from './Type';
 
 /** (retired) hairline arch */
@@ -83,73 +82,6 @@ export const Hero: React.FC = () => {
     </AbsoluteFill>
   );
 };
-
-/* ---------------------------------------------------------------- *
- *  Archive — the building of the church, told in quick frames.
- *  Each frame holds until the next has wiped fully across it.
- * ---------------------------------------------------------------- */
-const ArchiveShot: React.FC<{src: string; dur: number; dir: number}> = ({src, dur, dir}) => {
-  const f = useCurrentFrame();
-  const p = inOut(f, 0, 8, E.io);
-  const k = f / Math.max(1, dur);
-  return (
-    <AbsoluteFill style={{overflow: 'hidden'}}>
-      <div
-        style={{
-          position: 'absolute',
-          inset: 0,
-          clipPath: dir > 0 ? `inset(0 ${(1 - p) * 100}% 0 0)` : `inset(0 0 0 ${(1 - p) * 100}%)`,
-        }}
-      >
-        <Img
-          src={staticFile(src)}
-          style={{
-            width: '100%',
-            height: '100%',
-            objectFit: 'cover',
-            transform: `scale(${1.05 + 0.06 * k}) translateX(${dir * (1 - k) * 14}px)`,
-            filter: 'saturate(0.84) contrast(1.08) brightness(0.94)',
-          }}
-        />
-        <div
-          style={{
-            position: 'absolute',
-            inset: 0,
-            background: 'linear-gradient(180deg, rgba(4,6,10,0.3) 0%, rgba(4,6,10,0) 28%, rgba(4,6,10,0) 64%, rgba(4,6,10,0.5) 100%)',
-          }}
-        />
-      </div>
-      {/* a blade of light rides each cut */}
-      {p > 0.001 && p < 0.999 ? (
-        <div
-          style={{
-            position: 'absolute',
-            top: 0,
-            bottom: 0,
-            width: 6,
-            left: dir > 0 ? `${p * 100}%` : `${(1 - p) * 100}%`,
-            background: 'linear-gradient(180deg, rgba(243,221,168,0) 0%, rgba(243,221,168,0.95) 50%, rgba(243,221,168,0) 100%)',
-            filter: 'blur(1px)',
-          }}
-        />
-      ) : null}
-    </AbsoluteFill>
-  );
-};
-
-export const ArchiveStrip: React.FC<{shots: string[]; starts: number[]; total: number}> = ({shots, starts, total}) => (
-  <AbsoluteFill style={{backgroundColor: C.night}}>
-    {shots.map((s, i) => {
-      const until = i === shots.length - 1 ? total : starts[i + 1] + 9;
-      return (
-        <Sequence key={i} from={starts[i]} durationInFrames={until - starts[i]} layout="none">
-          <ArchiveShot src={s} dur={until - starts[i]} dir={i % 2 === 0 ? 1 : -1} />
-        </Sequence>
-      );
-    })}
-    <Flash at={0} len={5} peak={0.3} />
-  </AbsoluteFill>
-);
 
 /* ---------------------------------------------------------------- *
  *  End mark — the nave one last time, and the mark stepping into it.

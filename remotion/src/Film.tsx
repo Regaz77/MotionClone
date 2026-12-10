@@ -18,7 +18,8 @@ import {
   PageOrigins,
   PagePower,
 } from './components/Pages';
-import {ArchiveStrip, Hero, Outro} from './components/Moments';
+import {Hero, Outro} from './components/Moments';
+import {ArchiveOriginal} from './components/ArchiveOriginal';
 import {PastorOriginal} from './components/PastorOriginal';
 
 /* ==================================================================
@@ -39,9 +40,9 @@ const T = {
   origins: [70, 165],
   city: [165, 256],
   pastor: [256, 330],
-  archive: [330, 373],
+  archive: [330, 390],
   grace: [448, 549],
-  power: [549, 581],
+  power: [549, 587],
   evang: [641, 746],
   stat: [790, 1000],
   campus: [1000, 1149],
@@ -111,9 +112,8 @@ export const Film: React.FC = () => {
   const frame = useCurrentFrame();
   const open = inOut(frame, 0, 18, E.out);
   // the original pastor scene carries its own mark: ours steps out before it
-  const furniture = visibility(frame, [84, T.tail[1]], [[T.pastor[0] - 4, T.archive[1] + TAIL]]);
+  const furniture = visibility(frame, [84, T.tail[1]], [[T.pastor[0] - 4, T.archive[1]]]);
 
-  const archShots = [1, 2, 3, 4, 5, 6, 7, 8].map((n) => `img/con${n}.jpg`);
 
   return (
     <AbsoluteFill style={{backgroundColor: P.paper}}>
@@ -160,13 +160,9 @@ export const Film: React.FC = () => {
       </Sequence>
 
       {/* ---- 05 · the building of the church ---- */}
-      <Page span={T.archive} tail={TAIL} openDur={10}>
-        <ArchiveStrip
-          shots={archShots}
-          starts={[-13, 2, 9, 14, 20, 28, 33, 38]}
-          total={T.archive[1] - T.archive[0] + TAIL}
-        />
-      </Page>
+      <Sequence from={T.archive[0]} durationInFrames={T.archive[1] - T.archive[0]} layout="none">
+        <ArchiveOriginal dur={T.archive[1] - T.archive[0]} />
+      </Sequence>
 
       {/* ---- 07–08 · grace, and the power ---- */}
       <Page span={T.grace} lead={LEAD}>
@@ -200,7 +196,7 @@ export const Film: React.FC = () => {
       </Sequence>
 
       {/* one grade over everything */}
-      <Grade strength={0.42 - 0.22 * Math.max(onPaper(frame), visibility(frame, [T.pastor[0] - 6, T.pastor[1] + 14]))} grain={0.035} />
+      <Grade strength={0.42 - 0.22 * Math.max(onPaper(frame), visibility(frame, [T.pastor[0] - 6, T.archive[1]]))} grain={0.035} />
 
       {/* the mark, top right */}
       <AbsoluteFill style={{pointerEvents: 'none'}}>

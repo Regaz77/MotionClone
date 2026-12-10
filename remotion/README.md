@@ -17,6 +17,7 @@ footage is recovered first. `tools/` does that:
 |---|---|---|
 | `tools/build_plate_v3.py` | `public/plate.mp4` | the whole film; the burned lower-third captions are **inpainted pixel by pixel** (OpenCV Telea, caption mask detected per frame and widened ±10 frames), the watermark and centred titles are painted out with `delogo` |
 | `tools/build_pastor.sh` | `public/orig_pastor.mp4` | the original pastor scene (frames 256–329), cut 1:1 and played untouched with light laid over it |
+| `tools/build_archive.sh` | `public/orig_archive.mp4` | the original church-building section (frames 330–389), cut 1:1 and hung untouched as a framed print on the paper |
 | `tools/extract_stills.py` | `public/img/*.jpg` | stills lifted from clean regions of the original |
 | `tools/timeline.json` | — | every title with its in/out time, transcribed from the original |
 | `tools/build_plate.sh` | — | the earlier blur-box plate (superseded) |
@@ -28,6 +29,7 @@ original audio, untouched; there are no added sound effects.
 python3 -m venv .venv && .venv/bin/pip install opencv-python-headless numpy scipy
 .venv/bin/python tools/build_plate_v3.py ORIGINAL.mp4 public/plate.mp4
 tools/build_pastor.sh ORIGINAL.mp4
+tools/build_archive.sh ORIGINAL.mp4
 python3 tools/extract_stills.py
 ```
 
@@ -60,7 +62,8 @@ bands anywhere. (v3–v4 "Nave" was the dark, gold version.)
 * `src/components/LowerThird.tsx` — `ChyronText` (the ivory label), `StatFloor` (the paper strip under 3000+).
 * `src/components/Furniture.tsx` — the corner mark (white over footage, ink over paper).
 * `src/components/PastorOriginal.tsx` — the original pastor scene with light laid over it.
-* `src/components/Pages.tsx`, `Moments.tsx` — the page scenes, hero, archive strip, outro.
+* `src/components/Pages.tsx`, `Moments.tsx` — the page scenes, hero, outro.
+* `src/components/ArchiveOriginal.tsx` — the original church-building section, framed at 86% on the paper.
 * `src/components/Plate.tsx` — `PlateCrop` frames a region of the cleaned plate; `Grade` is the one vignette / split-tone / grain pass.
 
 ## Render
