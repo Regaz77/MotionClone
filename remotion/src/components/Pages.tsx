@@ -122,7 +122,7 @@ export const PagePower: React.FC = () => (
       <Words text="The Manifestation" delay={6} per={2} dur={13} rise={26} blur={10} style={one(head(96))} />
     </At>
     <At x={90} cap={454} size={45}>
-      <Words text="of the Power of God" delay={12} per={3} dur={14} rise={20} blur={8} style={one({...accent(45), letterSpacing: '0.04em'})} />
+      <Words text="of the Power of God" delay={8} per={2} dur={12} rise={20} blur={8} style={one({...accent(45), letterSpacing: '0.04em'})} />
     </At>
   </AbsoluteFill>
 );
