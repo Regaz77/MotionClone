@@ -104,28 +104,31 @@ with a red edge.
 
 ## Sound effects for look B
 
-`tools/build_sfx.py` designs a sound-effects layer for look B and mixes it
-under the music into `public/audio_ext_sfx_b.m4a`. Each cue is rendered by
-[earshot](https://github.com/Leonxlnx/earshot) from its film sound bank with
-a fixed seed.
+`tools/build_sfx.py` places a sound-effects layer for look B and mixes it
+under the music into `public/audio_ext_sfx_b.m4a`.
 
-Version 2 is smoother and about 5 dB quieter than the first test, and has no
-hard transients:
+Version 3 uses the supplied sounds. `tools/slice_user_sfx.py` cuts them into
+single sounds in `sfx_user/`, which is gitignored because the sounds are not
+ours to redistribute. The sounds come from two files:
 
-* a slow pass of air on every wipe, peaking as the red edge crosses the middle and panned with it;
-* swells that bloom into the frame where key titles land, with soft low drops under the biggest ones;
-* a long rise and a deep, soft bloom into the drone finale, with air on the drone cuts;
-* a swell and a low bloom on the end mark;
-* no chapter ticks.
+* the 16-second "50 Free SFX" clip, which holds seven sounds back to back. The script keeps the rising low boom, the swell into a hit, and three single hits. It leaves out the error buzzer and the brush strokes, as requested. It also leaves out a short, descending, voice-like tone that does not suit the film. One more sound in the clip is the snapshot woosh again.
+* the snapshot woosh, which is cut into its two passes.
+
+The sounds are placed as follows:
+
+* a whoosh on every wipe, peaking as the red edge crosses the middle and panned with it, played slightly faster or slower each time so no two wipes sound the same;
+* the swell's hit on the opening title, the aerial church, 3000+, PASTOR SHAN KIKON, A RIVER OF GRACE, IN SEVERAL NATIONS and the end mark;
+* single hits on the smaller titles (HEALINGS, DELIVERANCES, CONFERENCES…);
+* the low boom rising into the drone finale, with whooshes on the drone cuts.
 
 Each cue's level is set against the music around it. Every effect is faded in
 (35 ms) and out, low-passed at 9 kHz, and sent to one shared synthetic room
-(1.8 s, about −9 dB). The music eases down 1–1.5 dB under the few big
-moments, over 150 ms, and recovers over about 0.9 s. A gentle limiter holds
-the peak at −1.5 dBFS.
+(1.8 s, about −9 dB). The music eases down 1–1.5 dB under the big moments.
+A gentle limiter holds the peak at −1.5 dBFS. Cues named without `user:` are
+rendered by [earshot](https://github.com/Leonxlnx/earshot) instead.
 
 ```bash
-pip install "earshot @ git+https://github.com/Leonxlnx/earshot"
+python3 tools/slice_user_sfx.py PACK.mp3 SNAPSHOT_WOOSH.wav
 python3 tools/build_sfx.py
 ffmpeg -i out/SHAN_KIKON_INTRO_B_v2.mp4 -i public/audio_ext_sfx_b.m4a -map 0:v -map 1:a -c copy out/SHAN_KIKON_INTRO_B_v2_sfx.mp4
 ```

@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """Sound design for look B ("Editorial Bold"), mixed under the music.
 
-Every effect is rendered by earshot (https://github.com/Leonxlnx/earshot) from
-its film sound bank, as a fresh take with a fixed seed, so a run is repeatable.
+The effects are the supplied sounds, cut into single sounds by
+tools/slice_user_sfx.py (into sfx_user/). Cues named without "user:" are still
+rendered by earshot (https://github.com/Leonxlnx/earshot) from its film sound
+bank, as a fresh take with a fixed seed, so a run is repeatable.
 Each cue is placed by the frame of the picture it belongs to: slow whooshes peak
-on the middle of a wipe and pan with it left to right; swells bloom into the
-frame a title lands. Its level is set against the music playing at that moment,
+on the middle of a wipe and pan with it left to right; the swell's hit lands
+on the frame a big title does, and single hits mark the smaller ones. Its level is set against the music playing at that moment,
 every effect is faded at both ends, low-passed and sent to one shared room, and
 the music eases down a dB or so under the few big moments.
 
@@ -24,7 +26,7 @@ from pathlib import Path
 import numpy as np
 import soundfile as sf
 from scipy.ndimage import maximum_filter1d, uniform_filter1d
-from scipy.signal import butter, fftconvolve, sosfilt
+from scipy.signal import butter, fftconvolve, resample, sosfilt
 
 ROOT = Path(__file__).resolve().parent.parent
 EARSHOT = os.environ.get('EARSHOT', 'earshot')
@@ -44,76 +46,82 @@ CUES = []
 def cue(frame, sound, align='onset', db=0.0, **opts):
     CUES.append(dict(frame=frame, sound=sound, align=align, db=db, **opts))
 
-# Version 2: smoother and quieter. No hard transients: titles are met by
-# swells that bloom into the frame and soft low drops, not hits; the wipes
-# are slow air, not snaps; the chapter ticks are gone. Every effect is
-# low-passed, faded in and out, and sent to one shared room so they sit
-# inside the music instead of on top of it.
+# Version 3: the supplied sounds (tools/slice_user_sfx.py cuts them into
+# sfx_user/): a double whoosh, a swell into a hit, a rising low boom and
+# single hits. Placed as version 2 was, and processed the same way: faded,
+# low-passed, one shared room, gentle ducking. Repeats of one whoosh are
+# played a little faster or slower (rate) so no two wipes sound the same.
+U = lambda name: 'user:' + name
 
-# 01 · the opening title
-cue(7, 'pro_sub_drop/soft', db=-7, duck=1)
-cue(7, 'pro_shimmer/m0', db=-15)
+# 01 · the opening title: the hit of the swell, landing as the letters rise
+cue(12, U('swell_hit'), 'peak', db=-8, trim=1.0, duck=1)
 
-# the wipes: one slow pass of air each, peaking as the red edge crosses the middle, panned with it
+# the wipes: a whoosh each, peaking as the red edge crosses the middle, panned with it
 WIPE_IN = [63, 171, 441, 555, 634, 993, 1155, 1631, 2452]   # pages arriving
 WIPE_OUT = [594, 753, 1320, 1747, 2550]                      # pages leaving for footage
+RATES = (1.0, 0.93, 1.07)
 for i, f in enumerate(WIPE_IN):
-    s = ('swipe/velvet', 'swipe/glide', 'swipe/cloth')[i % 3]
-    cue(f, s, 'peak', db=-9, dur=1.2, apex=0.5, pan='lr', seed=10 + i)
+    cue(f, U('woosh_a' if i % 2 == 0 else 'woosh_b'), 'peak', db=-9, pan='lr', rate=RATES[i % 3])
 for i, f in enumerate(WIPE_OUT):
-    cue(f, 'swipe/velvet', 'peak', db=-11, dur=1.2, apex=0.5, pan='lr', seed=30 + i)
+    cue(f, U('woosh_a'), 'peak', db=-11, pan='lr', rate=RATES[(i + 1) % 3])
 
-# pages: the key words bloom in
-cue(95, 'reverse_swell/short', 'peak', db=-12)               # in 2002
-cue(458, 'reverse_swell/short', 'peak', db=-12, seed=2)      # GRACE · FAITH
+# pages: the key words land
+cue(95, U('hit_2'), db=-14)                                  # in 2002
+cue(458, U('hit_3'), db=-14)                                 # GRACE · FAITH
 
 # 04-05 · the original pastor scene's own glitch wipe; the finished church from the air
-cue(256, 'swish/soft', 'peak', db=-13, dur=0.8, apex=0.4)
-cue(330, 'whoosh_big/thump_airy', 'onset', db=-13)
-cue(379, 'reverse_swell/cymbal', 'peak', db=-10)
-cue(379, 'pro_sub_drop/soft', db=-9, duck=1)
+cue(256, U('woosh_a'), 'peak', db=-13, rate=1.07)
+cue(330, U('woosh_b'), 'peak', db=-13)
+cue(379, U('swell_hit'), 'peak', db=-10, duck=1)
 
-# 09 · 3000+ : the number rises on air, the plus lands on a soft low bloom
-cue(794, 'swish/soft', 'peak', db=-12, dur=0.9, apex=0.4)
-cue(831, 'reverse_swell/breath', 'peak', db=-10)
-cue(831, 'pro_sub_drop/soft', db=-7, duck=1.5)
+# 09 · 3000+ : the number rises on a whoosh, the plus lands on the swell's hit
+cue(794, U('woosh_a'), 'peak', db=-12, rate=1.07)
+cue(831, U('swell_hit'), 'peak', db=-8, duck=1.5)
 
 # captions over footage: names and the litany of the ministry
-cue(1683, 'swish/soft', 'peak', db=-13, dur=0.9, apex=0.4, pan='lr')    # SCHOOL OF THE SUPERNATURAL
-cue(1941, 'reverse_swell/breath', 'peak', db=-10, seed=3)                # PASTOR SHAN KIKON
-cue(1941, 'pro_sub_drop/soft', db=-8, duck=1, seed=3)
-cue(2088, 'reverse_swell/short', 'peak', db=-13, seed=5)                 # HEALINGS
-cue(2139, 'reverse_swell/short', 'peak', db=-13, seed=6)                 # DELIVERANCES
-cue(2175, 'reverse_swell/short', 'peak', db=-12, seed=7)                 # GIFTS OF THE SPIRIT
-cue(2253, 'whoosh_big/swell', 'peak', db=-12, dur=1.4, apex=0.6)         # TO MINISTER TO THE NATIONS
-cue(2370, 'swish/soft', 'peak', db=-14, dur=0.8, apex=0.4, seed=8)       # CONFERENCES
-cue(2401, 'swish/soft', 'peak', db=-14, dur=0.8, apex=0.4, seed=9)       # REVIVAL MEETINGS
-cue(2427, 'reverse_swell/short', 'peak', db=-12, seed=10)                # CRUSADES
-cue(2650, 'swish/soft', 'peak', db=-13, dur=0.9, apex=0.4, pan='lr', seed=11)  # HUNDREDS OF PASTORS
-cue(3016, 'reverse_swell/breath', 'peak', db=-12, seed=12)               # IN A SMALL ROOM
-cue(3185, 'swish/soft', 'peak', db=-13, dur=0.9, apex=0.4, pan='lr', seed=13)  # 20 YEARS BACK
-cue(3277, 'whoosh_big/swell', 'peak', db=-11, dur=1.5, apex=0.6)         # A RIVER OF GRACE
-cue(3277, 'pro_shimmer/m1', db=-17)
-cue(3353, 'swish/soft', 'peak', db=-14, dur=0.8, apex=0.4, seed=14)      # THOUSANDS OF PEOPLE
-cue(3418, 'swish/soft', 'peak', db=-14, dur=0.8, apex=0.4, seed=15)      # HUNDREDS OF CHURCHES
-cue(3460, 'reverse_swell/breath', 'peak', db=-10, seed=16)               # IN SEVERAL NATIONS
-cue(3460, 'pro_sub_drop/soft', db=-8, duck=1, seed=16)
+cue(1683, U('woosh_b'), 'peak', db=-13, pan='lr')             # SCHOOL OF THE SUPERNATURAL
+cue(1941, U('swell_hit'), 'peak', db=-9, duck=1)              # PASTOR SHAN KIKON
+cue(2088, U('hit_2'), db=-14)                                 # HEALINGS
+cue(2139, U('hit_3'), db=-14)                                 # DELIVERANCES
+cue(2175, U('hit_4'), db=-13)                                 # GIFTS OF THE SPIRIT
+cue(2253, U('woosh_b'), 'peak', db=-12)                       # TO MINISTER TO THE NATIONS
+cue(2370, U('hit_3'), db=-15)                                 # CONFERENCES
+cue(2401, U('hit_4'), db=-15)                                 # REVIVAL MEETINGS
+cue(2427, U('hit_2'), db=-13)                                 # CRUSADES
+cue(2650, U('woosh_a'), 'peak', db=-13, pan='lr', rate=0.93)  # HUNDREDS OF PASTORS
+cue(3016, U('woosh_b'), 'peak', db=-13, rate=0.93)            # IN A SMALL ROOM
+cue(3185, U('woosh_a'), 'peak', db=-13, pan='lr')             # 20 YEARS BACK
+cue(3277, U('swell_hit'), 'peak', db=-10)                     # A RIVER OF GRACE
+cue(3353, U('hit_3'), db=-15)                                 # THOUSANDS OF PEOPLE
+cue(3418, U('hit_4'), db=-15)                                 # HUNDREDS OF CHURCHES
+cue(3460, U('swell_hit'), 'peak', db=-9, duck=1)              # IN SEVERAL NATIONS
 
-# 20 · finale: a long rise into the first drone shot, a deep soft bloom on it, air on the cuts
-cue(4195, 'riser/shepard', 'peak', db=-10)
-cue(4195, 'sub_drop/long', db=-5, duck=1.5)
-cue(4195, 'pro_shimmer/m4', db=-15)
-cue(4255, 'whoosh_big/deep', 'peak', db=-10, pan='lr')
-cue(4435, 'whoosh_big/gust', 'peak', db=-10, pan='lr', seed=2)
+# 20 · finale: the low boom rises into the first drone shot, whooshes on the cuts
+cue(4195, U('rise_boom'), 'peak', db=-7, duck=1.5)
+cue(4255, U('woosh_b'), 'peak', db=-10, pan='lr')
+cue(4435, U('woosh_a'), 'peak', db=-10, pan='lr', rate=0.93)
 
-# end mark: a swell into the name, a low bloom as the music resolves
-cue(4563, 'reverse_swell/dark', 'peak', db=-10)
-cue(4563, 'sub_drop/long', db=-6, duck=1.5, seed=3)
-cue(4563, 'pro_shimmer/m3', db=-17)
+# end mark: the swell into the name
+cue(4563, U('swell_hit'), 'peak', db=-9, duck=1.5)
 
 
 # ------------------------------------------------------------------ render
+USER = ROOT / 'sfx_user'
+
+
 def render(c):
+    if c['sound'].startswith('user:'):
+        f = USER / (c['sound'][5:] + '.wav')
+        if not f.exists():
+            sys.exit(f'{f} is missing: run tools/slice_user_sfx.py first')
+        x, sr = sf.read(f, always_2d=True)
+        assert sr == SR
+        if c.get('trim'):
+            x = x[int(c['trim'] * SR):]
+        if c.get('rate', 1.0) != 1.0:
+            # faster is higher and shorter, as a tape would play it
+            x = resample(x, int(round(len(x) / c['rate'])), axis=0)
+        return x, {}
     CACHE.mkdir(parents=True, exist_ok=True)
     key = '_'.join(str(c.get(k, '')) for k in ('sound', 'dur', 'apex', 'pitch', 'seed')).replace('/', '-')
     out = CACHE / f'{key}.wav'
