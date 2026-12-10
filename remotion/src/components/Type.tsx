@@ -1,6 +1,6 @@
 import React from 'react';
 import {useCurrentFrame} from 'remotion';
-import {C, E, F} from '../theme';
+import {C, E, F, P} from '../theme';
 import {inOut} from './anim';
 
 /* ------------------------------------------------------------------ *
@@ -10,57 +10,55 @@ import {inOut} from './anim';
 
 const wide = (w: number) => ({fontVariationSettings: `'wdth' ${w}`});
 
-/** small tracked line above a headline */
+/** small tracked label — Inter, ochre */
 export const kicker = (size = 21): React.CSSProperties => ({
-  fontFamily: F.sans,
-  fontWeight: 500,
+  fontFamily: F.label,
+  fontWeight: 600,
   fontSize: size,
-  letterSpacing: '0.30em',
-  color: C.gold,
+  letterSpacing: '0.22em',
+  color: P.ochre,
   lineHeight: 1.2,
-  ...wide(118),
 });
 
 /** the quiet line that leads into a headline */
 export const lead = (size = 52): React.CSSProperties => ({
-  fontFamily: F.serif,
-  fontWeight: 360,
+  fontFamily: F.display,
+  fontWeight: 500,
   fontSize: size,
-  letterSpacing: '-0.012em',
-  color: C.ivory2,
+  letterSpacing: '0',
+  color: P.ink,
   lineHeight: 1.12,
 });
 
 /** the statement */
 export const head = (size = 92): React.CSSProperties => ({
-  fontFamily: F.serif,
-  fontWeight: 560,
+  fontFamily: F.display,
+  fontWeight: 600,
   fontSize: size,
-  letterSpacing: '-0.022em',
-  color: C.ivory,
+  letterSpacing: '0.005em',
+  color: P.ink,
   lineHeight: 1.04,
 });
 
-/** the payoff, set in gold italic */
+/** the payoff, set in ochre italic */
 export const accent = (size = 84): React.CSSProperties => ({
-  fontFamily: F.serif,
+  fontFamily: F.display,
   fontStyle: 'italic',
-  fontWeight: 420,
+  fontWeight: 500,
   fontSize: size,
-  letterSpacing: '-0.012em',
-  color: C.gold,
+  letterSpacing: '0',
+  color: P.ochre,
   lineHeight: 1.08,
 });
 
-/** extended grotesque capitals — names, lower thirds */
+/** display capitals — names, lower thirds */
 export const cap = (size = 74, weight = 700): React.CSSProperties => ({
-  fontFamily: F.sans,
+  fontFamily: F.display,
   fontWeight: weight,
   fontSize: size,
-  letterSpacing: '0.012em',
-  color: C.ivory,
+  letterSpacing: '0.02em',
+  color: P.ink,
   lineHeight: 1.04,
-  ...wide(113),
 });
 
 /* ------------------------------------------------------------------ *
@@ -139,7 +137,7 @@ export const Hairline: React.FC<{
   const p = inOut(f, delay, delay + dur, E.io);
   const q = outAt === undefined ? 0 : inOut(f, outAt, outAt + outDur, E.in);
   const g = inOut(f, delay + dur * 0.7, delay + dur * 0.7 + 46, E.soft);
-  const base = tone === 'gold' ? C.hair : C.ivory3;
+  const base = tone === 'gold' ? P.ink3 : C.ivory3;
   const dir = origin === 'right' ? '270deg' : '90deg';
   return (
     <div
@@ -149,7 +147,7 @@ export const Hairline: React.FC<{
         height: thickness,
         transform: `scaleX(${p * (1 - q)})`,
         transformOrigin: origin,
-        background: `linear-gradient(${dir}, ${base} 0%, ${base} 62%, rgba(217,180,108,0) 100%)`,
+        background: `linear-gradient(${dir}, ${base} 0%, ${base} 62%, rgba(30,27,23,0) 100%)`,
         ...style,
       }}
     >
@@ -162,7 +160,7 @@ export const Hairline: React.FC<{
             width: 120,
             left: `calc(${g * 100}% - 60px)`,
             background:
-              'linear-gradient(90deg, rgba(255,244,214,0) 0%, rgba(255,244,214,0.95) 50%, rgba(255,244,214,0) 100%)',
+              'linear-gradient(90deg, rgba(198,138,62,0) 0%, rgba(198,138,62,0.9) 50%, rgba(198,138,62,0) 100%)',
             opacity: Math.sin(g * Math.PI),
           }}
         />

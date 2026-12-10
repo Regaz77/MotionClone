@@ -1,6 +1,6 @@
 import React from 'react';
 import {AbsoluteFill, Img, interpolate, staticFile, useCurrentFrame} from 'remotion';
-import {C, CHAPTERS, E, F, FILM_END} from '../theme';
+import {P, C, CHAPTERS, E, F, FILM_END} from '../theme';
 import {inOut} from './anim';
 
 /** A small outlined lancet — the film's one recurring glyph. */
@@ -16,21 +16,20 @@ export const Lancet: React.FC<{w?: number; h?: number; color?: string; thick?: n
   </div>
 );
 
-/** Brand mark, top right — stands where the original's burned watermark was. */
-export const CornerMark: React.FC<{opacity?: number}> = ({opacity = 1}) => (
-  <div
-    style={{
-      position: 'absolute',
-      top: 50,
-      right: 96,
-      display: 'flex',
-      alignItems: 'center',
-      gap: 16,
-      opacity,
-    }}
-  >
-    <Lancet w={3} h={20} />
-    <Img src={staticFile('img/mark_wordmark.png')} style={{height: 22, opacity: 0.92}} />
+/**
+ * Brand mark, top right — stands where the original's burned watermark was.
+ * `ink` 0..1 turns it from white (over footage) to ink (over paper pages).
+ */
+export const CornerMark: React.FC<{opacity?: number; ink?: number}> = ({opacity = 1, ink = 0}) => (
+  <div style={{position: 'absolute', top: 50, right: 96, display: 'flex', alignItems: 'center', gap: 16, opacity}}>
+    <Lancet w={3} h={20} color={P.ochre} />
+    <div style={{position: 'relative', height: 22}}>
+      <Img src={staticFile('img/mark_wordmark.png')} style={{height: 22, opacity: 0.92 * (1 - ink), display: 'block'}} />
+      <Img
+        src={staticFile('img/mark_wordmark.png')}
+        style={{position: 'absolute', left: 0, top: 0, height: 22, opacity: 0.8 * ink, filter: 'brightness(0)'}}
+      />
+    </div>
   </div>
 );
 

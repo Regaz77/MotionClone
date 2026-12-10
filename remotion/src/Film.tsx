@@ -1,11 +1,11 @@
 import React from 'react';
 import {AbsoluteFill, Audio, OffthreadVideo, Sequence, staticFile, useCurrentFrame} from 'remotion';
-import {C, E} from './theme';
+import {E, P} from './theme';
 import {inOut} from './components/anim';
 import {Fonts} from './components/Fonts';
 import {FOOTAGE_FILTER, Grade} from './components/Plate';
-import {CornerMark, Spine, visibility} from './components/Furniture';
-import {ChyronText, Floor, StatFloor} from './components/LowerThird';
+import {CornerMark, visibility} from './components/Furniture';
+import {ChyronText, StatFloor} from './components/LowerThird';
 import {Door} from './components/Door';
 import {
   PageBranch,
@@ -93,12 +93,17 @@ const LOWER_THIRDS: LT[] = [
   {from: 3449, to: 3558, kicker: 'AND LEADERS', lines: ['IN SEVERAL NATIONS']},
 ];
 
-/** One floor holds for each run of captions; the words change on it. */
-const FLOORS: Array<[number, number, number]> = [
-  [1307, 2458, 14], // from, to, fadeOut
-  [2536, 2850, 10],
-  [2990, 3570, 8],
+/** Frames where a paper page fills the picture (the corner mark prints in ink there). */
+const PAPER: Array<[number, number]> = [
+  [T.origins[0] - LEAD, T.city[1]],
+  [T.grace[0] - LEAD, T.power[1] + TAIL],
+  [T.evang[0] - LEAD, T.evang[1] + TAIL],
+  [T.campus[0] - LEAD, T.branch[1] + TAIL],
+  [1638 - LEAD, 1740 + TAIL],
+  [T.leader[0] - LEAD, T.leader[1] + TAIL],
 ];
+const onPaper = (f: number) =>
+  Math.max(0, ...PAPER.map(([a, b]) => inOut(f, a + 4, a + 14, E.io) * (1 - inOut(f, b - 12, b - 2, E.io))));
 
 /* ================================ film ================================ */
 
@@ -111,7 +116,7 @@ export const Film: React.FC = () => {
   const archShots = [1, 2, 3, 4, 5, 6, 7, 8].map((n) => `img/con${n}.jpg`);
 
   return (
-    <AbsoluteFill style={{backgroundColor: C.night}}>
+    <AbsoluteFill style={{backgroundColor: P.paper}}>
       <Fonts />
       <Audio src={staticFile('audio.m4a')} />
 
@@ -127,12 +132,7 @@ export const Film: React.FC = () => {
         <PageSupernatural />
       </Page>
 
-      {/* ---- floors and captions: under the pages, so every doorway reveals them ---- */}
-      {FLOORS.map(([a, b, fo]) => (
-        <Sequence key={a} from={a} durationInFrames={b - a} layout="none">
-          <Floor dur={b - a} fadeOut={fo} />
-        </Sequence>
-      ))}
+      {/* ---- captions: under the pages, so every doorway reveals them ---- */}
       {LOWER_THIRDS.map((lt) => (
         <Sequence key={lt.from} from={lt.from} durationInFrames={lt.to - lt.from} layout="none">
           <ChyronText kicker={lt.kicker} lines={lt.lines} sub={lt.sub} dur={lt.to - lt.from} />
@@ -200,15 +200,14 @@ export const Film: React.FC = () => {
       </Sequence>
 
       {/* one grade over everything */}
-      <Grade strength={0.8 - 0.4 * visibility(frame, [T.pastor[0] - 6, T.pastor[1] + 14])} grain={0.04} />
+      <Grade strength={0.42 - 0.22 * Math.max(onPaper(frame), visibility(frame, [T.pastor[0] - 6, T.pastor[1] + 14]))} grain={0.035} />
 
-      {/* furniture: the spine and the mark */}
-      <Spine opacity={furniture} />
+      {/* the mark, top right */}
       <AbsoluteFill style={{pointerEvents: 'none'}}>
-        <CornerMark opacity={furniture} />
+        <CornerMark opacity={furniture} ink={onPaper(frame)} />
       </AbsoluteFill>
 
-      {open < 1 ? <AbsoluteFill style={{backgroundColor: '#000', opacity: 1 - open}} /> : null}
+      {open < 1 ? <AbsoluteFill style={{backgroundColor: P.paper, opacity: 1 - open}} /> : null}
     </AbsoluteFill>
   );
 };

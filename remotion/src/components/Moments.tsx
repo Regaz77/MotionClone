@@ -1,10 +1,10 @@
 import React from 'react';
 import {AbsoluteFill, Img, OffthreadVideo, Sequence, staticFile, useCurrentFrame} from 'remotion';
-import {C, E, F} from '../theme';
+import {C, E, F, P} from '../theme';
 import {inOut} from './anim';
-import {Nave} from './Nave';
+import {CAP, Paper} from './Paper';
 import {Flash} from './Plate';
-import {Hairline, Words, accent} from './Type';
+import {Hairline, Words, accent, kicker} from './Type';
 
 /** (retired) hairline arch */
 export const ArchLine: React.FC<{rect: [number, number, number, number]; delay: number; alpha: number; radius: number}> = ({
@@ -42,10 +42,9 @@ export const ArchLine: React.FC<{rect: [number, number, number, number]; delay: 
 export const Hero: React.FC = () => {
   const f = useCurrentFrame();
   const k = inOut(f, 0, 70, E.soft);
-  const blur = 8.4 - 3.4 * k;
-  const bright = 0.62 + 0.1 * k;
+  const veil = inOut(f, 0, 24, E.out);
   return (
-    <AbsoluteFill style={{overflow: 'hidden', backgroundColor: C.night}}>
+    <AbsoluteFill style={{overflow: 'hidden', backgroundColor: P.paper}}>
       <OffthreadVideo
         src={staticFile('fix_open.mp4')}
         muted
@@ -53,40 +52,34 @@ export const Hero: React.FC = () => {
           width: 1920,
           height: 1080,
           transform: `scale(${1.06 + 0.02 * k})`,
-          filter: `blur(${blur}px) saturate(0.8) contrast(1.05) brightness(${bright})`,
+          filter: `blur(${4.5 - 2 * k}px) saturate(0.82) sepia(0.08) brightness(1.04)`,
         }}
       />
+      {/* a soft cream veil where the title sits — no dark band anywhere */}
       <AbsoluteFill
         style={{
+          opacity: veil,
           background:
-            'radial-gradient(70% 62% at 50% 52%, rgba(4,6,10,0.5) 0%, rgba(4,6,10,0.16) 62%, rgba(4,6,10,0) 100%)',
-          opacity: inOut(f, 0, 22, E.out),
+            'radial-gradient(58% 32% at 50% 51%, rgba(244,239,231,0.93) 0%, rgba(244,239,231,0.66) 55%, rgba(244,239,231,0) 100%)',
         }}
       />
       {/* where the original set them: centred, capitals 479–551 and 581–629 */}
-      <div style={{position: 'absolute', left: 0, right: 0, top: 483 - 0.1615 * 90, display: 'flex', justifyContent: 'center'}}>
+      <div style={{position: 'absolute', left: 0, right: 0, top: 479 - CAP.display * 104, display: 'flex', justifyContent: 'center'}}>
         <Words
           text="FAITH HARVEST CHURCH"
           delay={10}
           per={7}
           dur={26}
-          rise={38}
-          blur={18}
-          style={{
-            fontFamily: F.serif,
-            fontWeight: 560,
-            fontSize: 90,
-            letterSpacing: '0.02em',
-            color: C.ivory,
-            lineHeight: 1,
-            textShadow: '0 6px 50px rgba(0,0,0,0.6)',
-          }}
+          rise={30}
+          blur={14}
+          style={{fontFamily: F.display, fontWeight: 600, fontSize: 104, letterSpacing: '0.06em', paddingLeft: '0.06em', color: P.ink, lineHeight: 1}}
         />
       </div>
-      <div style={{position: 'absolute', left: 0, right: 0, top: 581 - 0.1615 * 68, display: 'flex', justifyContent: 'center'}}>
-        <Words text="Kohima" delay={38} per={5} dur={26} rise={28} blur={14} style={{...accent(68), lineHeight: 1, letterSpacing: '0.06em'}} />
+      <div style={{position: 'absolute', left: 0, right: 0, top: 596 - CAP.label * 28, display: 'flex', justifyContent: 'center'}}>
+        <Words text="Kohima" delay={38} per={5} dur={26} rise={16} blur={8} style={{...kicker(28), letterSpacing: '0.6em', paddingLeft: '0.6em', lineHeight: 1}} />
       </div>
-      <Hairline width={300} delay={44} dur={28} origin="center" style={{position: 'absolute', left: 960 - 150, top: 672}} />
+      <Hairline width={150} delay={44} dur={28} origin="right" style={{position: 'absolute', left: 960 - 150 - 140, top: 606}} />
+      <Hairline width={150} delay={44} dur={28} origin="left" style={{position: 'absolute', left: 960 + 140, top: 606}} />
     </AbsoluteFill>
   );
 };
@@ -168,38 +161,30 @@ export const Outro: React.FC<{dur: number}> = ({dur}) => {
   const fadeOut = 1 - inOut(f, dur - 14, dur - 1, E.in);
   return (
     <AbsoluteFill style={{opacity: fadeIn * fadeOut}}>
-      <Nave intensity={1.15} cycle={300} offset={90} vy={500} />
+      <Paper />
       <AbsoluteFill style={{alignItems: 'center', justifyContent: 'center'}}>
         <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', marginTop: -10}}>
           <Img
             src={staticFile('img/mark_sk.png')}
             style={{
-              width: 520,
-              opacity: m,
-              transform: `scale(${0.93 + 0.07 * m})`,
-              filter: `blur(${(1 - m) * 18}px) drop-shadow(0 0 34px rgba(217,180,108,0.28))`,
+              width: 480,
+              opacity: m * 0.9,
+              transform: `scale(${0.95 + 0.05 * m})`,
+              // the white mark printed in ink
+              filter: `brightness(0) blur(${(1 - m) * 14}px)`,
             }}
           />
-          <Hairline width={520} delay={30} dur={34} origin="center" style={{marginTop: 44}} />
+          <Hairline width={480} delay={30} dur={34} origin="center" style={{marginTop: 44}} />
           <Words
             text="FAITH HARVEST CHURCH"
             delay={42}
             per={4}
             dur={24}
-            rise={16}
-            blur={8}
-            style={{
-              fontFamily: F.sans,
-              fontVariationSettings: "'wdth' 118",
-              fontWeight: 500,
-              fontSize: 21,
-              letterSpacing: '0.5em',
-              color: C.ivory2,
-              marginTop: 30,
-              paddingLeft: '0.5em',
-            }}
+            rise={14}
+            blur={6}
+            style={{...kicker(20), letterSpacing: '0.5em', paddingLeft: '0.5em', marginTop: 30}}
           />
-          <Words text="Kohima, Nagaland" delay={58} per={5} dur={24} rise={14} blur={8} style={{...accent(32), marginTop: 20}} />
+          <Words text="Kohima, Nagaland" delay={58} per={5} dur={24} rise={12} blur={6} style={{...accent(36), color: P.ink2, marginTop: 16}} />
         </div>
       </AbsoluteFill>
     </AbsoluteFill>

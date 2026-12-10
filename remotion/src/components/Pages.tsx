@@ -1,41 +1,40 @@
 import React from 'react';
-import {AbsoluteFill, Img, staticFile, useCurrentFrame} from 'remotion';
-import {C, G} from '../theme';
-import {Nave} from './Nave';
+import {AbsoluteFill, Img, staticFile} from 'remotion';
+import {P} from '../theme';
+import {CAP, Paper} from './Paper';
 import {Portal, Rect} from './Portal';
 import {PlateCrop} from './Plate';
 import {Hairline, Words, accent, head, kicker, lead} from './Type';
-import {ChyronText, Floor} from './LowerThird';
+import {ChyronText} from './LowerThird';
 
 /* ------------------------------------------------------------------ *
  *  Designed pages — every place the original edit replaced the picture
  *  with a graphic card. Same words, same order, same timing; rebuilt in
- *  the Nave language. Exits are not animated: each page is consumed by
- *  the doorway that opens through it (see Door).
+ *  the Gallery language: warm paper, photographs hung as framed prints,
+ *  charcoal serif with ochre details. Exits are not animated: each page
+ *  is consumed by the doorway that opens through it (see Door).
+ *
+ *  Every line is placed by the top of its capitals, at the position the
+ *  same words held in the original edit (measured off its frames).
  * ------------------------------------------------------------------ */
 
 const cover = (src: string, filter?: string): React.ReactNode => (
   <Img src={staticFile(src)} style={{width: '100%', height: '100%', objectFit: 'cover', filter}} />
 );
 
-/* Every line below is placed by the top of its capitals, at the position
- * the same words held in the original edit (measured off its frames). */
-const SERIF_CAP = 0.1615; // Fraunces, line-height 1
-const SANS_CAP = 0.148; // Archivo, line-height 1
-
 const At: React.FC<{
   x: number;
   cap: number;
   size: number;
-  sans?: boolean;
+  label?: boolean;
   center?: boolean;
   children: React.ReactNode;
-}> = ({x, cap, size, sans = false, center = false, children}) => (
+}> = ({x, cap, size, label = false, center = false, children}) => (
   <div
     style={{
       position: 'absolute',
       left: x,
-      top: cap - (sans ? SANS_CAP : SERIF_CAP) * size,
+      top: cap - (label ? CAP.label : CAP.display) * size,
       transform: center ? 'translateX(-50%)' : undefined,
       display: 'flex',
       flexDirection: 'column',
@@ -48,29 +47,32 @@ const At: React.FC<{
 
 const one = (st: React.CSSProperties): React.CSSProperties => ({...st, lineHeight: 1, whiteSpace: 'nowrap'});
 
-const spaced = (size: number, track: number, color = C.gold): React.CSSProperties => ({
+/** tracked Inter line in ochre */
+const spaced = (size: number, track: number): React.CSSProperties => ({
   ...kicker(size),
   letterSpacing: `${track}em`,
-  color,
   lineHeight: 1,
+  whiteSpace: 'nowrap',
 });
+
+const MONO = 'grayscale(1) sepia(0.16) contrast(1.06)';
 
 /* ---- 2.7 s · "Started from a fellowship of 20 young men and women in 2002" ---- */
 export const PageOrigins: React.FC = () => (
   <AbsoluteFill>
-    <Nave offset={40} />
-    <Portal rect={[820, 0, 1100, 1080]} feather={{l: 0.44}}>
-      {cover('img/ph_2002.jpg', 'grayscale(1) sepia(0.3) contrast(1.1) brightness(1.04)')}
+    <Paper />
+    <Portal rect={[1000, 140, 800, 790]} delay={6} dur={30}>
+      {cover('img/ph_2002.jpg', MONO)}
     </Portal>
-    <At x={142} cap={367} size={33}>
-      <Words text="Started from a fellowship of" delay={16} per={3} dur={22} rise={22} blur={10} style={one({...lead(33), letterSpacing: '0.1em'})} />
+    <At x={142} cap={367} size={37}>
+      <Words text="Started from a fellowship of" delay={16} per={3} dur={22} rise={22} blur={10} style={one({...lead(37), letterSpacing: '0.06em', color: P.ink2})} />
     </At>
-    <At x={142} cap={412} size={60}>
-      <Words text="20 young men and women" delay={26} per={4} dur={24} style={one(head(60))} />
+    <At x={142} cap={412} size={67}>
+      <Words text="20 young men and women" delay={26} per={4} dur={24} style={one(head(67))} />
     </At>
     <Hairline width={440} delay={52} dur={34} style={{position: 'absolute', left: 142, top: 512}} />
-    <At x={142} cap={555} size={88}>
-      <Words text="in 2002" delay={60} per={5} dur={26} rise={44} blur={18} style={one({...accent(88), letterSpacing: '0.16em'})} />
+    <At x={142} cap={555} size={98}>
+      <Words text="in 2002" delay={60} per={5} dur={26} rise={44} blur={18} style={one({...accent(98), letterSpacing: '0.1em'})} />
     </At>
   </AbsoluteFill>
 );
@@ -78,15 +80,15 @@ export const PageOrigins: React.FC = () => (
 /* ---- 5.95 s · "in the City of Kohima, Nagaland" ---- */
 export const PageCity: React.FC = () => (
   <AbsoluteFill>
-    <Nave offset={170} />
-    <Portal rect={[0, 0, 1100, 1080]} feather={{r: 0.44}}>
-      <PlateCrop crop={[44, 136, 628, 624]} startFrom={215} playbackRate={0.34} cw={1100} ch={1080} />
+    <Paper />
+    <Portal rect={[110, 130, 820, 820]} delay={4} dur={30} drift={0.04}>
+      <PlateCrop crop={[44, 136, 628, 624]} startFrom={215} playbackRate={0.34} cw={792} ch={792} />
     </Portal>
-    <At x={1322} cap={422} size={70} center>
-      <Words text="in the City of" delay={16} per={4} dur={22} style={one(head(70))} />
+    <At x={1322} cap={422} size={78} center>
+      <Words text="in the City of" delay={16} per={4} dur={22} style={one(head(78))} />
     </At>
-    <At x={1322} cap={541} size={34} sans center>
-      <Words text="Kohima, Nagaland" delay={28} per={6} dur={26} rise={30} blur={12} style={{...spaced(34, 0.3), paddingLeft: '0.3em'}} />
+    <At x={1322} cap={541} size={30} label center>
+      <Words text="Kohima, Nagaland" delay={28} per={6} dur={26} rise={30} blur={12} style={{...spaced(30, 0.32), paddingLeft: '0.32em'}} />
     </At>
     <Hairline width={360} origin="center" delay={58} dur={34} style={{position: 'absolute', left: 1322 - 180, top: 612}} />
   </AbsoluteFill>
@@ -95,88 +97,64 @@ export const PageCity: React.FC = () => (
 /* ---- 15.4 s · "Through a radical message of / of GRACE and FAITH" ---- */
 export const PageGrace: React.FC = () => (
   <AbsoluteFill>
-    <Nave offset={380} />
-    <Portal rect={[820, 0, 1100, 1080]} feather={{l: 0.44}}>
-      {cover('img/ph_grace.jpg', 'grayscale(1) sepia(0.25) contrast(1.12) brightness(1.04)')}
+    <Paper />
+    <Portal rect={[840, 120, 740, 840]} delay={6} dur={30}>
+      {cover('img/ph_grace_print.jpg', MONO)}
     </Portal>
-    <At x={95} cap={461} size={44}>
-      <Words text="Through a radical message of" delay={16} per={3} dur={22} rise={22} blur={10} style={one(head(44))} />
+    <At x={95} cap={461} size={50}>
+      <Words text="Through a radical message of" delay={16} per={3} dur={22} rise={22} blur={10} style={one(head(50))} />
     </At>
-    <At x={95} cap={523} size={28} sans>
-      <Words text="of GRACE and FAITH" delay={30} per={6} dur={26} rise={24} blur={12} style={spaced(28, 0.42)} />
+    <At x={95} cap={523} size={24} label>
+      <Words text="of GRACE and FAITH" delay={30} per={6} dur={26} rise={24} blur={12} style={spaced(24, 0.5)} />
     </At>
-    <Hairline width={440} delay={60} dur={34} style={{position: 'absolute', left: 95, top: 588}} />
+    <Hairline width={420} delay={60} dur={34} style={{position: 'absolute', left: 95, top: 588}} />
   </AbsoluteFill>
 );
 
 /* ---- 18.6 s · "The Manifestation of the Power" (a one-second beat) ---- */
 export const PagePower: React.FC = () => (
   <AbsoluteFill>
-    <Nave offset={520} />
-    <Portal rect={[860, 0, 1060, 1080]} dur={16} feather={{l: 0.42}}>
-      {cover('img/ph_power.jpg', 'saturate(0.9) contrast(1.06)')}
+    <Paper />
+    <Portal rect={[880, 200, 920, 600]} dur={16}>
+      {cover('img/ph_power.jpg', 'saturate(0.88) sepia(0.06) contrast(1.04)')}
     </Portal>
-    <At x={90} cap={364} size={86}>
-      <Words text="The Manifestation" delay={6} per={2} dur={13} rise={26} blur={10} style={one(head(86))} />
+    <At x={90} cap={364} size={96}>
+      <Words text="The Manifestation" delay={6} per={2} dur={13} rise={26} blur={10} style={one(head(96))} />
     </At>
-    <At x={90} cap={454} size={40}>
-      <Words text="of the Power" delay={12} per={3} dur={14} rise={20} blur={8} style={one({...accent(40), letterSpacing: '0.06em'})} />
+    <At x={90} cap={454} size={45}>
+      <Words text="of the Power" delay={12} per={3} dur={14} rise={20} blur={8} style={one({...accent(45), letterSpacing: '0.04em'})} />
     </At>
   </AbsoluteFill>
 );
 
-/* ---- 21.8 s · "Evangelism and Missions" — five panes bleeding off the right edge ---- */
+/* ---- 21.8 s · "Evangelism and Missions" — five prints hung as a wall ---- */
 const EV: Array<[string, number, number, number, number, number]> = [
   // src, x, y, w, h (in source-mosaic units), delay
-  ['img/ev1.jpg', 0, 0, 497, 200, 12],
-  ['img/ev2.jpg', 500, 0, 239, 400, 17],
-  ['img/ev3.jpg', 0, 203, 240, 395, 22],
-  ['img/ev4.jpg', 243, 203, 254, 197, 27],
-  ['img/ev5.jpg', 243, 403, 496, 195, 32],
+  ['img/ev1.jpg', 0, 0, 497, 200, 10],
+  ['img/ev2.jpg', 500, 0, 239, 400, 15],
+  ['img/ev3.jpg', 0, 203, 240, 395, 20],
+  ['img/ev4.jpg', 243, 203, 254, 197, 25],
+  ['img/ev5.jpg', 243, 403, 496, 195, 30],
 ];
 
 export const PageEvangelism: React.FC = () => {
-  const f = useCurrentFrame();
-  const s = 1.5;
-  const mw = 739 * s;
-  const mh = 598 * s;
-  const rect: Rect = [0, 0, 1100, 1080];
+  const s = 1.4;
+  const ox = 80;
+  const oy = (1080 - 598 * s) / 2;
   return (
     <AbsoluteFill>
-      <Nave offset={640} />
-      <Portal rect={rect} feather={{r: 0.14}} drift={0.03}>
-        <div style={{position: 'absolute', left: -20, top: (rect[3] - mh) / 2, width: mw, height: mh}}>
-          {EV.map(([src, x, y, w, h, d], i) => {
-            const p = Math.max(0, Math.min(1, (f - d) / 22));
-            const e = 1 - Math.pow(1 - p, 3);
-            return (
-              <div
-                key={i}
-                style={{
-                  position: 'absolute',
-                  left: x * s + 4,
-                  top: y * s + 4,
-                  width: w * s - 8,
-                  height: h * s - 8,
-                  overflow: 'hidden',
-                  clipPath: `inset(${(1 - e) * 100}% 0 0 0)`,
-                }}
-              >
-                <Img
-                  src={staticFile(src)}
-                  style={{width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${1.12 - 0.12 * e})`, filter: 'saturate(0.95) contrast(1.05)'}}
-                />
-              </div>
-            );
-          })}
-        </div>
-      </Portal>
-      <At x={1507} cap={85} size={97} center>
-        <Words text="Evangelism" delay={14} per={4} dur={26} rise={44} blur={16} style={one(head(97))} />
+      <Paper />
+      {EV.map(([src, x, y, w, h, d], i) => (
+        <Portal key={i} rect={[ox + x * s + 9, oy + y * s + 9, w * s - 18, h * s - 18]} delay={d} dur={26} border={10} drift={0.04}>
+          {cover(src, 'saturate(0.92) sepia(0.05) contrast(1.04)')}
+        </Portal>
+      ))}
+      <At x={1507} cap={85} size={108} center>
+        <Words text="Evangelism" delay={14} per={4} dur={26} rise={44} blur={16} style={one(head(108))} />
       </At>
       <Hairline width={380} origin="center" delay={34} dur={30} style={{position: 'absolute', left: 1507 - 190, top: 205}} />
-      <At x={1507} cap={954} size={64} center>
-        <Words text="and Missions" delay={38} per={6} dur={26} rise={30} blur={12} style={one({...accent(64), letterSpacing: '0.08em'})} />
+      <At x={1507} cap={954} size={72} center>
+        <Words text="and Missions" delay={38} per={6} dur={26} rise={30} blur={12} style={one({...accent(72), letterSpacing: '0.06em'})} />
       </At>
     </AbsoluteFill>
   );
@@ -194,14 +172,14 @@ export const PageCampus: React.FC = () => {
   ];
   return (
     <AbsoluteFill>
-      <Nave offset={760} intensity={0.8} />
-      <At x={67} cap={87} size={60}>
-        <Words text="Today, the ministry extends to 5 campuses in Nagaland" delay={10} per={3} dur={22} rise={26} blur={10} style={one({...lead(60), letterSpacing: '0.01em'})} />
+      <Paper />
+      <At x={67} cap={87} size={67}>
+        <Words text="Today, the ministry extends to 5 campuses in Nagaland" delay={10} per={3} dur={22} rise={26} blur={10} style={one(lead(67))} />
       </At>
       <Hairline width={420} delay={30} dur={30} style={{position: 'absolute', left: 67, top: 176}} />
       {cells.map((c, i) => (
-        <Portal key={i} rect={c.rect} delay={c.d} dur={28} radius={3} drift={0.04}>
-          <PlateCrop crop={c.crop} startFrom={base - 14} cw={c.rect[2]} ch={c.rect[3]} />
+        <Portal key={i} rect={c.rect} delay={c.d} dur={28} border={10} drift={0.04}>
+          <PlateCrop crop={c.crop} startFrom={base - 14} cw={c.rect[2] - 20} ch={c.rect[3] - 20} />
         </Portal>
       ))}
     </AbsoluteFill>
@@ -211,20 +189,20 @@ export const PageCampus: React.FC = () => {
 /* ---- 38.6 s · "40 branch churches and mission works in India, Nepal, and Myanmar." ---- */
 export const PageBranch: React.FC = () => (
   <AbsoluteFill>
-    <Nave offset={900} intensity={0.8} />
-    <At x={64} cap={37} size={60}>
-      <Words text="40 branch churches and mission works" delay={10} per={3} dur={22} rise={26} blur={10} style={one(lead(60))} />
+    <Paper />
+    <At x={64} cap={37} size={67}>
+      <Words text="40 branch churches and mission works" delay={10} per={3} dur={22} rise={26} blur={10} style={one(lead(67))} />
     </At>
-    <At x={64} cap={108} size={60}>
-      <Words text="in India, Nepal, and Myanmar." delay={22} per={3} dur={22} rise={26} blur={10} style={one(lead(60))} />
+    <At x={64} cap={108} size={67}>
+      <Words text="in India, Nepal, and Myanmar." delay={22} per={3} dur={22} rise={26} blur={10} style={one(lead(67))} />
     </At>
-    <Portal rect={[0, 250, 1920, 830]} feather={{t: 0.14, l: 0.05, r: 0.05}} drift={0.045}>
-      {cover('img/mosaic40.jpg')}
+    <Portal rect={[170, 236, 1580, 800]} delay={8} dur={32} drift={0.035}>
+      {cover('img/mosaic40.jpg', 'saturate(0.94) sepia(0.04)')}
     </Portal>
   </AbsoluteFill>
 );
 
-/* ---- 82.2 s · "LEADERSHIP SCHOOLS" — a four-up over the floor ---- */
+/* ---- 82.2 s · "LEADERSHIP SCHOOLS" — four prints, the caption label over them ---- */
 export const PageLeader: React.FC<{dur: number}> = ({dur}) => {
   const base = 2459;
   const cells: Array<{crop: Rect; rect: Rect; d: number}> = [
@@ -235,13 +213,12 @@ export const PageLeader: React.FC<{dur: number}> = ({dur}) => {
   ];
   return (
     <AbsoluteFill>
-      <Nave offset={1000} intensity={0.7} />
+      <Paper />
       {cells.map((c, i) => (
-        <Portal key={i} rect={c.rect} delay={c.d} dur={26} radius={3} drift={0.04}>
-          <PlateCrop crop={c.crop} startFrom={base - 14} cw={c.rect[2]} ch={c.rect[3]} />
+        <Portal key={i} rect={c.rect} delay={c.d} dur={26} border={10} drift={0.04}>
+          <PlateCrop crop={c.crop} startFrom={base - 14} cw={c.rect[2] - 20} ch={c.rect[3] - 20} />
         </Portal>
       ))}
-      <Floor dur={dur + 200} fadeOut={1} />
       <ChyronText lines={['LEADERSHIP', 'SCHOOLS']} dur={dur + 200} />
     </AbsoluteFill>
   );
@@ -251,15 +228,15 @@ export const PageLeader: React.FC<{dur: number}> = ({dur}) => {
  * The caption itself is drawn by the film's lower-third layer, above this page. */
 export const PageSupernatural: React.FC = () => {
   const cells: Array<{src: string; rect: Rect; d: number}> = [
-    {src: 'img/sup_left.jpg', rect: [150, 130, 860, 540], d: 16},
-    {src: 'img/sup_right.jpg', rect: [1070, 130, 700, 540], d: 21},
+    {src: 'img/sup_left.jpg', rect: [150, 120, 860, 550], d: 16},
+    {src: 'img/sup_right.jpg', rect: [1070, 120, 700, 550], d: 21},
   ];
   return (
     <AbsoluteFill>
-      <Nave offset={1240} intensity={0.75} />
+      <Paper />
       {cells.map((c, i) => (
-        <Portal key={i} rect={c.rect} delay={c.d} dur={26} radius={3} drift={0.05}>
-          {cover(c.src, 'saturate(0.92) contrast(1.05)')}
+        <Portal key={i} rect={c.rect} delay={c.d} dur={26} drift={0.05}>
+          {cover(c.src, 'saturate(0.92) sepia(0.05) contrast(1.04)')}
         </Portal>
       ))}
     </AbsoluteFill>

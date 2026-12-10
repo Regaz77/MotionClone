@@ -96,7 +96,7 @@ export const Grade: React.FC<{strength?: number; grain?: number}> = ({
       <AbsoluteFill
         style={{
           background:
-            'radial-gradient(118% 96% at 50% 44%, rgba(0,0,0,0) 44%, rgba(0,0,0,0.30) 78%, rgba(0,0,0,0.58) 100%)',
+            'radial-gradient(118% 96% at 50% 44%, rgba(40,26,12,0) 48%, rgba(40,26,12,0.24) 80%, rgba(40,26,12,0.46) 100%)',
           opacity: strength,
           pointerEvents: 'none',
         }}

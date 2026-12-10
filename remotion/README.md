@@ -41,22 +41,25 @@ y 647–946; page titles at their original left/centre lines). The pastor scene
 its own wipe in and cut out; only a bloom, a warm light leak, a title glint
 and a faint streak are laid on top.
 
-## Design system — "Nave", v3
+## Design system — "Gallery", v5
 
-A lit hall of tall light columns. Pictures have no frames: they bleed off the
-edge of the screen and dissolve into the dark. No arches anywhere. Serif (Fraunces) carries the voice; an extended grotesque (Archivo,
-width axis) carries names and captions. Palette: midnight, ivory, champagne gold.
+Warm paper-white pages, charcoal serif, ochre details. Photographs hang on
+the paper as framed prints (an off-white border and a soft warm shadow).
+Captions over footage sit on an ivory label with an ochre edge. Cormorant
+carries titles and names; Inter carries the small tracked labels. No dark
+bands anywhere. (v3–v4 "Nave" was the dark, gold version.)
 
-* `src/theme.ts` — palette, fonts, 150 px margin grid, four named easing curves
-  (nothing in the film uses another ease), chapter stations.
-* `src/components/Nave.tsx` — the backdrop: light columns and a warm far light.
-* `src/components/Portal.tsx` — a frameless bleed panel (feathered edges, lens-settle entrance) or a crisp tile.
+* `src/theme.ts` — `P` palette (paper, ink, ochre), fonts, four named easing curves.
+* `src/components/Paper.tsx` — the paper ground of every page; cap-line offsets
+  used to place each line where the original placed the same words.
+* `src/components/Portal.tsx` — a framed print that rises open (or a feathered bleed panel, unused).
 * `src/components/Door.tsx` — the one transition: a vertical slit of light that
   opens a page, and opens through it onto the next footage.
 * `src/components/Type.tsx` — `Words` (per-word blur-rise, the single text
-  entrance), `Hairline` (gold rule with a glint).
-* `src/components/LowerThird.tsx` — `Floor` (a soft dark rise along the bottom edge only), `ChyronText`, `StatFloor`.
-* `src/components/Furniture.tsx` — `Spine` chapter progress hairline (01–06) and the corner mark.
+  entrance), `Hairline` (ink rule with an ochre glint).
+* `src/components/LowerThird.tsx` — `ChyronText` (the ivory label), `StatFloor` (the paper strip under 3000+).
+* `src/components/Furniture.tsx` — the corner mark (white over footage, ink over paper).
+* `src/components/PastorOriginal.tsx` — the original pastor scene with light laid over it.
 * `src/components/Pages.tsx`, `Moments.tsx` — the page scenes, hero, archive strip, outro.
 * `src/components/Plate.tsx` — `PlateCrop` frames a region of the cleaned plate; `Grade` is the one vignette / split-tone / grain pass.
 

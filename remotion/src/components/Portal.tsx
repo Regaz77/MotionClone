@@ -1,6 +1,6 @@
 import React from 'react';
 import {useCurrentFrame} from 'remotion';
-import {C, E} from '../theme';
+import {E, P} from '../theme';
 import {inOut} from './anim';
 
 /* ------------------------------------------------------------------ *
@@ -10,7 +10,8 @@ import {inOut} from './anim';
  *   · a bleed panel (`feather`): no frame at all — the picture runs off
  *     the edge of the screen and dissolves into the dark on its inner
  *     edges. It arrives as a lens settling: soft → sharp, 1.06 → 1.
- *   · a tile (no feather): a crisp rectangle that rises open.
+ *   · a print (no feather): a photograph hung on the paper — a narrow
+ *     off-white border and a soft warm shadow. It rises open.
  * ------------------------------------------------------------------ */
 
 export type Rect = [number, number, number, number];
@@ -31,10 +32,12 @@ export const Portal: React.FC<{
   radius?: number;
   drift?: number;
   children: React.ReactNode;
+  /** width of the print's border */
+  border?: number;
   /* accepted for compatibility, unused */
   echoes?: number;
   glow?: boolean;
-}> = ({rect, delay = 0, dur = 34, feather, radius = 3, drift = 0.05, children}) => {
+}> = ({rect, delay = 0, dur = 34, feather, radius = 0, drift = 0.05, border = 14, children}) => {
   const f = useCurrentFrame();
   const [x, y, w, h] = rect;
   const p = inOut(f, delay, delay + dur, E.io);
@@ -42,7 +45,6 @@ export const Portal: React.FC<{
   const inner = (
     <>
       <div style={{width: '100%', height: '100%', transform: `scale(${1 + drift * k})`, transformOrigin: '50% 55%'}}>{children}</div>
-      <div style={{position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(4,6,10,0.14) 0%, rgba(4,6,10,0) 26%, rgba(4,6,10,0) 74%, rgba(4,6,10,0.3) 100%)'}} />
     </>
   );
 
@@ -70,13 +72,16 @@ export const Portal: React.FC<{
   return (
     <div
       style={{
-        position: 'absolute', left: x, top: y, width: w, height: h, overflow: 'hidden',
-        backgroundColor: C.night,
-        clipPath: `inset(${(1 - vis) * 100}% 0 0 0 round ${radius}px)`,
-        boxShadow: '0 30px 60px rgba(0,0,0,0.35)',
+        position: 'absolute', left: x, top: y, width: w, height: h,
+        backgroundColor: P.frame,
+        borderRadius: radius,
+        boxShadow: P.shadow,
+        // the top edge rises; the shadow is left free on the other three sides
+        clipPath: `inset(${(1 - vis) * 100}% -120px -120px -120px)`,
+        opacity: Math.min(1, vis * 3),
       }}
     >
-      {inner}
+      <div style={{position: 'absolute', inset: border, overflow: 'hidden', backgroundColor: P.paperLo}}>{inner}</div>
     </div>
   );
 };

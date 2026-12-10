@@ -23,7 +23,30 @@ export const C = {
   hair2: 'rgba(217,180,108,0.26)',
 };
 
+/** ------------------------------------------------------------------
+ *  "Gallery" — the v5 look. Warm paper-white pages, charcoal serif,
+ *  ochre details; photographs hang as framed prints. Captions over
+ *  footage sit on an ivory label.
+ *  ------------------------------------------------------------------ */
+export const P = {
+  paper: '#F3EEE6',
+  paperHi: '#F8F4EE',
+  paperLo: '#E9E1D4',
+  frame: '#FBF8F3',
+  label: 'rgba(244,239,231,0.95)',
+  ink: '#1E1B17',
+  ink2: 'rgba(30,27,23,0.74)',
+  ink3: 'rgba(30,27,23,0.36)',
+  ochre: '#A06A2C',
+  ochreHi: '#C68A3E',
+  shadow: '0 34px 80px rgba(70,50,30,0.22), 0 3px 8px rgba(70,50,30,0.12)',
+};
+
 export const F = {
+  /** Gallery: titles and statements */
+  display: "'Cormorant', 'Cormorant Garamond', Georgia, serif",
+  /** Gallery: small tracked labels */
+  label: "'Inter', 'Helvetica Neue', Arial, sans-serif",
   /** statements, sentences, numerals */
   serif: "'Fraunces', 'Iowan Old Style', Georgia, serif",
   /** captions, names, small caps work — set wide with font-variation 'wdth' */
