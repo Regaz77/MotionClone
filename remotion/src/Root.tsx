@@ -8,5 +8,7 @@ export const RemotionRoot: React.FC = () => (
   <>
     <Composition id="ShanKikon" component={Film} durationInFrames={FILM_LEN} fps={30000 / 1001} width={1920} height={1080} />
     <Composition id="ShanKikonB" component={FilmB} durationInFrames={FILM_LEN} fps={30000 / 1001} width={1920} height={1080} />
+    {/* look B on the church's 2026 re-cut (see the 2026 section of ./timeline) */}
+    <Composition id="ShanKikonB26" component={FilmB} defaultProps={{cut: '2026' as const}} durationInFrames={FILM_LEN} fps={30000 / 1001} width={1920} height={1080} />
   </>
 );

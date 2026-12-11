@@ -13,6 +13,7 @@ every effect is faded at both ends, low-passed and sent to one shared room, and
 the music eases down a dB or so under the few big moments.
 
     python3 tools/build_sfx.py                      # writes public/audio_ext_sfx_b.m4a
+    CUT=2026 python3 tools/build_sfx.py             # the 2026 re-cut: public/audio_ext_sfx_b26.m4a
     EARSHOT=/path/to/earshot python3 tools/build_sfx.py
 
 Needs: earshot (pip install "earshot @ git+https://github.com/Leonxlnx/earshot"),
@@ -34,6 +35,11 @@ EARSHOT = os.environ.get('EARSHOT', 'earshot')
 CACHE = Path(os.environ.get('SFX_CACHE', ROOT / 'out' / 'sfx_takes'))
 SR = 48000
 FPS = 30000 / 1001
+# which edit: 'v1' (the original cut) or '2026' (the church's re-cut, composition
+# ShanKikonB26): identical up to frame 2898, new shots after it, the same music
+CUT = os.environ.get('CUT', 'v1')
+SUFFIX = '' if CUT == 'v1' else '26'
+MUSIC_SRC = ROOT / 'public' / f'audio_ext{SUFFIX}.m4a'
 t = lambda f: f / FPS
 
 # ------------------------------------------------------------------ cues
@@ -86,9 +92,18 @@ shutter(1633)                                # supernatural: two photographs
 shutter(1637)
 for f in (2460, 2463, 2466, 2469):           # leader: four pictures
     shutter(f, db=-14)
-# the run of nine stills before the finale: a shutter on every cut
-for f in (3941, 3961, 3981, 4001, 4021, 4041, 4061, 4081, 4099):
-    shutter(f, db=-14)
+if CUT == 'v1':
+    # the run of nine stills before the finale: a shutter on every cut
+    for f in (3941, 3961, 3981, 4001, 4021, 4041, 4061, 4081, 4099):
+        shutter(f, db=-14)
+else:
+    # 2026: the old photographs now run full frame, each with its shutter
+    shutter(3005)                            # the 2002 photograph, framed
+    for f in (3094, 3126, 3147, 3192, 3264):  # the room, the floor, the hall, the stage, A RIVER OF GRACE
+        shutter(f, db=-13)
+    # the nine stills before the finale, 11 frames each: a shutter on every cut
+    for f in (4045, 4056, 4067, 4078, 4089, 4100, 4111, 4122, 4133):
+        shutter(f, db=-15)
 
 # pages: the key words land
 cue(95, U('slice_1'), 'peak', db=-15)                         # in 2002
@@ -141,13 +156,18 @@ cue(4571, U('gravel_hit'), 'peak', db=-9, duck=1.5)
 # and the run of stills.
 H = lambda name: 'hf:' + name
 CUT_TAKES = [(H('whoosh-short'), 1.0), (U('woosh_a'), 1.07), (U('gone_fast'), 1.1), (U('woosh_b'), 1.07)]
-CUTS = [1373, 1429, 1503, 1577, 1772, 1857, 1908, 1996, 2326, 2618, 2701, 2758, 2820, 2898,
-        3095, 3147, 3319, 3491, 3574, 3643, 3720, 3787, 3841, 3896, 4137]
+CUTS = [1373, 1429, 1503, 1577, 1772, 1857, 1908, 1996, 2326, 2618, 2701, 2758, 2820, 2898]
+if CUT == 'v1':
+    CUTS += [3095, 3147, 3319, 3491, 3574, 3643, 3720, 3787, 3841, 3896, 4137]
+else:
+    # 2026: the new cuts, chosen the same way (>= ~1.7 s apart, clear of the caption
+    # cues by ~0.8 s, none on the photographs or stills, which have shutters)
+    CUTS += [3314, 3387, 3498, 3553, 3630, 3682, 3740, 3802, 3872, 3929, 3987, 4144]
 for i, f in enumerate(CUTS):
     snd, rate = CUT_TAKES[i % 4]
     cue(f, snd, 'peak', db=-16, rate=rate, pan='lr' if i % 2 == 0 else 'rl')
 cue(2848, H('whoosh-cinematic'), 'peak', db=-12)            # the panel gives way to full frame
-cue(3941, H('whoosh-cinematic'), 'peak', db=-13)            # into the stills
+cue(3941 if CUT == 'v1' else 4045, H('whoosh-cinematic'), 'peak', db=-13)   # into the stills
 
 # Version 6: every whoosh 3 dB louder (the wipes, the cuts, the swells, the fast transitions)
 WHOOSH_BOOST = 3.0
@@ -253,8 +273,8 @@ def music_db(music, at):
 
 
 def main():
-    src = ROOT / 'public' / 'audio_ext.m4a'
-    wav = CACHE / 'music.wav'
+    src = MUSIC_SRC
+    wav = CACHE / f'music{SUFFIX}.wav'
     CACHE.mkdir(parents=True, exist_ok=True)
     subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', str(src), '-ar', str(SR), '-ac', '2', '-c:a', 'pcm_f32le', str(wav)], check=True)
     music, _ = sf.read(wav, always_2d=True)
@@ -311,10 +331,10 @@ def main():
     mix = mix * out_g[:, None]
     print(f'limiter: max reduction {20 * np.log10(out_g.min()):.1f} dB')
 
-    out_wav = CACHE / 'audio_ext_sfx_b.wav'
+    out_wav = CACHE / f'audio_ext_sfx_b{SUFFIX}.wav'
     sf.write(out_wav, mix, SR, subtype='PCM_24')
-    sf.write(CACHE / 'sfx_only_b.wav', fx, SR, subtype='PCM_24')
-    dst = ROOT / 'public' / 'audio_ext_sfx_b.m4a'
+    sf.write(CACHE / f'sfx_only_b{SUFFIX}.wav', fx, SR, subtype='PCM_24')
+    dst = ROOT / 'public' / f'audio_ext_sfx_b{SUFFIX}.m4a'
     subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', str(out_wav), '-c:a', 'aac', '-b:a', '256k', str(dst)], check=True)
     print('wrote', dst)
 

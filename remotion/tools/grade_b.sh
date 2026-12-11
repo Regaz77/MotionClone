@@ -3,7 +3,8 @@
 #
 #   tools/grade_b.sh
 #
-# Writes public/plate_b.mp4, public/drone{1,2,3}_b.mp4 and public/fix_open_b.mp4
+# Writes public/plate_b.mp4, public/drone{1,2,3}_b.mp4, public/fix_open_b.mp4 and
+# public/plate26_b.mp4
 # (gitignored, rebuilt from the files they grade). The original pastor scene and
 # the building-of-the-church section are originals and are not graded.
 #
@@ -24,3 +25,5 @@ grade() { # in out crf
 grade plate.mp4 plate_b.mp4 14
 grade fix_open.mp4 fix_open_b.mp4 14
 for i in 1 2 3; do grade drone$i.mp4 drone${i}_b.mp4 12; done
+# the 2026 cut's new section (tools/build_plate_2026.py), when it has been built
+if [ -f "$here/plate26.mp4" ]; then grade plate26.mp4 plate26_b.mp4 14; fi

@@ -5,7 +5,9 @@ clip in the HyperFrames desktop app and the film rendered by HyperFrames.
 
     python3 tools/build_hf_finish.py [FILM.mp4]
 
-FILM defaults to out/SHAN_KIKON_INTRO_B_v2.mp4 (the Remotion render; its own
+With CUT=2026 it lays out the 2026 re-cut (its music and cues) instead.
+FILM defaults to out/SHAN_KIKON_INTRO_B_v2.mp4, or out/SHAN_KIKON_INTRO_B26.mp4
+for CUT=2026 (the Remotion render; its own
 audio is ignored). The cues are build_sfx.py's: the same sounds, times and
 levels. Each cue is baked once (trim, speed, fades, 9 kHz low-pass, pan) into
 assets/sfx/, then placed as its own <audio> clip; the effects share one bus,
@@ -67,7 +69,7 @@ def lanes(clips, first):
 
 
 def main(film):
-    music_src = ROOT / 'public' / 'audio_ext.m4a'
+    music_src = B.MUSIC_SRC
     assets = PROJ / 'assets'
     (assets / 'sfx').mkdir(parents=True, exist_ok=True)
     for old in (assets / 'sfx').glob('*.wav'):
@@ -75,7 +77,7 @@ def main(film):
     shutil.copyfile(film, assets / 'film.mp4')
     shutil.copyfile(music_src, assets / 'music.m4a')
 
-    wav = B.CACHE / 'music.wav'
+    wav = B.CACHE / f'music{B.SUFFIX}.wav'
     B.CACHE.mkdir(parents=True, exist_ok=True)
     subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', str(music_src), '-ar', str(B.SR), '-ac', '2',
                     '-c:a', 'pcm_f32le', str(wav)], check=True)
@@ -177,4 +179,5 @@ def main(film):
 
 
 if __name__ == '__main__':
-    main(Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / 'out' / 'SHAN_KIKON_INTRO_B_v2.mp4')
+    default = 'SHAN_KIKON_INTRO_B_v2.mp4' if B.CUT == 'v1' else 'SHAN_KIKON_INTRO_B26.mp4'
+    main(Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / 'out' / default)

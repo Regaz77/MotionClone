@@ -101,7 +101,7 @@
 
   <div class="stage">
     <video id="v" controls preload="metadata" playsinline poster="">
-      <source id="src" src="preview_B2sfx_720p.mp4" type="video/mp4">
+      <source id="src" src="preview_B26sfx_720p.mp4" type="video/mp4">
       Your browser cannot play this file.
     </video>
     <div class="bar">
@@ -110,7 +110,8 @@
         <button id="lA" aria-pressed="false">A · Cinematic Gold</button>
         <button id="lB" aria-pressed="false">B · first version</button>
         <button id="lN" aria-pressed="false">B v2</button>
-        <button id="lS" aria-pressed="true">B v2 + sound effects</button>
+        <button id="lS" aria-pressed="false">B v2 + sound effects</button>
+        <button id="lT" aria-pressed="true">2026 cut + sound effects</button>
       </div>
       <div class="qual">
         <span class="qlabel">Quality</span>
@@ -182,6 +183,12 @@
       <h3>B v2 + sound effects</h3>
       <p>Your five sounds plus more whooshes on the transitions, now a little louder. The snapshot woosh plays on every wipe. A quieter whoosh peaks on 25 hard cuts between shots, rotating four takes: HyperFrames' short whoosh, the snapshot woosh's two passes, and "Gone fast". A cinematic swell rises into the two big section changes. Camera shutters click as photographs arrive, airy slices meet the captions, and the dark gravel hit lands under the big titles.</p>
       <p>Finished in HyperFrames: every effect is its own clip on one bus with a small room reverb, and the music ducks gently under the big moments. The music itself is unchanged.</p>
+    </div>
+    <div class="cell">
+      <h3>2026 cut + sound effects</h3>
+      <p>Look B on the church's 2026 re-cut. It is the same as before up to 1:36.7. After that the old photographs from 2002 run full frame, new prayer-line footage carries the second half of the ministry chapter, and the stills before the finale are quicker.</p>
+      <p>Every title is back in place at its original time, including the ones the re-cut had dropped (In a small room, 20 years back, Hundreds of churches, In several nations). The two clips that still had the old burned-in titles and the side panel are cleaned and shown full frame, and the watermark is painted out. A six-frame white flash left over from the old edit (3:26) is covered by holding the frame before it.</p>
+      <p>The music is the re-cut's own mix, at the same timing. New camera moves on the photographs and stills, shutters on each photograph, and the cut whooshes re-placed on the new cuts.</p>
     </div>
     <div class="cell">
       <h3>Lower thirds</h3>
@@ -258,8 +265,8 @@
     chap.textContent = k<0 ? '—' : CH[k][1];
   });
 
-  var look='S', qual='720p';
-  var NAME={A:'preview_', B:'preview_B_', N:'preview_B2_', S:'preview_B2sfx_'};
+  var look='T', qual='720p';
+  var NAME={A:'preview_', B:'preview_B_', N:'preview_B2_', S:'preview_B2sfx_', T:'preview_B26sfx_'};
   function file(){ return NAME[look]+qual+'.mp4'; }
   function load(){
     var t = v.currentTime, playing = !v.paused;
@@ -271,7 +278,7 @@
     });
   }
   function group(ids, cur){ ids.forEach(function(id){ document.getElementById(id).setAttribute('aria-pressed', id===cur?'true':'false'); }); }
-  ['A','B','N','S'].forEach(function(k){ document.getElementById('l'+k).addEventListener('click', function(){ look=k; group(['lA','lB','lN','lS'],'l'+k); load(); }); });
+  ['A','B','N','S','T'].forEach(function(k){ document.getElementById('l'+k).addEventListener('click', function(){ look=k; group(['lA','lB','lN','lS','lT'],'l'+k); load(); }); });
   document.getElementById('q720').addEventListener('click', function(){ qual='720p'; group(['q720','q480'],'q720'); load(); });
   document.getElementById('q480').addEventListener('click', function(){ qual='480p'; group(['q720','q480'],'q480'); load(); });
 })();

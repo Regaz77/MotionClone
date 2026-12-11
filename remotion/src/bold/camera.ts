@@ -39,11 +39,32 @@ export const CAM_SHOTS: CamShot[] = [
 ];
 
 /**
+ * The 2026 cut: the same moves up to 2898, then the shots of the new
+ * section that hold still (frame difference under ~1.4 on the plate):
+ * the five photographs 3094–3298, three slow clips, the nine 11-frame
+ * stills (a smaller drift, they are shorter) and the closing stage shot.
+ */
+const STILLS_26 = [4045, 4056, 4067, 4078, 4089, 4100, 4111, 4122, 4133, 4144];
+export const CAM_SHOTS_2026: CamShot[] = [
+  ...CAM_SHOTS.filter((s) => s.b <= 2898),
+  shot(3094, 3126, 'out'),
+  shot(3126, 3147, 'in'),
+  shot(3147, 3192, 'out'),
+  shot(3192, 3264, 'in'),
+  shot(3264, 3298, 'out'),
+  shot(3332, 3371, 'in'),
+  shot(3969, 3987, 'out', 0, 0.035),
+  shot(4019, 4045, 'in', 0, 0.035),
+  ...STILLS_26.slice(0, -1).map((a, i) => shot(a, STILLS_26[i + 1], i % 2 ? 'in' : 'out', i % 2 ? -10 : 10, 0.035)),
+  shot(4144, 4195, 'out', 0, 0.04),
+];
+
+/**
  * The camera on the plate at frame f: a scale about the frame centre
  * (or about the top edge for 'top') and a sideways drift in px.
  */
-export const camera = (f: number): {z: number; x: number; oy: number} => {
-  for (const s of CAM_SHOTS) {
+export const camera = (f: number, shots: CamShot[] = CAM_SHOTS): {z: number; x: number; oy: number} => {
+  for (const s of shots) {
     if (f < s.a || f >= s.b) continue;
     const k = (f - s.a) / (s.b - s.a - 1 || 1);
     const p = s.move === 'out' ? 1 - k : k;

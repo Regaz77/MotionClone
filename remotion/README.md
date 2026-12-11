@@ -105,6 +105,44 @@ with a red edge.
   push in from the top edge, so the burned-in strip stays under the ink
   floor. Photographs on pages pull back steadily for as long as the page holds.
 
+## The 2026 re-cut, composition `ShanKikonB26`
+
+The church re-cut the film in 2026 (`SHAN KIKON INTRO 2026.mp4`, 4327 frames).
+The music is the same track at the same timing; only its mix is louder at
+95–100 s. So every title keeps its frame, and look B is laid over the new cut
+with the same titles, pages, drone finale and SK end card.
+
+* **Up to frame 2898 the two cuts are identical**, so the film plays the
+  existing `public/plate_b.mp4` there.
+* **From 2898 to the finale** it plays `public/plate26_b.mp4`. That plate is made by
+  `tools/build_plate_2026.py` and graded by `tools/grade_b.sh`.
+  * The old 2002 photographs now run full frame, and new prayer-line footage replaces the
+    second half of the ministry chapter. The nine stills before the finale are 11 frames each.
+  * Two new clips kept the original's burned-in lower thirds (A RIVER OF GRACE,
+    THOUSANDS OF PEOPLE) over the dark side panel. Since those titles hold still
+    for the whole shot, the letters are found as the white pixels that do not change
+    through the shot, and only they are inpainted. The side panel is cropped away there, switching on the cuts.
+  * The watermark is painted out on the three shots that carry it.
+  * Frames 3088–3093 are a leftover of the old "IN A SMALL ROOM" flash to white;
+    frame 3087 is held over them.
+* The titles the re-cut dropped (IN A SMALL ROOM, 20 YEARS BACK, HUNDREDS OF
+  CHURCHES, IN SEVERAL NATIONS) play at their original frames like all the others.
+* `src/timeline.ts` (2026 section) and `src/bold/camera.ts` (`CAM_SHOTS_2026`)
+  hold its side-panel spans and camera moves. `FilmB` takes `cut: '2026'`.
+* Sound: `CUT=2026` makes `tools/build_sfx.py` and `tools/build_hf_finish.py` use
+  the re-cut's music (`public/audio_ext26.m4a`, extended like `build_finale.sh`)
+  and its cues. Shutters land on the full-frame photographs and the quicker
+  stills, and the cut whooshes sit on the new cuts.
+
+```bash
+python tools/build_plate_2026.py "SHAN KIKON INTRO 2026.mp4" public/plate26.mp4
+ffmpeg -i "SHAN KIKON INTRO 2026.mp4" -vn -c:a copy public/audio26.m4a
+# then public/audio_ext26.m4a from it, with build_finale.sh's two atrim + acrossfade lines
+tools/grade_b.sh
+npx remotion render src/index.ts ShanKikonB26 out/SHAN_KIKON_INTRO_B26.mp4 --codec=h264 --crf=17
+CUT=2026 python3 tools/build_sfx.py && CUT=2026 python3 tools/build_hf_finish.py
+```
+
 ## Sound effects for look B
 
 `tools/build_sfx.py` places a sound-effects layer for look B and mixes it
