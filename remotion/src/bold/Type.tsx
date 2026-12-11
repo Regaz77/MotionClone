@@ -29,14 +29,15 @@ export const Head: React.FC<{
   lh?: number;
   weight?: number;
   width?: number;
+  shadow?: string;
   style?: React.CSSProperties;
-}> = ({lines, size, delay = 0, per = 4, dur = 14, outAt, outDur = 8, color = B.white, align = 'left', lh = 0.88, weight = 850, width = 68, style}) => {
+}> = ({lines, size, delay = 0, per = 4, dur = 14, outAt, outDur = 8, color = B.white, align = 'left', lh = 0.88, weight = 850, width = 68, shadow, style}) => {
   const f = useCurrentFrame();
   const pad = size * 0.1;
   return (
     <div style={{display: 'flex', flexDirection: 'column', alignItems: align === 'center' ? 'center' : 'flex-start', ...style}}>
       {lines.map((l, i) => (
-        <HeadLine key={i} text={l} f={f} a={delay + i * per} dur={dur} outAt={outAt === undefined ? undefined : outAt + i * 2} outDur={outDur} size={size} pad={pad} lh={lh} weight={weight} width={width} color={color} />
+        <HeadLine key={i} text={l} f={f} a={delay + i * per} dur={dur} outAt={outAt === undefined ? undefined : outAt + i * 2} outDur={outDur} size={size} pad={pad} lh={lh} weight={weight} width={width} color={color} shadow={shadow} />
       ))}
     </div>
   );
@@ -56,7 +57,8 @@ const HeadLine: React.FC<{
   weight: number;
   width: number;
   color: string;
-}> = ({text, f, a, dur, outAt, outDur, size, pad, lh, weight, width, color}) => {
+  shadow?: string;
+}> = ({text, f, a, dur, outAt, outDur, size, pad, lh, weight, width, color, shadow}) => {
   // the line's rise in px: 118% of its own box (size × line height)
   const y = (t: number) => {
     const p = inOut(t, a, a + dur, E.out);
@@ -78,6 +80,7 @@ const HeadLine: React.FC<{
           textTransform: 'uppercase',
           whiteSpace: 'pre',
           color,
+          textShadow: shadow,
           fontVariantNumeric: 'lining-nums',
           transform: `translateY(${y(f)}px)`,
           filter: blur.filter,

@@ -42,7 +42,8 @@ export const CAM_SHOTS: CamShot[] = [
  * The 2026 cut: the same moves up to 2898, then the shots of the new
  * section that hold still (frame difference under ~1.4 on the plate):
  * the five photographs 3094–3298, three slow clips, the nine 11-frame
- * stills (a smaller drift, they are shorter) and the closing stage shot.
+ * stills (a smaller drift, they are shorter) and the stage shot before
+ * the cut's own SK ending, which plays as it is.
  */
 const STILLS_26 = [4045, 4056, 4067, 4078, 4089, 4100, 4111, 4122, 4133, 4144];
 export const CAM_SHOTS_2026: CamShot[] = [
@@ -56,7 +57,7 @@ export const CAM_SHOTS_2026: CamShot[] = [
   shot(3969, 3987, 'out', 0, 0.035),
   shot(4019, 4045, 'in', 0, 0.035),
   ...STILLS_26.slice(0, -1).map((a, i) => shot(a, STILLS_26[i + 1], i % 2 ? 'in' : 'out', i % 2 ? -10 : 10, 0.035)),
-  shot(4144, 4195, 'out', 0, 0.04),
+  shot(4144, 4196, 'out', 0, 0.04),
 ];
 
 /**

@@ -88,27 +88,17 @@ export const panel = (f: number) =>
   Math.max(0, ...PANEL_SPANS.map(([a, b]) => inOut(f, a - 10, a, E.io) * (1 - inOut(f, b, b + 10, E.io))));
 
 /* ==================================================================
- *  THE 2026 CUT — composition ShanKikonB26
+ *  THE 2026 CUT — composition ShanKikonB26 (src/FilmB26.tsx)
  *
- *  The same film re-cut by the church: identical to the original up to
- *  frame 2898, then the old 2002 photographs run full frame and new
- *  prayer-line footage replaces the second half of the ministry chapter;
- *  the stills before the finale are 11 frames each. The music is the same
- *  track at the same timing (its mix is a few dB louder at 95–100 s), so
- *  every title keeps its frame. Up to 2898 the film plays public/plate_b.mp4;
- *  from 2898 to the finale public/plate26_b.mp4 (tools/build_plate_2026.py).
+ *  The church's own re-cut, kept as it is: identical to the original up
+ *  to frame 2898, then the old 2002 photographs full frame and new
+ *  prayer-line footage; the stills before the end are 11 frames each and
+ *  it ends on its own SK logo over the stage. Its music plays untouched,
+ *  and the film is exactly as long as the cut: 4327 frames. No drone
+ *  finale, no grade. Up to 2898 the film plays public/plate.mp4; from
+ *  2898 public/plate26.mp4 (tools/build_plate_2026.py).
  * ================================================================== */
-export type Cut = 'v1' | '2026';
 export const CUT26_FROM = 2898;
-/** in the 2026 cut the side panel is only on the two clips that kept it; both start and end on cuts */
-export const PANEL_HARD_2026: Array<[number, number]> = [
-  [3264, 3298],
-  [3332, 3371],
-];
-export const panelFor = (f: number, cut: Cut = 'v1') => {
-  if (cut === 'v1') return panel(f);
-  const [a, b] = PANEL_SPANS[0];
-  const soft = inOut(f, a - 10, a, E.io) * (1 - inOut(f, b, b + 10, E.io));
-  return Math.max(soft, ...PANEL_HARD_2026.map(([x, y]) => (f >= x && f < y ? 1 : 0)));
-};
-
+export const FILM_LEN_26 = 4327;
+/** the cut's last shots: the stage, then its own SK logo (4196 to the end) */
+export const SK_END_26 = 4196;

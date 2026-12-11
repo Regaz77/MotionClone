@@ -31,7 +31,7 @@ import build_sfx as B  # noqa: E402
 ROOT = B.ROOT
 PROJ = ROOT.parent / 'hyperframes-finish'
 FPS = B.FPS
-N_FRAMES = 4658
+N_FRAMES = B.FILM_FRAMES
 DUR = N_FRAMES / FPS
 
 
@@ -117,10 +117,13 @@ def main(film):
             tt = round(at + k, 3)
             if 0 < tt < DUR:
                 pts[tt] = round(10 ** (-duck_db(tt) / 20), 4)
-    fade_a = B.t(4642)
-    for j in range(9):
-        tt = fade_a + (DUR - fade_a) * j / 8
-        pts[round(tt, 3)] = round(min(10 ** (-duck_db(tt) / 20), (1 - j / 8) ** 1.5), 4)
+    if B.CUT == 'v1':                 # the end fade; the 2026 cut's music is left as it is
+        fade_a = B.t(4642)
+        for j in range(9):
+            tt = fade_a + (DUR - fade_a) * j / 8
+            pts[round(tt, 3)] = round(min(10 ** (-duck_db(tt) / 20), (1 - j / 8) ** 1.5), 4)
+    else:
+        pts[round(DUR, 3)] = 1.0
     automation = {'version': 1, 'lanes': [{'target': 'volume', 'points': [{'t': t, 'v': v} for t, v in sorted(pts.items())]}]}
 
     bus = {'version': 1, 'nodes': [

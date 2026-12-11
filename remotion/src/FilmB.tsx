@@ -3,9 +3,9 @@ import {AbsoluteFill, Audio, Freeze, OffthreadVideo, Sequence, staticFile, useCu
 import {Fonts} from './components/Fonts';
 import {PastorOriginal} from './components/PastorOriginal';
 import {Grain} from './cine/Light';
-import {CUT26_FROM, Cut, DRONES_LEN, END_LEN, END_MARK, FINALE, LEAD, LOWER_THIRDS, PANEL, T, TAIL, panelFor} from './timeline';
+import {DRONES_LEN, END_LEN, END_MARK, FINALE, LEAD, LOWER_THIRDS, PANEL, T, TAIL, panel} from './timeline';
 import {B, PUNCH} from './bold/look';
-import {CAM_SHOTS, CAM_SHOTS_2026, camera} from './bold/camera';
+import {camera} from './bold/camera';
 import {CaptionB, StatB} from './bold/Caption';
 import {
   PageBranchB,
@@ -51,35 +51,23 @@ const PageB: React.FC<{
   );
 };
 
-export const FilmB: React.FC<{cut?: Cut}> = ({cut = 'v1'}) => {
+export const FilmB: React.FC = () => {
   const frame = useCurrentFrame();
-  const c = panelFor(frame, cut);
+  const c = panel(frame);
   const s = 1920 / (1920 - PANEL * c);
-  const cam = camera(frame, cut === '2026' ? CAM_SHOTS_2026 : CAM_SHOTS);
-  const plateStyle = {width: 1920, height: 1080, filter: PUNCH};
+  const cam = camera(frame);
 
   return (
     <AbsoluteFill style={{backgroundColor: B.ink}}>
       <Fonts />
-      <Audio src={staticFile(cut === '2026' ? 'audio_ext26.m4a' : 'audio_ext.m4a')} />
+      <Audio src={staticFile('audio_ext.m4a')} />
 
       {/* ---- the cleaned footage, edge to edge, 1:1 with the original cut ---- */}
       <Sequence from={0} durationInFrames={FINALE} layout="none">
         <AbsoluteFill style={{overflow: 'hidden'}}>
           <div style={{width: 1920, height: 1080, transformOrigin: '0 50%', transform: `translateX(${-PANEL * c * s}px) scale(${s})`}}>
             <div style={{width: 1920, height: 1080, transformOrigin: `50% ${cam.oy * 100}%`, transform: `translateX(${cam.x}px) scale(${cam.z})`}}>
-              {cut === '2026' ? (
-                <>
-                  <Sequence durationInFrames={CUT26_FROM} layout="none">
-                    <OffthreadVideo src={staticFile('plate_b.mp4')} muted style={plateStyle} />
-                  </Sequence>
-                  <Sequence from={CUT26_FROM} layout="none">
-                    <OffthreadVideo src={staticFile('plate26_b.mp4')} muted style={plateStyle} />
-                  </Sequence>
-                </>
-              ) : (
-                <OffthreadVideo src={staticFile('plate_b.mp4')} muted style={plateStyle} />
-              )}
+              <OffthreadVideo src={staticFile('plate_b.mp4')} muted style={{width: 1920, height: 1080, filter: PUNCH}} />
             </div>
           </div>
           <AbsoluteFill style={{background: 'radial-gradient(120% 100% at 50% 45%, rgba(0,0,0,0) 60%, rgba(0,0,0,0.32) 100%)'}} />

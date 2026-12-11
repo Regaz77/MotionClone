@@ -36,10 +36,16 @@ CACHE = Path(os.environ.get('SFX_CACHE', ROOT / 'out' / 'sfx_takes'))
 SR = 48000
 FPS = 30000 / 1001
 # which edit: 'v1' (the original cut) or '2026' (the church's re-cut, composition
-# ShanKikonB26): identical up to frame 2898, new shots after it, the same music
+# ShanKikonB26): identical up to frame 2898, new shots after it. The 2026 film
+# keeps the cut's own music untouched (public/audio26.m4a: no extension, no
+# ducking, no fade) and its own length, 4327 frames, ending on its SK logo.
 CUT = os.environ.get('CUT', 'v1')
 SUFFIX = '' if CUT == 'v1' else '26'
-MUSIC_SRC = ROOT / 'public' / f'audio_ext{SUFFIX}.m4a'
+MUSIC_SRC = ROOT / 'public' / ('audio_ext.m4a' if CUT == 'v1' else 'audio26.m4a')
+FILM_FRAMES = 4658 if CUT == 'v1' else 4327
+# 2026: the camera shutters are fewer (one in two in each burst) and 6 dB quieter
+SHUTTER_DB = 0.0 if CUT == 'v1' else -6.0
+thin = (lambda fs: list(fs)) if CUT == 'v1' else (lambda fs: list(fs)[::2])
 t = lambda f: f / FPS
 
 # ------------------------------------------------------------------ cues
@@ -64,7 +70,7 @@ SHUTTERS = [U(f'shutter_{i}') for i in range(1, 6)]
 _shot = [0]
 def shutter(frame, db=-12):
     """a camera shutter, its first click on the frame the picture starts to appear"""
-    cue(frame, SHUTTERS[_shot[0] % 5], db=db, fade=0.002)
+    cue(frame, SHUTTERS[_shot[0] % 5], db=db + SHUTTER_DB, fade=0.002)
     _shot[0] += 1
 
 # 01 · the opening title: the end of the gravel build, its hit as the letters rise
@@ -83,14 +89,14 @@ for i, f in enumerate(WIPE_OUT):
 shutter(59)                                  # 2002 photograph
 shutter(437)                                 # grace: the printed photograph
 shutter(550)                                 # power
-for f in (632, 635, 638, 641, 644):          # evangelism: five photographs, a burst
+for f in thin((632, 635, 638, 641, 644)):    # evangelism: five photographs, a burst
     shutter(f, db=-13)
-for f in (1001, 1004, 1007, 1010, 1013):     # campus: five pictures of the campus
+for f in thin((1001, 1004, 1007, 1010, 1013)):  # campus: five pictures of the campus
     shutter(f, db=-14)
 shutter(1154)                                # branch: the forty-church mosaic
-shutter(1633)                                # supernatural: two photographs
-shutter(1637)
-for f in (2460, 2463, 2466, 2469):           # leader: four pictures
+for f in thin((1633, 1637)):                 # supernatural: two photographs
+    shutter(f)
+for f in thin((2460, 2463, 2466, 2469)):     # leader: four pictures
     shutter(f, db=-14)
 if CUT == 'v1':
     # the run of nine stills before the finale: a shutter on every cut
@@ -102,7 +108,7 @@ else:
     for f in (3094, 3126, 3147, 3192, 3264):  # the room, the floor, the hall, the stage, A RIVER OF GRACE
         shutter(f, db=-13)
     # the nine stills before the finale, 11 frames each: a shutter on every cut
-    for f in (4045, 4056, 4067, 4078, 4089, 4100, 4111, 4122, 4133):
+    for f in thin((4045, 4056, 4067, 4078, 4089, 4100, 4111, 4122, 4133)):
         shutter(f, db=-15)
 
 # pages: the key words land
@@ -137,15 +143,20 @@ cue(3353, U('slice_3'), 'peak', db=-14)                       # THOUSANDS OF PEO
 cue(3418, U('slice_1'), 'peak', db=-14)                       # HUNDREDS OF CHURCHES
 cue(3460, U('gravel_hit'), 'peak', db=-9, duck=1)             # IN SEVERAL NATIONS
 
-# 20 · finale: the fast whoosh and the gravel hit into the first drone shot, whooshes on the cuts
-cue(4195, U('gone_fast'), 'peak', db=-9)
-cue(4195, U('gravel_hit'), 'peak', db=-7, duck=1.5)
-cue(4255, U('woosh_b'), 'peak', db=-10, pan='lr')
-cue(4435, U('gone_fast'), 'peak', db=-11, pan='lr', rate=1.07)
+if CUT == 'v1':
+    # 20 · finale: the fast whoosh and the gravel hit into the first drone shot, whooshes on the cuts
+    cue(4195, U('gone_fast'), 'peak', db=-9)
+    cue(4195, U('gravel_hit'), 'peak', db=-7, duck=1.5)
+    cue(4255, U('woosh_b'), 'peak', db=-10, pan='lr')
+    cue(4435, U('gone_fast'), 'peak', db=-11, pan='lr', rate=1.07)
 
-# end mark: Pastor Shan Kikon's SK mark wipes on (a whoosh through it), the gravel hit as it lands
-cue(4565, U('woosh_a'), 'peak', db=-10, rate=1.07)
-cue(4571, U('gravel_hit'), 'peak', db=-9, duck=1.5)
+    # end mark: Pastor Shan Kikon's SK mark wipes on (a whoosh through it), the gravel hit as it lands
+    cue(4565, U('woosh_a'), 'peak', db=-10, rate=1.07)
+    cue(4571, U('gravel_hit'), 'peak', db=-9, duck=1.5)
+else:
+    # the cut's own SK ending: a whoosh as the S appears, the gravel hit as the full mark lands on the cut
+    cue(4207, U('woosh_a'), 'peak', db=-10, rate=1.07)
+    cue(4225, U('gravel_hit'), 'peak', db=-9)
 
 # Version 5: more whooshes on the transitions. A quieter whoosh peaks on hard
 # cuts between footage shots that had no sound, at least ~1.7 s apart; never
@@ -168,6 +179,11 @@ for i, f in enumerate(CUTS):
     cue(f, snd, 'peak', db=-16, rate=rate, pan='lr' if i % 2 == 0 else 'rl')
 cue(2848, H('whoosh-cinematic'), 'peak', db=-12)            # the panel gives way to full frame
 cue(3941 if CUT == 'v1' else 4045, H('whoosh-cinematic'), 'peak', db=-13)   # into the stills
+
+# 2026: the music is played as it is, so nothing ducks it
+if CUT != 'v1':
+    for c in CUES:
+        c.pop('duck', None)
 
 # Version 6: every whoosh 3 dB louder (the wipes, the cuts, the swells, the fast transitions)
 WHOOSH_BOOST = 3.0
@@ -309,10 +325,12 @@ def main():
     wet = np.stack([fftconvolve(fx[:, ch], ir[:, ch])[:n] for ch in range(2)], 1)
     fx = fx + wet * 10 ** (-9 / 20)
 
-    # the picture fades to black over its last 16 frames: so does the sound
-    fade_a = int(t(4642) * SR)
+    # v1: the picture fades to black over its last 16 frames, so does the sound.
+    # 2026: the cut's music already ends as it should; it is left alone.
     fade = np.ones(n)
-    fade[fade_a:] = np.linspace(1, 0, n - fade_a) ** 1.5
+    if CUT == 'v1':
+        fade_a = int(t(4642) * SR)
+        fade[fade_a:] = np.linspace(1, 0, n - fade_a) ** 1.5
 
     mix = (music * 10 ** (-duck / 20)[:, None] + fx) * fade[:, None]
 

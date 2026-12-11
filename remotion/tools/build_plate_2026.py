@@ -1,4 +1,4 @@
-"""Clean plate for the 2026 cut, frames 2898-4196 (everything before 2898 is
+"""Clean plate for the 2026 cut, frames 2898-4327 (everything before 2898 is
 identical to the original cut, so public/plate.mp4 is reused there).
 
 The 2026 cut keeps the original's burned-in lower thirds on two new clips
@@ -10,7 +10,7 @@ bar), the watermark with delogo. Frames 3088-3093 are a six-frame leftover of
 the original's "IN A SMALL ROOM" flash to white; frame 3087 is held over them.
 
 Usage: python build_plate_2026.py CUT_2026.mp4 public/plate26.mp4 [--test f1,f2,... SHEET.jpg]
-Writes frames 2898..4195 of the cut as frames 0..1297 of the output (video only).
+Writes frames 2898..4326 of the cut as frames 0..1428 of the output (video only).
 """
 import subprocess
 import sys
@@ -22,7 +22,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build_plate_v3 as V  # noqa: E402
 
-A, B = 2898, 4196
+A, B = 2898, 4327                 # to the last frame: the cut's own SK ending plays as it is
 CAPS = [(3264, 3298), (3332, 3371)]          # burned captions in the 2026 cut (whole shots)
 WATERMARK = [(3264, 3298), (3332, 3371), (3969, 3987)]
 STATIC = {}
