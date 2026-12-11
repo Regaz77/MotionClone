@@ -5,7 +5,7 @@
 // Undo is one step (Edit > Undo) because everything is wrapped in an undo group.
 
 (function () {
-    var PUT_ON_TOP = true;   // true: video becomes layer 1 (above everything in the holder)
+    var PUT_ON_TOP = false;  // false: video goes directly BELOW the adjustment layers ([#FX], [#CC]) so they sit above it
     var proj = app.project;
     if (!proj) { alert("Open the project first."); return; }
 
@@ -49,7 +49,18 @@
             layer.inPoint = 0;
             layer.outPoint = Math.min(comp.duration, footage.duration - offset);
             layer.name = "VIDEO " + offset.toFixed(2) + "s-" + (offset + comp.duration).toFixed(2) + "s";
-            if (PUT_ON_TOP) layer.moveToBeginning();
+            if (PUT_ON_TOP) {
+                layer.moveToBeginning();
+            } else {
+                // place directly below the last adjustment layer / effect layer ([#...]) in the comp
+                var anchor = null;
+                for (var j = 1; j <= comp.numLayers; j++) {
+                    var L = comp.layer(j);
+                    if (L === layer) continue;
+                    if (L.adjustmentLayer || L.name.charAt(0) === "[") anchor = L;
+                }
+                if (anchor) layer.moveAfter(anchor); else layer.moveToEnd();
+            }
             // Fit to comp if sizes differ
             if (footage.width !== comp.width || footage.height !== comp.height) {
                 var s = Math.max(comp.width / footage.width, comp.height / footage.height) * 100;
