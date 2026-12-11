@@ -85,7 +85,10 @@ export const FilmB26: React.FC = () => (
 
     {/* the original pastor scene and the building of the church, as they are */}
     <Sequence from={T.pastor[0]} durationInFrames={T.pastor[1] - T.pastor[0]} layout="none">
-      <OffthreadVideo src={staticFile('orig_pastor.mp4')} muted style={{width: 1920, height: 1080}} />
+      {/* positioned, so it stands over the footage (an unpositioned box paints under it) */}
+      <AbsoluteFill>
+        <OffthreadVideo src={staticFile('orig_pastor.mp4')} muted style={{width: 1920, height: 1080}} />
+      </AbsoluteFill>
     </Sequence>
     <Sequence from={T.archive[0]} durationInFrames={T.archive[1] - T.archive[0]} layout="none">
       <ArchiveB dur={T.archive[1] - T.archive[0]} />
