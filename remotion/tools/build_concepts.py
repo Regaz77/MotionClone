@@ -1,4 +1,4 @@
-"""Write remotion/concepts/index.html: six new film concepts for the Faith
+"""Write remotion/concepts/index.html: seven new film concepts for the Faith
 Harvest Church / Pastor Shan Kikon story, each with a storyboard of real
 frames (concepts/f/*.jpg, from tools/concept_frames.sh), a timed script and
 production notes. Static HTML, no script needed to read it.
@@ -166,6 +166,35 @@ C = [
                  ('Night', 'Evening service, lights, worship.', 'Pastor Shan (interview): a line on what was prophesied over twenty years back, a river of grace.'),
                  ('', 'The empty room afterwards; chairs stacked.', 'Title: It began in a small room.'),
                  ('', 'SK logo.', '')]),
+    dict(id='timeline', name='History Timeline', length='1:10', shoot='None. Built on the template you sent', voice='None: music and titles (narration optional)',
+         best='Anniversaries, opening a service or conference, social media', effort='Low to medium: After Effects',
+         idea='Your After Effects template, History Trailer and Timeline: the story as seventeen title cards, each a big figure with one short line, over old film with scratches and light leaks.',
+         diff='It treats the ministry as history. Every step gets a card on aged, scratched film, with photographs sliding past in layers. The story has one firm date, 2002, so the big year slots carry its figures instead (2002, 20, 3000+, 5, 40, 100s), with single words such as GRACE and POWER for the rest. No years are invented.',
+         look='Montserrat Bold, as in the template. Grunge and dust textures, film scratches, light leaks and a warm faded grade, with the template\'s own masks for the transitions. The 2002 photographs suit it best. Newer footage gets the same aged look so everything matches.',
+         needs='After Effects with the template\'s footage folder (Design Elements, textures, light leaks), which is not in the zip. The seventeen title slots typed in, about 40 photographs and clips placed, and a licensed music track. Fonts: Montserrat Bold and Nexa Bold.',
+         frames=[('y2002', 'Card 2', 'A small room in Kohima.', 'vint', '2002|a small room in kohima'),
+                 ('room2', 'Card 3', 'Twenty young men and women.', 'vint', '20|young men and women'),
+                 ('worship', 'Card 7', 'Weekly attendance.', 'vint', '3000+|weekly attendance'),
+                 ('mosaic', 'Card 9', 'Branch churches and mission works.', 'vint', '40|branch churches and mission works'),
+                 ('pastor', 'Card 13', 'Pastor Shan Kikon.', 'vint', 'SK|pastor shan kikon'),
+                 ('stage', 'Card 17', 'The end card.', 'vint', 'A RIVER OF GRACE|faith harvest church, kohima')],
+         script=[('1 · 0:00', '2002 · the church from the air', 'faith harvest church presents'),
+                 ('2 · 0:04', '2002 · the 2002 photographs', 'a small room in kohima, nagaland'),
+                 ('3 · 0:08', '20 · the fellowship', 'young men and women'),
+                 ('4 · 0:12', 'GRACE · preaching', 'a radical message of grace and faith'),
+                 ('5 · 0:16', 'POWER · prayer and healing', 'the manifestation of the power of god'),
+                 ('6 · 0:20', 'GREW · the building going up', 'the church grew rapidly'),
+                 ('7 · 0:24', '3000+ · the auditorium in worship', 'weekly attendance'),
+                 ('8 · 0:28', '5 · the campuses', 'campuses in nagaland'),
+                 ('9 · 0:32', '40 · the branch mosaic', 'branch churches and mission works'),
+                 ('10 · 0:36', '3 · mission footage', 'nations: india, nepal, myanmar'),
+                 ('11 · 0:40', 'BIBLE · students', 'faith harvest bible school'),
+                 ('12 · 0:44', 'SPIRIT · the School of the Supernatural', 'training and equipping leaders'),
+                 ('13 · 0:48', 'SK · Pastor Shan on stage', 'pastor shan kikon'),
+                 ('14 · 0:52', 'HEAL · prayer lines', 'healings, deliverances, gifts of the spirit'),
+                 ('15 · 0:56', '100s · pastors and leaders', 'pastors and leaders raised up'),
+                 ('16 · 1:00', '20+ · old photographs fading into today', 'prophesied over 20 years back'),
+                 ('17 · 1:04', 'A RIVER OF GRACE · the stage, wide', 'faith harvest church, kohima')]),
 ]
 
 
@@ -191,6 +220,9 @@ def overlay(kind, arg):
         return f'<span class="sub">{e(arg)}</span>'
     if kind == 'voice':
         return f'<span class="who"><b></b>{e(arg)}</span>'
+    if kind == 'vint':
+        big, small = arg.split('|')
+        return f'<span class="grain"></span><span class="yr"><b style="--n:{max(len(big), 4)}">{e(big)}</b><span>{e(small)}</span></span>'
     if kind == 'time':
         return f'<span class="tod">{e(arg)}</span>'
     return ''
@@ -203,7 +235,7 @@ def frame_html(c, fr):
         return (f'<figure class="v"><div class="phone" style="--img:url(f/{img}.jpg)">'
                 f'<span class="big" style="--n:{max(len(big), 2)}">{e(big)}</span><span class="sm">{e(small)}</span></div>'
                 f'<figcaption><b>{e(t)}</b> {e(cap)}</figcaption></figure>')
-    cls = 'shot scope' if kind == 'scope' else 'shot'
+    cls = {'scope': 'shot scope', 'vint': 'shot vint'}.get(kind, 'shot')
     return (f'<figure><div class="{cls}"><img src="f/{img}.jpg" alt="{e(cap)}" loading="lazy">{overlay(kind, arg)}</div>'
             f'<figcaption><b>{e(t)}</b> {e(cap)}</figcaption></figure>')
 
@@ -212,6 +244,8 @@ def script_html(c):
     head = ('Time', 'On screen', 'Words') if c['id'] != 'numbers' else ('Time', 'Figure', 'Line under it')
     if c['id'] == 'sunday':
         head = ('Part of the day', 'Picture', 'Words')
+    if c['id'] == 'timeline':
+        head = ('Card', 'Big figure · picture', 'Line under it')
     rows = ''.join(
         f'<tr><td data-l="{head[0]}">{e(a)}</td><td data-l="{head[1]}">{e(b)}</td><td data-l="{head[2]}" class="w">{e(w)}</td></tr>'
         for a, b, w in c['script'])
@@ -262,11 +296,11 @@ def main():
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Six new film concepts</title>
-<meta name="claude:search" content="A pitch page of six film concepts that retell a church ministry's story in new ways: a rewind, a river, a first-person room, a relay of voices, a numbers reel and a day in the life. Each concept has a storyboard of real video frames, a timed script and production notes, set in bold white type on near-black with a red accent. Also a treatment, creative brief or concept deck.">
+<title>Seven new film concepts</title>
+<meta name="claude:search" content="A pitch page of seven film concepts that retell a church ministry's story in new ways: a rewind, a river, a first-person room, a relay of voices, a numbers reel, a day in the life and a vintage history timeline. Each concept has a storyboard of real video frames, a timed script and production notes, set in bold white type on near-black with a red accent. Also a treatment, creative brief or concept deck.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
 <style>
 :root{{color-scheme:dark;--bg:#0b0b0d;--bg2:#141417;--ink:#f4f4f2;--soft:#b9b9b4;--line:#2a2a2e;--red:#e0322b}}
 :root[data-theme=light],:root[data-theme=dark]{{color-scheme:dark}}
@@ -335,6 +369,12 @@ figcaption b{{color:var(--ink);margin-right:4px}}
 .sub{{position:absolute;left:0;right:0;bottom:3%;text-align:center;font-size:clamp(12px,1.1vw,14px);color:#fff;padding:0 8px}}
 .who{{position:absolute;left:10px;bottom:10px;display:flex;align-items:center;gap:8px;font-weight:600;font-size:13px;color:#fff;text-shadow:0 1px 6px #000c;padding-right:8px}}
 .who b{{width:5px;height:26px;background:var(--red);flex:none}}
+.vint img{{filter:sepia(.5) contrast(1.15) brightness(.78) saturate(.75)}}
+.grain{{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 45%,#0009 100%),repeating-linear-gradient(90deg,transparent 0 41px,#fff3 41px 42px,transparent 42px 113px)}}
+.yr{{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8px;font-family:Montserrat,Inter,sans-serif;color:#f4ecdc;text-shadow:0 2px 10px #000c}}
+.shot.vint{{container-type:inline-size}}
+.yr b{{font-weight:800;font-size:min(calc(150cqw / var(--n)),24cqw);line-height:1}}
+.yr span{{font-weight:700;font-size:13px;margin-top:6px}}
 .tod{{position:absolute;left:10px;top:8px;font-weight:600;font-size:14px;color:#fff;background:#0009;padding:3px 8px}}
 .phone{{aspect-ratio:9/16;background:#0b0b0d;position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:10px;overflow:hidden;border:1px solid var(--line);container-type:inline-size}}
 .phone .big{{font-size:min(calc(165cqw / var(--n)),60cqw);background:var(--img) center/cover;-webkit-background-clip:text;background-clip:text;color:transparent;filter:brightness(1.35) contrast(1.1)}}
@@ -352,11 +392,11 @@ figcaption b{{color:var(--ink);margin-right:4px}}
 <header class="band">
   <div class="wrap hero">
     <div>
-      <h1>Pastor Shan Kikon: six new ways to tell the story</h1>
+      <h1>Pastor Shan Kikon: seven new ways to tell the story</h1>
       <p class="lede">The same story as the current film, from a small room in 2002 to a river of grace in several nations. Each concept tells it a different way, with a storyboard made from the church's own footage, a timed script and what it would take to make.</p>
       <div class="rec">
         <p><b>My pick: Rewind</b> for the next main film. It needs no new filming, only a new voiceover, and opens with today's full auditorium as the hook.</p>
-        <p>Cut <b>By the Numbers</b> alongside it for Reels and Status. If you can get half a day with Pastor Shan, <b>Back to the Room</b> is the most personal of the six.</p>
+        <p>Cut <b>By the Numbers</b> alongside it for Reels and Status. If you can get half a day with Pastor Shan, <b>Back to the Room</b> is the most personal of the seven.</p>
       </div>
     </div>
     <div>
@@ -382,7 +422,7 @@ figcaption b{{color:var(--ink);margin-right:4px}}
 
 <section class="band" id="compare" style="padding-top:0">
   <div class="wrap">
-    <h2>The six at a glance</h2>
+    <h2>The seven at a glance</h2>
     <div class="tw"><table class="stack cmp"><thead><tr><th>Concept</th><th>Length</th><th>New filming</th><th>Voice</th><th>Best for</th></tr></thead><tbody>{rows}</tbody></table></div>
   </div>
 </section>

@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Six new film concepts</title>
-<meta name="claude:search" content="A pitch page of six film concepts that retell a church ministry's story in new ways: a rewind, a river, a first-person room, a relay of voices, a numbers reel and a day in the life. Each concept has a storyboard of real video frames, a timed script and production notes, set in bold white type on near-black with a red accent. Also a treatment, creative brief or concept deck.">
+<title>Seven new film concepts</title>
+<meta name="claude:search" content="A pitch page of seven film concepts that retell a church ministry's story in new ways: a rewind, a river, a first-person room, a relay of voices, a numbers reel, a day in the life and a vintage history timeline. Each concept has a storyboard of real video frames, a timed script and production notes, set in bold white type on near-black with a red accent. Also a treatment, creative brief or concept deck.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#0b0b0d;--bg2:#141417;--ink:#f4f4f2;--soft:#b9b9b4;--line:#2a2a2e;--red:#e0322b}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
@@ -76,6 +76,12 @@ figcaption b{color:var(--ink);margin-right:4px}
 .sub{position:absolute;left:0;right:0;bottom:3%;text-align:center;font-size:clamp(12px,1.1vw,14px);color:#fff;padding:0 8px}
 .who{position:absolute;left:10px;bottom:10px;display:flex;align-items:center;gap:8px;font-weight:600;font-size:13px;color:#fff;text-shadow:0 1px 6px #000c;padding-right:8px}
 .who b{width:5px;height:26px;background:var(--red);flex:none}
+.vint img{filter:sepia(.5) contrast(1.15) brightness(.78) saturate(.75)}
+.grain{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 45%,#0009 100%),repeating-linear-gradient(90deg,transparent 0 41px,#fff3 41px 42px,transparent 42px 113px)}
+.yr{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8px;font-family:Montserrat,Inter,sans-serif;color:#f4ecdc;text-shadow:0 2px 10px #000c}
+.shot.vint{container-type:inline-size}
+.yr b{font-weight:800;font-size:min(calc(150cqw / var(--n)),24cqw);line-height:1}
+.yr span{font-weight:700;font-size:13px;margin-top:6px}
 .tod{position:absolute;left:10px;top:8px;font-weight:600;font-size:14px;color:#fff;background:#0009;padding:3px 8px}
 .phone{aspect-ratio:9/16;background:#0b0b0d;position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:10px;overflow:hidden;border:1px solid var(--line);container-type:inline-size}
 .phone .big{font-size:min(calc(165cqw / var(--n)),60cqw);background:var(--img) center/cover;-webkit-background-clip:text;background-clip:text;color:transparent;filter:brightness(1.35) contrast(1.1)}
@@ -93,11 +99,11 @@ figcaption b{color:var(--ink);margin-right:4px}
 <header class="band">
   <div class="wrap hero">
     <div>
-      <h1>Pastor Shan Kikon: six new ways to tell the story</h1>
+      <h1>Pastor Shan Kikon: seven new ways to tell the story</h1>
       <p class="lede">The same story as the current film, from a small room in 2002 to a river of grace in several nations. Each concept tells it a different way, with a storyboard made from the church's own footage, a timed script and what it would take to make.</p>
       <div class="rec">
         <p><b>My pick: Rewind</b> for the next main film. It needs no new filming, only a new voiceover, and opens with today's full auditorium as the hook.</p>
-        <p>Cut <b>By the Numbers</b> alongside it for Reels and Status. If you can get half a day with Pastor Shan, <b>Back to the Room</b> is the most personal of the six.</p>
+        <p>Cut <b>By the Numbers</b> alongside it for Reels and Status. If you can get half a day with Pastor Shan, <b>Back to the Room</b> is the most personal of the seven.</p>
       </div>
     </div>
     <div>
@@ -110,7 +116,7 @@ figcaption b{color:var(--ink);margin-right:4px}
   </div>
 </header>
 
-<nav class="band" style="padding-block:0"><div class="wrap links scroll"><a href="#rewind">Rewind</a><a href="#river">The River</a><a href="#room">Back to the Room</a><a href="#voices">Many Voices</a><a href="#numbers">By the Numbers</a><a href="#sunday">A Sunday in Kohima</a><a href="#compare">Compare</a></div></nav>
+<nav class="band" style="padding-block:0"><div class="wrap links scroll"><a href="#rewind">Rewind</a><a href="#river">The River</a><a href="#room">Back to the Room</a><a href="#voices">Many Voices</a><a href="#numbers">By the Numbers</a><a href="#sunday">A Sunday in Kohima</a><a href="#timeline">History Timeline</a><a href="#compare">Compare</a></div></nav>
 
 <section class="band" id="story">
   <div class="wrap">
@@ -123,8 +129,8 @@ figcaption b{color:var(--ink);margin-right:4px}
 
 <section class="band" id="compare" style="padding-top:0">
   <div class="wrap">
-    <h2>The six at a glance</h2>
-    <div class="tw"><table class="stack cmp"><thead><tr><th>Concept</th><th>Length</th><th>New filming</th><th>Voice</th><th>Best for</th></tr></thead><tbody><tr><td data-l="Concept"><a href="#rewind">Rewind</a></td><td data-l="Length">1:45</td><td data-l="New filming">None. All from the existing footage</td><td data-l="Voice">New narration</td><td data-l="Best for">The main promo: services, events, website</td></tr><tr><td data-l="Concept"><a href="#river">The River</a></td><td data-l="Length">2:00</td><td data-l="New filming">None. A drawn map is added</td><td data-l="Voice">New narration</td><td data-l="Best for">Conferences, mission partners, showing the reach</td></tr><tr><td data-l="Concept"><a href="#room">Back to the Room</a></td><td data-l="Length">2:00</td><td data-l="New filming">Half a day: one small room, Pastor Shan</td><td data-l="Voice">Pastor Shan, in his own words</td><td data-l="Best for">Anniversaries, introducing him to new audiences</td></tr><tr><td data-l="Concept"><a href="#voices">Many Voices</a></td><td data-l="Length">2:00</td><td data-l="New filming">Ten short pieces to camera; phones are fine</td><td data-l="Voice">Ten people from the church, one line each</td><td data-l="Best for">The church family, anniversaries, social media</td></tr><tr><td data-l="Concept"><a href="#numbers">By the Numbers</a></td><td data-l="Length">0:45</td><td data-l="New filming">None</td><td data-l="Voice">None: music and words on screen</td><td data-l="Best for">Instagram and Facebook Reels, WhatsApp Status, before a service</td></tr><tr><td data-l="Concept"><a href="#sunday">A Sunday in Kohima</a></td><td data-l="Length">2:30</td><td data-l="New filming">One full Sunday, a crew of two</td><td data-l="Voice">Pastor Shan, a few lines</td><td data-l="Best for">YouTube, the website, a documentary feel</td></tr></tbody></table></div>
+    <h2>The seven at a glance</h2>
+    <div class="tw"><table class="stack cmp"><thead><tr><th>Concept</th><th>Length</th><th>New filming</th><th>Voice</th><th>Best for</th></tr></thead><tbody><tr><td data-l="Concept"><a href="#rewind">Rewind</a></td><td data-l="Length">1:45</td><td data-l="New filming">None. All from the existing footage</td><td data-l="Voice">New narration</td><td data-l="Best for">The main promo: services, events, website</td></tr><tr><td data-l="Concept"><a href="#river">The River</a></td><td data-l="Length">2:00</td><td data-l="New filming">None. A drawn map is added</td><td data-l="Voice">New narration</td><td data-l="Best for">Conferences, mission partners, showing the reach</td></tr><tr><td data-l="Concept"><a href="#room">Back to the Room</a></td><td data-l="Length">2:00</td><td data-l="New filming">Half a day: one small room, Pastor Shan</td><td data-l="Voice">Pastor Shan, in his own words</td><td data-l="Best for">Anniversaries, introducing him to new audiences</td></tr><tr><td data-l="Concept"><a href="#voices">Many Voices</a></td><td data-l="Length">2:00</td><td data-l="New filming">Ten short pieces to camera; phones are fine</td><td data-l="Voice">Ten people from the church, one line each</td><td data-l="Best for">The church family, anniversaries, social media</td></tr><tr><td data-l="Concept"><a href="#numbers">By the Numbers</a></td><td data-l="Length">0:45</td><td data-l="New filming">None</td><td data-l="Voice">None: music and words on screen</td><td data-l="Best for">Instagram and Facebook Reels, WhatsApp Status, before a service</td></tr><tr><td data-l="Concept"><a href="#sunday">A Sunday in Kohima</a></td><td data-l="Length">2:30</td><td data-l="New filming">One full Sunday, a crew of two</td><td data-l="Voice">Pastor Shan, a few lines</td><td data-l="Best for">YouTube, the website, a documentary feel</td></tr><tr><td data-l="Concept"><a href="#timeline">History Timeline</a></td><td data-l="Length">1:10</td><td data-l="New filming">None. Built on the template you sent</td><td data-l="Voice">None: music and titles (narration optional)</td><td data-l="Best for">Anniversaries, opening a service or conference, social media</td></tr></tbody></table></div>
   </div>
 </section>
 
@@ -132,7 +138,7 @@ figcaption b{color:var(--ink);margin-right:4px}
   <div class="wrap">
     <div class="ch">
       <div>
-        <p class="no">Concept 1 of 6</p>
+        <p class="no">Concept 1 of 7</p>
         <h2>Rewind</h2>
         <p class="idea">Open on today, a full auditorium, then rewind the whole ministry back to 2002 and the small room, and play it forward again.</p>
       </div>
@@ -157,7 +163,7 @@ figcaption b{color:var(--ink);margin-right:4px}
   <div class="wrap">
     <div class="ch">
       <div>
-        <p class="no">Concept 2 of 6</p>
+        <p class="no">Concept 2 of 7</p>
         <h2>The River</h2>
         <p class="idea">Take the film&#x27;s own last line, &quot;a river of grace&quot;, and make it the whole film: one red line of water that starts as a drop and grows into a river.</p>
       </div>
@@ -182,7 +188,7 @@ figcaption b{color:var(--ink);margin-right:4px}
   <div class="wrap">
     <div class="ch">
       <div>
-        <p class="no">Concept 3 of 6</p>
+        <p class="no">Concept 3 of 7</p>
         <h2>Back to the Room</h2>
         <p class="idea">Pastor Shan walks into a small room set with twenty empty chairs and tells the story himself. As he speaks, the chairs fill.</p>
       </div>
@@ -207,7 +213,7 @@ figcaption b{color:var(--ink);margin-right:4px}
   <div class="wrap">
     <div class="ch">
       <div>
-        <p class="no">Concept 4 of 6</p>
+        <p class="no">Concept 4 of 7</p>
         <h2>Many Voices</h2>
         <p class="idea">The story is handed from person to person. Each one says one line of it to camera and the next one carries on, ending with Pastor Shan.</p>
       </div>
@@ -232,7 +238,7 @@ figcaption b{color:var(--ink);margin-right:4px}
   <div class="wrap">
     <div class="ch">
       <div>
-        <p class="no">Concept 5 of 6</p>
+        <p class="no">Concept 5 of 7</p>
         <h2>By the Numbers</h2>
         <p class="idea">A 45-second vertical reel: the story as ten numbers, each one huge, with the footage playing inside the figures.</p>
       </div>
@@ -257,7 +263,7 @@ figcaption b{color:var(--ink);margin-right:4px}
   <div class="wrap">
     <div class="ch">
       <div>
-        <p class="no">Concept 6 of 6</p>
+        <p class="no">Concept 6 of 7</p>
         <h2>A Sunday in Kohima</h2>
         <p class="idea">One real Sunday from dawn to night, filmed quietly. The twenty-year story comes up in short titles at the moments that echo it.</p>
       </div>
@@ -276,6 +282,31 @@ figcaption b{color:var(--ink);margin-right:4px}
     </div>
     <h3 class="sh">Script</h3>
     <div class="tw"><table class="stack"><thead><tr><th>Part of the day</th><th>Picture</th><th>Words</th></tr></thead><tbody><tr><td data-l="Part of the day">Dawn</td><td data-l="Picture">Mist over Kohima. The church from the air. Real sound.</td><td data-l="Words" class="w">Title: Kohima, Nagaland.</td></tr><tr><td data-l="Part of the day">Morning</td><td data-l="Picture">Volunteers set out chairs in a room.</td><td data-l="Words" class="w">Title: 2002. A small room. Twenty chairs.</td></tr><tr><td data-l="Part of the day"></td><td data-l="Picture">Worship team rehearses.</td><td data-l="Words" class="w">Pastor Shan (interview): a line on the message of grace and faith.</td></tr><tr><td data-l="Part of the day">Service</td><td data-l="Picture">Doors open; people stream in, the auditorium fills.</td><td data-l="Words" class="w">Title: 3000+ every week, five campuses.</td></tr><tr><td data-l="Part of the day"></td><td data-l="Picture">Pastor Shan preaches.</td><td data-l="Words" class="w">Title: Pastor Shan Kikon.</td></tr><tr><td data-l="Part of the day"></td><td data-l="Picture">Prayer line.</td><td data-l="Words" class="w">Title: Healings. Deliverances. The gifts of the Spirit.</td></tr><tr><td data-l="Part of the day">Afternoon</td><td data-l="Picture">Bible school students; a call or message from a branch church.</td><td data-l="Words" class="w">Title: 40 branch churches and mission works in India, Nepal and Myanmar.</td></tr><tr><td data-l="Part of the day">Night</td><td data-l="Picture">Evening service, lights, worship.</td><td data-l="Words" class="w">Pastor Shan (interview): a line on what was prophesied over twenty years back, a river of grace.</td></tr><tr><td data-l="Part of the day"></td><td data-l="Picture">The empty room afterwards; chairs stacked.</td><td data-l="Words" class="w">Title: It began in a small room.</td></tr><tr><td data-l="Part of the day"></td><td data-l="Picture">SK logo.</td><td data-l="Words" class="w"></td></tr></tbody></table></div>
+  </div>
+</section>
+<section class="band concept" id="timeline">
+  <div class="wrap">
+    <div class="ch">
+      <div>
+        <p class="no">Concept 7 of 7</p>
+        <h2>History Timeline</h2>
+        <p class="idea">Your After Effects template, History Trailer and Timeline: the story as seventeen title cards, each a big figure with one short line, over old film with scratches and light leaks.</p>
+      </div>
+      <dl class="facts">
+        <div><dt>Length</dt><dd>1:10</dd></div>
+        <div><dt>New filming</dt><dd>None. Built on the template you sent</dd></div>
+        <div><dt>Voice</dt><dd>None: music and titles (narration optional)</dd></div>
+        <div><dt>Effort</dt><dd>Low to medium: After Effects</dd></div>
+      </dl>
+    </div>
+    <div class="board"><figure><div class="shot vint"><img src="f/y2002.jpg" alt="A small room in Kohima." loading="lazy"><span class="grain"></span><span class="yr"><b style="--n:4">2002</b><span>a small room in kohima</span></span></div><figcaption><b>Card 2</b> A small room in Kohima.</figcaption></figure><figure><div class="shot vint"><img src="f/room2.jpg" alt="Twenty young men and women." loading="lazy"><span class="grain"></span><span class="yr"><b style="--n:4">20</b><span>young men and women</span></span></div><figcaption><b>Card 3</b> Twenty young men and women.</figcaption></figure><figure><div class="shot vint"><img src="f/worship.jpg" alt="Weekly attendance." loading="lazy"><span class="grain"></span><span class="yr"><b style="--n:5">3000+</b><span>weekly attendance</span></span></div><figcaption><b>Card 7</b> Weekly attendance.</figcaption></figure><figure><div class="shot vint"><img src="f/mosaic.jpg" alt="Branch churches and mission works." loading="lazy"><span class="grain"></span><span class="yr"><b style="--n:4">40</b><span>branch churches and mission works</span></span></div><figcaption><b>Card 9</b> Branch churches and mission works.</figcaption></figure><figure><div class="shot vint"><img src="f/pastor.jpg" alt="Pastor Shan Kikon." loading="lazy"><span class="grain"></span><span class="yr"><b style="--n:4">SK</b><span>pastor shan kikon</span></span></div><figcaption><b>Card 13</b> Pastor Shan Kikon.</figcaption></figure><figure><div class="shot vint"><img src="f/stage.jpg" alt="The end card." loading="lazy"><span class="grain"></span><span class="yr"><b style="--n:16">A RIVER OF GRACE</b><span>faith harvest church, kohima</span></span></div><figcaption><b>Card 17</b> The end card.</figcaption></figure></div>
+    <div class="cols">
+      <div><h3>How it is told differently</h3><p>It treats the ministry as history. Every step gets a card on aged, scratched film, with photographs sliding past in layers. The story has one firm date, 2002, so the big year slots carry its figures instead (2002, 20, 3000+, 5, 40, 100s), with single words such as GRACE and POWER for the rest. No years are invented.</p></div>
+      <div><h3>Look and sound</h3><p>Montserrat Bold, as in the template. Grunge and dust textures, film scratches, light leaks and a warm faded grade, with the template&#x27;s own masks for the transitions. The 2002 photographs suit it best. Newer footage gets the same aged look so everything matches.</p></div>
+      <div><h3>What it needs</h3><p>After Effects with the template&#x27;s footage folder (Design Elements, textures, light leaks), which is not in the zip. The seventeen title slots typed in, about 40 photographs and clips placed, and a licensed music track. Fonts: Montserrat Bold and Nexa Bold.</p></div>
+    </div>
+    <h3 class="sh">Script</h3>
+    <div class="tw"><table class="stack"><thead><tr><th>Card</th><th>Big figure · picture</th><th>Line under it</th></tr></thead><tbody><tr><td data-l="Card">1 · 0:00</td><td data-l="Big figure · picture">2002 · the church from the air</td><td data-l="Line under it" class="w">faith harvest church presents</td></tr><tr><td data-l="Card">2 · 0:04</td><td data-l="Big figure · picture">2002 · the 2002 photographs</td><td data-l="Line under it" class="w">a small room in kohima, nagaland</td></tr><tr><td data-l="Card">3 · 0:08</td><td data-l="Big figure · picture">20 · the fellowship</td><td data-l="Line under it" class="w">young men and women</td></tr><tr><td data-l="Card">4 · 0:12</td><td data-l="Big figure · picture">GRACE · preaching</td><td data-l="Line under it" class="w">a radical message of grace and faith</td></tr><tr><td data-l="Card">5 · 0:16</td><td data-l="Big figure · picture">POWER · prayer and healing</td><td data-l="Line under it" class="w">the manifestation of the power of god</td></tr><tr><td data-l="Card">6 · 0:20</td><td data-l="Big figure · picture">GREW · the building going up</td><td data-l="Line under it" class="w">the church grew rapidly</td></tr><tr><td data-l="Card">7 · 0:24</td><td data-l="Big figure · picture">3000+ · the auditorium in worship</td><td data-l="Line under it" class="w">weekly attendance</td></tr><tr><td data-l="Card">8 · 0:28</td><td data-l="Big figure · picture">5 · the campuses</td><td data-l="Line under it" class="w">campuses in nagaland</td></tr><tr><td data-l="Card">9 · 0:32</td><td data-l="Big figure · picture">40 · the branch mosaic</td><td data-l="Line under it" class="w">branch churches and mission works</td></tr><tr><td data-l="Card">10 · 0:36</td><td data-l="Big figure · picture">3 · mission footage</td><td data-l="Line under it" class="w">nations: india, nepal, myanmar</td></tr><tr><td data-l="Card">11 · 0:40</td><td data-l="Big figure · picture">BIBLE · students</td><td data-l="Line under it" class="w">faith harvest bible school</td></tr><tr><td data-l="Card">12 · 0:44</td><td data-l="Big figure · picture">SPIRIT · the School of the Supernatural</td><td data-l="Line under it" class="w">training and equipping leaders</td></tr><tr><td data-l="Card">13 · 0:48</td><td data-l="Big figure · picture">SK · Pastor Shan on stage</td><td data-l="Line under it" class="w">pastor shan kikon</td></tr><tr><td data-l="Card">14 · 0:52</td><td data-l="Big figure · picture">HEAL · prayer lines</td><td data-l="Line under it" class="w">healings, deliverances, gifts of the spirit</td></tr><tr><td data-l="Card">15 · 0:56</td><td data-l="Big figure · picture">100s · pastors and leaders</td><td data-l="Line under it" class="w">pastors and leaders raised up</td></tr><tr><td data-l="Card">16 · 1:00</td><td data-l="Big figure · picture">20+ · old photographs fading into today</td><td data-l="Line under it" class="w">prophesied over 20 years back</td></tr><tr><td data-l="Card">17 · 1:04</td><td data-l="Big figure · picture">A RIVER OF GRACE · the stage, wide</td><td data-l="Line under it" class="w">faith harvest church, kohima</td></tr></tbody></table></div>
   </div>
 </section>
 <footer class="band end">
