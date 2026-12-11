@@ -1,3 +1,5 @@
+import {createContext, useContext} from 'react';
+
 /* ------------------------------------------------------------------ *
  *  Look B — "Editorial Bold"
  *
@@ -38,3 +40,13 @@ export const fitHead = (lines: string[], base: number, max: number) => {
 
 /** Look B plays the graded copies of the footage (tools/grade_b.sh). */
 export const graded = (src: string) => src.replace(/\.mp4$/, '_b.mp4');
+
+/**
+ * Raw footage: inside <RawLook.Provider value>, look B's titles and pages
+ * play the ungraded footage and photographs with no colour filter (the
+ * 2026 cut, which keeps the church's own colours).
+ */
+export const RawLook = createContext(false);
+export const useRaw = () => useContext(RawLook);
+/** a graded file name, or the raw one when the look is raw */
+export const useGraded = (src: string) => (useRaw() ? src.replace(/_b\.mp4$/, '.mp4') : src);

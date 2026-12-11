@@ -2,7 +2,7 @@ import React from 'react';
 import {Img, staticFile, useCurrentFrame} from 'remotion';
 import {E} from '../theme';
 import {inOut} from '../components/anim';
-import {B, FB} from './look';
+import {B, FB, useRaw} from './look';
 import {edgeMask, smear, useDirBlur} from './blur';
 
 /* Text in square brackets is set in red: "3000[+]". */
@@ -192,6 +192,7 @@ export const Shot: React.FC<{
   children?: React.ReactNode;
 }> = ({rect, src, filter, delay = 0, dur = 14, dir = 'left', drift = 0.07, children}) => {
   const f = useCurrentFrame();
+  const raw = useRaw();
   const [x, y, w, h] = rect;
   const P = (t: number) => inOut(t, delay, delay + dur, E.io);
   const p = P(f);
@@ -209,7 +210,7 @@ export const Shot: React.FC<{
   return (
     <div style={{position: 'absolute', left: x, top: y, width: w, height: h, overflow: 'hidden', backgroundColor: B.ink2, ...cut}}>
       <div style={{position: 'absolute', inset: 0, transform: `scale(${1.14 + drift - 0.14 * settle - drift * k})`, transformOrigin: '50% 50%'}}>
-        {src ? <Img src={staticFile(src)} style={{width: '100%', height: '100%', objectFit: 'cover', filter}} /> : children}
+        {src ? <Img src={staticFile(src)} style={{width: '100%', height: '100%', objectFit: 'cover', filter: raw ? 'none' : filter}} /> : children}
       </div>
     </div>
   );

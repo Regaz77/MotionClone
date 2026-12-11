@@ -4,7 +4,7 @@ import {E} from '../theme';
 import {inOut} from '../components/anim';
 import {DRONE_CUTS} from '../timeline';
 import {Bar, Head, Label} from './Type';
-import {B, M, PUNCH, graded} from './look';
+import {B, M, PUNCH, graded, useGraded} from './look';
 import {barSmear, edgeMask, smear, useDirBlur} from './blur';
 
 /* ---------------------------------------------------------------- *
@@ -15,7 +15,7 @@ export const HeroB: React.FC<{dur: number}> = ({dur}) => {
   const f = useCurrentFrame();
   const k = inOut(f, 0, dur, E.soft);
   const up = inOut(f, 0, 10, E.out);
-  const src = staticFile('fix_open_b.mp4');
+  const src = staticFile(useGraded('fix_open_b.mp4'));
   const move = `scale(${1.04 + 0.04 * k})`;
   return (
     <AbsoluteFill style={{overflow: 'hidden', backgroundColor: B.ink}}>

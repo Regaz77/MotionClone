@@ -2,6 +2,7 @@ import React from 'react';
 import {AbsoluteFill, OffthreadVideo, staticFile, useCurrentFrame, Img} from 'remotion';
 import {C} from '../theme';
 import {inOut} from './anim';
+import {useGraded, useRaw} from '../bold/look';
 
 export const PLATE = () => staticFile('plate.mp4');
 
@@ -29,6 +30,8 @@ export const PlateCrop: React.FC<{
   src?: string;
   style?: React.CSSProperties;
 }> = ({crop, startFrom, cw, ch, zoom = 1, offsetX = 0, offsetY = 0, playbackRate, filter, src, style}) => {
+  const raw = useRaw();
+  const file = useGraded(src ?? 'plate.mp4');
   const [x, y, w, h] = crop;
   const s = Math.max(cw / w, ch / h) * zoom;
   const left = -x * s + (cw - w * s) / 2 + offsetX;
@@ -36,7 +39,7 @@ export const PlateCrop: React.FC<{
   return (
     <div style={{width: cw, height: ch, overflow: 'hidden', position: 'relative', ...style}}>
       <OffthreadVideo
-        src={src ? staticFile(src) : PLATE()}
+        src={staticFile(file)}
         startFrom={startFrom}
         muted
         playbackRate={playbackRate}
@@ -47,7 +50,7 @@ export const PlateCrop: React.FC<{
           height: 1080 * s,
           left,
           top,
-          filter: filter ?? FOOTAGE_FILTER,
+          filter: raw ? 'none' : filter ?? FOOTAGE_FILTER,
         }}
       />
     </div>

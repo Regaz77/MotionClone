@@ -111,20 +111,18 @@ The church re-cut the film in 2026 (`SHAN KIKON INTRO 2026.mp4`, 4327 frames).
 `src/FilmB26.tsx` keeps that cut as it is and lays look B's titles and pages over it:
 
 * **The cut's picture, order, timing and colours.** No grade, no CSS contrast,
-  no vignette or grain, and no shading under the captions (a soft text shadow
-  carries them). The side panel is not cropped. The film is exactly as long as
+  no vignette or grain. The side panel is not cropped. The film is exactly as long as
   the cut, 4327 frames, with no drone finale, and it ends on the cut's own SK
   logo over the stage, untouched.
 * **The cut's music, untouched**: `public/audio26.m4a` is its audio track,
   neither extended nor cut, with no ducking or fade under the effects.
-* **Every line of text stands where the same words stand in the cut.** Each
-  line is placed by the top of its capitals at the cut's capital height,
-  measured off its frames (`src/bold/Pages26.tsx`). The lower thirds follow the cut's
-  template: bar x 246–339, y 642–945, text from x 437, kicker capitals at y 732,
-  title at 785. The pages keep look B's black ground and photographs, with
-  their words moved to the cut's places. The titles the cut dropped
-  (IN A SMALL ROOM, 20 YEARS BACK, HUNDREDS OF CHURCHES, IN SEVERAL NATIONS) use the same
-  template at their original frames.
+* **Look B's own titles and pages**, the same components as `ShanKikonB`
+  (`CaptionB`, `StatB`, `HeroB`, `Page*B`, `LOWER_THIRDS`) at the same frames and
+  positions, including the titles the cut dropped (IN A SMALL ROOM, 20 YEARS BACK,
+  HUNDREDS OF CHURCHES, IN SEVERAL NATIONS). The film wraps them in
+  `RawLook` (`src/bold/look.ts`): there they play `plate.mp4` and `fix_open.mp4`
+  instead of the graded `_b` copies, and footage and photographs on the pages
+  carry no colour filter. The captions keep their dark shading from the left.
 * **Footage**: up to frame 2898 the cut is identical to the original, and the film plays
   `public/plate.mp4`. From 2898 to the end it plays `public/plate26.mp4`, made by
   `tools/build_plate_2026.py`:
