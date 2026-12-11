@@ -41,3 +41,13 @@ under its Apache 2.0 licence (`LICENSE-hyperframes.txt`). The skills are `hyperf
 `style-sampling` and `figma`. Each one runs the CLI through
 `node .claude/skills/hyperframes/scripts/plugin-cli.mjs <command>`, from a project folder.
 The bundled sound effects in `media-use/audio/assets/sfx/` are under the Pixabay Content License.
+
+## Bang Motion
+
+Copied from [bangtutorial/bang-motion](https://github.com/bangtutorial/bang-motion) (by way of the
+fork Regaz77/bang-motion) at commit c1aa65e (v1.19.0), under its MIT licence (`LICENSE-bang-motion.txt`).
+One skill, `bang-motion`, written in Indonesian: browser motion graphics (openers, promos, bumpers,
+kinetic typography, lower thirds and five explainer styles) built as a single `index.html` with
+HTML, CSS and GSAP that autoplays and loops, plus starters in `assets/` and local helpers in
+`scripts/` (a no-cache server, a frame exporter for MP4, voice-over pause finder). The gallery
+images of the original (`docs/`) are left out. To update it, copy a newer checkout over this folder.
