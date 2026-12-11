@@ -237,10 +237,22 @@ The narration (an ElevenLabs voice, “Rishab”) and the music (ElevenLabs) in
 narrator and a licensed track. The year counter shows only on today, on 2002
 and while the years roll between them, so it dates no other shot.
 
+### Style 7: History Timeline — composition `ShanKikonRewindT7`
+
+The same edit in the look of concept 7, the History Trailer and Timeline After
+Effects template the church sent, rebuilt in code (`src/rewind/Timeline.tsx`):
+a warm faded grade with gate weave and flicker, grain, dust, scratches and
+drifting light leaks that flare on the cuts (rougher while the years run);
+cards with one big figure in Montserrat Bold and one lowercase line between
+hairlines; and the building of the church, the campuses and the branch
+churches as prints sliding past in three layers. The cards and print scenes
+are under `t7` in `edit.json`. Montserrat (SIL OFL) is in `public/fonts/`.
+
 ```bash
 python3 tools/build_rewind.py /tmp/rewind_build
 python3 tools/build_rewind_audio.py
 npx remotion render ShanKikonRewind out/SHAN_KIKON_REWIND_cut1.mp4 --codec=h264 --crf=17
+npx remotion render ShanKikonRewindT7 out/SHAN_KIKON_REWIND_T7_cut1.mp4 --codec=h264 --crf=17
 ```
 
 ## Render

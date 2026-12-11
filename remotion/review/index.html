@@ -101,7 +101,7 @@
 
   <div class="stage">
     <video id="v" controls preload="metadata" playsinline poster="">
-      <source id="src" src="preview_rewind_720p.mp4" type="video/mp4">
+      <source id="src" src="preview_rewind7_720p.mp4" type="video/mp4">
       Your browser cannot play this file.
     </video>
     <div class="bar">
@@ -112,7 +112,8 @@
         <button id="lN" aria-pressed="false">B v2</button>
         <button id="lS" aria-pressed="false">B v2 + sound effects</button>
         <button id="lT" aria-pressed="false">2026 cut + sound effects</button>
-        <button id="lR" aria-pressed="true">Rewind · first cut</button>
+        <button id="lR" aria-pressed="false">Rewind · first cut</button>
+        <button id="lH" aria-pressed="true">Rewind · style 7</button>
       </div>
       <div class="qual">
         <span class="qlabel">Quality</span>
@@ -200,6 +201,12 @@
       <p>Look B's titles and pages on the ungraded footage. The year counter only appears on today, on 2002, and while the years run between them, so it puts no date on any other shot.</p>
     </div>
     <div class="cell">
+      <h3>Rewind · style 7</h3>
+      <p>The same Rewind cut, sound and timing, in the look of concept 7, your History Trailer and Timeline template, rebuilt in code. Old film: a warm faded grade, grain, gate weave and flicker, dust, scratches and drifting light leaks that flare on the cuts, rougher while the years run.</p>
+      <p>Every title is a template card: one big figure in Montserrat Bold, centred, with one short lowercase line between two hairlines. The year itself is the card during the rewind and the run forward. The building of the church, the five campuses and the branch churches are photographs sliding past as prints, in three layers.</p>
+      <p>This look puts a grade on the footage, which the template calls for; the B version stays ungraded.</p>
+    </div>
+    <div class="cell">
       <h3>Lower thirds</h3>
       <p>Captions sit at lower left on one line: a gold vertical rule, a small tracked kicker, the title in gold Bodoni capitals, and a tracked subline. Each word rises out of a soft blur.</p>
       <p>“3000+” counts up in large gold numerals over the stage; the finale ends on the SK mark and “Faith Harvest Church · Kohima, Nagaland”.</p>
@@ -274,12 +281,12 @@
     chap.textContent = k<0 ? '—' : CH[k][1];
   });
 
-  var look='R', qual='720p';
-  var NAME={A:'preview_', B:'preview_B_', N:'preview_B2_', S:'preview_B2sfx_', T:'preview_B26sfx_', R:'preview_rewind_'};
-  function file(){ return NAME[look]+qual+'.mp4'; }
+  var look='H', qual='720p';
+  var NAME={A:'preview_', B:'preview_B_', N:'preview_B2_', S:'preview_B2sfx_', T:'preview_B26sfx_', R:'preview_rewind_', H:'preview_rewind7_'};
+  function file(){ return NAME[look]+('ABNS'.indexOf(look)>=0 ? '720p' : qual)+'.mp4'; }  /* the four oldest looks keep only their 720p copy */
   function load(){
-    document.getElementById('titles').style.display = look==='R' ? 'none' : '';
-    var t = look==='R' ? 0 : v.currentTime, playing = !v.paused;
+    document.getElementById('titles').style.display = (look==='R'||look==='H') ? 'none' : '';
+    var t = (look==='R'||look==='H') ? 0 : v.currentTime, playing = !v.paused;
     src.src = file(); v.load();
     v.addEventListener('loadedmetadata', function once(){
       v.removeEventListener('loadedmetadata', once);
@@ -288,7 +295,7 @@
     });
   }
   function group(ids, cur){ ids.forEach(function(id){ document.getElementById(id).setAttribute('aria-pressed', id===cur?'true':'false'); }); }
-  ['A','B','N','S','T','R'].forEach(function(k){ document.getElementById('l'+k).addEventListener('click', function(){ look=k; group(['lA','lB','lN','lS','lT','lR'],'l'+k); load(); }); });
+  ['A','B','N','S','T','R','H'].forEach(function(k){ document.getElementById('l'+k).addEventListener('click', function(){ look=k; group(['lA','lB','lN','lS','lT','lR','lH'],'l'+k); load(); }); });
   document.getElementById('titles').style.display = 'none';
   document.getElementById('q720').addEventListener('click', function(){ qual='720p'; group(['q720','q480'],'q720'); load(); });
   document.getElementById('q480').addEventListener('click', function(){ qual='480p'; group(['q720','q480'],'q480'); load(); });

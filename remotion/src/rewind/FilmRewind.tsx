@@ -8,6 +8,7 @@ import {CaptionB} from '../bold/Caption';
 import {PageBranchB, PageCampusB} from '../bold/Pages';
 import {Wipe} from '../bold/Moments';
 import edit from './edit.json';
+import {BRANCH_PRINTS, BUILD_PRINTS, CAMPUS_PRINTS, Card, FilmTexture, Prints, useAged} from './Timeline';
 
 /* ==================================================================
  *  REWIND — first cut (composition ShanKikonRewind).
@@ -21,8 +22,11 @@ import edit from './edit.json';
  *  Everything is driven by ./edit.json. The picture is one track cut
  *  from the cleaned plates by tools/build_rewind.py, the sound one mix
  *  by tools/build_rewind_audio.py (temporary narration and music).
- *  Look B's titles and pages, on the ungraded footage (RawLook).
+ *  Two looks on the same edit: look B's titles and pages on the
+ *  ungraded footage (RawLook), and style 7, the History Timeline
+ *  template's old film and big-figure cards (./Timeline.tsx).
  * ================================================================== */
+type Look = 'b' | 't7';
 const FPS = 30000 / 1001;
 const fr = (s: number) => Math.round(s * FPS);
 export const REWIND_LEN = fr(edit.length);
@@ -31,9 +35,16 @@ type ShotT = (typeof edit.shots)[number] & {push?: number[]; page?: string};
 const SHOTS = edit.shots as ShotT[];
 const span = (i: number): [number, number] => [fr(SHOTS[i].at), i + 1 < SHOTS.length ? fr(SHOTS[i + 1].at) : REWIND_LEN];
 
+/** 1 while the years run (rewind, fast-forward), easing in and out */
+const running = (f: number) => {
+  const win = (a: number, b: number) => inOut(f, fr(a), fr(a) + 8) * (1 - inOut(f, fr(b) - 6, fr(b)));
+  return Math.max(win(edit.rewind.at, edit.rewind.end), win(edit.ff.at, edit.ff.end));
+};
+
 /** the picture track, with a slow push or pull on the photographs that hold still */
-const Footage: React.FC = () => {
+const Footage: React.FC<{look: Look}> = ({look}) => {
   const f = useCurrentFrame();
+  const aged = useAged(running(f));
   let z = 1;
   SHOTS.forEach((s, i) => {
     const [a, b] = span(i);
@@ -41,7 +52,11 @@ const Footage: React.FC = () => {
   });
   return (
     <AbsoluteFill style={{overflow: 'hidden'}}>
-      <OffthreadVideo src={staticFile('rewind_footage.mp4')} muted style={{width: 1920, height: 1080, scale: String(z)}} />
+      <OffthreadVideo
+        src={staticFile('rewind_footage.mp4')}
+        muted
+        style={{width: 1920, height: 1080, scale: String(z), ...(look === 't7' ? aged : {})}}
+      />
     </AbsoluteFill>
   );
 };
@@ -147,7 +162,51 @@ const Fade: React.FC = () => {
   return <AbsoluteFill style={{backgroundColor: '#000', opacity: o}} />;
 };
 
-export const FilmRewind: React.FC = () => {
+const SETS = {build: BUILD_PRINTS, campus: CAMPUS_PRINTS, branch: BRANCH_PRINTS};
+const CUTS = SHOTS.map((s) => fr(s.at));
+const BIG = [fr(edit.rewind.end), fr(edit.ff.end)];
+
+/** old film over everything: harder while the years run, a light leak flaring on each cut */
+const T7Texture: React.FC = () => {
+  const f = useCurrentFrame();
+  let leak = 0;
+  for (const c of CUTS) if (f >= c && f < c + 14) leak = Math.max(leak, 0.3 * (1 - (f - c) / 14));
+  for (const c of BIG) if (f >= c - 2 && f < c + 22) leak = Math.max(leak, 1 - Math.max(0, f - c) / 22);
+  return <FilmTexture hard={running(f)} leak={leak} />;
+};
+
+type CardT = {at: number; to: number; fig: string; lines: (string | number)[][]; roll?: number[]; scrim?: boolean};
+const T7Card: React.FC<{c: CardT}> = ({c}) => {
+  const f = useCurrentFrame();
+  const a = fr(c.at);
+  const lines = c.lines.map((l) => [fr(Number(l[0])) - a, String(l[1])] as [number, string]);
+  let year: number | undefined;
+  if (c.roll) {
+    const [t0, t1, y0, y1] = c.roll;
+    const p = Math.min(1, Math.max(0, (f + a - fr(t0)) / (fr(t1) - fr(t0))));
+    const eased = y1 < y0 ? Math.pow(p, 1.8) : 1 - Math.pow(1 - p, 1.6);
+    year = Math.round(y0 + (y1 - y0) * Math.min(1, eased * 1.04));
+  }
+  return <Card fig={c.fig} lines={lines} dur={fr(c.to) - a} year={year} scrim={c.scrim ?? true} />;
+};
+
+const LookT7: React.FC = () => (
+  <>
+    {edit.t7.prints.map((p) => (
+      <Sequence key={p.at} from={fr(p.at)} durationInFrames={fr(p.to) - fr(p.at)} layout="none">
+        <Prints prints={SETS[p.set as keyof typeof SETS]} dur={fr(p.to) - fr(p.at)} />
+      </Sequence>
+    ))}
+    <T7Texture />
+    {(edit.t7.cards as CardT[]).map((c) => (
+      <Sequence key={c.at} from={fr(c.at)} durationInFrames={fr(c.to) - fr(c.at)} layout="none">
+        <T7Card c={c} />
+      </Sequence>
+    ))}
+  </>
+);
+
+export const FilmRewind: React.FC<{look?: Look}> = ({look = 'b'}) => {
   const rw = [fr(edit.rewind.at), fr(edit.rewind.end)];
   const ff = [fr(edit.ff.at), fr(edit.ff.end)];
   return (
@@ -155,8 +214,18 @@ export const FilmRewind: React.FC = () => {
       <AbsoluteFill style={{backgroundColor: B.ink}}>
         <Fonts />
         <Audio src={staticFile('rewind_mix.m4a')} />
-        <Footage />
+        <Footage look={look} />
 
+        {look === 't7' ? <LookT7 /> : null}
+        {look === 'b' ? <LookB rw={rw} ff={ff} /> : null}
+        <Fade />
+      </AbsoluteFill>
+    </RawLook.Provider>
+  );
+};
+
+const LookB: React.FC<{rw: number[]; ff: number[]}> = ({rw, ff}) => (
+  <>
         {SHOTS.map((s, i) => {
           if (!s.page) return null;
           const [a, b] = span(i);
@@ -190,8 +259,5 @@ export const FilmRewind: React.FC = () => {
         ))}
 
         <Counter />
-        <Fade />
-      </AbsoluteFill>
-    </RawLook.Provider>
-  );
-};
+  </>
+);

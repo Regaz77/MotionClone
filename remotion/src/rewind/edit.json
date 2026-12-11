@@ -21,6 +21,33 @@
     ]
   },
   "ff": {"at": 72.5, "end": 74.5, "each": 4, "frames": [3096, 3200, 400, 1440, 1740, 1910, 2078, 2250, 2397, 2650, 2848, 3392, 3600, 3800, 4045]},
+  "t7": {
+    "_": "style 7 (History Timeline): the cards and the photograph scenes. A card with 'roll' shows the year rolling between two times; 'lines' change the line under the figure at film times.",
+    "cards": [
+      {"at": 0.6,  "to": 3.8,  "fig": "3000+", "lines": [[0.6, "every week"]]},
+      {"at": 4.3,  "to": 22.3, "fig": "2026", "roll": [7.5, 17.7, 2026, 2002], "lines": [[4.3, "faith harvest church \u00b7 kohima"], [7.5, "rewind"], [17.7, "kohima, nagaland"]]},
+      {"at": 23.2, "to": 26.5, "fig": "20", "lines": [[23.2, "young men and women"]]},
+      {"at": 27.1, "to": 30.2, "fig": "GRACE", "lines": [[27.1, "a radical message of grace and faith"]]},
+      {"at": 31.0, "to": 34.9, "fig": "POWER", "lines": [[31.0, "the manifestation of the power of god"]]},
+      {"at": 38.5, "to": 41.3, "fig": "5", "lines": [[38.5, "campuses in nagaland"]]},
+      {"at": 41.6, "to": 45.9, "fig": "40", "lines": [[41.6, "branch churches and mission works"], [43.6, "india \u00b7 nepal \u00b7 myanmar"]]},
+      {"at": 46.2, "to": 49.9, "fig": "BIBLE", "lines": [[46.2, "faith harvest bible school"]]},
+      {"at": 50.2, "to": 54.8, "fig": "SPIRIT", "lines": [[50.2, "school of the supernatural"]]},
+      {"at": 55.3, "to": 57.7, "fig": "SK", "lines": [[55.3, "pastor shan kikon"]]},
+      {"at": 58.1, "to": 62.4, "fig": "HEAL", "lines": [[58.1, "healings \u00b7 deliverances \u00b7 gifts of the spirit"]]},
+      {"at": 62.8, "to": 66.9, "fig": "REVIVAL", "lines": [[62.8, "conferences, revival meetings and crusades"]]},
+      {"at": 67.4, "to": 70.3, "fig": "100s", "lines": [[67.4, "pastors and leaders raised up"]]},
+      {"at": 70.6, "to": 72.4, "fig": "20+", "lines": [[70.6, "prophesied over twenty years back"]]},
+      {"at": 72.5, "to": 74.45, "fig": "2002", "roll": [72.5, 74.4, 2002, 2026], "lines": [[72.5, "forward"]]},
+      {"at": 74.6, "to": 78.8, "fig": "A RIVER OF GRACE", "lines": [[74.6, "blessing thousands of people"]]},
+      {"at": 91.0, "to": 93.8, "fig": "2002", "lines": [[91.0, "it began in a small room"]]}
+    ],
+    "prints": [
+      {"at": 35.6, "to": 36.93, "set": "build"},
+      {"at": 38.3, "to": 41.4, "set": "campus"},
+      {"at": 41.4, "to": 46.0, "set": "branch"}
+    ]
+  },
   "music": {"open": [76.0, 83.5], "start": 18.3, "offset": 11.3},
   "vo": [
     {"at": 0.5,  "src": [0.0, 3.27]},

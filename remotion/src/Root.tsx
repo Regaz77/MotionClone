@@ -14,6 +14,8 @@ export const RemotionRoot: React.FC = () => (
     {/* look B's titles on the church's 2026 cut, kept as it is (see ./FilmB26) */}
     <Composition id="ShanKikonB26" component={FilmB26} durationInFrames={FILM_LEN_26} fps={30000 / 1001} width={1920} height={1080} />
     {/* concept "Rewind", first cut: the story told from today backwards (see ./rewind) */}
-    <Composition id="ShanKikonRewind" component={FilmRewind} durationInFrames={REWIND_LEN} fps={30000 / 1001} width={1920} height={1080} />
+    <Composition id="ShanKikonRewind" component={FilmRewind} durationInFrames={REWIND_LEN} fps={30000 / 1001} width={1920} height={1080} defaultProps={{look: 'b' as const}} />
+    {/* the same cut in style 7, the History Timeline template's look (see ./rewind/Timeline.tsx) */}
+    <Composition id="ShanKikonRewindT7" component={FilmRewind} durationInFrames={REWIND_LEN} fps={30000 / 1001} width={1920} height={1080} defaultProps={{look: 't7' as const}} />
   </>
 );

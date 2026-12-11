@@ -52,6 +52,11 @@ const FACES = `
     src:url('${staticFile('fonts/BodoniModa-Italic.woff2')}') format('woff2-variations'),
         url('${staticFile('fonts/BodoniModa-Italic.woff2')}') format('woff2');
   }
+  @font-face{
+    font-family:'Montserrat'; font-style:normal; font-weight:100 900; font-display:block;
+    src:url('${staticFile('fonts/Montserrat-wght.woff2')}') format('woff2-variations'),
+        url('${staticFile('fonts/Montserrat-wght.woff2')}') format('woff2');
+  }
   *{ -webkit-font-smoothing:antialiased; text-rendering:geometricPrecision; }
 `;
 
@@ -72,6 +77,8 @@ export const Fonts: React.FC = () => {
       document.fonts.load("200 30px 'Inter'"),
       document.fonts.load("600 80px 'Bodoni Moda'"),
       document.fonts.load("italic 500 80px 'Bodoni Moda'"),
+      document.fonts.load("700 80px 'Montserrat'"),
+      document.fonts.load("500 30px 'Montserrat'"),
     ])
       .catch(() => undefined)
       .then(() => continueRender(handle));
