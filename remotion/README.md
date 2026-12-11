@@ -205,6 +205,44 @@ join, and the ending then plays as written.
 1920 × 1080 · 30000/1001 fps (29.97) · 4658 frames · 155.42 s
 ```
 
+## Rewind, first cut — composition `ShanKikonRewind`
+
+Concept 1 from the concept page (`concepts/`, `tools/build_concepts.py`),
+built as a first cut of 1:47. The story is told from today backwards: the
+church in 2026, then the tape runs back while a year counter rolls from 2026
+to 2002, and it stops on a photograph of the small room. From there the story
+plays forward until it catches up with today (the counter runs 2002 → 2026),
+and it ends where it began, in the small room, then on the SK logo.
+
+Everything is driven by `src/rewind/edit.json`: the shots (source frame,
+length, crop, slow-motion, push on stills), the rewind and fast-forward
+montages, the narration lines, the titles and the counter.
+
+- `tools/build_rewind.py` cuts the picture into one track,
+  `public/rewind_footage.mp4`, from the cleaned plates (`plate.mp4` below
+  frame 2898, `plate26.mp4` from there, `orig_archive.mp4`). Frames carrying
+  the side panel (1313–2848) are cropped to fill the frame. Frame numbers are
+  exact ffmpeg frames; OpenCV's seeking is a few frames off on these files.
+- `tools/build_rewind_audio.py` builds `public/rewind_mix.m4a`: the narration
+  lines at their times, the music's climax under the opening, the music run
+  backwards and speeding up during the rewind, then the track from its quiet
+  opening to its last chord, ducked 9 dB under every line, with the rewind
+  effect and a woosh from `sfx_user/`; −16 LUFS, −1.5 dBTP.
+- `src/rewind/FilmRewind.tsx` lays look B's captions and the campus and branch
+  pages over the track (inside `RawLook`, so ungraded), with the counter, the
+  tape texture and the fade-out.
+
+The narration (an ElevenLabs voice, “Rishab”) and the music (ElevenLabs) in
+`public/rewind/` are temporary and not committed; they stand in for a real
+narrator and a licensed track. The year counter shows only on today, on 2002
+and while the years roll between them, so it dates no other shot.
+
+```bash
+python3 tools/build_rewind.py /tmp/rewind_build
+python3 tools/build_rewind_audio.py
+npx remotion render ShanKikonRewind out/SHAN_KIKON_REWIND_cut1.mp4 --codec=h264 --crf=17
+```
+
 ## Render
 
 ```bash

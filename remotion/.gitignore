@@ -33,3 +33,9 @@ public/audio_ext_sfx_b26.m4a
 
 # stills of the church footage for the concept page (tools/concept_frames.sh)
 concepts/f/
+
+# Rewind first cut: temporary ElevenLabs narration and music, and the
+# derived footage and mix (tools/build_rewind.py, tools/build_rewind_audio.py)
+public/rewind/
+public/rewind_footage.mp4
+public/rewind_mix.m4a

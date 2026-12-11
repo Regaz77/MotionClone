@@ -101,7 +101,7 @@
 
   <div class="stage">
     <video id="v" controls preload="metadata" playsinline poster="">
-      <source id="src" src="preview_B26sfx_720p.mp4" type="video/mp4">
+      <source id="src" src="preview_rewind_720p.mp4" type="video/mp4">
       Your browser cannot play this file.
     </video>
     <div class="bar">
@@ -111,7 +111,8 @@
         <button id="lB" aria-pressed="false">B · first version</button>
         <button id="lN" aria-pressed="false">B v2</button>
         <button id="lS" aria-pressed="false">B v2 + sound effects</button>
-        <button id="lT" aria-pressed="true">2026 cut + sound effects</button>
+        <button id="lT" aria-pressed="false">2026 cut + sound effects</button>
+        <button id="lR" aria-pressed="true">Rewind · first cut</button>
       </div>
       <div class="qual">
         <span class="qlabel">Quality</span>
@@ -122,10 +123,12 @@
     </div>
   </div>
 
+  <div id="titles">
   <h2>Titles</h2>
   <p class="sub">Every title from the original edit, at its original timing. Click one to jump there.</p>
   <div class="rule"></div>
   <ol id="chapters"></ol>
+  </div>
 
   <h2>Checked against the original master</h2>
   <div class="grid">
@@ -189,6 +192,12 @@
       <p>Your 2026 cut, kept as it is: the same clips in the same order and timing, the same colours (no grade), your music untouched, the same length (2:24.4), and it ends on your own SK logo.</p>
       <p>The titles are look B's, as in the earlier B edit: heavy white capitals with the red bar at lower left, the black pages, the big 3000+, and Faith Harvest Church cut out of the opening shot. The titles your cut dropped (In a small room, 20 years back, Hundreds of churches, In several nations) are back at their moments.</p>
       <p>Camera shutters are fewer and quieter. Whooshes sit on your cuts, with one as your S appears and a low hit as the SK lands.</p>
+    </div>
+    <div class="cell">
+      <h3>Rewind · first cut</h3>
+      <p>Concept 1 from the concept page, built as a first cut (1:47). The same story told from today backwards: the church in 2026, then the tape runs back while the year counts down, and stops on a photograph of the small room in 2002. From there the story plays forward until it catches up with today, and it ends where it began, in the small room, then on your SK logo.</p>
+      <p><b>Temporary sound.</b> The narration is an AI voice (ElevenLabs, “Rishab”) reading a draft script, and the music is a temporary ElevenLabs track. Both are placeholders for a real narrator and a licensed track.</p>
+      <p>Look B's titles and pages on the ungraded footage. The year counter only appears on today, on 2002, and while the years run between them, so it puts no date on any other shot.</p>
     </div>
     <div class="cell">
       <h3>Lower thirds</h3>
@@ -265,11 +274,12 @@
     chap.textContent = k<0 ? '—' : CH[k][1];
   });
 
-  var look='T', qual='720p';
-  var NAME={A:'preview_', B:'preview_B_', N:'preview_B2_', S:'preview_B2sfx_', T:'preview_B26sfx_'};
+  var look='R', qual='720p';
+  var NAME={A:'preview_', B:'preview_B_', N:'preview_B2_', S:'preview_B2sfx_', T:'preview_B26sfx_', R:'preview_rewind_'};
   function file(){ return NAME[look]+qual+'.mp4'; }
   function load(){
-    var t = v.currentTime, playing = !v.paused;
+    document.getElementById('titles').style.display = look==='R' ? 'none' : '';
+    var t = look==='R' ? 0 : v.currentTime, playing = !v.paused;
     src.src = file(); v.load();
     v.addEventListener('loadedmetadata', function once(){
       v.removeEventListener('loadedmetadata', once);
@@ -278,7 +288,8 @@
     });
   }
   function group(ids, cur){ ids.forEach(function(id){ document.getElementById(id).setAttribute('aria-pressed', id===cur?'true':'false'); }); }
-  ['A','B','N','S','T'].forEach(function(k){ document.getElementById('l'+k).addEventListener('click', function(){ look=k; group(['lA','lB','lN','lS','lT'],'l'+k); load(); }); });
+  ['A','B','N','S','T','R'].forEach(function(k){ document.getElementById('l'+k).addEventListener('click', function(){ look=k; group(['lA','lB','lN','lS','lT','lR'],'l'+k); load(); }); });
+  document.getElementById('titles').style.display = 'none';
   document.getElementById('q720').addEventListener('click', function(){ qual='720p'; group(['q720','q480'],'q720'); load(); });
   document.getElementById('q480').addEventListener('click', function(){ qual='480p'; group(['q720','q480'],'q480'); load(); });
 })();

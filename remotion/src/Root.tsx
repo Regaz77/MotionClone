@@ -4,6 +4,7 @@ import {FILM_LEN, Film} from './Film';
 import {FilmB} from './FilmB';
 import {FilmB26} from './FilmB26';
 import {FILM_LEN_26} from './timeline';
+import {FilmRewind, REWIND_LEN} from './rewind/FilmRewind';
 
 /* Two looks on one timeline: A "Cinematic Gold", B "Editorial Bold". */
 export const RemotionRoot: React.FC = () => (
@@ -12,5 +13,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="ShanKikonB" component={FilmB} durationInFrames={FILM_LEN} fps={30000 / 1001} width={1920} height={1080} />
     {/* look B's titles on the church's 2026 cut, kept as it is (see ./FilmB26) */}
     <Composition id="ShanKikonB26" component={FilmB26} durationInFrames={FILM_LEN_26} fps={30000 / 1001} width={1920} height={1080} />
+    {/* concept "Rewind", first cut: the story told from today backwards (see ./rewind) */}
+    <Composition id="ShanKikonRewind" component={FilmRewind} durationInFrames={REWIND_LEN} fps={30000 / 1001} width={1920} height={1080} />
   </>
 );
