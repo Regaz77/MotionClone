@@ -255,6 +255,19 @@ npx remotion render ShanKikonRewind out/SHAN_KIKON_REWIND_cut1.mp4 --codec=h264 
 npx remotion render ShanKikonRewindT7 out/SHAN_KIKON_REWIND_T7_cut1.mp4 --codec=h264 --crf=17
 ```
 
+## The 2026 cut in style 7 — composition `ShanKikonT7`
+
+The church's 2026 cut with its own soundtrack (`audio26.m4a`, voiceover and
+music, untouched; 4327 frames), edited in the look of concept 7, the History
+Timeline template (`src/t7/FilmT7.tsx`, built on `src/rewind/Timeline.tsx`).
+The footage follows the cut's clips and timing, with its slow camera moves;
+the side panel and the burned-in attendance strip are cropped away. Each
+title of the original script is a card at the original's frames (one big
+figure, the script's words in a lowercase line), and each of the original's
+white pages is replaced by photographs sliding past as prints. The pastor
+scene, whose title is burned in, uses two clean shots of him preaching from
+later in the film.
+
 ## Render
 
 ```bash

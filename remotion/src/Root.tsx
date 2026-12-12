@@ -5,6 +5,7 @@ import {FilmB} from './FilmB';
 import {FilmB26} from './FilmB26';
 import {FILM_LEN_26} from './timeline';
 import {FilmRewind, REWIND_LEN} from './rewind/FilmRewind';
+import {FilmT7} from './t7/FilmT7';
 
 /* Two looks on one timeline: A "Cinematic Gold", B "Editorial Bold". */
 export const RemotionRoot: React.FC = () => (
@@ -17,5 +18,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="ShanKikonRewind" component={FilmRewind} durationInFrames={REWIND_LEN} fps={30000 / 1001} width={1920} height={1080} defaultProps={{look: 'b' as const}} />
     {/* the same cut in style 7, the History Timeline template's look (see ./rewind/Timeline.tsx) */}
     <Composition id="ShanKikonRewindT7" component={FilmRewind} durationInFrames={REWIND_LEN} fps={30000 / 1001} width={1920} height={1080} defaultProps={{look: 't7' as const}} />
+    {/* the 2026 cut, its own voiceover and music, edited in style 7 (see ./t7) */}
+    <Composition id="ShanKikonT7" component={FilmT7} durationInFrames={FILM_LEN_26} fps={30000 / 1001} width={1920} height={1080} />
   </>
 );

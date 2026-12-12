@@ -141,23 +141,31 @@ export const Card: React.FC<{
   dur: number;
   year?: number;
   scrim?: boolean;
-}> = ({fig, lines, dur, year, scrim = true}) => {
+  /** how far below the centre the card sits */
+  drop?: number;
+}> = ({fig, lines, dur, year, scrim = true, drop = 0}) => {
   const f = useCurrentFrame();
   const text = year !== undefined ? String(year) : fig;
   const size = figSize(year !== undefined ? '0000' : fig);
-  const on = inOut(f, 0, 14, E.out);
-  const off = inOut(f, dur - 10, dur, E.in);
+  // short cards open and close faster
+  const kIn = Math.max(6, Math.min(16, dur * 0.3));
+  const kOut = Math.max(4, Math.min(10, dur * 0.18));
+  const on = inOut(f, 0, kIn * 0.9, E.out);
+  const off = inOut(f, dur - kOut, dur, E.in);
   // the template's reveal: the figure opens from the centre out of a blur, a little large
-  const open = inOut(f, 0, 16, E.out);
+  const open = inOut(f, 0, kIn, E.out);
   const cur = [...lines].reverse().find((l) => f >= l[0]) ?? lines[0];
-  const lineOn = inOut(f, cur[0] + (cur[0] === lines[0][0] ? 8 : 0), cur[0] + (cur[0] === lines[0][0] ? 22 : 6));
-  const rule = inOut(f, 6, 26, E.out);
+  const first = cur[0] === lines[0][0];
+  const lineOn = inOut(f, cur[0] + (first ? kIn * 0.5 : 0), cur[0] + (first ? kIn * 1.4 : 6));
+  const rule = inOut(f, kIn * 0.4, kIn * 1.6, E.out);
+  // the line keeps to one row: smaller when it is long
+  const lineSize = Math.min(36, 1400 / Math.max(1, cur[1].length * 0.86));
   return (
     <AbsoluteFill style={{alignItems: 'center', justifyContent: 'center', opacity: 1 - off}}>
       {scrim ? (
-        <AbsoluteFill style={{background: 'radial-gradient(50% 40% at 50% 52%, rgba(12,7,3,0.62), rgba(12,7,3,0) 100%)', opacity: on}} />
+        <AbsoluteFill style={{background: `radial-gradient(50% 40% at 50% ${52 + (drop / 1080) * 100}%, rgba(12,7,3,0.62), rgba(12,7,3,0) 100%)`, opacity: on}} />
       ) : null}
-      <div style={{textAlign: 'center', translate: `0px ${(1 - on) * 14}px`}}>
+      <div style={{textAlign: 'center', translate: `0px ${drop + (1 - on) * 14}px`}}>
         <div
           style={{
             fontFamily: T7.font,
@@ -182,7 +190,7 @@ export const Card: React.FC<{
             style={{
               fontFamily: T7.font,
               fontWeight: 600,
-              fontSize: 36,
+              fontSize: lineSize,
               letterSpacing: `${0.34 - 0.08 * lineOn}em`,
               color: T7.paper,
               opacity: lineOn,
@@ -199,7 +207,7 @@ export const Card: React.FC<{
   );
 };
 
-type Print = {src?: string; crop?: [number, number, number, number]; startFrom?: number; w: number; h: number; y: number; rot: number; speed: number; x0: number; depth: number};
+export type Print = {src?: string; file?: string; crop?: [number, number, number, number]; startFrom?: number; w: number; h: number; y: number; rot: number; speed: number; x0: number; depth: number};
 
 /** prints sliding past in three layers on a dark ground */
 export const Prints: React.FC<{prints: Print[]; dur: number}> = ({prints, dur}) => {
@@ -235,7 +243,7 @@ export const Prints: React.FC<{prints: Print[]; dur: number}> = ({prints, dur}) 
             >
               <div style={{width: '100%', height: '100%', overflow: 'hidden', filter: T7.grade}}>
                 {p.crop ? (
-                  <PlateCrop crop={p.crop} startFrom={p.startFrom ?? 0} cw={p.w - 28} ch={p.h - 28} filter="none" />
+                  <PlateCrop src={p.file} crop={p.crop} startFrom={p.startFrom ?? 0} cw={p.w - 28} ch={p.h - 28} filter="none" />
                 ) : (
                   <Img src={staticFile(p.src!)} style={{width: '100%', height: '100%', objectFit: 'cover'}} />
                 )}
