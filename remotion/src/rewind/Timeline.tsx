@@ -128,7 +128,8 @@ export const FilmTexture: React.FC<{hard?: number; leak?: number}> = ({hard = 0,
 };
 
 /** fit the big figure to the frame width */
-const figSize = (s: string) => Math.min(300, 1560 / Math.max(1, s.length * 0.72));
+/** fit the big figure to the frame, with room to spare on the long ones */
+const figSize = (s: string) => Math.min(300, 1400 / Math.max(1, s.length * 0.72));
 
 type Line = [number, string];
 /**
