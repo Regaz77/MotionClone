@@ -1,5 +1,5 @@
 import React from 'react';
-import {AbsoluteFill, Audio, OffthreadVideo, Sequence, staticFile, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Audio, Freeze, OffthreadVideo, Sequence, staticFile, useCurrentFrame} from 'remotion';
 import {Fonts} from '../components/Fonts';
 import {inOut} from '../components/anim';
 import {E} from '../theme';
@@ -59,11 +59,15 @@ const Footage: React.FC = () => {
 };
 
 /** a stretch of other footage in place of a page: the plate from `start`, cropped */
-const Clip: React.FC<{start: number; crop?: Crop}> = ({start, crop}) => {
+type ClipT = {len: number; start: number; crop?: Crop; file?: string; rate?: number; push?: [number, number]; hold?: boolean};
+const Clip: React.FC<ClipT> = ({start, crop, file = 'plate.mp4', rate, push, len, hold}) => {
+  const f = useCurrentFrame();
   const aged = useAged(0);
+  const z = push ? push[0] + (push[1] - push[0]) * (f / Math.max(1, len - 1)) : 1;
+  const video = <OffthreadVideo src={staticFile(file)} startFrom={start} playbackRate={rate} muted style={{width: 1920, height: 1080, ...cover(crop)}} />;
   return (
     <AbsoluteFill style={{overflow: 'hidden', backgroundColor: T7.dark, ...aged}}>
-      <OffthreadVideo src={staticFile('plate.mp4')} startFrom={start} muted style={{width: 1920, height: 1080, ...cover(crop)}} />
+      <div style={{width: 1920, height: 1080, scale: String(z)}}>{hold ? <Freeze frame={0}>{video}</Freeze> : video}</div>
     </AbsoluteFill>
   );
 };
@@ -115,7 +119,10 @@ const LEADER: Print[] = [
 ];
 
 /** the original's pages and the pastor scene, and what stands in for them */
-const SCENES: Array<{a: number; b: number; prints?: Print[]; clip?: Array<{len: number; start: number; crop?: Crop}>}> = [
+const SCENES: Array<{a: number; b: number; prints?: Print[]; clip?: ClipT[]}> = [
+  // the opening: the building shot has the old title and "NAGALAND" faded into its glass, so
+  // the film opens on the clean aerial of the church instead, slowed, with a slow push
+  {a: 0, b: 70, clip: [{len: 70, start: 392, crop: [0, 72, 1776, 999], rate: 0.8, push: [1, 1.06]}]},
   {a: 70, b: 165, prints: ORIGINS},
   {a: 165, b: 256, prints: CITY},
   // the pastor scene: two clean shots of him preaching, from later in the film
@@ -128,6 +135,9 @@ const SCENES: Array<{a: number; b: number; prints?: Print[]; clip?: Array<{len: 
   {a: 1149, b: 1313, prints: BRANCH_PRINTS},
   {a: 1638, b: 1740, prints: SUPER},
   {a: 2459, b: 2543, prints: LEADER},
+  // the cut's light-leak transition into the 2002 photo still carries its old title
+  // ("WHAT… IN A SMALL ROOM", the bar, the name in the corner): hold the first clean frame
+  {a: 3005, b: 3009, clip: [{len: 4, start: 3009 - CUT26_FROM, file: 'plate26.mp4', hold: true}]},
 ];
 
 /** the original script, card by card, at the original's frames */
@@ -136,34 +146,34 @@ const CARDS: C[] = [
   {a: 4, b: 70, fig: 'FAITH HARVEST', lines: [[4, 'church · kohima']]},
   {a: 72, b: 118, fig: '20', lines: [[72, 'started from a fellowship of'], [92, 'young men and women']]},
   {a: 118, b: 165, fig: '2002', lines: [[118, 'where it all started']]},
-  {a: 167, b: 256, fig: 'KOHIMA', lines: [[167, 'in the city of kohima, nagaland']]},
+  {a: 167, b: 256, fig: 'KOHIMA', lines: [[167, 'in the city of'], [212, 'nagaland']]},
   {a: 258, b: 330, fig: 'SHAN KIKON', lines: [[258, 'pastor']]},
-  {a: 332, b: 390, fig: 'GREW', lines: [[332, 'the church grew rapidly']]},
-  {a: 450, b: 549, fig: 'GRACE', lines: [[450, 'through a radical message of'], [490, 'grace and faith']]},
-  {a: 550, b: 587, fig: 'POWER', lines: [[550, 'the manifestation of the power of god']]},
+  {a: 332, b: 390, fig: 'GREW', lines: [[332, 'the church'], [362, 'rapidly']]},
+  {a: 450, b: 549, fig: 'GRACE', lines: [[450, 'through a radical message of'], [495, 'and faith']]},
+  {a: 550, b: 587, fig: 'POWER', lines: [[550, 'the manifestation of the'], [568, 'of god']]},
   {a: 643, b: 746, fig: 'EVANGELISM', lines: [[643, 'and missions']]},
   {a: 800, b: 1000, fig: '3000+', lines: [[800, 'weekly attendance']]},
   {a: 1002, b: 1149, fig: '5', lines: [[1002, 'today, the ministry extends to'], [1040, 'campuses in nagaland']]},
   {a: 1151, b: 1313, fig: '40', lines: [[1151, 'branch churches and mission works'], [1230, 'in india, nepal and myanmar']]},
-  {a: 1315, b: 1630, fig: 'BIBLE SCHOOL', lines: [[1315, 'faith harvest bible school'], [1470, 'raising up labourers for the harvest of souls']]},
-  {a: 1640, b: 1908, fig: 'SUPERNATURAL', lines: [[1640, 'school of the supernatural'], [1780, 'training and equipping leaders']]},
+  {a: 1315, b: 1630, fig: 'BIBLE SCHOOL', lines: [[1315, 'faith harvest'], [1470, 'raising up labourers for the harvest of souls']]},
+  {a: 1640, b: 1908, fig: 'SUPERNATURAL', lines: [[1640, 'school of the'], [1780, 'training and equipping leaders']]},
   {a: 1931, b: 2044, fig: 'SHAN KIKON', lines: [[1931, 'pastor']]},
   {a: 2078, b: 2132, fig: 'HEALINGS', lines: [[2078, 'his ministry is characterised by']]},
   {a: 2134, b: 2162, fig: 'DELIVERANCES', lines: [[2134, 'his ministry is characterised by']]},
-  {a: 2164, b: 2223, fig: 'GIFTS', lines: [[2164, 'and the gifts of the spirit']]},
-  {a: 2242, b: 2362, fig: 'NATIONS', lines: [[2242, 'he is also called and blessed by god'], [2300, 'to minister to the nations']]},
-  {a: 2365, b: 2395, fig: 'CONFERENCES', lines: [[2365, 'conferences']]},
-  {a: 2397, b: 2419, fig: 'REVIVAL', lines: [[2397, 'revival meetings']]},
-  {a: 2421, b: 2456, fig: 'CRUSADES', lines: [[2421, 'crusades']]},
+  {a: 2164, b: 2223, fig: 'GIFTS', lines: [[2164, 'and the'], [2192, 'of the spirit']]},
+  {a: 2242, b: 2362, fig: 'NATIONS', lines: [[2242, 'he is also called and blessed by god'], [2300, 'to minister to the']]},
+  {a: 2365, b: 2395, fig: 'CONFERENCES', lines: []},
+  {a: 2397, b: 2419, fig: 'REVIVAL', lines: [[2397, 'meetings']]},
+  {a: 2421, b: 2456, fig: 'CRUSADES', lines: []},
   {a: 2461, b: 2543, fig: 'LEADERSHIP', lines: [[2461, 'schools']]},
-  {a: 2546, b: 2630, fig: 'IMPACT', lines: [[2546, 'his apostolic gift has been used by god'], [2590, 'to impact, equip']]},
-  {a: 2639, b: 2839, fig: 'HUNDREDS', lines: [[2639, 'and raise up hundreds of'], [2740, 'pastors and leaders']]},
+  {a: 2546, b: 2630, fig: 'IMPACT', lines: [[2546, 'his apostolic gift has been used by god'], [2590, 'and to equip']]},
+  {a: 2639, b: 2839, fig: 'HUNDREDS', lines: [[2639, 'and raise up'], [2740, 'of pastors and leaders']]},
   {a: 3005, b: 3164, fig: '2002', lines: [[3005, 'what god began in a humble manner'], [3085, 'in a small room']]},
-  {a: 3174, b: 3263, fig: '20 YEARS', lines: [[3174, 'and what was prophesied over'], [3215, 'twenty years back']]},
+  {a: 3174, b: 3263, fig: '20 YEARS', lines: [[3174, 'and what was prophesied over'], [3215, 'back']]},
   {a: 3266, b: 3332, fig: 'A RIVER OF GRACE', lines: [[3266, 'has now become']]},
-  {a: 3342, b: 3404, fig: 'THOUSANDS', lines: [[3342, 'that is blessing thousands of people']]},
+  {a: 3342, b: 3404, fig: 'THOUSANDS', lines: [[3342, 'that is blessing'], [3375, 'of people']]},
   {a: 3410, b: 3443, fig: 'HUNDREDS', lines: [[3410, 'of churches']]},
-  {a: 3449, b: 3558, fig: 'NATIONS', lines: [[3449, 'and leaders in several nations']]},
+  {a: 3449, b: 3558, fig: 'NATIONS', lines: [[3449, 'and leaders in several']]},
 ];
 
 /** old film over everything, a leak flaring as each card and each scene arrives */
@@ -195,7 +205,7 @@ export const FilmT7: React.FC = () => (
                 const from = s.clip!.slice(0, i).reduce((n, q) => n + q.len, 0);
                 return (
                   <Sequence key={i} from={from} durationInFrames={k.len} layout="none">
-                    <Clip start={k.start} crop={k.crop} />
+                    <Clip {...k} />
                   </Sequence>
                 );
               })

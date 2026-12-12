@@ -154,10 +154,11 @@ export const Card: React.FC<{
   const off = inOut(f, dur - kOut, dur, E.in);
   // the template's reveal: the figure opens from the centre out of a blur, a little large
   const open = inOut(f, 0, kIn, E.out);
-  const cur = [...lines].reverse().find((l) => f >= l[0]) ?? lines[0];
-  const first = cur[0] === lines[0][0];
+  // a card may have no line at all
+  const cur: Line = [...lines].reverse().find((l) => f >= l[0]) ?? lines[0] ?? [0, ''];
+  const first = !lines.length || cur[0] === lines[0][0];
   const lineOn = inOut(f, cur[0] + (first ? kIn * 0.5 : 0), cur[0] + (first ? kIn * 1.4 : 6));
-  const rule = inOut(f, kIn * 0.4, kIn * 1.6, E.out);
+  const rule = cur[1] ? inOut(f, kIn * 0.4, kIn * 1.6, E.out) : 0;
   // the line keeps to one row: smaller when it is long
   const lineSize = Math.min(36, 1400 / Math.max(1, cur[1].length * 0.86));
   return (

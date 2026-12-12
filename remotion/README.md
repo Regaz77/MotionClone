@@ -267,6 +267,11 @@ figure, the script's words in a lowercase line), and each of the original's
 white pages is replaced by photographs sliding past as prints. The pastor
 scene, whose title is burned in, uses two clean shots of him preaching from
 later in the film.
+The opening building shot has the old title and "NAGALAND" faded into its
+glass, so the film opens on the clean aerial of the church instead; and the
+cut's light-leak transition into the 2002 photo (3005–3008), which still
+carries its old title and corner name, holds the first clean frame. A card's
+line never repeats its figure: it completes it ("THOUSANDS · of people").
 
 ## Render
 
