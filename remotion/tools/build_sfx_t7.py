@@ -2,14 +2,13 @@
 """Sound effects for the style 7 ("History Timeline") cuts, laid over their soundtrack.
 
 Every effect is rendered by earshot (https://github.com/Leonxlnx/earshot), from its
-catalogue, its film sound bank or a recipe, with fixed seeds, so a run is repeatable.
+catalogue or its film sound bank, with fixed seeds, so a run is repeatable.
 The soundtrack itself is not changed: no ducking, no edit; the effects are added on top,
 faded at both ends, low-passed and sent to one shared room (tools/build_sfx.py's chain),
 and the sum runs through a gentle limiter.
 
-The palette is old film:
-  - a film projector running (earshot's film_projector recipe, made longer) under the
-    photograph scenes and the opening reel, and running down to a stop at the end;
+The palette is old film. (A film projector running under the photographs was tried and
+taken out: it did not sound good.)
   - a sheet of paper sliding as the prints arrive;
   - a soft reversed swell opening into each big figure, as it opens out of the blur;
   - a low airy hit under the few big figures.
@@ -37,7 +36,6 @@ from build_sfx import loudest_100ms_db, music_db, peak_time, room, soften  # noq
 
 ROOT = Path(__file__).resolve().parent.parent
 EARSHOT = os.environ.get('EARSHOT', 'earshot')
-RECIPES = Path(__file__).resolve().parent / 'earshot'
 CACHE = Path(os.environ.get('SFX_CACHE', ROOT / 'out' / 'sfx_takes_t7'))
 SR = 48000
 FPS = 30000 / 1001
@@ -52,11 +50,13 @@ SOUNDS = {
     'swell_long': ('sfx', 'reverse_swell/breath', []),
     'swell_short': ('sfx', 'reverse_swell/short', []),
     'hit': ('sfx', 'cut_hit/air', []),               # a low airy hit
-    'projector': ('recipe', 'film_projector_long.json', []),
-    'rundown': ('recipe', 'film_projector_rundown.json', []),
+    'crackle': ('make', 'crackle/vinyl', []),        # a vinyl record's crackle, a 12 s loop
+    'shutter': ('make', 'camera/shutter', []),       # the shutter of a film camera fired
 }
-# earshot's audit hears a metallic comb ring in the tail of most projector takes; these seeds are clean
-PROJECTOR_SEEDS = (1, 3, 7, 10)
+# in place of the projector, still to be chosen: ALT=crackle (a crackle bed under the photographs),
+# ALT=shutter (a film camera's shutter as each photograph lands) or ALT=both; unset, neither
+ALT = os.environ.get('ALT', '')
+assert ALT in ('', 'crackle', 'shutter', 'both'), ALT
 
 
 def take(name, seed=1):
@@ -66,10 +66,8 @@ def take(name, seed=1):
     if not out.exists():
         if kind == 'sfx':
             cmd = [EARSHOT, 'sfx', 'render', what, '-o', str(out), '--seed', str(seed)]
-        elif kind == 'make':
-            cmd = [EARSHOT, 'make', what, '--sound', what, '-o', str(out), '--seed', str(seed)]
         else:
-            cmd = [EARSHOT, 'make', '--recipe', str(RECIPES / what), '-o', str(out), '--seed', str(seed)]
+            cmd = [EARSHOT, 'make', what, '--sound', what, '-o', str(out), '--seed', str(seed)]
         r = subprocess.run(cmd + extra, capture_output=True, text=True)
         if r.returncode or not out.exists():
             sys.exit(f'earshot failed on {name}: {r.stderr or r.stdout}')
@@ -84,29 +82,8 @@ def take(name, seed=1):
     return x
 
 
-def projector_bed(seconds, rate=1.0):
-    """takes of the projector end to end, crossfaded, long enough for `seconds`"""
-    xf = int(0.35 * SR)
-    need = int(seconds * SR * rate) + xf
-    bed = np.zeros((0, 2))
-    i = 0
-    while len(bed) < need:
-        x = take('projector', PROJECTOR_SEEDS[i % len(PROJECTOR_SEEDS)])
-        x = x[int(0.15 * SR): len(x) - int(0.25 * SR)]      # past its fade in, before its fade out
-        if not len(bed):
-            bed = x
-        else:
-            k = np.linspace(0, np.pi / 2, xf)[:, None]
-            bed = np.concatenate([bed[:-xf], bed[-xf:] * np.cos(k) + x[:xf] * np.sin(k), x[xf:]])
-        i += 1
-    if rate != 1.0:
-        bed = resample(bed, int(round(len(bed) / rate)), axis=0)
-    return bed[: int(seconds * SR)]
-
-
 # ------------------------------------------------------------------ the cues
-# hits:  (frame, sound, align, dB vs the soundtrack around it, opts)
-# beds:  (from frame, to frame, dB vs the soundtrack over that stretch, rate)
+# (frame, sound, align, dB vs the soundtrack around it, opts)
 HITS, BEDS = [], []
 _n = {}
 
@@ -144,12 +121,15 @@ def prints(a, n):
     cue(a + 3, 'slide', db=-13, rate=RATES[len(HITS) % len(RATES)])
     if n >= 3:
         cue(a + 8, 'slide', db=-16, rate=RATES[(len(HITS) + 2) % len(RATES)])
+    if ALT in ('shutter', 'both'):
+        cue(a + 1, 'shutter', 'onset', db=-14)
+        if n >= 3:
+            cue(a + 7, 'shutter', 'onset', db=-17)
 
 
 if CUT == '2026':
     SRC = ROOT / 'public' / 'audio26.m4a'
     DST = ROOT / 'public' / 'audio26_sfx_t7.m4a'
-    END = 4327
     # the cards, as in src/t7/FilmT7.tsx (start, end); the big ones get the hit
     CARDS = [(4, 70), (72, 118), (118, 165), (167, 256), (258, 330), (332, 390), (450, 549), (550, 587),
              (643, 746), (800, 1000), (1002, 1149), (1151, 1313), (1315, 1630), (1640, 1908), (1931, 2044),
@@ -162,28 +142,21 @@ if CUT == '2026':
     # the photograph scenes (start, prints): ORIGINS, CITY, BUILD, GRACE, POWER, EVANG, CAMPUS, BRANCH, SUPER, LEADER
     for a, n in [(70, 3), (165, 3), (330, 5), (448, 3), (549, 2), (641, 5), (1000, 5), (1149, 3), (1638, 2), (2459, 4)]:
         prints(a, n)
-    # the projector: the opening reel (the aerial and the first two photograph scenes), then each photograph scene
-    for a, b in [(0, 256), (330, 390), (448, 587), (641, 746), (1000, 1313), (1638, 1740), (2459, 2543)]:
-        BEDS.append((a, b, -17, 1.0))
-    # it runs down to a stop as the film fades out
-    RUNDOWN = (END - 4.2 * FPS, -15)
+    # the opening (the aerial and the first two photograph scenes), then each photograph scene
+    SCENES = [(0, 256), (330, 390), (448, 587), (641, 746), (1000, 1313), (1638, 1740), (2459, 2543)]
 else:
     SRC = ROOT / 'public' / 'rewind_mix.m4a'
     DST = ROOT / 'public' / 'rewind_mix_t7.m4a'
     edit = json.loads((ROOT / 'src' / 'rewind' / 'edit.json').read_text())
-    END = round(edit['length'] * FPS)
     BIG = {'3000+', '2026', '5 CAMPUSES', '40 BRANCH CHURCHES', 'A RIVER OF GRACE'}
     for c in edit['t7']['cards']:
         card(c['at'] * FPS, c['to'] * FPS, c['fig'] in BIG)
     N = {'build': 5, 'campus': 5, 'branch': 3}
     for p in edit['t7']['prints']:
         prints(p['at'] * FPS, N.get(p['set'], 3))
-    rw, ff = edit['rewind'], edit['ff']
-    BEDS += [(0, 4.3 * FPS, -17, 1.0),                                      # the opening reel
-             (rw['at'] * FPS, rw['end'] * FPS, -19, 1.35),                   # the reel run back, faster
-             (35.6 * FPS, 46.0 * FPS, -17, 1.0),                             # the photograph scenes
-             (ff['at'] * FPS, ff['end'] * FPS, -19, 1.35)]                   # and forward again
-    RUNDOWN = (END - 4.2 * FPS, -15)
+    SCENES = [(0, 4.3 * FPS), (35.6 * FPS, 46.0 * FPS)]
+if ALT in ('crackle', 'both'):
+    BEDS += [(a, b, -18) for a, b in SCENES]
 
 
 # ------------------------------------------------------------------ mix
@@ -216,24 +189,17 @@ def main():
         lv = [music_db(music, s) for s in np.arange(t(a), t(b), 0.5)]
         return float(np.median(lv)) if lv else -24.0
 
-    for a, b, db, rate in BEDS:
-        secs = t(b) - t(a)
-        x = projector_bed(secs, rate)
-        m = (x ** 2).mean()
-        g = bed_level(a, b) + db - 10 * np.log10(m + 1e-12)
-        env = np.ones(len(x))
-        fi, fo = min(len(x) // 3, int(0.3 * SR)), min(len(x) // 3, int(0.45 * SR))
+    loop = take('crackle', 1) if BEDS else None
+    for a, b, db in BEDS:
+        m = int(round((t(b) - t(a)) * SR))
+        x = np.tile(loop, (m // len(loop) + 1, 1))[:m]      # a seamless loop, laid end to end
+        g = bed_level(a, b) + db - 10 * np.log10((x ** 2).mean() + 1e-12)
+        env = np.ones(m)
+        fi, fo = min(m // 3, int(0.4 * SR)), min(m // 3, int(0.6 * SR))
         env[:fi] = np.sin(np.linspace(0, np.pi / 2, fi)) ** 2
-        env[len(x) - fo:] *= np.cos(np.linspace(0, np.pi / 2, fo)) ** 2
-        add(soften(x * env[:, None], 'onset', 0, fade=0.0) * 10 ** (g / 20), int(round(t(a) * SR)))
-        print(f'{a:7.1f}-{b:7.1f} projector x{rate} {g:+6.1f} dB')
-
-    f0, db = RUNDOWN
-    x = take('rundown', 1)
-    m = (x[: int(1.5 * SR)] ** 2).mean()
-    g = bed_level(f0, END) + db - 10 * np.log10(m + 1e-12)
-    add(soften(x, 'onset', peak_time(x)) * 10 ** (g / 20), int(round(t(f0) * SR)))
-    print(f'{f0:7.1f}  rundown {g:+6.1f} dB')
+        env[m - fo:] *= np.cos(np.linspace(0, np.pi / 2, fo)) ** 2
+        add(x * env[:, None] * 10 ** (g / 20), int(round(t(a) * SR)))
+        print(f'{a:7.1f}-{b:7.1f} crackle {g:+6.1f} dB')
 
     ir = room()
     wet = np.stack([fftconvolve(fx[:, ch], ir[:, ch])[:n] for ch in range(2)], 1)
@@ -251,6 +217,15 @@ def main():
     mix = mix * out_g[:, None]
     print(f'limiter: max reduction {20 * np.log10(out_g.min()):.1f} dB')
 
+    if os.environ.get('PREVIEW'):
+        # a listening sample: no file in public/ is touched
+        a, b = (float(v) for v in os.environ['PREVIEW'].split(':'))
+        dst = Path(os.environ.get('PREVIEW_OUT', CACHE / f'preview_{CUT}_{ALT or "none"}.m4a'))
+        sf.write(CACHE / 'preview.wav', mix[int(t(a) * SR):int(t(b) * SR)], SR, subtype='PCM_24')
+        subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', str(CACHE / 'preview.wav'), '-af',
+                        'afade=t=in:d=0.3,areverse,afade=t=in:d=0.6,areverse', '-c:a', 'aac', '-b:a', '192k', str(dst)], check=True)
+        print('wrote', dst)
+        return
     out_wav = CACHE / f'mix_{CUT}.wav'
     sf.write(out_wav, mix, SR, subtype='PCM_24')
     sf.write(CACHE / f'sfx_only_{CUT}.wav', fx, SR, subtype='PCM_24')

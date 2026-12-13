@@ -277,12 +277,9 @@ line never repeats its figure: it completes it ("THOUSANDS · of people").
 
 Both style 7 cuts carry old-film sound effects rendered by
 [earshot](https://github.com/Leonxlnx/earshot) and laid over their soundtrack,
-which is otherwise untouched (no ducking): a film projector running under the
-opening reel and the photograph scenes (earshot's `film_projector` recipe, made
-longer in `tools/earshot/`; fast while the Rewind's years run), a sheet of paper
-sliding as the prints arrive, a soft reversed swell as each figure opens, a low
-airy hit under the biggest figures, and the projector running down to a stop at
-the end. Seeds are fixed, so a run is repeatable.
+which is otherwise untouched (no ducking): a sheet of paper sliding as the
+prints arrive, a soft reversed swell as each figure opens, and a low airy hit
+under the biggest figures. Seeds are fixed, so a run is repeatable.
 
 ```bash
 pip install "earshot @ git+https://github.com/Leonxlnx/earshot"

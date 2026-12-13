@@ -28,6 +28,8 @@ const STRIP: Crop = [196, 0, 1528, 860];
 const CROPS: Array<{a: number; b: number; c: Crop}> = [
   {a: 390, b: 448, c: [0, 72, 1776, 999]},
   {a: 805, b: 1000, c: STRIP},
+  // two shots whose left edge keeps a pale strip of the original's title bar: a little tighter, flush right
+  {a: 1996, b: 2110, c: [360, 101, 1560, 878]},
   {a: 1313, b: 2848, c: PANEL},
   {a: 3264, b: 3298, c: [300, 85, 1620, 911]},
   {a: 3332, b: 3371, c: [300, 85, 1620, 911]},
@@ -37,6 +39,24 @@ const cover = (c?: Crop): React.CSSProperties => {
   if (!c) return {};
   const s = Math.max(1920 / c[2], 1080 / c[3]);
   return {transformOrigin: '0 0', transform: `translate(${-c[0] * s - (c[2] * s - 1920) / 2}px, ${-c[1] * s - (c[3] * s - 1080) / 2}px) scale(${s})`};
+};
+
+/** where the plate still carries a burned-in title of the original: hold a clean frame of the same shot */
+const HOLDS: Array<{a: number; b: number; frame: number}> = [
+  {a: 1948, b: 1950, frame: 1950}, // a ghost of PASTOR
+  {a: 2140, b: 2148, frame: 2148}, // HIS MINISTRY IS CHARACTERISED BY / DELIVERANCES, and its bar
+  {a: 2746, b: 2747, frame: 2745}, // a one-frame flash of AND RAISE UP / HUNDREDS OF PASTORS AND LEADERS
+];
+/** faint ghosts of the original's titles (HEALINGS, HIS MINISTRY) under moving hands: soften that spot */
+const GHOSTS: Array<{a: number; b: number; r: Crop}> = [
+  {a: 2059, b: 2080, r: [150, 600, 720, 380]},
+];
+
+/** a plate rectangle in the frame, through the crop's cover scale */
+const onScreen = (r: Crop, c?: Crop): Crop => {
+  if (!c) return r;
+  const s = Math.max(1920 / c[2], 1080 / c[3]);
+  return [(r[0] - c[0]) * s - (c[2] * s - 1920) / 2, (r[1] - c[1]) * s - (c[3] * s - 1080) / 2, r[2] * s, r[3] * s];
 };
 
 /** the cut's footage (cleaned plates), with the cut's slow camera moves, aged */
@@ -54,6 +74,32 @@ const Footage: React.FC = () => {
         <Sequence from={CUT26_FROM} layout="none">
           <OffthreadVideo src={staticFile('plate26.mp4')} muted style={style} />
         </Sequence>
+        {HOLDS.map((h) => (
+          <Sequence key={h.a} from={h.a} durationInFrames={h.b - h.a} layout="none">
+            <AbsoluteFill>
+              <Freeze frame={0}>
+                <OffthreadVideo src={staticFile('plate.mp4')} startFrom={h.frame} muted style={style} />
+              </Freeze>
+            </AbsoluteFill>
+          </Sequence>
+        ))}
+        {GHOSTS.map((g, i) => {
+          const spot = onScreen(g.r, cropAt(g.a));
+          return (
+            <Sequence key={i} from={g.a} durationInFrames={g.b - g.a} layout="none">
+              <AbsoluteFill
+                style={{
+                  WebkitMaskImage: 'radial-gradient(closest-side, #000 55%, transparent 100%)',
+                  WebkitMaskRepeat: 'no-repeat',
+                  WebkitMaskSize: `${spot[2]}px ${spot[3]}px`,
+                  WebkitMaskPosition: `${spot[0]}px ${spot[1]}px`,
+                }}
+              >
+                <OffthreadVideo src={staticFile('plate.mp4')} startFrom={g.a} muted style={{...style, filter: 'blur(24px)'}} />
+              </AbsoluteFill>
+            </Sequence>
+          );
+        })}
       </div>
     </AbsoluteFill>
   );
