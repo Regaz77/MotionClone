@@ -51,3 +51,17 @@ kinetic typography, lower thirds and five explainer styles) built as a single `i
 HTML, CSS and GSAP that autoplays and loops, plus starters in `assets/` and local helpers in
 `scripts/` (a no-cache server, a frame exporter for MP4, voice-over pause finder). The gallery
 images of the original (`docs/`) are left out. To update it, copy a newer checkout over this folder.
+
+## earshot
+
+Copied from [Leonxlnx/earshot](https://github.com/Leonxlnx/earshot) (by way of the fork
+Regaz77/earshot) at commit 7a7f7c5 (v1.0.0), under its MIT licence (`LICENSE-earshot.txt`).
+Two skills: `earshot` (make sound effects from words, build what its catalogue lacks from recorded
+parts, and listen to sound files) and `real-sound` (a sound supervisor's process for a film's
+soundtrack, with local helper scripts that call ffmpeg). The skills drive the `earshot` command,
+which is installed apart from them:
+
+    pip install "earshot @ git+https://github.com/Leonxlnx/earshot"
+
+`remotion/tools/build_sfx.py` and `remotion/tools/build_sfx_t7.py` render their effects with it.
+To update the skills, copy a newer checkout's `skills/` over these two folders.

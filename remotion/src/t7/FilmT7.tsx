@@ -13,7 +13,8 @@ import {BRANCH_PRINTS, CAMPUS_PRINTS, Card, FilmTexture, Print, Prints, T7, useA
  *  ShanKikonT7).
  *
  *  The cut's own soundtrack, its voiceover and music, plays untouched
- *  and the film is exactly as long (4327 frames). The picture follows
+ *  (old-film sound effects from earshot are only laid over it) and the
+ *  film is exactly as long (4327 frames). The picture follows
  *  the cut's clips and timing; every title of the original script is a
  *  template card (one big figure, one lowercase line) at its moment, and
  *  each of the original's white pages becomes photographs sliding past
@@ -194,7 +195,8 @@ export const FilmT7: React.FC = () => (
   <RawLook.Provider value>
     <AbsoluteFill style={{backgroundColor: T7.dark}}>
       <Fonts />
-      <Audio src={staticFile('audio26.m4a')} />
+      {/* the cut's soundtrack, untouched, with style 7's effects laid over it (tools/build_sfx_t7.py) */}
+      <Audio src={staticFile('audio26_sfx_t7.m4a')} />
       <Footage />
 
       {SCENES.map((s) => (

@@ -1,0 +1,35 @@
+{
+ "name": "film_projector_rundown",
+ "says": "an old film projector running down to a stop",
+ "layers": [
+  {
+   "sound": "clock/mechanical",
+   "pitch": 5.0,
+   "cut": [
+    0.0,
+    0.08
+   ],
+   "decay": 0.03,
+   "gain": 0.0,
+   "events": {
+    "count": 40,
+    "gap": 0.0625,
+    "loose": 0.15
+   },
+   "halt": 2.5
+  },
+  {
+   "sound": "drill/electric",
+   "pitch": -12.0,
+   "cut": [
+    0.3,
+    3.4
+   ],
+   "gain": -12.0,
+   "lowpass": 1500.0,
+   "fade_in": 0.2,
+   "halt": 2.8
+  }
+ ],
+ "built": "earshot's cookbook film_projector running down to a stop (halt)"
+}

@@ -213,7 +213,7 @@ export const FilmRewind: React.FC<{look?: Look}> = ({look = 'b'}) => {
     <RawLook.Provider value>
       <AbsoluteFill style={{backgroundColor: B.ink}}>
         <Fonts />
-        <Audio src={staticFile('rewind_mix.m4a')} />
+        <Audio src={staticFile(look === 't7' ? 'rewind_mix_t7.m4a' : 'rewind_mix.m4a')} />
         <Footage look={look} />
 
         {look === 't7' ? <LookT7 /> : null}

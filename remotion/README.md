@@ -273,6 +273,23 @@ cut's light-leak transition into the 2002 photo (3005–3008), which still
 carries its old title and corner name, holds the first clean frame. A card's
 line never repeats its figure: it completes it ("THOUSANDS · of people").
 
+### Sound effects for style 7
+
+Both style 7 cuts carry old-film sound effects rendered by
+[earshot](https://github.com/Leonxlnx/earshot) and laid over their soundtrack,
+which is otherwise untouched (no ducking): a film projector running under the
+opening reel and the photograph scenes (earshot's `film_projector` recipe, made
+longer in `tools/earshot/`; fast while the Rewind's years run), a sheet of paper
+sliding as the prints arrive, a soft reversed swell as each figure opens, a low
+airy hit under the biggest figures, and the projector running down to a stop at
+the end. Seeds are fixed, so a run is repeatable.
+
+```bash
+pip install "earshot @ git+https://github.com/Leonxlnx/earshot"
+python3 tools/build_sfx_t7.py               # public/audio26_sfx_t7.m4a (ShanKikonT7)
+CUT=rewind python3 tools/build_sfx_t7.py    # public/rewind_mix_t7.m4a (ShanKikonRewindT7)
+```
+
 ## Render
 
 ```bash
