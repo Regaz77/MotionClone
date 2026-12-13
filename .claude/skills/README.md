@@ -65,3 +65,13 @@ which is installed apart from them:
 
 `remotion/tools/build_sfx.py` and `remotion/tools/build_sfx_t7.py` render their effects with it.
 To update the skills, copy a newer checkout's `skills/` over these two folders.
+
+## Video skills catalogue
+
+`video-skills-catalog` is a copy of the list
+[zhuyansen/awesome-claude-video-skills](https://github.com/zhuyansen/awesome-claude-video-skills) at commit
+259a1ff (data of 2026-12-12), under CC0 (`LICENSE-awesome-claude-video-skills.txt`): 664 open-source video
+skills with stars, licence, kind and a security grade, plus the list's end-to-end test of 16 of them. It is
+for looking up a skill before building or installing one; nothing in it is installed by it. Its 49 MB of
+preview images are left out. To update it, copy a newer checkout's `README.md` (as `CATALOG.md`) and
+`data/skills.json` over these.
