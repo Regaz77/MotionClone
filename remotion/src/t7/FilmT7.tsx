@@ -7,6 +7,7 @@ import {RawLook} from '../bold/look';
 import {CAM_SHOTS_2026, camera} from '../bold/camera';
 import {CUT26_FROM, FILM_LEN_26} from '../timeline';
 import {BRANCH_PRINTS, CAMPUS_PRINTS, Card, FilmTexture, Print, Prints, T7, useAged} from '../rewind/Timeline';
+import {CineCard, CineGrade, Letterbox} from './Cine';
 
 /* ==================================================================
  *  The church's 2026 cut in style 7, "History Timeline" (composition
@@ -237,12 +238,13 @@ const Fade: React.FC = () => {
   return <AbsoluteFill style={{backgroundColor: '#000', opacity: inOut(f, FILM_LEN_26 - 20, FILM_LEN_26 - 1, E.io)}} />;
 };
 
-export const FilmT7: React.FC = () => (
+/** `cine`: the cinematic pass (src/t7/Cine.tsx), composition ShanKikonT7Cine */
+export const FilmT7: React.FC<{cine?: boolean}> = ({cine = false}) => (
   <RawLook.Provider value>
     <AbsoluteFill style={{backgroundColor: T7.dark}}>
       <Fonts />
       {/* the cut's soundtrack, untouched, with style 7's effects laid over it (tools/build_sfx_t7.py) */}
-      <Audio src={staticFile('audio26_sfx_t7.m4a')} />
+      <Audio src={staticFile(cine ? 'audio26_sfx_t7c.m4a' : 'audio26_sfx_t7.m4a')} />
       <Footage />
 
       {SCENES.map((s) => (
@@ -261,13 +263,19 @@ export const FilmT7: React.FC = () => (
         </Sequence>
       ))}
 
+      {cine ? <CineGrade /> : null}
       <Texture />
 
       {CARDS.map((c) => (
         <Sequence key={c.a} from={c.a} durationInFrames={c.b - c.a} layout="none">
-          <Card fig={c.fig} lines={c.lines.map(([t, l]) => [t - c.a, l] as [number, string])} dur={c.b - c.a} drop={110} />
+          {cine ? (
+            <CineCard fig={c.fig} lines={c.lines.map(([t, l]) => [t - c.a, l] as [number, string])} dur={c.b - c.a} drop={60} />
+          ) : (
+            <Card fig={c.fig} lines={c.lines.map(([t, l]) => [t - c.a, l] as [number, string])} dur={c.b - c.a} drop={110} />
+          )}
         </Sequence>
       ))}
+      {cine ? <Letterbox /> : null}
       <Fade />
     </AbsoluteFill>
   </RawLook.Provider>

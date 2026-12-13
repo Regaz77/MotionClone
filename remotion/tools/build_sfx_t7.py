@@ -52,7 +52,13 @@ SOUNDS = {
     'hit': ('sfx', 'cut_hit/air', []),               # a low airy hit
     'crackle': ('make', 'crackle/vinyl', []),        # a vinyl record's crackle, a 12 s loop
     'shutter': ('make', 'camera/shutter', []),       # the shutter of a film camera fired
+    # the cinematic pass (CINE=1, composition ShanKikonT7Cine)
+    'boom': ('sfx', 'pro_impact/deep', []),          # a deep trailer impact
+    'rise': ('sfx', 'reverse_swell/ring', []),       # a short reversed swell into it
+    'cape': ('sfx', 'whoosh_big/cape', []),          # a big soft whoosh
+    'sleeve': ('sfx', 'whoosh_fast/sleeve', []),     # a fast whoosh
 }
+CINE = bool(os.environ.get('CINE'))
 # in place of the projector (tried; the choice was none, so ALT stays unset): ALT=crackle (a crackle bed under the photographs),
 # ALT=shutter (a film camera's shutter as each photograph lands) or ALT=both; unset, neither
 ALT = os.environ.get('ALT', '')
@@ -111,7 +117,11 @@ def card(a, b, big=False):
     long_card = (b - a) > 60 and a > 30
     cue(a + ki * 0.75, 'swell_long' if long_card else 'swell_short', db=-13 if long_card else -12,
         rate=RATES[i % len(RATES)])
-    if big:
+    if big and CINE:
+        cue(a + ki * 0.75, 'boom', db=-7)
+        if a > 30:
+            cue(a + ki * 0.75, 'rise', db=-14)
+    elif big:
         cue(a + ki * 0.75, 'hit', db=-9)
 
 
@@ -121,6 +131,8 @@ def prints(a, n):
     cue(a + 3, 'slide', db=-13, rate=RATES[len(HITS) % len(RATES)])
     if n >= 3:
         cue(a + 8, 'slide', db=-16, rate=RATES[(len(HITS) + 2) % len(RATES)])
+    if CINE:
+        cue(a + 2, 'sleeve', db=-15)
     if ALT in ('shutter', 'both'):
         cue(a + 1, 'shutter', 'onset', db=-14)
         if n >= 3:
@@ -129,7 +141,9 @@ def prints(a, n):
 
 if CUT == '2026':
     SRC = ROOT / 'public' / 'audio26.m4a'
-    DST = ROOT / 'public' / 'audio26_sfx_t7.m4a'
+    DST = ROOT / 'public' / ('audio26_sfx_t7c.m4a' if CINE else 'audio26_sfx_t7.m4a')
+    if CINE:
+        cue(22, 'cape', db=-12)   # the letterbox closes in
     # the cards, as in src/t7/FilmT7.tsx (start, end); the big ones get the hit
     CARDS = [(4, 70), (72, 118), (118, 165), (167, 256), (258, 330), (332, 390), (450, 549), (550, 587),
              (643, 746), (800, 1000), (1002, 1149), (1151, 1313), (1315, 1630), (1640, 1908), (1931, 2044),
@@ -145,6 +159,7 @@ if CUT == '2026':
     # the opening (the aerial and the first two photograph scenes), then each photograph scene
     SCENES = [(0, 256), (330, 390), (448, 587), (641, 746), (1000, 1313), (1638, 1740), (2459, 2543)]
 else:
+    assert not CINE, 'the cinematic pass is made for the 2026 cut only'
     SRC = ROOT / 'public' / 'rewind_mix.m4a'
     DST = ROOT / 'public' / 'rewind_mix_t7.m4a'
     edit = json.loads((ROOT / 'src' / 'rewind' / 'edit.json').read_text())

@@ -20,5 +20,6 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="ShanKikonRewindT7" component={FilmRewind} durationInFrames={REWIND_LEN} fps={30000 / 1001} width={1920} height={1080} defaultProps={{look: 't7' as const}} />
     {/* the 2026 cut, its own voiceover and music, edited in style 7 (see ./t7) */}
     <Composition id="ShanKikonT7" component={FilmT7} durationInFrames={FILM_LEN_26} fps={30000 / 1001} width={1920} height={1080} />
+    <Composition id="ShanKikonT7Cine" component={FilmT7} defaultProps={{cine: true}} durationInFrames={FILM_LEN_26} fps={30000 / 1001} width={1920} height={1080} />
   </>
 );
