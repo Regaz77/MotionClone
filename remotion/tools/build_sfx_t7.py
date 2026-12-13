@@ -53,7 +53,7 @@ SOUNDS = {
     'crackle': ('make', 'crackle/vinyl', []),        # a vinyl record's crackle, a 12 s loop
     'shutter': ('make', 'camera/shutter', []),       # the shutter of a film camera fired
 }
-# in place of the projector, still to be chosen: ALT=crackle (a crackle bed under the photographs),
+# in place of the projector (tried; the choice was none, so ALT stays unset): ALT=crackle (a crackle bed under the photographs),
 # ALT=shutter (a film camera's shutter as each photograph lands) or ALT=both; unset, neither
 ALT = os.environ.get('ALT', '')
 assert ALT in ('', 'crackle', 'shutter', 'both'), ALT
