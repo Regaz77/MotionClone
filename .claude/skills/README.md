@@ -75,3 +75,17 @@ skills with stars, licence, kind and a security grade, plus the list's end-to-en
 for looking up a skill before building or installing one; nothing in it is installed by it. Its 49 MB of
 preview images are left out. To update it, copy a newer checkout's `README.md` (as `CATALOG.md`) and
 `data/skills.json` over these.
+
+## lemo-opuscar
+
+Copied from [lemomo-ai/lemo-opuscar](https://github.com/lemomo-ai/lemo-opuscar) at commit 439b98a: the
+plugin's `lemo-opuscar` skill only (`SKILL.md` and `scripts/setup.sh`). The licence notice is in
+`LICENSE-lemo-opuscar.txt`. The script is under MIT, and the skill's Markdown is under CC BY-NC 4.0, which
+also grants a separate permission to use and adapt the docs for your own films, client films included.
+Both licence texts are in `lemo-opuscar/LICENSES/`. Credit: "Lemo-Opuscar by Lemomo (LemoLab)".
+
+The skill holds no styles itself. On first use, `setup.sh` clones the style library (101 film styles: guides,
+`core/` tools and each `STYLE.md`) into `~/lemo-opuscar`. `setup.sh deps` installs its Node and Python
+packages and a headless browser. The library wants ffmpeg 7 or later; this container has 6.x. Films are
+made in their own project folder, apart from `remotion/`. To update the skill, copy a newer checkout's
+`plugin/skills/lemo-opuscar/` over this folder.
