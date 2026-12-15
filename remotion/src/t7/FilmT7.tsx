@@ -200,7 +200,7 @@ const CARDS: C[] = [
   {a: 450, b: 549, fig: 'GRACE', lines: [[450, 'through a radical message of'], [495, 'and faith']]},
   {a: 550, b: 587, fig: 'POWER', lines: [[550, 'the manifestation of the'], [568, 'of god']]},
   {a: 643, b: 746, fig: 'EVANGELISM', lines: [[643, 'and missions']]},
-  {a: 800, b: 1000, fig: '3000+', lines: [[800, 'weekly attendance']]},
+  {a: 800, b: 1000, fig: '2400+', lines: [[800, 'weekly attendance']]},
   {a: 1002, b: 1149, fig: '5 CAMPUSES', lines: [[1002, 'today, the ministry extends to'], [1040, 'in nagaland']]},
   {a: 1151, b: 1313, fig: '40 BRANCH CHURCHES', lines: [[1151, 'and mission works'], [1230, 'in india, nepal and myanmar']]},
   {a: 1315, b: 1630, fig: 'BIBLE SCHOOL', lines: [[1315, 'faith harvest'], [1470, 'raising up labourers for the harvest of souls']]},

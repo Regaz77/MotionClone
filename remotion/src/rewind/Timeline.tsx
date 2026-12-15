@@ -258,7 +258,7 @@ export const Prints: React.FC<{prints: Print[]; dur: number}> = ({prints, dur}) 
 };
 
 /** the campus photographs from the original's campus page */
-// from 1002: before it, the plate still shows the 3000+ Weekly Attendance page under these crops
+// from 1002: before it, the plate still shows the old 3000+ Weekly Attendance page under these crops
 export const CAMPUS_PRINTS: Print[] = [
   {crop: [64, 199, 654, 370], startFrom: 1002, w: 620, h: 370, y: 120, rot: -3, speed: 2.2, x0: 120, depth: 0.5},
   {crop: [772, 204, 664, 362], startFrom: 1002, w: 700, h: 410, y: 560, rot: 2, speed: 3.4, x0: 380, depth: 0.9},

@@ -24,7 +24,7 @@
   "t7": {
     "_": "style 7 (History Timeline): the cards and the photograph scenes. A card with 'roll' shows the year rolling between two times; 'lines' change the line under the figure at film times.",
     "cards": [
-      {"at": 0.6,  "to": 3.8,  "fig": "3000+", "lines": [[0.6, "every week"]]},
+      {"at": 0.6,  "to": 3.8,  "fig": "2400+", "lines": [[0.6, "every week"]]},
       {"at": 4.3,  "to": 22.3, "fig": "2026", "roll": [7.5, 17.7, 2026, 2002], "lines": [[4.3, "faith harvest church \u00b7 kohima"], [7.5, "rewind"], [17.7, "kohima, nagaland"]]},
       {"at": 23.2, "to": 26.5, "fig": "20", "lines": [[23.2, "young men and women"]]},
       {"at": 27.1, "to": 30.2, "fig": "GRACE", "lines": [[27.1, "a radical message of"], [28.6, "and faith"]]},

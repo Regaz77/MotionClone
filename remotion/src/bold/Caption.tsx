@@ -75,14 +75,14 @@ export const CaptionB: React.FC<{
 };
 
 /* ------------------------------------------------------------------ *
- *  STAT — "3000+ Weekly Attendance". The footage runs edge to edge; a
+ *  STAT — "2400+ Weekly Attendance". The footage runs edge to edge; a
  *  floor of darkness rises under it (covering the original's burned
  *  figure) and the number counts up, huge, with a red plus.
  * ------------------------------------------------------------------ */
 export const StatB: React.FC<{dur: number}> = ({dur}) => {
   const f = useCurrentFrame();
   const floor = inOut(f, 0, 6, E.out);
-  const n = Math.round(inOut(f, 6, 44, E.out) * 3000);
+  const n = Math.round(inOut(f, 6, 44, E.out) * 2400);
   const numIn = inOut(f, 4, 18, E.out);
   const plus = inOut(f, 40, 50, E.out);
   const out = 1 - inOut(f, dur - 8, dur, E.in);

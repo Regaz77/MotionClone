@@ -294,3 +294,14 @@ npx remotion render src/index.ts ShanKikon out/SHAN_KIKON_INTRO_remastered.mp4 -
 tools/grade_b.sh   # once, after the plate and drones are built
 npx remotion render src/index.ts ShanKikonB out/SHAN_KIKON_INTRO_B_v2.mp4 --codec=h264 --crf=17
 ```
+
+## Attendance correction (2,400+)
+
+The weekly attendance is 2,400+, not 3,000+. Every on-screen figure now reads
+2400+. The narration line at 25.16–32.24 s of `audio26.m4a` is replaced by a
+new take (ElevenLabs voice "Solomon – Calm Narrator", the closest library match
+to the original narrator; the original voice itself is not available) with
+`tools/build_vo_fix.py`: only 25.0–33.3 s is rebuilt, from the music stem
+(audio-separator, Kim_Vocal_2 then UVR-MDX-NET-Voc_FT over the window) plus the
+new line at the original's level; the rest of the file is untouched. Takes and
+previews live in `public/vo_fix/` (not committed).
