@@ -131,9 +131,9 @@ const Clip: React.FC<ClipT> = ({start, crop, file = 'plate.mp4', rate, push, len
 
 /* ---- the prints that stand in for the original's pages ---- */
 const P = (o: Partial<Print> & {w: number; h: number; y: number; x0: number}): Print => ({rot: 0, speed: 2.5, depth: 0.8, ...o});
+/** one print: the cut's 2002 footage plays full frame at "what God began in a humble manner" */
 const ORIGINS: Print[] = [
-  P({src: 'img/ph_2002.jpg', w: 520, h: 520, y: 80, x0: 120, rot: 3, speed: 2.2, depth: 0.65}),
-  P({file: 'plate26.mp4', crop: [0, 0, 1920, 1080], startFrom: 252, w: 560, h: 330, y: 660, x0: 1350, rot: -3, speed: 2.8, depth: 0.6}),
+  P({src: 'img/ph_2002.jpg', w: 600, h: 600, y: 150, x0: 150, rot: 3, speed: 1.6, depth: 0.95}),
 ];
 /** in the city of Kohima: the church on its street (the cut's own shots of it carry the old title, or open the film) */
 const CITY: Print[] = [
@@ -150,8 +150,7 @@ const GRACE: Print[] = [
   P({src: 'sk_folder/img/u53.jpg', w: 620, h: 410, y: 90, x0: 60, rot: 2.5, speed: 2.4, depth: 0.7}),
 ];
 const POWER: Print[] = [
-  P({src: 'img/ph_power.jpg', w: 820, h: 480, y: 280, x0: 560, rot: 1.5, speed: 2.4, depth: 0.95}),
-  P({file: 'plate26.mp4', crop: [0, 0, 1920, 1080], startFrom: 230, w: 560, h: 330, y: 80, x0: 120, rot: -3, speed: 3.2, depth: 0.6}),
+  P({src: 'img/ph_power.jpg', w: 820, h: 480, y: 110, x0: 560, rot: 1.5, speed: 2.4, depth: 0.95}),
 ];
 const EVANG: Print[] = [
   P({src: 'img/ev1.jpg', w: 760, h: 320, y: 100, x0: 520, rot: -2, speed: 2.6, depth: 0.85}),
@@ -226,9 +225,10 @@ const MONTAGE: M[] = [
   // the nations: conferences, revival meetings, crusades (swap)
   {a: 2224, b: 2326, vid: V('conf_clips'), start: 6}, {a: 2364, b: 2400, img: 70}, {a: 2400, b: 2423, img: 28},
   {a: 2423, b: 2465, vid: V('clips1'), start: 63},
-  // impact, hundreds of pastors and leaders (the tarp: swap, played instead of held)
+  // impact, hundreds of pastors and leaders (the tarp: swap, played instead of held; at 2799 the cut
+  // went back to the crusade shot of 2423, so a laying on of hands of its own)
     {a: 2661, b: 2701, vid: V('clips1'), start: 0}, {a: 2721, b: 2745, vid: V('clips1'), start: 540},
-  {a: 2778, b: 2799, img: 61}, {a: 2799, b: 2820, vid: V('clips1'), start: 110}, {a: 2820, b: 2848, img: 62}, {a: 2848, b: 2898, img: 15},
+  {a: 2778, b: 2799, img: 61}, {a: 2799, b: 2820, img: 49}, {a: 2820, b: 2848, img: 62}, {a: 2848, b: 2898, img: 15},
   // the 2026 cut's own footage after the jump, at its own speed (its first title-free frame from 3009)
   {a: 2898, b: 3005, vid: 'plate26.mp4', start: 0}, {a: 3009, b: 3174, vid: 'plate26.mp4', start: 111},
   // a river of grace, thousands, hundreds of churches, nations (the concert: swap)

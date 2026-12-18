@@ -161,7 +161,7 @@ if CUT == '2026':
     for a, b in CARDS:
         card(a, b, a in BIG)
     # the photograph scenes (start, prints): ORIGINS, CITY, BUILD, GRACE, POWER, EVANG, CAMPUS, BRANCH, SUPER, PASTOR, LEADERS
-    for a, n in [(70, 2), (165, 1), (330, 4), (448, 2), (549, 2), (641, 3), (1000, 4), (1149, 4), (1638, 2), (1908, 2), (2459, 3)]:
+    for a, n in [(70, 1), (165, 1), (330, 4), (448, 2), (549, 1), (641, 3), (1000, 4), (1149, 4), (1638, 2), (1908, 2), (2459, 3)]:
         prints(a, n)
     # the opening (the aerial and the first two photograph scenes), then each photograph scene
     SCENES = [(0, 256), (330, 390), (448, 587), (641, 746), (1000, 1313), (1638, 1740), (1908, 1992), (2459, 2543)]
