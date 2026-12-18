@@ -209,7 +209,7 @@ const CARDS: C[] = [
   {a: 2078, b: 2132, fig: 'HEALINGS', lines: [[2078, 'his ministry is characterised by']]},
   {a: 2134, b: 2162, fig: 'DELIVERANCES', lines: [[2134, 'his ministry is characterised by']]},
   {a: 2164, b: 2223, fig: 'GIFTS', lines: [[2164, 'and the'], [2192, 'of the spirit']]},
-  {a: 2242, b: 2362, fig: 'NATIONS', lines: [[2242, 'he is also called and blessed by god'], [2300, 'to minister to the']]},
+  {a: 2242, b: 2362, fig: 'NATIONS', lines: [[2242, 'he is also called and anointed by god'], [2300, 'to minister to the']]},
   {a: 2365, b: 2395, fig: 'CONFERENCES', lines: []},
   {a: 2397, b: 2419, fig: 'REVIVAL', lines: [[2397, 'meetings']]},
   {a: 2421, b: 2456, fig: 'CRUSADES', lines: []},

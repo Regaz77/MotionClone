@@ -59,7 +59,7 @@ export const LOWER_THIRDS: LT[] = [
   {from: 2078, to: 2132, kicker: 'HIS MINISTRY IS CHARACTERISED BY', lines: ['HEALINGS']},
   {from: 2134, to: 2162, kicker: 'HIS MINISTRY IS CHARACTERISED BY', lines: ['DELIVERANCES']},
   {from: 2164, to: 2223, kicker: 'AND THE', lines: ['GIFTS OF THE SPIRIT']},
-  {from: 2242, to: 2362, kicker: 'HE IS ALSO CALLED AND BLESSED BY GOD', lines: ['TO MINISTER TO THE NATIONS']},
+  {from: 2242, to: 2362, kicker: 'HE IS ALSO CALLED AND ANOINTED BY GOD', lines: ['TO MINISTER TO THE NATIONS']},
   {from: 2365, to: 2395, lines: ['CONFERENCES']},
   {from: 2397, to: 2419, lines: ['REVIVAL MEETINGS']},
   {from: 2421, to: 2456, lines: ['CRUSADES']},
