@@ -1,6 +1,7 @@
-import React from 'react';
+import React, {createContext, useContext} from 'react';
 import {AbsoluteFill, Audio, Freeze, Img, interpolate, OffthreadVideo, Sequence, staticFile, useCurrentFrame} from 'remotion';
 import WARP from './warp26.json';
+import CARD_Y from './card_y.json';
 import {Fonts} from '../components/Fonts';
 import {inOut} from '../components/anim';
 import {E} from '../theme';
@@ -24,6 +25,13 @@ import {CineCard, CineGrade} from './Cine';
  * ================================================================== */
 
 type Crop = [number, number, number, number];
+
+/** the time map (tools/build_vo_flow.py): frames of the picture as cut -> frames of the film */
+const W_OLD = (WARP as number[][]).map((p) => p[0]);
+const W_NEW = (WARP as number[][]).map((p) => p[1]);
+const toNew = (f: number) => interpolate(f, W_OLD, W_NEW, {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+/** the film's own frame, under the time map (where everything else sees the picture's frame) */
+const RealFrame = createContext(0);
 /** where the picture is trimmed: the side panel, and the burned-in attendance strip */
 const PANEL: Crop = [296, 83, 1624, 914];
 const STRIP: Crop = [196, 0, 1528, 860];
@@ -124,12 +132,10 @@ const Clip: React.FC<ClipT> = ({start, crop, file = 'plate.mp4', rate, push, len
 /* ---- the prints that stand in for the original's pages ---- */
 const P = (o: Partial<Print> & {w: number; h: number; y: number; x0: number}): Print => ({rot: 0, speed: 2.5, depth: 0.8, ...o});
 const ORIGINS: Print[] = [
-  P({file: 'plate26.mp4', crop: [0, 0, 1920, 1080], startFrom: 196, w: 900, h: 520, y: 300, x0: 560, rot: -1.5, speed: 1.4, depth: 0.95}),
   P({src: 'img/ph_2002.jpg', w: 520, h: 520, y: 80, x0: 120, rot: 3, speed: 2.2, depth: 0.65}),
   P({file: 'plate26.mp4', crop: [0, 0, 1920, 1080], startFrom: 252, w: 560, h: 330, y: 660, x0: 1350, rot: -3, speed: 2.8, depth: 0.6}),
 ];
 const CITY: Print[] = [
-  P({crop: [0, 120, 630, 825], startFrom: 222, w: 520, h: 680, y: 190, x0: 1180, rot: 2.5, speed: 1.6, depth: 0.95}),
   P({crop: [0, 0, 1920, 1080], startFrom: 30, w: 820, h: 470, y: 110, x0: 160, rot: -2, speed: 2.2, depth: 0.6}),
   P({crop: [0, 0, 1920, 1080], startFrom: 400, w: 640, h: 360, y: 640, x0: 420, rot: 1.5, speed: 2.8, depth: 0.75}),
 ];
@@ -138,12 +144,10 @@ const BUILD: Print[] = [
   P({src: 'img/con4.jpg', w: 700, h: 400, y: 560, x0: 760, rot: 2, speed: 6, depth: 0.95}),
   P({src: 'img/con7.jpg', w: 420, h: 410, y: 160, x0: 1150, rot: 3.5, speed: 5, depth: 0.85}),
   P({src: 'img/con2.jpg', w: 620, h: 290, y: 640, x0: -40, rot: -1.5, speed: 3, depth: 0.55}),
-  P({src: 'img/con8.jpg', w: 560, h: 260, y: 40, x0: 1500, rot: -2, speed: 3.5, depth: 0.5}),
 ];
 const GRACE: Print[] = [
   P({src: 'img/ph_grace.jpg', w: 560, h: 620, y: 230, x0: 700, rot: -2, speed: 1.4, depth: 0.95}),
-  P({file: 'plate26.mp4', crop: [0, 0, 1920, 1080], startFrom: 200, w: 620, h: 360, y: 100, x0: 80, rot: 2.5, speed: 2.4, depth: 0.6}),
-  P({file: 'plate26.mp4', crop: [0, 0, 1920, 1080], startFrom: 310, w: 600, h: 340, y: 640, x0: 1300, rot: -3, speed: 2.8, depth: 0.65}),
+  P({src: 'sk_folder/img/u53.jpg', w: 620, h: 410, y: 90, x0: 60, rot: 2.5, speed: 2.4, depth: 0.7}),
 ];
 const POWER: Print[] = [
   P({src: 'img/ph_power.jpg', w: 820, h: 480, y: 280, x0: 560, rot: 1.5, speed: 2.4, depth: 0.95}),
@@ -152,9 +156,6 @@ const POWER: Print[] = [
 const EVANG: Print[] = [
   P({src: 'img/ev1.jpg', w: 760, h: 320, y: 100, x0: 520, rot: -2, speed: 2.6, depth: 0.85}),
   P({src: 'img/ev2.jpg', w: 330, h: 540, y: 380, x0: 180, rot: 3, speed: 2.2, depth: 0.7}),
-  P({src: 'img/ev3.jpg', w: 340, h: 540, y: 420, x0: 1420, rot: -3.5, speed: 3.2, depth: 0.95}),
-  P({src: 'img/ev5.jpg', w: 700, h: 280, y: 720, x0: 620, rot: 1.5, speed: 3.6, depth: 0.9}),
-  P({src: 'img/ev4.jpg', w: 420, h: 330, y: 60, x0: 1380, rot: 2.5, speed: 2, depth: 0.55}),
   P({src: 'sk_folder/img/u24.jpg', w: 560, h: 380, y: 300, x0: 900, rot: 1.5, speed: 2.4, depth: 1}),
 ];
 const SUPER: Print[] = [
@@ -165,25 +166,14 @@ const F = (n: number) => `sk_folder/img/u${n}.jpg`;
 /** the pastor preaching */
 const PASTOR: Print[] = [
   P({src: F(33), w: 760, h: 500, y: 250, x0: 600, rot: -1.5, speed: 1.8, depth: 1}),
-  P({src: F(30), w: 330, h: 500, y: 120, x0: 150, rot: 3, speed: 2.4, depth: 0.8}),
   P({src: F(46), w: 560, h: 370, y: 40, x0: 1250, rot: 2, speed: 2.8, depth: 0.7}),
   P({src: F(51), w: 520, h: 350, y: 650, x0: 1350, rot: -3, speed: 3.4, depth: 0.85}),
-  P({src: F(38), w: 480, h: 320, y: 690, x0: 180, rot: 2.5, speed: 3, depth: 0.75}),
-  P({src: F(53), w: 440, h: 300, y: 60, x0: 720, rot: -2, speed: 2, depth: 0.5}),
-  P({src: F(66), w: 420, h: 280, y: 420, x0: 1650, rot: 1.5, speed: 3.8, depth: 0.6}),
-  P({src: F(50), w: 400, h: 270, y: 760, x0: 820, rot: -1, speed: 2.6, depth: 0.55}),
-  P({src: F(31), w: 380, h: 250, y: 330, x0: -60, rot: -2, speed: 1.6, depth: 0.45}),
-  P({src: F(52), w: 380, h: 250, y: 20, x0: 1700, rot: 2.5, speed: 4, depth: 0.45}),
 ];
 /** leadership schools and conferences */
 const LEADERS: Print[] = [
   P({src: F(60), w: 760, h: 430, y: 300, x0: 560, rot: -1.5, speed: 2, depth: 1}),
   P({src: F(63), w: 560, h: 370, y: 60, x0: 120, rot: 2, speed: 2.6, depth: 0.75}),
   P({src: F(64), w: 540, h: 360, y: 80, x0: 1250, rot: -2.5, speed: 3, depth: 0.8}),
-  P({src: F(65), w: 330, h: 440, y: 600, x0: 160, rot: 3, speed: 2.4, depth: 0.7}),
-  P({src: F(44), w: 560, h: 370, y: 640, x0: 1280, rot: 2, speed: 3.6, depth: 0.9}),
-  P({src: F(43), w: 460, h: 310, y: 30, x0: 720, rot: -1, speed: 1.8, depth: 0.5}),
-  P({src: F(32), w: 440, h: 300, y: 720, x0: 760, rot: 1.5, speed: 2.8, depth: 0.6}),
 ];
 const LEADER: Print[] = [
   P({crop: [306, 62, 693, 266], startFrom: 2445, w: 760, h: 330, y: 90, x0: 140, rot: -2, speed: 2.4, depth: 0.7}),
@@ -200,7 +190,6 @@ const SCENES: Array<{a: number; b: number; prints?: Print[]; clip?: ClipT[]}> = 
   {a: 70, b: 165, prints: ORIGINS},
   {a: 165, b: 256, prints: CITY},
   // the pastor scene: two clean shots of him preaching, from later in the film
-  {a: 256, b: 330, clip: [{len: 42, start: 1904, crop: PANEL}, {len: 32, start: 1994, crop: PANEL}]},
   {a: 330, b: 390, prints: BUILD},
   {a: 448, b: 549, prints: GRACE},
   {a: 549, b: 587, prints: POWER},
@@ -221,6 +210,8 @@ const SCENES: Array<{a: number; b: number; prints?: Print[]; clip?: ClipT[]}> = 
 type M = {a: number; b: number; img?: number; vid?: string; start?: number};
 const V = (f: string) => `sk_folder/vid/${f}.mp4`;
 const MONTAGE: M[] = [
+  // the pastor, under "under the leadership of"
+  {a: 256, b: 281, img: 38}, {a: 281, b: 306, img: 22}, {a: 306, b: 330, img: 37},
   // the church building today
   {a: 390, b: 448, img: 67},
   // 3000+: the church's own hall, full
@@ -228,39 +219,46 @@ const MONTAGE: M[] = [
   // the Bible school
   {a: 1313, b: 1405, img: 14}, {a: 1405, b: 1638, vid: V('bible_school'), start: 0},
   // the School of the Supernatural
-  {a: 1740, b: 1800, vid: V('sots'), start: 60}, {a: 1800, b: 1850, vid: V('sots'), start: 330}, {a: 1850, b: 1908, vid: V('sots'), start: 560},
+  {a: 1740, b: 1785, vid: V('sots'), start: 60}, {a: 1785, b: 1820, vid: V('sots'), start: 330}, {a: 1820, b: 1908, vid: V('sots'), start: 540},
   // healings, deliverances (swap), gifts
-  {a: 2110, b: 2140, img: 45}, {a: 2140, b: 2160, vid: V('clips1'), start: 634}, {a: 2160, b: 2192, img: 48}, {a: 2192, b: 2224, img: 49},
+  {a: 2140, b: 2160, vid: V('clips1'), start: 634},
   // the nations: conferences, revival meetings, crusades (swap)
   {a: 2224, b: 2326, vid: V('conf_clips'), start: 6}, {a: 2364, b: 2400, img: 70}, {a: 2400, b: 2423, img: 28},
   {a: 2423, b: 2465, vid: V('clips1'), start: 63},
   // impact, hundreds of pastors and leaders (the tarp: swap, played instead of held)
-  {a: 2543, b: 2575, img: 37}, {a: 2575, b: 2618, img: 40},
-  {a: 2661, b: 2701, img: 47}, {a: 2701, b: 2721, img: 22}, {a: 2721, b: 2745, vid: V('clips1'), start: 540}, {a: 2745, b: 2758, vid: V('clips1'), start: 580},
-  {a: 2758, b: 2778, img: 72}, {a: 2778, b: 2799, img: 61}, {a: 2799, b: 2820, vid: V('clips1'), start: 0}, {a: 2820, b: 2848, img: 62}, {a: 2848, b: 2898, img: 15},
+    {a: 2661, b: 2701, vid: V('clips1'), start: 0}, {a: 2721, b: 2745, vid: V('clips1'), start: 540},
+  {a: 2778, b: 2799, img: 61}, {a: 2799, b: 2820, vid: V('clips1'), start: 110}, {a: 2820, b: 2848, img: 62}, {a: 2848, b: 2898, img: 15},
+  // the 2026 cut's own footage after the jump, at its own speed (its first title-free frame from 3009)
+  {a: 2898, b: 3005, vid: 'plate26.mp4', start: 0}, {a: 3009, b: 3174, vid: 'plate26.mp4', start: 111},
   // a river of grace, thousands, hundreds of churches, nations (the concert: swap)
   {a: 3264, b: 3298, img: 20}, {a: 3298, b: 3332, img: 18}, {a: 3332, b: 3371, vid: V('clips1'), start: 312},
-  {a: 3371, b: 3387, img: 21}, {a: 3387, b: 3407, img: 25}, {a: 3407, b: 3433, img: 27}, {a: 3433, b: 3457, img: 39}, {a: 3457, b: 3480, img: 73},
+  {a: 3371, b: 3387, img: 21}, {a: 3387, b: 3407, img: 25}, {a: 3407, b: 3433, img: 48}, {a: 3433, b: 3457, img: 39}, {a: 3457, b: 3480, img: 73},
   {a: 3480, b: 3498, img: 16}, {a: 3498, b: 3530, img: 74}, {a: 3530, b: 3553, img: 23}, {a: 3553, b: 3580, img: 71}, {a: 3580, b: 3602, img: 68}, {a: 3602, b: 3630, img: 69}, {a: 3630, b: 3660, img: 19}, {a: 3682, b: 3714, img: 42},
 ];
 const Shot: React.FC<M & {i: number}> = ({a, b, img, vid, start = 0, i}) => {
   const f = useCurrentFrame();
+  const real = useContext(RealFrame);
   const aged = useAged(0);
   const t = f / Math.max(1, b - a - 1);
   const dir = i % 2 ? 1 : -1;
+  // footage plays at its own speed whatever the time map does: it runs on for as long as its
+  // place in the film lasts, from where it starts in the film
+  const from = Math.max(0, Math.round(start + (real - toNew(a)) - f));
   const z = img ? 1.05 + 0.07 * t : 1.02 + 0.04 * t;
   const style: React.CSSProperties = {width: 1920, height: 1080, objectFit: 'cover'};
   return (
     <AbsoluteFill style={{overflow: 'hidden', backgroundColor: T7.dark, ...aged}}>
       <AbsoluteFill style={{scale: String(z), translate: img ? `${dir * (t - 0.5) * 36}px 0px` : undefined}}>
-        {img ? <Img src={staticFile(F(img))} style={style} /> : <OffthreadVideo src={staticFile(vid!)} startFrom={start} muted style={style} />}
+        {img ? <Img src={staticFile(F(img))} style={style} /> : <OffthreadVideo src={staticFile(vid!)} startFrom={from} muted style={style} />}
       </AbsoluteFill>
     </AbsoluteFill>
   );
 };
 
 /** the original script, card by card, at the original's frames */
-type C = {a: number; b: number; fig: string; lines: Array<[number, string]>};
+type C = {a: number; b: number; fig: string; lines: Array<[number, string]>; y?: number};
+/** where a card sits (its drop below centre, px): kept off the faces in the picture (tools/place_cards.py) */
+const cardY = (c: C) => (CARD_Y as Record<string, number>)[String(c.a)] ?? c.y ?? 60;
 const CARDS: C[] = [
   {a: 4, b: 70, fig: 'FAITH HARVEST', lines: [[4, 'church · kohima']]},
   {a: 72, b: 118, fig: '20', lines: [[72, 'started from a fellowship of'], [92, 'young men and women']]},
@@ -311,15 +309,17 @@ const Fade: React.FC = () => {
 
 /** the picture through the time map (tools/build_vo_flow.py): it was cut to the original narration and
  * follows the new reading, a little slower here and there, skipping ahead at a cut where it must */
-const W_OLD = (WARP as number[][]).map((p) => p[0]);
-const W_NEW = (WARP as number[][]).map((p) => p[1]);
 const Warped: React.FC<{children: React.ReactNode}> = ({children}) => {
   const f = useCurrentFrame();
-  return <Freeze frame={interpolate(f, W_NEW, W_OLD, {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})}>{children}</Freeze>;
+  return (
+    <RealFrame.Provider value={f}>
+      <Freeze frame={interpolate(f, W_NEW, W_OLD, {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})}>{children}</Freeze>
+    </RealFrame.Provider>
+  );
 };
 
 /** `cine`: the cinematic pass (src/t7/Cine.tsx), composition ShanKikonT7Cine */
-export const FilmT7: React.FC<{cine?: boolean}> = ({cine = false}) => (
+export const FilmT7: React.FC<{cine?: boolean; noCards?: boolean}> = ({cine = false, noCards = false}) => (
   <RawLook.Provider value>
     <AbsoluteFill style={{backgroundColor: T7.dark}}>
       <Fonts />
@@ -353,10 +353,10 @@ export const FilmT7: React.FC<{cine?: boolean}> = ({cine = false}) => (
       {cine ? <CineGrade /> : null}
       <Texture />
 
-      {CARDS.map((c) => (
+      {(noCards ? [] : CARDS).map((c) => (
         <Sequence key={c.a} from={c.a} durationInFrames={c.b - c.a} layout="none">
           {cine ? (
-            <CineCard fig={c.fig} lines={c.lines.map(([t, l]) => [t - c.a, l] as [number, string])} dur={c.b - c.a} drop={60} />
+            <CineCard fig={c.fig} lines={c.lines.map(([t, l]) => [t - c.a, l] as [number, string])} dur={c.b - c.a} drop={cardY(c)} />
           ) : (
             <Card fig={c.fig} lines={c.lines.map(([t, l]) => [t - c.a, l] as [number, string])} dur={c.b - c.a} drop={110} />
           )}

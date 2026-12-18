@@ -264,13 +264,11 @@ export const CAMPUS_PRINTS: Print[] = [
   {crop: [772, 204, 664, 362], startFrom: 1002, w: 700, h: 410, y: 560, rot: 2, speed: 3.4, x0: 380, depth: 0.9},
   {crop: [1491, 404, 392, 458], startFrom: 1002, w: 380, h: 470, y: 90, rot: 4, speed: 2.6, x0: 1050, depth: 0.7},
   {crop: [62, 642, 654, 380], startFrom: 1002, w: 600, h: 370, y: 600, rot: -2, speed: 3.0, x0: 1250, depth: 0.8},
-  {crop: [770, 650, 668, 372], startFrom: 1002, w: 560, h: 340, y: 300, rot: 1.5, speed: 1.6, x0: 1500, depth: 0.4},
 ];
 
 /** branch churches and mission works */
 export const BRANCH_PRINTS: Print[] = [
   {src: 'img/mosaic40.jpg', w: 1100, h: 610, y: 240, rot: -1.5, speed: 1.2, x0: 420, depth: 0.45},
-  {src: 'img/ev1.jpg', w: 640, h: 290, y: 90, rot: 3, speed: 3.2, x0: 1400, depth: 0.85},
   {src: 'img/ev3.jpg', w: 320, h: 500, y: 520, rot: -4, speed: 2.8, x0: 1250, depth: 0.95},
   {src: 'img/ev5.jpg', w: 640, h: 270, y: 760, rot: 2, speed: 3.6, x0: 100, depth: 0.9},
   {src: 'img/ev4.jpg', w: 420, h: 330, y: 70, rot: -3, speed: 2.4, x0: 60, depth: 0.75},
