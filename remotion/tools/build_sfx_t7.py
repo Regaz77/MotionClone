@@ -42,6 +42,11 @@ FPS = 30000 / 1001
 CUT = os.environ.get('CUT', '2026')
 assert CUT in ('2026', 'rewind'), CUT
 t = lambda f: f / FPS
+# the 2026 cut's picture follows the new reading through a time map (tools/build_vo_flow.py): an effect
+# placed on a frame of the picture as cut sounds where that frame now plays
+_W = ROOT / 'src' / 't7' / 'warp26.json'
+_WARP = np.array(json.load(open(_W))) if _W.exists() and os.environ.get('CUT', '2026') == '2026' else None
+warp = (lambda f: float(np.interp(f, _WARP[:, 0], _WARP[:, 1]))) if _WARP is not None else (lambda f: f)
 
 # ------------------------------------------------------------------ the sounds
 # name -> how earshot makes it: (kind, what, extra args)
@@ -150,7 +155,7 @@ if CUT == '2026':
         cue(22, 'cape', db=-12)   # the letterbox closes in
     # the cards, as in src/t7/FilmT7.tsx (start, end); the big ones get the hit
     CARDS = [(4, 70), (72, 118), (118, 165), (167, 256), (258, 330), (332, 390), (450, 549), (550, 587),
-             (643, 746), (800, 1000), (1002, 1149), (1151, 1356), (1358, 1654), (1664, 1908), (1931, 2044),
+             (643, 746), (800, 1000), (1002, 1149), (1151, 1313), (1315, 1630), (1640, 1908), (1931, 2044),
              (2078, 2132), (2134, 2162), (2164, 2223), (2242, 2362), (2365, 2395), (2397, 2419), (2421, 2456),
              (2461, 2543), (2546, 2630), (2639, 2839), (3005, 3164), (3174, 3263), (3266, 3332), (3342, 3404),
              (3410, 3443), (3449, 3558)]
@@ -158,10 +163,10 @@ if CUT == '2026':
     for a, b in CARDS:
         card(a, b, a in BIG)
     # the photograph scenes (start, prints): ORIGINS, CITY, BUILD, GRACE, POWER, EVANG, CAMPUS, BRANCH, SUPER, LEADER
-    for a, n in [(70, 3), (165, 3), (330, 5), (448, 3), (549, 2), (641, 5), (1000, 5), (1149, 3), (1662, 2), (2459, 4)]:
+    for a, n in [(70, 3), (165, 3), (330, 5), (448, 3), (549, 2), (641, 5), (1000, 5), (1149, 3), (1638, 2), (2459, 4)]:
         prints(a, n)
     # the opening (the aerial and the first two photograph scenes), then each photograph scene
-    SCENES = [(0, 256), (330, 390), (448, 587), (641, 746), (1000, 1356), (1662, 1764), (2459, 2543)]
+    SCENES = [(0, 256), (330, 390), (448, 587), (641, 746), (1000, 1313), (1638, 1740), (2459, 2543)]
 else:
     assert not CINE, 'the cinematic pass is made for the 2026 cut only'
     SRC = ROOT / 'public' / 'rewind_mix.m4a'
@@ -196,7 +201,7 @@ def main():
         x = take(c['sound'], c['seed'])
         if c.get('rate', 1.0) != 1.0:
             x = resample(x, int(round(len(x) / c['rate'])), axis=0)
-        at = t(c['frame'])
+        at = t(warp(c['frame']))
         start = at - (peak_time(x) / SR if c['align'] == 'peak' else 0.0)
         gain_db = music_db(music, at) + c['db'] - loudest_100ms_db(x)
         x = soften(x, c['align'], peak_time(x)) * 10 ** (gain_db / 20)
@@ -210,6 +215,7 @@ def main():
 
     loop = take('crackle', 1) if BEDS else None
     for a, b, db in BEDS:
+        a, b = warp(a), warp(b)
         m = int(round((t(b) - t(a)) * SR))
         x = np.tile(loop, (m // len(loop) + 1, 1))[:m]      # a seamless loop, laid end to end
         g = bed_level(a, b) + db - 10 * np.log10((x ** 2).mean() + 1e-12)

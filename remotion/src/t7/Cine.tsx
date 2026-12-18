@@ -6,7 +6,7 @@ import {figSize, T7} from '../rewind/Timeline';
 
 /* ==================================================================
  *  The cinematic pass over style 7 (composition ShanKikonT7Cine):
- *  a 2.39:1 letterbox, a filmic split grade, and title cards that
+ *  full 16:9 frame (the 2.39:1 letterbox is kept here but not used), a filmic split grade, and title cards that
  *  track in, drift, catch a light sweep and an anamorphic flare, with
  *  the numbers counting up.
  * ================================================================== */
@@ -52,7 +52,8 @@ type Line = [number, string];
 /** a style 7 card, made cinematic. Frames are local to the card. */
 export const CineCard: React.FC<{fig: string; lines: Line[]; dur: number; drop?: number}> = ({fig, lines, dur, drop = 0}) => {
   const f = useCurrentFrame();
-  const size = figSize(fig);
+  // full frame (no letterbox): the cards a size down
+  const size = figSize(fig) * 0.8;
   const kIn = Math.max(6, Math.min(16, dur * 0.3));
   const kOut = Math.max(4, Math.min(10, dur * 0.18));
   const on = inOut(f, 0, kIn * 0.9, E.out);
@@ -65,7 +66,7 @@ export const CineCard: React.FC<{fig: string; lines: Line[]; dur: number; drop?:
   const first = !lines.length || cur[0] === lines[0][0];
   const lineOn = inOut(f, cur[0] + (first ? kIn * 0.7 : 0), cur[0] + (first ? kIn * 1.8 : 8));
   const rule = cur[1] ? inOut(f, kIn * 0.5, kIn * 2.2, E.out) : 0;
-  const lineSize = Math.min(34, 1400 / Math.max(1, cur[1].length * 0.9));
+  const lineSize = Math.min(28, 1150 / Math.max(1, cur[1].length * 0.9));
   // a light passes across the figure once it has landed
   const sweep = inOut(f, kIn * 0.9, kIn * 0.9 + 26, E.soft);
   // the anamorphic flare: a thin blue-white streak through the figure as it lands

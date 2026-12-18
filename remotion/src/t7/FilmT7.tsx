@@ -1,5 +1,6 @@
 import React from 'react';
-import {AbsoluteFill, Audio, Freeze, Img, OffthreadVideo, Sequence, staticFile, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Audio, Freeze, Img, interpolate, OffthreadVideo, Sequence, staticFile, useCurrentFrame} from 'remotion';
+import WARP from './warp26.json';
 import {Fonts} from '../components/Fonts';
 import {inOut} from '../components/anim';
 import {E} from '../theme';
@@ -7,7 +8,7 @@ import {RawLook} from '../bold/look';
 import {CAM_SHOTS_2026, camera} from '../bold/camera';
 import {CUT26_FROM, FILM_LEN_26} from '../timeline';
 import {BRANCH_PRINTS, CAMPUS_PRINTS, Card, FilmTexture, Print, Prints, T7, useAged} from '../rewind/Timeline';
-import {CineCard, CineGrade, Letterbox} from './Cine';
+import {CineCard, CineGrade} from './Cine';
 
 /* ==================================================================
  *  The church's 2026 cut in style 7, "History Timeline" (composition
@@ -31,7 +32,7 @@ const CROPS: Array<{a: number; b: number; c: Crop}> = [
   {a: 805, b: 1000, c: STRIP},
   // two shots whose left edge keeps a pale strip of the original's title bar: a little tighter, flush right
   {a: 1996, b: 2110, c: [360, 101, 1560, 878]},
-  {a: 1356, b: 2848, c: PANEL},
+  {a: 1313, b: 2848, c: PANEL},
   {a: 3264, b: 3298, c: [300, 85, 1620, 911]},
   {a: 3332, b: 3371, c: [300, 85, 1620, 911]},
 ];
@@ -138,7 +139,6 @@ const BUILD: Print[] = [
   P({src: 'img/con7.jpg', w: 420, h: 410, y: 160, x0: 1150, rot: 3.5, speed: 5, depth: 0.85}),
   P({src: 'img/con2.jpg', w: 620, h: 290, y: 640, x0: -40, rot: -1.5, speed: 3, depth: 0.55}),
   P({src: 'img/con8.jpg', w: 560, h: 260, y: 40, x0: 1500, rot: -2, speed: 3.5, depth: 0.5}),
-  P({src: 'sk_folder/img/u67.jpg', w: 560, h: 380, y: 380, x0: 1380, rot: -2.5, speed: 4.5, depth: 1}),
 ];
 const GRACE: Print[] = [
   P({src: 'img/ph_grace.jpg', w: 560, h: 620, y: 230, x0: 700, rot: -2, speed: 1.4, depth: 0.95}),
@@ -162,14 +162,6 @@ const SUPER: Print[] = [
   P({src: 'img/sup_right.jpg', w: 600, h: 520, y: 400, x0: 1120, rot: 2.5, speed: 2.6, depth: 0.95}),
 ];
 const F = (n: number) => `sk_folder/img/u${n}.jpg`;
-/** the church's halls today */
-const VENUES: Print[] = [
-  P({src: F(70), w: 820, h: 470, y: 120, x0: 420, rot: -1.5, speed: 2, depth: 0.9}),
-  P({src: F(73), w: 560, h: 380, y: 560, x0: 80, rot: 2.5, speed: 3, depth: 0.75}),
-  P({src: F(74), w: 520, h: 360, y: 70, x0: 1250, rot: 3, speed: 2.6, depth: 0.65}),
-  P({src: F(71), w: 600, h: 400, y: 600, x0: 1150, rot: -2.5, speed: 3.6, depth: 0.95}),
-  P({src: F(69), w: 300, h: 420, y: 90, x0: 60, rot: -3, speed: 2.2, depth: 0.55}),
-];
 /** the pastor preaching */
 const PASTOR: Print[] = [
   P({src: F(33), w: 760, h: 500, y: 250, x0: 600, rot: -1.5, speed: 1.8, depth: 1}),
@@ -213,10 +205,9 @@ const SCENES: Array<{a: number; b: number; prints?: Print[]; clip?: ClipT[]}> = 
   {a: 448, b: 549, prints: GRACE},
   {a: 549, b: 587, prints: POWER},
   {a: 641, b: 746, prints: EVANG},
-  {a: 1000, b: 1075, prints: CAMPUS_PRINTS},
-  {a: 1075, b: 1149, prints: VENUES},
-  {a: 1149, b: 1356, prints: BRANCH_PRINTS},
-  {a: 1662, b: 1764, prints: SUPER},
+  {a: 1000, b: 1149, prints: CAMPUS_PRINTS},
+  {a: 1149, b: 1313, prints: BRANCH_PRINTS},
+  {a: 1638, b: 1740, prints: SUPER},
   {a: 1908, b: 1992, prints: PASTOR},
   {a: 2459, b: 2543, prints: LEADERS},
   // the cut's light-leak transition into the 2002 photo still carries its old title
@@ -230,12 +221,14 @@ const SCENES: Array<{a: number; b: number; prints?: Print[]; clip?: ClipT[]}> = 
 type M = {a: number; b: number; img?: number; vid?: string; start?: number};
 const V = (f: string) => `sk_folder/vid/${f}.mp4`;
 const MONTAGE: M[] = [
-  // 3000+: the crowds
-  {a: 800, b: 840, img: 21}, {a: 840, b: 880, img: 25}, {a: 880, b: 920, img: 29}, {a: 920, b: 960, img: 17}, {a: 960, b: 1000, img: 36},
+  // the church building today
+  {a: 390, b: 448, img: 67},
+  // 3000+: the church's own hall, full
+  {a: 800, b: 840, img: 29}, {a: 840, b: 880, img: 17}, {a: 880, b: 920, img: 36}, {a: 920, b: 960, img: 41}, {a: 960, b: 1000, img: 26},
   // the Bible school
-  {a: 1356, b: 1429, img: 14}, {a: 1429, b: 1654, vid: V('bible_school'), start: 0},
+  {a: 1313, b: 1405, img: 14}, {a: 1405, b: 1638, vid: V('bible_school'), start: 0},
   // the School of the Supernatural
-  {a: 1764, b: 1810, vid: V('sots'), start: 60}, {a: 1810, b: 1850, vid: V('sots'), start: 330}, {a: 1850, b: 1908, vid: V('sots'), start: 560},
+  {a: 1740, b: 1800, vid: V('sots'), start: 60}, {a: 1800, b: 1850, vid: V('sots'), start: 330}, {a: 1850, b: 1908, vid: V('sots'), start: 560},
   // healings, deliverances (swap), gifts
   {a: 2110, b: 2140, img: 45}, {a: 2140, b: 2160, vid: V('clips1'), start: 634}, {a: 2160, b: 2192, img: 48}, {a: 2192, b: 2224, img: 49},
   // the nations: conferences, revival meetings, crusades (swap)
@@ -243,12 +236,12 @@ const MONTAGE: M[] = [
   {a: 2423, b: 2465, vid: V('clips1'), start: 63},
   // impact, hundreds of pastors and leaders (the tarp: swap, played instead of held)
   {a: 2543, b: 2575, img: 37}, {a: 2575, b: 2618, img: 40},
-  {a: 2661, b: 2701, img: 47}, {a: 2701, b: 2721, img: 22}, {a: 2721, b: 2745, vid: V('clips1'), start: 540},
-  {a: 2758, b: 2778, img: 72}, {a: 2778, b: 2799, img: 61}, {a: 2820, b: 2848, img: 62}, {a: 2848, b: 2898, img: 15},
+  {a: 2661, b: 2701, img: 47}, {a: 2701, b: 2721, img: 22}, {a: 2721, b: 2745, vid: V('clips1'), start: 540}, {a: 2745, b: 2758, vid: V('clips1'), start: 580},
+  {a: 2758, b: 2778, img: 72}, {a: 2778, b: 2799, img: 61}, {a: 2799, b: 2820, vid: V('clips1'), start: 0}, {a: 2820, b: 2848, img: 62}, {a: 2848, b: 2898, img: 15},
   // a river of grace, thousands, hundreds of churches, nations (the concert: swap)
   {a: 3264, b: 3298, img: 20}, {a: 3298, b: 3332, img: 18}, {a: 3332, b: 3371, vid: V('clips1'), start: 312},
-  {a: 3371, b: 3387, img: 41}, {a: 3387, b: 3407, img: 27}, {a: 3407, b: 3433, img: 26}, {a: 3433, b: 3457, img: 39},
-  {a: 3480, b: 3498, img: 16}, {a: 3530, b: 3553, img: 23}, {a: 3580, b: 3602, img: 68}, {a: 3630, b: 3660, img: 19}, {a: 3682, b: 3714, img: 42},
+  {a: 3371, b: 3387, img: 21}, {a: 3387, b: 3407, img: 25}, {a: 3407, b: 3433, img: 27}, {a: 3433, b: 3457, img: 39}, {a: 3457, b: 3480, img: 73},
+  {a: 3480, b: 3498, img: 16}, {a: 3498, b: 3530, img: 74}, {a: 3530, b: 3553, img: 23}, {a: 3553, b: 3580, img: 71}, {a: 3580, b: 3602, img: 68}, {a: 3602, b: 3630, img: 69}, {a: 3630, b: 3660, img: 19}, {a: 3682, b: 3714, img: 42},
 ];
 const Shot: React.FC<M & {i: number}> = ({a, b, img, vid, start = 0, i}) => {
   const f = useCurrentFrame();
@@ -280,9 +273,9 @@ const CARDS: C[] = [
   {a: 643, b: 746, fig: 'EVANGELISM', lines: [[643, 'and missions']]},
   {a: 800, b: 1000, fig: '3000+', lines: [[800, 'weekly attendance']]},
   {a: 1002, b: 1149, fig: '5 CAMPUSES', lines: [[1002, 'today, the ministry extends to'], [1040, 'in nagaland']]},
-  {a: 1151, b: 1356, fig: '60 BRANCH CHURCHES', lines: [[1151, 'and mission works'], [1280, 'in india, nepal and myanmar']]},
-  {a: 1358, b: 1654, fig: 'BIBLE SCHOOL', lines: [[1358, 'faith harvest'], [1494, 'raising up labourers for the harvest of souls']]},
-  {a: 1664, b: 1908, fig: 'SUPERNATURAL', lines: [[1664, 'school of the'], [1798, 'training and equipping leaders']]},
+  {a: 1151, b: 1313, fig: '60 BRANCH CHURCHES', lines: [[1151, 'and mission works'], [1230, 'in india, nepal and myanmar']]},
+  {a: 1315, b: 1630, fig: 'BIBLE SCHOOL', lines: [[1315, 'faith harvest'], [1470, 'raising up labourers for the harvest of souls']]},
+  {a: 1640, b: 1908, fig: 'SUPERNATURAL', lines: [[1640, 'school of the'], [1780, 'training and equipping leaders']]},
   {a: 1931, b: 2044, fig: 'SHAN KIKON', lines: [[1931, 'pastor']]},
   {a: 2078, b: 2132, fig: 'HEALINGS', lines: [[2078, 'his ministry is characterised by']]},
   {a: 2134, b: 2162, fig: 'DELIVERANCES', lines: [[2134, 'his ministry is characterised by']]},
@@ -316,6 +309,15 @@ const Fade: React.FC = () => {
   return <AbsoluteFill style={{backgroundColor: '#000', opacity: inOut(f, FILM_LEN_26 - 20, FILM_LEN_26 - 1, E.io)}} />;
 };
 
+/** the picture through the time map (tools/build_vo_flow.py): it was cut to the original narration and
+ * follows the new reading, a little slower here and there, skipping ahead at a cut where it must */
+const W_OLD = (WARP as number[][]).map((p) => p[0]);
+const W_NEW = (WARP as number[][]).map((p) => p[1]);
+const Warped: React.FC<{children: React.ReactNode}> = ({children}) => {
+  const f = useCurrentFrame();
+  return <Freeze frame={interpolate(f, W_NEW, W_OLD, {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})}>{children}</Freeze>;
+};
+
 /** `cine`: the cinematic pass (src/t7/Cine.tsx), composition ShanKikonT7Cine */
 export const FilmT7: React.FC<{cine?: boolean}> = ({cine = false}) => (
   <RawLook.Provider value>
@@ -323,6 +325,7 @@ export const FilmT7: React.FC<{cine?: boolean}> = ({cine = false}) => (
       <Fonts />
       {/* the cut's soundtrack, untouched, with style 7's effects laid over it (tools/build_sfx_t7.py) */}
       <Audio src={staticFile(cine ? 'audio26_sfx_t7c.m4a' : 'audio26_sfx_t7.m4a')} />
+      <Warped>
       <Footage />
 
       {SCENES.map((s) => (
@@ -359,7 +362,7 @@ export const FilmT7: React.FC<{cine?: boolean}> = ({cine = false}) => (
           )}
         </Sequence>
       ))}
-      {cine ? <Letterbox /> : null}
+      </Warped>
       <Fade />
     </AbsoluteFill>
   </RawLook.Provider>
