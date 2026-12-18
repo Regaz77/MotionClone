@@ -156,12 +156,12 @@ export const PageCampusB: React.FC = () => {
   );
 };
 
-/* ---- "40 branch churches and mission works in India, Nepal, and Myanmar." ---- */
+/* ---- "60 branch churches and mission works in India, Nepal, and Myanmar." ---- */
 export const PageBranchB: React.FC = () => (
   <AbsoluteFill>
     <Ink />
     <At x={M - 4} y={74}>
-      <Head lines={['[40] branch churches and mission works']} size={94} delay={6} dur={16} />
+      <Head lines={['[60] branch churches and mission works']} size={94} delay={6} dur={16} />
     </At>
     <At x={M} y={176}>
       <Label text="in India, Nepal, and Myanmar." size={26} color={B.soft} delay={16} />

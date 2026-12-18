@@ -38,7 +38,7 @@ export const CineGrade: React.FC = () => (
   </AbsoluteFill>
 );
 
-/** "3000+" counts 0 to 3000 and keeps its "+"; "40 BRANCH CHURCHES" counts its 40 */
+/** "3000+" counts 0 to 3000 and keeps its "+"; "60 BRANCH CHURCHES" counts its 60 */
 const counted = (fig: string, p: number): string => {
   const m = fig.match(/^(\d+)(.*)$/);
   if (!m) return fig;

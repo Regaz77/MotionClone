@@ -167,7 +167,7 @@ else:
     SRC = ROOT / 'public' / 'rewind_mix.m4a'
     DST = ROOT / 'public' / 'rewind_mix_t7.m4a'
     edit = json.loads((ROOT / 'src' / 'rewind' / 'edit.json').read_text())
-    BIG = {'3000+', '2026', '5 CAMPUSES', '40 BRANCH CHURCHES', 'A RIVER OF GRACE'}
+    BIG = {'3000+', '2026', '5 CAMPUSES', '60 BRANCH CHURCHES', 'A RIVER OF GRACE'}
     for c in edit['t7']['cards']:
         card(c['at'] * FPS, c['to'] * FPS, c['fig'] in BIG)
     N = {'build': 5, 'campus': 5, 'branch': 3}

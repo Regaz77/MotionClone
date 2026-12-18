@@ -202,7 +202,7 @@ const CARDS: C[] = [
   {a: 643, b: 746, fig: 'EVANGELISM', lines: [[643, 'and missions']]},
   {a: 800, b: 1000, fig: '3000+', lines: [[800, 'weekly attendance']]},
   {a: 1002, b: 1149, fig: '5 CAMPUSES', lines: [[1002, 'today, the ministry extends to'], [1040, 'in nagaland']]},
-  {a: 1151, b: 1356, fig: '40 BRANCH CHURCHES', lines: [[1151, 'and mission works'], [1280, 'in india, nepal and myanmar']]},
+  {a: 1151, b: 1356, fig: '60 BRANCH CHURCHES', lines: [[1151, 'and mission works'], [1280, 'in india, nepal and myanmar']]},
   {a: 1358, b: 1654, fig: 'BIBLE SCHOOL', lines: [[1358, 'faith harvest'], [1494, 'raising up labourers for the harvest of souls']]},
   {a: 1664, b: 1908, fig: 'SUPERNATURAL', lines: [[1664, 'school of the'], [1798, 'training and equipping leaders']]},
   {a: 1931, b: 2044, fig: 'SHAN KIKON', lines: [[1931, 'pastor']]},

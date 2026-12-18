@@ -180,12 +180,12 @@ export const PageCampus: React.FC = () => {
   );
 };
 
-/* ---- 38.6 s · "40 branch churches and mission works in India, Nepal, and Myanmar." ---- */
+/* ---- 38.6 s · "60 branch churches and mission works in India, Nepal, and Myanmar." ---- */
 export const PageBranch: React.FC = () => (
   <AbsoluteFill>
     <Night seed={8} />
     <Abs x={146} y={70}>
-      <GoldWords text="40 branch churches and mission works" size={76} delay={8} per={3} dur={22} />
+      <GoldWords text="60 branch churches and mission works" size={76} delay={8} per={3} dur={22} />
     </Abs>
     <Abs x={150} y={160}>
       <GoldWords text="in India, Nepal, and Myanmar." size={50} weight={500} italic fill="ivory" tracking={0.01} delay={22} per={3} dur={22} glintAt={null} />
