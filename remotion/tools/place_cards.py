@@ -67,6 +67,9 @@ def overlap(a, b):
 
 
 DROPS = [60, 300, 180, -290]          # centre (as before), low, lower, high: in this order of preference
+# chosen on review of the film with its cards, where the detector's choice was a near thing:
+# SHAN KIKON (the close shot after the prints has his chin at the centre), GIFTS (a face just above it)
+REVIEWED = {1931: 300, 2164: 300}
 result = {}
 for a, b, fig, lines in cards:
     n0, n1 = int(to_new(a)), int(to_new(b))
@@ -83,6 +86,8 @@ for a, b, fig, lines in cards:
     best = min(DROPS, key=lambda d: (round(score[d], 2), DROPS.index(d)))
     if score[60] - score[best] < 0.04:
         best = 60
+    if a in REVIEWED:
+        best = REVIEWED[a]
     result[str(a)] = best
     nf = sum(len(fs) for fs in seen) / max(1, len(seen))
     print(f'{fig:20s} {a:5d}  faces/frame {nf:4.1f}  ' + '  '.join(f'{d:+4d}:{score[d]:.2f}' for d in DROPS) + f'   -> {best:+d}')

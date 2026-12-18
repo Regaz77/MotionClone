@@ -151,8 +151,6 @@ if CUT == '2026':
         SRC = ROOT / 'public' / 'audio26.m4a'
     print('soundtrack:', SRC.name)
     DST = ROOT / 'public' / ('audio26_sfx_t7c.m4a' if CINE else 'audio26_sfx_t7.m4a')
-    if CINE:
-        cue(22, 'cape', db=-12)   # the letterbox closes in
     # the cards, as in src/t7/FilmT7.tsx (start, end); the big ones get the hit
     CARDS = [(4, 70), (72, 118), (118, 165), (167, 256), (258, 330), (332, 390), (450, 549), (550, 587),
              (643, 746), (800, 1000), (1002, 1149), (1151, 1313), (1315, 1630), (1640, 1908), (1931, 2044),
@@ -162,11 +160,11 @@ if CUT == '2026':
     BIG = {4, 800, 1002, 1151, 1931, 3266, 3449}
     for a, b in CARDS:
         card(a, b, a in BIG)
-    # the photograph scenes (start, prints): ORIGINS, CITY, BUILD, GRACE, POWER, EVANG, CAMPUS, BRANCH, SUPER, LEADER
-    for a, n in [(70, 3), (165, 3), (330, 5), (448, 3), (549, 2), (641, 5), (1000, 5), (1149, 3), (1638, 2), (2459, 4)]:
+    # the photograph scenes (start, prints): ORIGINS, CITY, BUILD, GRACE, POWER, EVANG, CAMPUS, BRANCH, SUPER, PASTOR, LEADERS
+    for a, n in [(70, 2), (165, 1), (330, 4), (448, 2), (549, 2), (641, 3), (1000, 4), (1149, 4), (1638, 2), (1908, 2), (2459, 3)]:
         prints(a, n)
     # the opening (the aerial and the first two photograph scenes), then each photograph scene
-    SCENES = [(0, 256), (330, 390), (448, 587), (641, 746), (1000, 1313), (1638, 1740), (2459, 2543)]
+    SCENES = [(0, 256), (330, 390), (448, 587), (641, 746), (1000, 1313), (1638, 1740), (1908, 1992), (2459, 2543)]
 else:
     assert not CINE, 'the cinematic pass is made for the 2026 cut only'
     SRC = ROOT / 'public' / 'rewind_mix.m4a'

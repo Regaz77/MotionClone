@@ -135,9 +135,9 @@ const ORIGINS: Print[] = [
   P({src: 'img/ph_2002.jpg', w: 520, h: 520, y: 80, x0: 120, rot: 3, speed: 2.2, depth: 0.65}),
   P({file: 'plate26.mp4', crop: [0, 0, 1920, 1080], startFrom: 252, w: 560, h: 330, y: 660, x0: 1350, rot: -3, speed: 2.8, depth: 0.6}),
 ];
+/** in the city of Kohima: the church on its street (the cut's own shots of it carry the old title, or open the film) */
 const CITY: Print[] = [
-  P({crop: [0, 0, 1920, 1080], startFrom: 30, w: 820, h: 470, y: 110, x0: 160, rot: -2, speed: 2.2, depth: 0.6}),
-  P({crop: [0, 0, 1920, 1080], startFrom: 400, w: 640, h: 360, y: 640, x0: 420, rot: 1.5, speed: 2.8, depth: 0.75}),
+  P({src: 'sk_folder/img/u67.jpg', w: 1000, h: 680, y: 70, x0: 520, rot: -1.5, speed: 1.6, depth: 1}),
 ];
 const BUILD: Print[] = [
   P({src: 'img/con1.jpg', w: 760, h: 430, y: 110, x0: 160, rot: -2.5, speed: 4, depth: 0.7}),
@@ -164,10 +164,10 @@ const SUPER: Print[] = [
 ];
 const F = (n: number) => `sk_folder/img/u${n}.jpg`;
 /** the pastor preaching */
+/** the pastor preaching: two prints, both above the card (which sits low here, see card_y) */
 const PASTOR: Print[] = [
-  P({src: F(33), w: 760, h: 500, y: 250, x0: 600, rot: -1.5, speed: 1.8, depth: 1}),
-  P({src: F(46), w: 560, h: 370, y: 40, x0: 1250, rot: 2, speed: 2.8, depth: 0.7}),
-  P({src: F(51), w: 520, h: 350, y: 650, x0: 1350, rot: -3, speed: 3.4, depth: 0.85}),
+  P({src: F(33), w: 820, h: 540, y: 60, x0: 360, rot: -1.5, speed: 1.8, depth: 1}),
+  P({src: F(51), w: 560, h: 380, y: 150, x0: 1240, rot: 2.5, speed: 2.6, depth: 0.8}),
 ];
 /** leadership schools and conferences */
 const LEADERS: Print[] = [
@@ -207,19 +207,20 @@ const SCENES: Array<{a: number; b: number; prints?: Print[]; clip?: ClipT[]}> = 
 /* ---- the church's own photographs and footage (its folder), full frame, at the cut's own cuts ----
  * photos with a slow push; `vid` plays from `start`. The swaps put the folder's
  * original of a shot the cut already used in its place, at the same moment of it. */
-type M = {a: number; b: number; img?: number; vid?: string; start?: number};
+type M = {a: number; b: number; img?: number; src?: string; vid?: string; start?: number};
 const V = (f: string) => `sk_folder/vid/${f}.mp4`;
 const MONTAGE: M[] = [
   // the pastor, under "under the leadership of"
   {a: 256, b: 281, img: 38}, {a: 281, b: 306, img: 22}, {a: 306, b: 330, img: 37},
-  // the church building today
-  {a: 390, b: 448, img: 67},
+  // even through severe opposition: the church meeting in its unfinished building
+  {a: 390, b: 448, src: 'img/con8.jpg'},
   // 3000+: the church's own hall, full
   {a: 800, b: 840, img: 29}, {a: 840, b: 880, img: 17}, {a: 880, b: 920, img: 36}, {a: 920, b: 960, img: 41}, {a: 960, b: 1000, img: 26},
   // the Bible school
   {a: 1313, b: 1405, img: 14}, {a: 1405, b: 1638, vid: V('bible_school'), start: 0},
   // the School of the Supernatural
-  {a: 1740, b: 1785, vid: V('sots'), start: 60}, {a: 1785, b: 1820, vid: V('sots'), start: 330}, {a: 1820, b: 1908, vid: V('sots'), start: 540},
+  // one run of the clip, as it was edited, until "Pastor Shan Kikon is"
+  {a: 1740, b: 1908, vid: V('sots'), start: 180},
   // healings, deliverances (swap), gifts
   {a: 2140, b: 2160, vid: V('clips1'), start: 634},
   // the nations: conferences, revival meetings, crusades (swap)
@@ -235,7 +236,7 @@ const MONTAGE: M[] = [
   {a: 3371, b: 3387, img: 21}, {a: 3387, b: 3407, img: 25}, {a: 3407, b: 3433, img: 48}, {a: 3433, b: 3457, img: 39}, {a: 3457, b: 3480, img: 73},
   {a: 3480, b: 3498, img: 16}, {a: 3498, b: 3530, img: 74}, {a: 3530, b: 3553, img: 23}, {a: 3553, b: 3580, img: 71}, {a: 3580, b: 3602, img: 68}, {a: 3602, b: 3630, img: 69}, {a: 3630, b: 3660, img: 19}, {a: 3682, b: 3714, img: 42},
 ];
-const Shot: React.FC<M & {i: number}> = ({a, b, img, vid, start = 0, i}) => {
+const Shot: React.FC<M & {i: number}> = ({a, b, img, src, vid, start = 0, i}) => {
   const f = useCurrentFrame();
   const real = useContext(RealFrame);
   const aged = useAged(0);
@@ -244,12 +245,13 @@ const Shot: React.FC<M & {i: number}> = ({a, b, img, vid, start = 0, i}) => {
   // footage plays at its own speed whatever the time map does: it runs on for as long as its
   // place in the film lasts, from where it starts in the film
   const from = Math.max(0, Math.round(start + (real - toNew(a)) - f));
-  const z = img ? 1.05 + 0.07 * t : 1.02 + 0.04 * t;
+  const pic = src ?? (img ? F(img) : undefined);
+  const z = pic ? 1.05 + 0.07 * t : 1.02 + 0.04 * t;
   const style: React.CSSProperties = {width: 1920, height: 1080, objectFit: 'cover'};
   return (
     <AbsoluteFill style={{overflow: 'hidden', backgroundColor: T7.dark, ...aged}}>
-      <AbsoluteFill style={{scale: String(z), translate: img ? `${dir * (t - 0.5) * 36}px 0px` : undefined}}>
-        {img ? <Img src={staticFile(F(img))} style={style} /> : <OffthreadVideo src={staticFile(vid!)} startFrom={from} muted style={style} />}
+      <AbsoluteFill style={{scale: String(z), translate: pic ? `${dir * (t - 0.5) * 36}px 0px` : undefined}}>
+        {pic ? <Img src={staticFile(pic)} style={style} /> : <OffthreadVideo src={staticFile(vid!)} startFrom={from} muted style={style} />}
       </AbsoluteFill>
     </AbsoluteFill>
   );
