@@ -140,8 +140,8 @@ def prints(a, n):
 
 
 if CUT == '2026':
-    # the soundtrack with the attendance corrected to 2,400 (tools/build_vo_splice.py), else the original
-    SRC = ROOT / 'public' / 'audio26_2400.m4a'
+    # the soundtrack with the new narration (tools/build_vo_place.py), else the original
+    SRC = ROOT / 'public' / 'audio26_senti.m4a'
     if not SRC.exists():
         SRC = ROOT / 'public' / 'audio26.m4a'
     print('soundtrack:', SRC.name)
@@ -150,7 +150,7 @@ if CUT == '2026':
         cue(22, 'cape', db=-12)   # the letterbox closes in
     # the cards, as in src/t7/FilmT7.tsx (start, end); the big ones get the hit
     CARDS = [(4, 70), (72, 118), (118, 165), (167, 256), (258, 330), (332, 390), (450, 549), (550, 587),
-             (643, 746), (800, 1000), (1002, 1149), (1151, 1313), (1315, 1630), (1640, 1908), (1931, 2044),
+             (643, 746), (800, 1000), (1002, 1149), (1151, 1356), (1358, 1654), (1664, 1908), (1931, 2044),
              (2078, 2132), (2134, 2162), (2164, 2223), (2242, 2362), (2365, 2395), (2397, 2419), (2421, 2456),
              (2461, 2543), (2546, 2630), (2639, 2839), (3005, 3164), (3174, 3263), (3266, 3332), (3342, 3404),
              (3410, 3443), (3449, 3558)]
@@ -158,16 +158,16 @@ if CUT == '2026':
     for a, b in CARDS:
         card(a, b, a in BIG)
     # the photograph scenes (start, prints): ORIGINS, CITY, BUILD, GRACE, POWER, EVANG, CAMPUS, BRANCH, SUPER, LEADER
-    for a, n in [(70, 3), (165, 3), (330, 5), (448, 3), (549, 2), (641, 5), (1000, 5), (1149, 3), (1638, 2), (2459, 4)]:
+    for a, n in [(70, 3), (165, 3), (330, 5), (448, 3), (549, 2), (641, 5), (1000, 5), (1149, 3), (1662, 2), (2459, 4)]:
         prints(a, n)
     # the opening (the aerial and the first two photograph scenes), then each photograph scene
-    SCENES = [(0, 256), (330, 390), (448, 587), (641, 746), (1000, 1313), (1638, 1740), (2459, 2543)]
+    SCENES = [(0, 256), (330, 390), (448, 587), (641, 746), (1000, 1356), (1662, 1764), (2459, 2543)]
 else:
     assert not CINE, 'the cinematic pass is made for the 2026 cut only'
     SRC = ROOT / 'public' / 'rewind_mix.m4a'
     DST = ROOT / 'public' / 'rewind_mix_t7.m4a'
     edit = json.loads((ROOT / 'src' / 'rewind' / 'edit.json').read_text())
-    BIG = {'2400+', '2026', '5 CAMPUSES', '40 BRANCH CHURCHES', 'A RIVER OF GRACE'}
+    BIG = {'3000+', '2026', '5 CAMPUSES', '40 BRANCH CHURCHES', 'A RIVER OF GRACE'}
     for c in edit['t7']['cards']:
         card(c['at'] * FPS, c['to'] * FPS, c['fig'] in BIG)
     N = {'build': 5, 'campus': 5, 'branch': 3}

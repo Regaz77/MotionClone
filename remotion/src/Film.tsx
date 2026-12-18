@@ -132,7 +132,7 @@ export const Film: React.FC = () => {
         </Sequence>
       ))}
       <Sequence from={T.stat[0]} durationInFrames={T.stat[1] - T.stat[0]} layout="none">
-        <Stat value="2400+" label="Weekly Attendance" dur={T.stat[1] - T.stat[0]} />
+        <Stat value="3000+" label="Weekly Attendance" dur={T.stat[1] - T.stat[0]} />
       </Sequence>
 
       {/* ---- 01 · opening ---- */}

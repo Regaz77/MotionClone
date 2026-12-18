@@ -31,7 +31,7 @@ const CROPS: Array<{a: number; b: number; c: Crop}> = [
   {a: 805, b: 1000, c: STRIP},
   // two shots whose left edge keeps a pale strip of the original's title bar: a little tighter, flush right
   {a: 1996, b: 2110, c: [360, 101, 1560, 878]},
-  {a: 1313, b: 2848, c: PANEL},
+  {a: 1356, b: 2848, c: PANEL},
   {a: 3264, b: 3298, c: [300, 85, 1620, 911]},
   {a: 3332, b: 3371, c: [300, 85, 1620, 911]},
 ];
@@ -180,8 +180,8 @@ const SCENES: Array<{a: number; b: number; prints?: Print[]; clip?: ClipT[]}> = 
   {a: 549, b: 587, prints: POWER},
   {a: 641, b: 746, prints: EVANG},
   {a: 1000, b: 1149, prints: CAMPUS_PRINTS},
-  {a: 1149, b: 1313, prints: BRANCH_PRINTS},
-  {a: 1638, b: 1740, prints: SUPER},
+  {a: 1149, b: 1356, prints: BRANCH_PRINTS},
+  {a: 1662, b: 1764, prints: SUPER},
   {a: 2459, b: 2543, prints: LEADER},
   // the cut's light-leak transition into the 2002 photo still carries its old title
   // ("WHAT… IN A SMALL ROOM", the bar, the name in the corner): hold the first clean frame
@@ -200,11 +200,11 @@ const CARDS: C[] = [
   {a: 450, b: 549, fig: 'GRACE', lines: [[450, 'through a radical message of'], [495, 'and faith']]},
   {a: 550, b: 587, fig: 'POWER', lines: [[550, 'the manifestation of the'], [568, 'of god']]},
   {a: 643, b: 746, fig: 'EVANGELISM', lines: [[643, 'and missions']]},
-  {a: 800, b: 1000, fig: '2400+', lines: [[800, 'weekly attendance']]},
+  {a: 800, b: 1000, fig: '3000+', lines: [[800, 'weekly attendance']]},
   {a: 1002, b: 1149, fig: '5 CAMPUSES', lines: [[1002, 'today, the ministry extends to'], [1040, 'in nagaland']]},
-  {a: 1151, b: 1313, fig: '40 BRANCH CHURCHES', lines: [[1151, 'and mission works'], [1230, 'in india, nepal and myanmar']]},
-  {a: 1315, b: 1630, fig: 'BIBLE SCHOOL', lines: [[1315, 'faith harvest'], [1470, 'raising up labourers for the harvest of souls']]},
-  {a: 1640, b: 1908, fig: 'SUPERNATURAL', lines: [[1640, 'school of the'], [1780, 'training and equipping leaders']]},
+  {a: 1151, b: 1356, fig: '40 BRANCH CHURCHES', lines: [[1151, 'and mission works'], [1280, 'in india, nepal and myanmar']]},
+  {a: 1358, b: 1654, fig: 'BIBLE SCHOOL', lines: [[1358, 'faith harvest'], [1494, 'raising up labourers for the harvest of souls']]},
+  {a: 1664, b: 1908, fig: 'SUPERNATURAL', lines: [[1664, 'school of the'], [1798, 'training and equipping leaders']]},
   {a: 1931, b: 2044, fig: 'SHAN KIKON', lines: [[1931, 'pastor']]},
   {a: 2078, b: 2132, fig: 'HEALINGS', lines: [[2078, 'his ministry is characterised by']]},
   {a: 2134, b: 2162, fig: 'DELIVERANCES', lines: [[2134, 'his ministry is characterised by']]},
