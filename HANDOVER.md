@@ -1,0 +1,316 @@
+# HANDOVER — SHAN KIKON intro film (Remotion), for ChatGPT Codex
+
+Re-edit and redesign of the **SHAN KIKON** introduction film for **Faith Harvest Church, Kohima, Nagaland**
+(pastor: Shan Kikon). The work lives in `remotion/` of this repository
+(`Regaz77/MotionClone`, a fork of the MotionClone research code; the research code is **not** part of this
+project and can be ignored).
+
+* Branch with all the work: `claude/determined-hamilton-vwqitg` (latest commit at the time of writing: `a0b5258`; this file and two helper scripts were added after it).
+* Delivered file: `SHAN_KIKON_CINE_V3_HQ.mp4` — 1920×1080, 29.97 fps, 4327 frames, 2:24.4, H.264 + AAC. It was sent to the client (the user) and is **not** in this package.
+* Composition that produces it: **`ShanKikonT7Cine`** (`FilmT7` with `cine=true`).
+* The user is the church's media person. They review renders by screenshot and give short, exact feedback. Version history: V1 (cinematic base) → V2 → **V3 (current)**. The next step is whatever feedback V3 brings.
+
+---------------------------------------------------------------------------------------------------
+
+## 1. Read this first — rules the client set (do not break them)
+
+On-screen / content
+1. **Never invent facts.** On-screen words come only from the original script (`CARDS` in `src/t7/FilmT7.tsx`) or from the user. No new titles, numbers or claims.
+2. **Faces must never be covered by text.** Every caption is positioned (or the picture is) so the main faces are clear. Check this professionally on every screen (see §9, `place_cards.py`, `contact_sheet.py`).
+3. **Full frame 1920×1080.** No letterbox / no cropped top and bottom (the `Letterbox` component still exists in `Cine.tsx` but is unused on purpose).
+4. **No repeated clips or photos.** The same shot must not appear twice in the film (I found and removed several: EVANG/BRANCH shared prints, plate crops that repeated later footage, a crusade shot, a red-stage shot).
+5. **Not many pictures on one screen** (max 3 prints, usually 1–2). **No empty/blank prints** (an earlier blank crop was reported).
+6. **Do not remove any laying-on-of-hands clips.** Keep them.
+7. **Do not speed footage up.** Footage plays at its real speed (the picture is time-warped to the narration only via cuts, see §6).
+8. School of the Supernatural clip: let it play on, as edited, **until "Pastor Shan Kikon is…"**, then cut.
+9. Pastor's own photos should appear in the "under the leadership of Pastor Shan Kikon" part.
+10. **Event/conference pictures must not be used in "5 CAMPUSES"** (they are not campuses). Two tent-event photos are not Faith Harvest Church and were moved away from the opening.
+11. Captions smaller than the first version; "60 BRANCH CHURCHES" (not 59 / 40); NATIONS line reads "he is also called and anointed by god"; weekly attendance is **3000+** with the new voiceover.
+12. The end of the film, from where the voiceover stops (about 123.9 s of the original), is **unchanged** from the church's 2026 cut.
+
+Audio
+13. **Old narration must be completely gone.** Only the new ElevenLabs narration is heard. The music is the church's 2026 music, **never cut or extended**. Narration is slightly slower than the generated take, with pauses after sentences where needed.
+14. **Sound effects must be previewed with the user before going into the film** (the client rejected a "film projector" sound). Effects here come from `earshot` (synthesised) — see §8.
+15. **Never repeat an ElevenLabs generation call to retry** (each call spends the client's credits). The narration file is already generated; do not regenerate it.
+
+Process
+16. No burned-in titles from the old film may remain visible. No repeated words in text.
+17. Originals the client owns are never modified. No secrets/API keys/tokens in the repo or in any message.
+
+---------------------------------------------------------------------------------------------------
+
+## 2. What is in the package
+
+```
+MotionClone-handover/
+├── HANDOVER.md                 this file (also at repo root)
+├── repo/                       the git repository's tracked files + untracked media the film needs
+│   └── remotion/               THE PROJECT (run everything from here)
+│       ├── src/                Remotion source (React/TypeScript)
+│       ├── tools/              Python/shell build tools (audio, plates, cards, review)
+│       ├── public/             fonts, stills, + the media below (placed so it renders as-is)
+│       └── ...
+└── inputs/                     build inputs that are NOT part of the render (see §7)
+    ├── senti_eleven_labs.mp3   the new narration, as generated (ElevenLabs)
+    ├── instrumental_bs_roformer.flac   music of the first 128 s with the old voice removed
+    ├── w_old.json / w_new.json / w_flow.json   word timings (old narration / new raw / final mix)
+    ├── narration_transcript.txt        transcript of the final narration (recognition output)
+    └── face_model/             OpenCV res10 SSD face detector (deploy.prototxt, res10.caffemodel)
+```
+
+The repo's other folders (`motionclone/`, `configs/`, `models/`, `__assets__/`, `reference_videos/`, `t2v_video_sample.py`, …) are the unrelated MotionClone research code, kept as tracked; `shan-kikon-lemo/` and `hyperframes-finish/` hold earlier side experiments (style frames, a HyperFrames finishing timeline for look B).
+
+Excluded on purpose: `node_modules/`, `out/` (renders, ~5.6 GB), caches (`__pycache__`, `.remotion/`), `.git/`,
+`.claude/` (Claude Code's own skills/config) and **any credentials
+(none exist in the repo — ElevenLabs was used through the assistant's connector, there is no key anywhere)**.
+The original master video (`SHAN KIKON INTRO 2026.mp4`, 450 MB) is also not included; see §7 for what needs it.
+
+---------------------------------------------------------------------------------------------------
+
+## 3. Environment and installed tools (versions used)
+
+| Tool | Version | Notes |
+|---|---|---|
+| Node.js | 22.23.5 | |
+| npm packages | `remotion`, `@remotion/{bundler,cli,renderer,media-utils}` **4.0.549**, `react`/`react-dom` 19.3.1, `typescript` 7.0.2, `@types/react` 19.3.3, `@types/node` 26.6.11 | `package.json` + `package-lock.json`. (`@remotion/motion-blur` was installed once, extraneous, unused.) |
+| Python | 3.13 | |
+| ffmpeg / ffprobe | 6.1.1 (Ubuntu) | **needs the `rubberband` filter** (tempo change without pitch change, `build_vo_flow.py`) |
+| Chromium for rendering | Playwright's `chromium_headless_shell` | passed with `--browser-executable=/opt/pw-browsers/chromium_headless_shell`; `remotion.config.ts` sets `swangle` GL. Remotion's WebGL effects render **blank** in this headless renderer, so no WebGL effects are used. |
+| numpy 2.5.3, scipy 1.18.1, soundfile 0.14, librosa 1.1.0 | | audio tools |
+| `earshot` 1.0.0 | `pip install "earshot @ git+https://github.com/Leonxlnx/earshot"` | synthesises all effects (`build_sfx_t7.py`) |
+| `audio-separator` 0.49.1 (+ onnxruntime 1.29, torch 2.15) | | removed the old voice from the music (BS-Roformer) |
+| `sherpa-onnx` 2.0.4 | model `sherpa-onnx-zipformer-en-2023-06-26` | word timings (`tools/words.py`); model not included (319 MB), download URL in the script |
+| `opencv-python-headless` | **two versions on purpose**: 5.1 for general use; **4.10 in a separate dir** for face detection | 5.1 has no `readNetFromCaffe`. Install 4.10 with `pip install --target ./cv4 opencv-python-headless==4.10.0.84` and run `PYTHONPATH=./cv4 python3 tools/place_cards.py ...` |
+| pydub 0.25.1 | | minor |
+
+GitHub: only `gh api` (REST) was available in the build sandbox. No other service credentials are needed to render.
+
+---------------------------------------------------------------------------------------------------
+
+## 4. Run the project
+
+```bash
+cd repo/remotion
+npm ci                                   # installs the pinned dependencies
+npx tsc --noEmit -p .                    # type-check (should print nothing)
+npx remotion studio src/index.ts         # live preview (compositions listed in §5)
+```
+
+Render the delivered film (≈ 30 min with 4 cores):
+
+```bash
+npx remotion bundle src/index.ts --out-dir=/tmp/bundle        # copies public/ at bundle time: build audio FIRST
+npx remotion render /tmp/bundle ShanKikonT7Cine out/SHAN_KIKON_CINE_V3.mp4 \
+  --codec=h264 --crf=17 --image-format=jpeg --jpeg-quality=95 --concurrency=4 \
+  --browser-executable=/opt/pw-browsers/chromium_headless_shell     # drop the flag if Remotion finds Chrome itself
+# the HQ copy that was delivered:
+ffmpeg -i out/SHAN_KIKON_CINE_V3.mp4 -c:v libx264 -preset slow -crf 18 -pix_fmt yuv420p -profile:v high \
+  -c:a copy -movflags +faststart out/SHAN_KIKON_CINE_V3_HQ.mp4
+```
+
+Quick review render (half size, with captions) used for checking:
+
+```bash
+npx remotion render /tmp/bundle ShanKikonT7Cine out/review.mp4 --scale=0.5 --codec=h264 --crf=23 --image-format=jpeg --jpeg-quality=80 --concurrency=4
+python3 tools/contact_sheet.py out/review.mp4 30 out/sheets 0 4327      # one frame a second, 24 per sheet
+python3 tools/contact_sheet.py out/review.mp4 cards out/sheets          # four frames of every card
+npx remotion still /tmp/bundle ShanKikonT7Cine out/still.jpg --frame=620 --scale=0.5   # single frame
+```
+
+Rebuild the sound-effects mixes (needed whenever the time map `warp26.json`, the cards or the print scenes change):
+
+```bash
+python3 tools/build_sfx_t7.py          # public/audio26_sfx_t7.m4a   (ShanKikonT7)
+CINE=1 python3 tools/build_sfx_t7.py   # public/audio26_sfx_t7c.m4a  (ShanKikonT7Cine — the delivered one)
+```
+
+Re-place the captions off the faces (needs a no-cards render and OpenCV 4.10):
+
+```bash
+# 1) a half-scale render of the film with no cards (prop noCards), frames 0–3760 are enough:
+npx remotion render /tmp/bundle ShanKikonT7Cine out/nocards.mp4 --props='{"cine":true,"noCards":true}' --scale=0.5 --frames=0-3760 ...
+# 2) detect faces and choose each card's height (writes src/t7/card_y.json):
+PYTHONPATH=./cv4 python3 tools/place_cards.py out/nocards.mp4 0.5 inputs/face_model
+```
+
+Notes: the harness this was built in killed background jobs after 30 min by default; long renders need a longer limit.
+Renders are deterministic. `public/` is copied at **bundle** time, so rebuild the bundle after changing any media.
+
+---------------------------------------------------------------------------------------------------
+
+## 5. Source layout (`remotion/src`)
+
+| Path | What |
+|---|---|
+| `index.ts`, `Root.tsx` | registers the compositions, all 1920×1080 at 30000/1001 fps |
+| **`t7/FilmT7.tsx`** | **the delivered film** (371 lines): scenes, montage, cards, time warp |
+| `t7/Cine.tsx` | cinematic pass: `CineCard` (cards that track in, light sweep, flare, count-up), `CineGrade` (split grade), unused `Letterbox` |
+| `t7/warp26.json` | the time map picture↔narration: 247 pairs `[old_frame, new_frame]` (written by `build_vo_flow.py`) |
+| `t7/card_y.json` | caption drop per card start frame (px below centre) — output of `place_cards.py` plus manual overrides |
+| `rewind/Timeline.tsx` | style 7 ("History Timeline"): `Prints` (photographs sliding past in 3 depth layers), `FilmTexture`, `Card`, `T7` palette; also the print sets `CAMPUS_PRINTS`, `BRANCH_PRINTS` (shared with FilmRewind) |
+| `rewind/FilmRewind.tsx`, `rewind/edit.json` | earlier concept "Rewind" (told backwards from today); not the current work |
+| `Film.tsx`, `FilmB.tsx`, `FilmB26.tsx`, `cine/`, `bold/`, `components/`, `timeline.ts`, `theme.ts` | earlier looks (A "Cinematic Gold", B "Editorial Bold", B on the 2026 cut). Kept for history; `FilmT7` reuses `components/` (Fonts, Plate, anim) and `theme.ts` |
+
+Compositions (`Root.tsx`): `ShanKikon`, `ShanKikonB`, `ShanKikonB26`, `ShanKikonRewind`, `ShanKikonRewindT7`, `ShanKikonT7`, **`ShanKikonT7Cine`**.
+Only `ShanKikonT7` / `ShanKikonT7Cine` are maintained and have their media in this package; the older ones need media listed in §7.
+
+### How `FilmT7.tsx` is built (top to bottom)
+
+1. **Warp** (`W_OLD`, `W_NEW`, `toNew`, `RealFrame`). The picture was cut by the church to the *old* narration. Rather than re-cut, the whole picture layer is wrapped in `<Warped>` = `<Freeze frame={interpolate(film_frame, W_NEW, W_OLD)}>`, so picture frames map through the time map to follow the new, slower reading. Audio stays *outside* the Freeze. `RealFrame` carries the true film frame so **montage videos play at real speed** whatever the warp does (`startFrom = max(0, round(start + (real − toNew(a)) − f))`). Jumps (picture skipping ahead at a cut) are encoded as nearly equal new-frame values.
+2. **`Footage`**: the church's cleaned plates (`plate.mp4` up to old frame 2898, `plate26.mp4` after), cropped to the panel-free frame with slow camera moves and film ageing (`useAged`). `CUT26_FROM`/hold frames cover places where the plate still carries a burned-in title (frames 3005–3009 hold a clean frame; 3088–3093 hold 3087).
+3. **`SCENES`** (photo "pages" replacing the original's white pages, as `Prints`): 
+   `0–70` clean aerial of the church (plate 392, 0.8×, push) · `70–165` ORIGINS (1 print) · `165–256` CITY (the church photo u67) · `330–390` BUILD (4 prints) · `448–549` GRACE (2) · `549–587` POWER (1) · `641–746` EVANG (3) · `1000–1149` CAMPUS_PRINTS (4) · `1149–1313` BRANCH_PRINTS (4) · `1638–1740` SUPER (2) · `1908–1992` PASTOR (2) · `2459–2543` LEADERS (3) · `3005–3009` hold clip.
+4. **`MONTAGE`** (`M = {a, b, img? | src? | vid?, start?}`): full-frame photos (slow push 1.05→1.12 and ±18 px drift) and videos from `sk_folder`, at the film's own frames. Highlights: pastor photos 256–330; unfinished-building photo (`con8`) 390–448; 3000+ hall photos 800–1000; Bible school photo then video 1313–1638; **School of the Supernatural one run 1740–1908 (`sots`, start 180)**; swaps of the church folder's originals for matching plate shots (`clips1` at 2140, 2423, 2661, 2721, 3332; `conf_clips` 2224); laying-hands photos 2778–2898 (u61, u49 at 2799, u62, u15); real-speed footage `plate26.mp4` 2898–3005 and 3009–3174; river-of-grace / thousands / hundreds / nations photos 3264–3714.
+5. **`CARDS`**: the original script, 30 cards at the original's frames (figure + lowercase lines, e.g. `5 CAMPUSES / today, the ministry extends to / in nagaland`). `cardY()` reads `card_y.json`.
+6. **`FilmTexture`** (leaks flaring on every card/scene start), **`CineGrade`**, **`Fade`** (last 20 frames), `Audio` = `audio26_sfx_t7c.m4a`.
+
+---------------------------------------------------------------------------------------------------
+
+## 6. Design decisions and why
+
+* **Keep the church's cut, restyle it.** The 2026 cut's picture/timing/music are kept; graphics are replaced by style 7 ("History Timeline" template the church supplied as a video): warm faded grade, gate weave, flicker, grain, dust, scratches, light leaks; cards = one big Montserrat Bold figure + one lowercase line between hairlines; prints sliding past in three layers. Built entirely in code (the AE template itself is not used).
+* **"Cinematic" = motion, not bars.** First attempt used a 2.39:1 letterbox; the client rejected it. Cinematic now means: split grade, cards that track in with a light sweep + anamorphic flare, numbers counting up, slow pushes, and sound design.
+* **Time-warp instead of re-cutting.** New narration is slower with pauses; the picture follows through a monotone time map with picture speed clamped 0.4×–1.6×, jumping at cuts where it must catch up. Fit: median error 0.01 s, 95 % within 0.07 s. The narration ends by 125.6 s (limit) so the film from there is the untouched original.
+* **Footage at real speed.** Montage videos are played via `RealFrame` so nothing is sped up or slowed by the warp (client rule 7).
+* **Folder originals replace plate shots** when the same shot exists in the church's folder (better quality): found by SIFT matching and cut-point alignment (offsets in §5).
+* **Plates are inpainted, not blurred.** `plate.mp4` = original film with captions inpainted per pixel (OpenCV Telea) and watermark `delogo`ed; `plate26.mp4` = 2026 cut with two burned lower-thirds removed by finding static white pixels, watermark painted out.
+* **Captions placed by detection, then judged by eye.** `place_cards.py` estimates each card's box from `CineCard`'s size formula, samples every 3rd frame of the no-cards render, runs the SSD face detector (full frame + two overlapping halves, confidence > 0.55), scores each drop ∈ {+60 centre, +300 low, +180, −290 high} by the share of faces hidden (big faces weigh more), and keeps +60 unless another beats it by ≥ 0.04. `REVIEWED = {1931: 300, 2164: 300}` are manual overrides decided from the review sheets.
+* **Prints are the exception, not the rule.** Where a print scene still carried old titles (the glass-front plate shots), the scene was changed to a single church photo instead.
+
+---------------------------------------------------------------------------------------------------
+
+## 7. Assets
+
+**Tracked in git** (in the package under `repo/`): fonts (`public/fonts`, SIL OFL, licences included), stills `public/img/*` (cut from the original film), all source, tools, `concepts/`, `review/index.html`.
+
+**Not in git, included in this package** (placed so the film renders as-is):
+
+| File | Size | What / how it was made |
+|---|---|---|
+| `remotion/public/plate.mp4` | 264 MB | whole original film, graphics removed (`tools/build_plate_v3.py <ORIGINAL.mp4>`); used for old frames < 2898 |
+| `remotion/public/plate26.mp4` | 109 MB | the church's 2026 cut, cleaned (`tools/build_plate_2026.py "SHAN KIKON INTRO 2026.mp4" public/plate26.mp4`) |
+| `remotion/public/audio26.m4a` | 4.4 MB | audio track of the 2026 cut (original narration + music) = `ffmpeg -i "SHAN KIKON INTRO 2026.mp4" -vn -c:a copy` |
+| `remotion/public/audio26_senti.m4a` | 12 MB (ALAC) | **final soundtrack**: 2026 music + new narration (+ original from 126.6 s) built by `build_vo_flow.py` |
+| `remotion/public/audio26_sfx_t7c.m4a`, `audio26_sfx_t7.m4a` | 4.5 MB each | `audio26_senti` + earshot effects (cine / plain). **These are what the film plays.** |
+| `remotion/public/sk_folder/img/u14…u74.jpg` | 53 photos | the church's own photographs (renamed `uNN` on import; originals are on the client's PC) |
+| `remotion/public/sk_folder/vid/` | 4 videos | `clips1.mp4` (36 MB; from the client's CLIPS1 uploads), `sots.mp4` (School of the Supernatural, 27 MB), `conf_clips.mp4` (conferences, 5 MB), `bible_school.mp4` (13 MB) |
+| `remotion/sfx_user/*.wav` | 4 MB | the client's own sound packs, sliced (`tools/slice_user_sfx.py`); used only by the older `build_sfx.py` (look B). Not licensed for redistribution beyond this project. |
+| `inputs/*` | see tree above | narration and its recognition, instrumental stem, face model |
+
+**Unused folder photos** (available if the client asks for more): `u27 u30 u31 u32 u40 u43 u44 u45 u47 u50 u52 u65 u66 u72`.
+Other uploads the client made that this film does not use: three "JUbilee drone" clips and a "Video_Templates-_ministry" reference (used earlier for the drone finale of look B), `History_Timeline.zip` (style reference).
+
+**Needed only by the older compositions** and not in the package (regenerate from the master with `tools/`): `orig_pastor.mp4`, `orig_archive.mp4`, `fix_open*.mp4`, `drone{1,2,3}[_b].mp4`, `plate_b.mp4`, `plate26_b.mp4`, `audio_ext*.m4a`, `rewind_*`, `public/rewind/*`. See `remotion/README.md` for their recipes.
+
+---------------------------------------------------------------------------------------------------
+
+## 8. Audio pipeline (how `audio26_sfx_t7c.m4a` came to be)
+
+1. Old narration word times: `python3 tools/words.py public/audio26.m4a 128 inputs/w_old.json`.
+2. Removed the old voice from the music: first 128 s → WAV, then BS-Roformer
+   `audio-separator a26_128.wav -m model_bs_roformer_ep_317_sdr_12.9755.ckpt --model_file_dir <models> --output_format FLAC --output_dir out4`
+   → `inputs/instrumental_bs_roformer.flac`. (An older approach — Kim_Vocal_2 / UVR-MDX-NET-Voc_FT — left audible residue: speech recognition still heard the old text. Verified afterwards: recognition of the final mix finds only the new words.)
+3. New narration word times: `python3 tools/words.py inputs/senti_eleven_labs.mp3 <len> inputs/w_new.json`.
+4. Lay the new reading over the music and write the time map:
+   `python3 tools/build_vo_flow.py <inst.wav> inputs/w_old.json inputs/senti_eleven_labs.mp3 inputs/w_new.json out.wav src/t7/warp26.json public/audio26.m4a -v`
+   (the orig argument must come before `-v`). Constants: `END 126.6`, `LIMIT 125.6`, sentence pause `SENT 0.7 s`, `BIG 1.2 s`, longer pauses at 94.10 s (2.2 s) and 112.90 s; uniform tempo solved to the slowest that ends by LIMIT (came out 0.975; reading ends at 125.16 s); rubberband tempo per piece; level matched to the old voice (+7.5 dB). Encode: `ffmpeg -i out.wav -c:a alac public/audio26_senti.m4a`.
+5. Effects: `python3 tools/build_sfx_t7.py` and `CINE=1 python3 tools/build_sfx_t7.py` (earshot; paper slides on print arrival, reversed swell into each figure, airy low hit under the big figures `BIG={4,800,1002,1151,1931,3266,3449}`; effect times pass through the warp; fixed seeds; gentle limiter). The `CARDS` / print-scene lists inside the script mirror `FilmT7.tsx` — **update both when you change either**.
+
+The raw narration (`senti_eleven_labs.mp3`) was generated by the client in ElevenLabs. Earlier "2400" voice-splice work (`build_vo_fix.py`, `build_vo_splice.py`, `build_vo_place.py`) is superseded.
+
+---------------------------------------------------------------------------------------------------
+
+## 9. Review workflow that worked (repeat it for every change)
+
+1. Edit → `npx tsc --noEmit -p .`
+2. Bundle, render a half-size review (`--scale=0.5`), build contact sheets (`tools/contact_sheet.py`).
+3. Look at **every** sheet: faces under text? empty prints? repeated shot? old titles showing? footage speed? SOTS continuity? card lines complete?
+4. Render single `still`s for any doubt (also catches seeking mistakes: OpenCV seeks inexactly on these files — use ffmpeg `select=eq(n\,N)` for exact frames).
+5. Final render → HQ copy → verify duration (144.384 s), 1920×1080, audio present → send.
+
+---------------------------------------------------------------------------------------------------
+
+## 10. Completed work (chronological, all committed)
+
+* Style 7 film of the 2026 cut (`ShanKikonT7`), sound effects via earshot (film-projector sound removed on request).
+* 2400+ attendance attempt (voice splice), then reverted to **3000+** with the new ElevenLabs narration.
+* Folder re-edit: replaced plate shots with the church folder's originals, used its photos and videos, "more impressive" same style; end unchanged from where the voiceover stops.
+* Cards: 60 BRANCH CHURCHES; "called and anointed by god".
+* **Cinematic pass** (`Cine.tsx`, `ShanKikonT7Cine`) — V1.
+* V2: full frame, tent-event photos moved, voiceover slower with pauses (time-warp architecture), church photo at the beginning, smaller captions, old voice removed completely (BS-Roformer), events removed from CAMPUSES, HUNDREDS shot replaced.
+* **V3 (current)**: laying-hands clips kept/restored; School of the Supernatural plays through at real speed to "Pastor Shan Kikon is"; pastor's photos under "leadership"; ≤ 3 prints a screen; no repeats; empty print removed; KOHIMA uses one church photo; captions off faces via `place_cards.py` + review; `con8` (unfinished building) at 390–448; sfx rebuilt to match print counts; final render sent.
+
+Git log (newest first): `a0b5258` No footage twice… · `381ce2d` Cards placed off the faces; Kohima photo; SOTS one run · `c47750b` Laying-hands restored, no repeats · `1e27701` Full frame, smaller cards, slower reading · `6a744f9` Cinematic re-edit · `88d5f56` anointed · `f8126df` 60 branch churches · `fe1028a` new narration, 3000+ · … (98 commits in all).
+
+---------------------------------------------------------------------------------------------------
+
+## 11. Pending / suggested next tasks
+
+Nothing is mid-edit. V3 awaits the client's feedback. Open items I would look at:
+
+1. **Two shots where text still crosses people** (judged acceptable, flagged to the client): BIBLE SCHOOL over small heads in the back rows of the wide classroom shot (≈ 0:53); the crowd shot under a caption around 1:35 (chests/bowed heads; all visible faces clear). Offer: shift the caption or reposition the photo.
+2. **Re-run `place_cards.py` on a fresh no-cards render.** `card_y.json` was computed from a no-cards render made *before* the School-of-the-Supernatural, KOHIMA, con8 and laying-hands (u49 at 2799) changes. It was then reviewed by eye on the full review render and two entries overridden, so V3 is clean — but a re-run would be the principled check (keep `REVIEWED`).
+3. **Unused folder photos** (§7) if the client wants more pictures; keep rules 4–5.
+4. Housekeeping: `remotion/tools/__pycache__/*.pyc` is tracked in git (it shows as modified after every tool run). Suggest `git rm -r --cached remotion/tools/__pycache__` and ignoring it.
+5. If the client asks for a different narrator or more changes to wording, **regenerating the voice needs the client's permission and credits** (rule 15); then repeat §8 steps 3–5 and re-check `BREAKS` in `build_vo_flow.py` (the new reading's sentence starts) and `BIG` in `build_sfx_t7.py`.
+6. Optional polish ideas not requested: none queued.
+
+---------------------------------------------------------------------------------------------------
+
+## 12. Known issues and gotchas
+
+* **Warp accuracy**: median 0.01 s, 95 % within 0.07 s, worst places are around cuts after old frame 3714 where picture jumps to the original ending (`CUT_OLD 3714`, `CUTS_AFTER`). If you change the narration the whole map must be rebuilt (and sfx).
+* **Old titles inside plates**: the glass-front plate shots (plate frames ≈ 30–90 and the building shots) show faint letters of the old title; that is why KOHIMA uses a photo and the film opens on plate 392. Plate frames 3005–3009 and 3088–3093 are held to avoid a flash with a burned title. A ghost of the old `PASTOR` title at old frames 1948–1950 and ghosts of HEALINGS / HIS MINISTRY under moving hands are softened by the lists near the top of `FilmT7.tsx` (the `ghost` comments).
+* **Remotion WebGL effects render blank** here → do not use `@remotion/effects`; use CSS/SVG or ffmpeg. `HtmlInCanvasMotionBlur` draws nothing here either.
+* **`public/` is bundled** — large media in `public/` makes bundling slow; remember to rebundle after media changes.
+* **OpenCV seeking** is a few frames off on these h264 files — verify with ffmpeg frame select.
+* **Two OpenCV versions** (5.1 vs 4.10) — see §3; the face detector only works with 4.10.
+* **Rendering uses ~4 cores for ~30 min**; the sandbox this was done in killed jobs at 30 min by default.
+* **`tools/*` scripts expect to run from `remotion/`** and several have the `CUT=2026` / `CINE=1` environment switches. `build_sfx.py`/`build_hf_finish.py` belong to the older look B.
+* `hyperframes-finish/` (sibling project, not in this package) was an optional HyperFrames finishing timeline for look B; irrelevant to V3.
+* The sound files in `sfx_user/` are the client's; do not republish.
+* No automated tests exist; verification is by rendering and looking.
+
+---------------------------------------------------------------------------------------------------
+
+## 13. Narration (final film), as recognised
+
+Output of speech recognition on the final mix (`inputs/narration_transcript.txt`, word times in `inputs/w_flow.json`).
+Spellings are the recogniser's (KOHEMA = Kohima, SHANKIGON = Shan Kikon, CAMPASSES = campuses, NAPAL = Nepal, NIENDMAR = Myanmar); the true wording is in `inputs/senti_eleven_labs.mp3`.
+It stops at 124.4 s (`PROMISES`); from 126.6 s the soundtrack is the church's own original ending.
+
+```
+FAITH HARVEST CHURCH STARTED FROM A FELLOWSHIP OF TWENTY YOUNG MEN AND WOMEN IN TWO THOUSAND TWO IN
+THE CITY OF KOHEMA NAGALAND INDIA UNDER THE LEADERSHIP OF PASTOR SHANKIKHON THE CHURCH GREW RAPIDLY
+EVEN THROUGH SEVERE OPPOSITION THROUGH A RADICAL MESSAGE OF GRACE AND FAITH THE MANIFESTATION OF THE
+POWER OF GOD AND THE GIFTS OF THE SPIRIT AND A STRONG FOCUS ON EVANGELISM AND MISSIONS OVER THE
+YEARS THE CHURCH HAS GROWN TO A WEEKLY ATTENDANCE OF MORE THAN THREE THOUSAND PEOPLE ACROSS ALL
+CAMPASSES AND ON LINE TO DAY THE MINISTRY EXTENDS ACROSS FIVE CAMPASSES IN NAGALAND WITH MORE THAN
+SIXTY BRANCH CHURCHES AND MISSION WORKS UNDER THE FAMILY OF FAITH HARVEST AND CHURCHES IN INDIA
+NAPAL AND NIENDMAR THE MINISTRY ALSO RUNS A FOUR MONTH BIBLE SCHOOL CALLED THE FAITH HARVEST BIBLE
+SCHOOL WHICH TEACHES THE PRACTICAL AND ESSENTIAL WORD OF GOD FOR RAISING UP LABORERS FOR THE END
+TIME HARVEST OF SOULS AS WELL AS A THREE WEEKS SCHOOL OF THE SUPERNATURAL TRAINING AND EQUIPPING
+LEADERS IN MINISTRY AND IN THE GIFTS OF THE SPIRIT PASTOR SHANKIGON IS CALLED TO BE AN ANOINTED
+TEACHER OF THE WORD OF GOD AND HIS MINISTRY IS CHARACTERIZED BY HEALINGS DELIVERANCES AND THE GIFTS
+OF THE SPIRIT HE IS ALSO CALLED AND ANOINTED BY GOD MINISTER TO THE NATIONS THROUGH CONFERENCES
+REVIVAL MEETINGS CRUSADES AND LEADERSHIP SCHOOLS HIS APOSTOLIC GIFT HAS BEEN USED BY GOD TO IMPACT
+EQUIP AND RAISE UP HUNDREDS OF PASTORS AND LEADERS IN THE SPIRIT ACROSS INDIA NAPAL NIAN MAR AND
+OTHER NATIONS IN ASIA WHAT GOD BEGAN IN A HUMBLE MANNER IN TWO THOUSAND TWO IN A SMALL ROOM OF AN
+ABANDONED BUILDING AND WHAT WAS PROPHESIED OVER TWENTY YEARS AGO HAS NOW BECOME A RIVER OF GRACE
+THAT IS BLESSING THOUSANDS OF PEOPLE HUNDREDS OF CHURCHES AND LEADERS AND MANY COMMUNITIES ACROSS
+SEVERAL NATIONS GOD IS GOOD AND GOD IS ALWAYS FAITHFUL TO PERFORM HIS PROMISES OF ALL
+```
+
+---------------------------------------------------------------------------------------------------
+
+## 14. Where things are, quickly
+
+| I want to… | Go to |
+|---|---|
+| change a caption's wording or timing | `CARDS` in `src/t7/FilmT7.tsx` (then `build_sfx_t7.py` CARDS list) |
+| move a caption off a face | `src/t7/card_y.json` (key = card start frame; 60 centre, 300 low, 180 lower, −290 high) |
+| change a photo/video in the film | `MONTAGE` (full frame) or the `*` print sets (`ORIGINS`, `CITY`, `BUILD`, …) in `FilmT7.tsx` |
+| change how cards look/animate | `src/t7/Cine.tsx` (`CineCard`) |
+| change the grade/texture | `CineGrade` (`Cine.tsx`), `FilmTexture` (`rewind/Timeline.tsx`) |
+| retime picture to narration | `tools/build_vo_flow.py` → `src/t7/warp26.json` |
+| change sound effects | `tools/build_sfx_t7.py` |
