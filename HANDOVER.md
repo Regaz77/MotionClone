@@ -41,6 +41,11 @@ Process
 
 ## 2. What is in the package
 
+**Delivered as two ZIPs** (upload limit 500 MiB). Unzip **both into the same folder** — they merge into one tree.
+* `MotionClone_Codex_Handover_part1.zip` — this file, the whole repository, audio, photos, videos, inputs (~190 MB).
+* `MotionClone_Codex_Handover_part2_plates.zip` — only `repo/remotion/public/plate.mp4` and `plate26.mp4` (~370 MB; the cleaned footage the film is cut from). Without them nothing renders.
+
+
 ```
 MotionClone-handover/
 ├── HANDOVER.md                 this file (also at repo root)
