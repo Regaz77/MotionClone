@@ -56,6 +56,23 @@ its manner, do not use it), and marked V4 stills: prints leaving empty space, an
   (520, 480), off the bowed man's head.
 * Output: `out/SHAN_KIKON_CINE_V5b_HQ.mp4`.
 
+### V5c — second V5 review
+
+* All five campuses: `campus` (three panels) then `campus2` (the other two), cropped from the church film's own
+  five-campus frame (`plate.mp4` 1002/1040).
+* u15 is not the Bible School: it and u74 (out of the branch prints) play at "India, Nepal"; u73 (Myanmar) on
+  MYANMAR; u71 (a conference) moved to "apostolic conferences" beside u70. u14 holds the Bible School line alone,
+  reframed (`CROP[14]`) so its caption sits on the blurred left beside the pastor (`PLACE_HAND` 29 → `l`).
+* The branch prints are the mosaic alone; ev5 joined the "power of God demonstrated" prints.
+* School of the Supernatural (`sots.mp4`): each of the clip's shots about two seconds, then on through the rest of
+  the clip (eight `vid` pieces, cut on the clip's own cuts).
+* "What began so humbly": the two old photographs of the church film are held a second longer each, as stills taken
+  from it (`public/v5/p26_slain.jpg` = plate26 frame 238, `public/v5/p26_dark.jpg` = frame 270; gitignored, make
+  them with `ffmpeg -ss <frame/29.97> -i public/plate26.mp4 -frames:v 1 -q:v 2 <file>`).
+* The present church building (u67) moved to "Faith Harvest Church" after the aerial (1151–1209).
+* "In Kohima" has a shade behind it; every caption's text shadow is a little stronger.
+* Output: `out/SHAN_KIKON_CINE_V5c_HQ.mp4`.
+
 ---------------------------------------------------------------------------------------------------
 
 ## 0. V4 — the film re-cut to a new soundtrack

@@ -52,7 +52,10 @@ PRINTS = {
         pr(F(62), 1060, 707, 120, 200, -2, 28, 0.85),
         pr('img/ph_grace.jpg', 640, 701, 1120, 150, 2.5, -30, 1),
     ],
-    'power': [pr('img/ph_power.jpg', 1400, 813, 260, 130, 1.2, -40, 1)],
+    'power': [
+        pr('img/ph_power.jpg', 1240, 720, 600, 90, 1.2, -36, 0.9),
+        pr('img/ev5.jpg', 840, 325, 70, 660, -2.5, 30, 1),
+    ],
     'evang': [
         pr('img/ev2.jpg', 470, 790, 110, 150, -3, 26, 0.85),
         pr(F(24), 1000, 667, 520, 330, 1.5, -24, 1),
@@ -63,10 +66,12 @@ PRINTS = {
         dict(file='plate.mp4', crop=[1491, 404, 392, 458], start=1002, w=520, h=607, x=1290, y=120, rot=3, dx=-26, depth=0.9),
         dict(file='plate.mp4', crop=[772, 204, 664, 362], start=1002, w=960, h=523, x=500, y=500, rot=1.8, dx=-34, depth=1),
     ],
+    'campus2': [
+        dict(file='plate.mp4', crop=[64, 640, 660, 378], start=1040, w=980, h=561, x=90, y=110, rot=-2, dx=28, depth=0.9),
+        dict(file='plate.mp4', crop=[762, 640, 672, 378], start=1040, w=1000, h=562, x=830, y=420, rot=2.2, dx=-28, depth=1),
+    ],
     'branch': [
-        pr('img/mosaic40.jpg', 1240, 670, 340, 150, -1.5, -30, 0.9),
-        pr(F(74), 600, 450, 1240, 560, 3, -22, 1),
-        pr('img/ev5.jpg', 820, 317, 80, 690, -2, 30, 1),
+        pr('img/mosaic40.jpg', 1500, 810, 210, 135, -1.5, -30, 1),
     ],
     'super': [
         pr('img/sup_left.jpg', 1060, 666, 90, 120, -2, 30, 0.9),
@@ -122,6 +127,7 @@ CROP = {
     28: [0.026, 0.20, 0.948, 0.80],
     66: [0.026, 0.20, 0.948, 0.80],
     32: [0.02, 0.22, 0.782, 0.66],
+    14: [0.0, 0.12, 0.72, 0.72],         # V5b: the pastor moved right, the caption beside him
 }
 
 SHOTS = [
@@ -144,7 +150,8 @@ SHOTS = [
     # UNDER THE LEADERSHIP OF PASTOR SHAN KIKON
     img(923, 973, F(38)), img(973, 1003, F(22)), img(1003, 1047, F(37)),
     # THAT SMALL GATHERING GREW INTO WHAT IS NOW KNOWN AS / FAITH HARVEST CHURCH
-    img(1047, 1153, 'img/con8.jpg', CROP['con8']), vid(1153, 1209, 'plate.mp4', 392, AERIAL),
+    # (V5b review: the present church's building, u67, moved here from "a small room in Kohima")
+    img(1047, 1110, 'img/con8.jpg', CROP['con8']), vid(1110, 1151, 'plate.mp4', 392, AERIAL), img(1151, 1209, F(67)),
     # OPPOSITION CAME, CHALLENGES AROSE
     prints(1209, 1258, 'build'), prints(1258, 1299, 'build2'),
     # BUT NOTHING COULD STOP WHAT GOD HAD ORDAINED
@@ -170,21 +177,28 @@ SHOTS = [
     # MORE THAN THREE THOUSAND PEOPLE GATHER EVERY WEEK
     img(2482, 2537, F(36)), img(2537, 2582, F(43), CROP[43]), img(2582, 2626, F(44)),
     # ACROSS FIVE CAMPUSES IN NAGALAND AND THROUGH ONLINE MINISTRY
-    prints(2626, 2752, 'campus'),
+    # all five campuses (the five panels of the church's own film), three then two
+    prints(2626, 2689, 'campus'), prints(2689, 2752, 'campus2'),
     # MORE THAN SIXTY BRANCH CHURCHES ... THE FAMILY OF FAITH HARVEST CHURCHES
     prints(2752, 2924, 'branch'),
     # EXTENDING ACROSS INDIA, NEPAL AND MYANMAR
-    img(2924, 2994, F(73)), img(2994, 3049, F(71)),
+    # (V5b review: u15, not the Bible School, and u74, out of the branch prints, at India and Nepal;
+    #  u73, Myanmar, on MYANMAR; u71, a conference, moved to the conferences)
+    img(2924, 2975, F(15)), img(2975, 3026, F(74)), img(3026, 3092, F(73)),
     # BUT THE VISION HAS NEVER BEEN LIMITED BY GEOGRAPHICAL BOUNDARIES
-    vid(3049, 3123, 'drone2.mp4', 90), vid(3123, 3200, 'drone3.mp4', 0),
+    vid(3092, 3140, 'drone2.mp4', 90), vid(3140, 3200, 'drone3.mp4', 0),
     # THE VISION IS THE NATIONS
     vid(3200, 3239, P26, 434, P26_BAR), img(3239, 3277, F(25)),
     # THROUGH THE FOUR MONTHS FAITH HARVEST BIBLE SCHOOL, MEN AND WOMEN ... THE GREAT HARVEST OF SOULS
-    img(3277, 3352, F(14)), img(3352, 3427, F(15)), vid(3427, 3653, V('bible_school'), 0),
+    img(3277, 3427, F(14), CROP[14]), vid(3427, 3653, V('bible_school'), 0),
     # THROUGH THE THREE WEEKS SCHOOL OF THE SUPERNATURAL
     prints(3653, 3749, 'super'),
     # PASTORS AND LEADERS ARE TRAINED AND RELEASED ... THE REALITY OF GOD'S KINGDOM
-    vid(3749, 4115, V('sots'), 140),
+    # (V5b review: each of the clip's shots for about two seconds, then on into the rest of the clip;
+    #  the clip's own cuts at 2.8, 9.43, 12.6, 14.4, 16.7, 18.47, 19.37, 20.23 and 21.13 s)
+    vid(3749, 3812, V('sots'), 140), vid(3812, 3872, V('sots'), 284), vid(3872, 3924, V('sots'), 379),
+    vid(3924, 3990, V('sots'), 433), vid(3990, 4041, V('sots'), 502), vid(4041, 4066, V('sots'), 555),
+    vid(4066, 4090, V('sots'), 582), vid(4090, 4115, V('sots'), 608),
     # AT THE HEART OF THIS MOVEMENT IS THE MINISTRY OF PASTOR SHAN KIKON
     prints(4115, 4211, 'pastor'), old(4211, 4267, 2084),
     # CALLED AND ANOINTED TO TEACH THE WORD OF GOD AND MINISTER TO THE NATIONS
@@ -198,7 +212,7 @@ SHOTS = [
     # ACROSS INDIA, NEPAL, MYANMAR AND OTHER NATIONS OF ASIA
     prints(4899, 5067, 'asia'),
     # GOD HAS OPENED DOORS THROUGH APOSTOLIC CONFERENCES
-    img(5067, 5193, F(70)),
+    img(5067, 5130, F(70)), img(5130, 5193, F(71)),
     # REVIVAL MEETINGS
     img(5193, 5233, F(28), CROP[28]),
     # CRUSADES AND LEADERSHIP SCHOOLS
@@ -214,9 +228,11 @@ SHOTS = [
     # TODAY WE ARE WITNESSING THE UNFOLDING OF THAT VISION
     img(5850, 5891, F(16), CROP[16]), img(5891, 5941, F(23)), img(5941, 5979, F(18)),
     # WHAT BEGAN SO HUMBLY IN A SMALL ROOM IN KOHIMA
-    vid(5979, 6058, P26, 196), img(6058, 6096, F(67)),
+    # (V5b review: the two old photographs a second longer each, held from the church's film:
+    #  public/v5/p26_slain.jpg = plate26 frame 238, public/v5/p26_dark.jpg = plate26 frame 270)
+    vid(5979, 6010, P26, 196), img(6010, 6062, 'v5/p26_slain.jpg'), img(6062, 6118, 'v5/p26_dark.jpg'),
     # HAS BECOME A RIVER OF GRACE
-    img(6096, 6174, F(20)),
+    img(6118, 6174, F(20)),
     # A RIVER FLOWING FROM THE MOUNTAINS OF NAGALAND TO THE NATIONS: Dzukou again
     vid(6174, 6214, V('clips1'), 302), vid(6214, 6305, DZ, 117),
     # A RIVER BRINGING LIFE TO CHURCHES, STRENGTH TO LEADERS, HOPE TO COMMUNITIES
@@ -280,7 +296,7 @@ TITLES = [
     dict(a=618, out=694, rows=[
         row(470, 'b', [(618, 'IN'), (625, 'KOHIMA')]),
         row(600, 's', [(648, 'NAGALAND,'), (676, 'INDIA', True)]),
-    ]),
+    ], shade=[960, 530]),
 ]
 
 # ---- the rest of the film: every word of the reading, in the opening's manner ----
@@ -377,7 +393,7 @@ to fulfil his [PROMISES]
 # where each caption sits: c centre, lo low, hi high, l / r on a blurred side of the picture.
 # Chosen to keep faces clear (tools/place_titles_v5.py writes tools/v5_place.json); by hand here.
 PLACE_FILE = ROOT / 'tools' / 'v5_place.json'
-PLACE_HAND = {8: 'r', 55: 'lo', 80: 'c'}  # by eye: 8 the pastor stands left on the Good Friday stage; 55 keep under the prints; 80 a kneeling man's face is at the low line
+PLACE_HAND = {8: 'r', 29: 'l', 55: 'lo', 80: 'c'}  # by eye: 8 the pastor stands left on the Good Friday stage; 29 the pastor stands right of the Bible School wall; 55 keep under the prints; 80 a kneeling man's face is at the low line
 ANCHOR = {'c': (960, 540, 1500), 'lo': (960, 845, 1500), 'hi': (960, 285, 1500), 'l': (540, 540, 760), 'r': (1380, 540, 760)}
 FPS = 30000 / 1001
 WORDS_FILE = ROOT / 'tools' / 'v5_words.json'

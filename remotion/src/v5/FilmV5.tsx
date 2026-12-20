@@ -606,7 +606,7 @@ const Title: React.FC<{t: TitleT}> = ({t}) => {
               letterSpacing: r.s === 's' ? '0.34em' : r.s === 'm' ? '0.03em' : '0.04em',
               whiteSpace: 'nowrap',
               color: '#F6F1E7',
-              textShadow: '0 2px 22px rgba(0,0,0,0.6), 0 0 2px rgba(0,0,0,0.35)',
+              textShadow: '0 2px 18px rgba(0,0,0,0.72), 0 0 3px rgba(0,0,0,0.45)',
             }}
           >
             {r.words.map((w, k) => {
