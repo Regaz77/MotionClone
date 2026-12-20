@@ -42,6 +42,8 @@ type ShotT = {
   start?: number;
   crop?: Crop;
   set?: string;
+  /** a finished clip played as it is: no grade, no grain, no movement */
+  raw?: boolean;
 };
 type PrintT = {src?: string; file?: string; crop?: Crop; start?: number; w: number; h: number; x: number; y: number; rot: number; dx: number; depth: number};
 type WordT = {f: number; t: string; gold?: boolean};
@@ -538,6 +540,7 @@ const Shot: React.FC<{s: ShotT; i: number}> = ({s, i}) => {
   if (s.k === 'globe') return <Globe dur={dur} />;
   if (s.k === 'archive') return <Archive dur={dur} />;
   if (s.k === 'old') return <Freeze frame={s.start! + f}><Footage /></Freeze>;
+  if (s.raw) return <OffthreadVideo src={staticFile(s.src!)} startFrom={s.start ?? 0} muted style={{width: 1920, height: 1080}} />;
   const dir = i % 2 ? 1 : -1;
   const still = s.k === 'img';
   const z = still ? 1.05 + 0.07 * t : 1.01 + 0.04 * t;
@@ -657,14 +660,24 @@ export const FilmV5: React.FC<{noCards?: boolean; audio?: string}> = ({noCards =
       {/* the new soundtrack, untouched, with style 7's effects laid over it */}
       <Audio src={staticFile(audio)} />
 
-      {SHOTS.map((s, i) => (
-        <Sequence key={s.a} from={s.a} durationInFrames={s.b - s.a} layout="none">
-          <Shot s={s} i={i} />
-        </Sequence>
-      ))}
+      {SHOTS.map((s, i) =>
+        s.raw ? null : (
+          <Sequence key={s.a} from={s.a} durationInFrames={s.b - s.a} layout="none">
+            <Shot s={s} i={i} />
+          </Sequence>
+        ),
+      )}
 
       <CineGrade />
       <Texture />
+      {/* finished clips (the church's opening) sit above the grade and the grain, as they were made */}
+      {SHOTS.map((s, i) =>
+        s.raw ? (
+          <Sequence key={s.a} from={s.a} durationInFrames={s.b - s.a} layout="none">
+            <Shot s={s} i={i} />
+          </Sequence>
+        ) : null,
+      )}
 
       {(noCards ? [] : TITLES).map((t) => (
         <Sequence key={'t' + t.a} from={t.a} durationInFrames={t.out - t.a} layout="none">

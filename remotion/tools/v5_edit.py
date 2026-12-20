@@ -133,9 +133,11 @@ CROP = {
 SHOTS = [
     # ---- the opening, after the reference: one word at a time ----
     # THERE IS AN APOSTOLIC MINISTRY RISING: the dawn
-    scene(0, 94, 'sky'),
+    # (V5c review: the church's own opening clip, FHC_Rising_SFX.mp4, played as it is, its words and look
+    #  untouched; its sound laid under the reading by build_sfx_t7.py)
+    dict(vid(0, 90, 'v5/rising.mp4', 0), raw=True),
     # FROM THE MOUNTAINS OF NAGALAND: Dzukou
-    vid(94, 156, DZ, 40),
+    vid(90, 156, DZ, 36),
     # CARRYING A MESSAGE OF GRACE
     img(156, 225, F(53)),
     # DEMONSTRATING THE POWER OF THE HOLY SPIRIT, AND BLESSING
@@ -197,8 +199,8 @@ SHOTS = [
     # (V5b review: each of the clip's shots for about two seconds, then on into the rest of the clip;
     #  the clip's own cuts at 2.8, 9.43, 12.6, 14.4, 16.7, 18.47, 19.37, 20.23 and 21.13 s)
     vid(3749, 3812, V('sots'), 140), vid(3812, 3872, V('sots'), 284), vid(3872, 3924, V('sots'), 379),
-    vid(3924, 3990, V('sots'), 433), vid(3990, 4041, V('sots'), 502), vid(4041, 4066, V('sots'), 555),
-    vid(4066, 4090, V('sots'), 582), vid(4090, 4115, V('sots'), 608),
+    vid(3924, 3958, V('sots'), 433), vid(3958, 4009, V('sots'), 502), vid(4009, 4034, V('sots'), 555),
+    vid(4034, 4058, V('sots'), 582), vid(4058, 4083, V('sots'), 608), vid(4083, 4115, V('sots'), 635),
     # AT THE HEART OF THIS MOVEMENT IS THE MINISTRY OF PASTOR SHAN KIKON
     prints(4115, 4211, 'pastor'), old(4211, 4267, 2084),
     # CALLED AND ANOINTED TO TEACH THE WORD OF GOD AND MINISTER TO THE NATIONS
@@ -210,7 +212,8 @@ SHOTS = [
     # LIVES ARE BEING TOUCHED AND TRANSFORMED
     vid(4791, 4899, V('conf_clips'), 6),
     # ACROSS INDIA, NEPAL, MYANMAR AND OTHER NATIONS OF ASIA
-    prints(4899, 5067, 'asia'),
+    # (V5c review: the prints half as long; a crusade crowd at "other nations of Asia")
+    prints(4899, 4983, 'asia'), vid(4983, 5067, V('clips1'), 345),
     # GOD HAS OPENED DOORS THROUGH APOSTOLIC CONFERENCES
     img(5067, 5130, F(70)), img(5130, 5193, F(71)),
     # REVIVAL MEETINGS
@@ -259,11 +262,6 @@ def row(y, style, words, x=960, align='center'):
 
 
 TITLES = [
-    dict(a=0, out=90, rows=[
-        row(318, 's', [(2, 'THERE'), (17, 'IS'), (23, 'AN')]),
-        row(400, 'b', [(29, 'APOSTOLIC'), (50, 'MINISTRY')]),
-        row(512, 'b', [(77, 'RISING', True)]),
-    ]),
     dict(a=94, out=152, rows=[
         row(430, 's', [(94, 'FROM'), (100, 'THE'), (104, 'MOUNTAINS'), (123, 'OF')]),
         row(512, 'b', [(128, 'NAGALAND')]),

@@ -3,15 +3,18 @@
  "shots": [
   {
    "a": 0,
-   "b": 94,
-   "k": "sky"
+   "b": 90,
+   "k": "vid",
+   "src": "v5/rising.mp4",
+   "start": 0,
+   "raw": true
   },
   {
-   "a": 94,
+   "a": 90,
    "b": 156,
    "k": "vid",
    "src": "v4/dzukou.mp4",
-   "start": 40
+   "start": 36
   },
   {
    "a": 156,
@@ -385,38 +388,45 @@
   },
   {
    "a": 3924,
-   "b": 3990,
+   "b": 3958,
    "k": "vid",
    "src": "sk_folder/vid/sots.mp4",
    "start": 433
   },
   {
-   "a": 3990,
-   "b": 4041,
+   "a": 3958,
+   "b": 4009,
    "k": "vid",
    "src": "sk_folder/vid/sots.mp4",
    "start": 502
   },
   {
-   "a": 4041,
-   "b": 4066,
+   "a": 4009,
+   "b": 4034,
    "k": "vid",
    "src": "sk_folder/vid/sots.mp4",
    "start": 555
   },
   {
-   "a": 4066,
-   "b": 4090,
+   "a": 4034,
+   "b": 4058,
    "k": "vid",
    "src": "sk_folder/vid/sots.mp4",
    "start": 582
   },
   {
-   "a": 4090,
-   "b": 4115,
+   "a": 4058,
+   "b": 4083,
    "k": "vid",
    "src": "sk_folder/vid/sots.mp4",
    "start": 608
+  },
+  {
+   "a": 4083,
+   "b": 4115,
+   "k": "vid",
+   "src": "sk_folder/vid/sots.mp4",
+   "start": 635
   },
   {
    "a": 4115,
@@ -499,9 +509,16 @@
   },
   {
    "a": 4899,
-   "b": 5067,
+   "b": 4983,
    "k": "prints",
    "set": "asia"
+  },
+  {
+   "a": 4983,
+   "b": 5067,
+   "k": "vid",
+   "src": "sk_folder/vid/clips1.mp4",
+   "start": 345
   },
   {
    "a": 5067,
@@ -1095,61 +1112,6 @@
   ]
  },
  "titles": [
-  {
-   "a": 0,
-   "out": 90,
-   "rows": [
-    {
-     "y": 318,
-     "s": "s",
-     "words": [
-      {
-       "f": 2,
-       "t": "THERE"
-      },
-      {
-       "f": 17,
-       "t": "IS"
-      },
-      {
-       "f": 23,
-       "t": "AN"
-      }
-     ],
-     "x": 960,
-     "align": "center"
-    },
-    {
-     "y": 400,
-     "s": "b",
-     "words": [
-      {
-       "f": 29,
-       "t": "APOSTOLIC"
-      },
-      {
-       "f": 50,
-       "t": "MINISTRY"
-      }
-     ],
-     "x": 960,
-     "align": "center"
-    },
-    {
-     "y": 512,
-     "s": "b",
-     "words": [
-      {
-       "f": 77,
-       "t": "RISING",
-       "gold": true
-      }
-     ],
-     "x": 960,
-     "align": "center"
-    }
-   ]
-  },
   {
    "a": 94,
    "out": 152,

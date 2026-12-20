@@ -73,6 +73,17 @@ its manner, do not use it), and marked V4 stills: prints leaving empty space, an
 * "In Kohima" has a shade behind it; every caption's text shadow is a little stronger.
 * Output: `out/SHAN_KIKON_CINE_V5c_HQ.mp4`.
 
+### V5d — third V5 review
+
+* The opening is now the church's own clip `FHC_Rising_SFX.mp4` (3 s; kept as `public/v5/rising.mp4`, gitignored),
+  played as it is: a `raw` shot drawn above the grade and the grain, its words its own (the coded dawn sky and
+  the first title are no longer used). Its sound effects are laid under the reading, 8 dB down
+  (`build_sfx_t7.py`). Dzukou follows at frame 90.
+* Halved: the "nations of Asia" prints (now 4899–4983; a crusade crowd from clips1 at 345 takes "and other nations
+  of Asia") and the School of the Supernatural shot at "operating in its gifts" (sots 433, now 34 frames; the clip
+  runs on to its shot at 635).
+* Output: `out/SHAN_KIKON_CINE_V5d_HQ.mp4`.
+
 ---------------------------------------------------------------------------------------------------
 
 ## 0. V4 — the film re-cut to a new soundtrack
