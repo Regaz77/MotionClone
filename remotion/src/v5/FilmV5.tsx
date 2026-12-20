@@ -232,15 +232,22 @@ const Sky: React.FC<{dur: number}> = ({dur}) => {
 
 const RAD = Math.PI / 180;
 const KOHIMA: [number, number] = [25.67, 94.11];
-// the nations named in the reading: India, Nepal, Myanmar
+// out from Nagaland to the nations of the world: near ones first, then far, some over the horizon
 const DESTS: Array<[number, number]> = [
   [28.61, 77.21], // Delhi
   [27.72, 85.32], // Kathmandu
   [16.84, 96.17], // Yangon
-  [19.08, 72.88], // Mumbai
-  [21.98, 96.08], // Mandalay
-  [13.08, 80.27], // Chennai
-  [22.57, 88.36], // Kolkata
+  [1.35, 103.82], // Singapore
+  [39.9, 116.4], // Beijing
+  [25.2, 55.27], // Dubai
+  [35.68, 139.69], // Tokyo
+  [-1.29, 36.82], // Nairobi
+  [55.76, 37.62], // Moscow
+  [-33.87, 151.21], // Sydney
+  [51.51, -0.13], // London
+  [-33.92, 18.42], // Cape Town
+  [40.71, -74.01], // New York (behind the earth)
+  [-23.55, -46.63], // São Paulo (behind the earth)
 ];
 
 type Tex = {w: number; h: number; day: Uint8ClampedArray; night: Uint8ClampedArray};
@@ -357,20 +364,27 @@ const Globe: React.FC<{dur: number}> = ({dur}) => {
     const toVec = (lat: number, lon: number) => [Math.cos(lat * RAD) * Math.cos(lon * RAD), Math.cos(lat * RAD) * Math.sin(lon * RAD), Math.sin(lat * RAD)];
     const fromVec = (p: number[]): [number, number] => [Math.asin(p[2]) / RAD, Math.atan2(p[1], p[0]) / RAD];
     g.lineCap = 'round';
+    // a point is hidden when it is behind the earth and inside its disc
+    const seen = ([x, y, vz]: [number, number, number]) => vz > 0 || Math.hypot(x - CX, y - CY) > r;
     DESTS.forEach((dst, i) => {
-      const s = 4 + i * 3;
-      const p = inOut(f, s, s + 16, E.io);
-      if (p <= 0) return;
       const a = toVec(...KOHIMA);
       const b = toVec(...dst);
-      const N = 40;
+      const ang = Math.acos(Math.max(-1, Math.min(1, a[0] * b[0] + a[1] * b[1] + a[2] * b[2])));
+      const s = 4 + Math.round(i * 3.2);
+      // far nations take longer to reach and the line rises higher
+      const p = inOut(f, s, s + 14 + Math.round(16 * (ang / Math.PI)), E.io);
+      if (p <= 0) return;
+      const lift = 0.05 + 0.32 * (ang / Math.PI);
+      const N = 60;
       const pts: Array<[number, number, number]> = [];
       for (let k = 0; k <= N * p; k++) {
         const t = k / N;
-        const m = [a[0] * (1 - t) + b[0] * t, a[1] * (1 - t) + b[1] * t, a[2] * (1 - t) + b[2] * t];
-        const n = Math.hypot(m[0], m[1], m[2]);
-        const [la, lo] = fromVec([m[0] / n, m[1] / n, m[2] / n]);
-        pts.push(proj(la, lo, 0.09 * Math.sin(Math.PI * t)));
+        // spherical interpolation, so long routes stay great circles
+        const so = Math.sin(ang);
+        const wa = so < 1e-6 ? 1 - t : Math.sin((1 - t) * ang) / so;
+        const wb = so < 1e-6 ? t : Math.sin(t * ang) / so;
+        const [la, lo] = fromVec([a[0] * wa + b[0] * wb, a[1] * wa + b[1] * wb, a[2] * wa + b[2] * wb]);
+        pts.push(proj(la, lo, lift * Math.sin(Math.PI * t)));
       }
       for (const [w, col] of [
         [7, 'rgba(255,190,90,0.18)'],
@@ -379,10 +393,19 @@ const Globe: React.FC<{dur: number}> = ({dur}) => {
         g.strokeStyle = col;
         g.lineWidth = w;
         g.beginPath();
-        pts.forEach(([x, y], k) => (k ? g.lineTo(x, y) : g.moveTo(x, y)));
+        let on = false;
+        pts.forEach((q) => {
+          if (!seen(q)) {
+            on = false;
+            return;
+          }
+          if (on) g.lineTo(q[0], q[1]);
+          else g.moveTo(q[0], q[1]);
+          on = true;
+        });
         g.stroke();
       }
-      if (p >= 1) {
+      if (p >= 1 && seen(proj(...dst))) {
         const [x, y] = proj(...dst);
         const pulse = 0.5 + 0.5 * Math.sin((f - s) * 0.35);
         g.fillStyle = `rgba(255,220,150,${0.35 + 0.4 * pulse})`;

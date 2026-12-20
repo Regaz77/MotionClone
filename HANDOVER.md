@@ -96,6 +96,14 @@ its manner, do not use it), and marked V4 stills: prints leaving empty space, an
   (`rgba(6,8,10,0.55)`), so side captions read on bright pictures (u53 "carrying a message of").
 * Output: `out/SHAN_KIKON_CINE_V5e_HQ.mp4`.
 
+### V5f — the globe
+
+* The arcs from Kohima now go out to the world (`DESTS` in `FilmV5.tsx`): Delhi, Kathmandu, Yangon, Singapore,
+  Beijing, Dubai, Tokyo, Nairobi, Moscow, Sydney, London, Cape Town, and New York and São Paulo, which pass over
+  the horizon. Arcs use spherical interpolation, rise higher and take longer the farther they go, and hide where
+  they pass behind the earth.
+* Output: `out/SHAN_KIKON_CINE_V5f_HQ.mp4`.
+
 ---------------------------------------------------------------------------------------------------
 
 ## 0. V4 — the film re-cut to a new soundtrack
