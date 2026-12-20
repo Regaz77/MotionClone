@@ -559,7 +559,7 @@ const Shot: React.FC<{s: ShotT; i: number}> = ({s, i}) => {
 
 /* ------------------------------------------------------------------ the opening's words */
 
-const SIZE = {s: 30, m: 52, b: 88};
+const SIZE = {s: 33, m: 52, b: 88};
 /** one caption: its words come out of a blur as each is read; the whole leaves together */
 const Title: React.FC<{t: TitleT}> = ({t}) => {
   const f = useCurrentFrame() + t.a;
@@ -576,8 +576,10 @@ const Title: React.FC<{t: TitleT}> = ({t}) => {
         // a side of the picture softened and darkened, the words set on it
         <AbsoluteFill
           style={{
-            backdropFilter: 'blur(16px) brightness(0.72)',
-            WebkitBackdropFilter: 'blur(16px) brightness(0.72)',
+            backdropFilter: 'blur(16px) brightness(0.52)',
+            WebkitBackdropFilter: 'blur(16px) brightness(0.52)',
+            // a dark wash as well, so the words read on a bright picture
+            background: 'rgba(6,8,10,0.55)',
             maskImage: mask,
             WebkitMaskImage: mask,
             opacity: on,

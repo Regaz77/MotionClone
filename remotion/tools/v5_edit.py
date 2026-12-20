@@ -52,10 +52,7 @@ PRINTS = {
         pr(F(62), 1060, 707, 120, 200, -2, 28, 0.85),
         pr('img/ph_grace.jpg', 640, 701, 1120, 150, 2.5, -30, 1),
     ],
-    'power': [
-        pr('img/ph_power.jpg', 1240, 720, 600, 90, 1.2, -36, 0.9),
-        pr('img/ev5.jpg', 840, 325, 70, 660, -2.5, 30, 1),
-    ],
+    'power': [pr('img/ph_power.jpg', 1560, 906, 180, 87, 1.2, -36, 1)],
     'evang': [
         pr('img/ev2.jpg', 470, 790, 110, 150, -3, 26, 0.85),
         pr(F(24), 1000, 667, 520, 330, 1.5, -24, 1),
@@ -80,6 +77,7 @@ PRINTS = {
     'pastor': [
         pr(F(33), 1080, 720, 90, 110, -1.5, 30, 0.9),
         pr(F(51), 820, 547, 1000, 440, 2.5, -30, 1),
+        pr('img/ev5.jpg', 700, 271, 60, 740, -2.5, 24, 0.95),
     ],
     'asia': [
         pr('img/ev3.jpg', 520, 854, 200, 110, -3, 26, 0.9),
@@ -126,8 +124,9 @@ CROP = {
     16: [0.17, 0.39, 0.72, 0.6075],
     28: [0.026, 0.20, 0.948, 0.80],
     66: [0.026, 0.20, 0.948, 0.80],
-    32: [0.02, 0.22, 0.782, 0.66],
-    14: [0.0, 0.12, 0.72, 0.72],         # V5b: the pastor moved right, the caption beside him
+    32: [0.18, 0.25, 0.60, 0.506],       # V5d: in closer on the pastor and the stage
+    15: [0.08, 0.33, 0.84, 0.63],        # V5d: the draped ceiling cut
+    14: [0.0, 0.07, 0.86, 0.86],         # V5d: wider again (0.72 was too close); the caption beside him, left
 }
 
 SHOTS = [
@@ -186,7 +185,7 @@ SHOTS = [
     # EXTENDING ACROSS INDIA, NEPAL AND MYANMAR
     # (V5b review: u15, not the Bible School, and u74, out of the branch prints, at India and Nepal;
     #  u73, Myanmar, on MYANMAR; u71, a conference, moved to the conferences)
-    img(2924, 2975, F(15)), img(2975, 3026, F(74)), img(3026, 3092, F(73)),
+    img(2924, 2975, F(15), CROP[15]), img(2975, 3026, F(74)), img(3026, 3092, F(73)),
     # BUT THE VISION HAS NEVER BEEN LIMITED BY GEOGRAPHICAL BOUNDARIES
     vid(3092, 3140, 'drone2.mp4', 90), vid(3140, 3200, 'drone3.mp4', 0),
     # THE VISION IS THE NATIONS
@@ -235,9 +234,10 @@ SHOTS = [
     #  public/v5/p26_slain.jpg = plate26 frame 238, public/v5/p26_dark.jpg = plate26 frame 270)
     vid(5979, 6010, P26, 196), img(6010, 6062, 'v5/p26_slain.jpg'), img(6062, 6118, 'v5/p26_dark.jpg'),
     # HAS BECOME A RIVER OF GRACE
-    img(6118, 6174, F(20)),
+    img(6118, 6196, F(20)),
     # A RIVER FLOWING FROM THE MOUNTAINS OF NAGALAND TO THE NATIONS: Dzukou again
-    vid(6174, 6214, V('clips1'), 302), vid(6214, 6305, DZ, 117),
+    # (V5d review: the crusade stage shot here repeated the crowd at "nations of Asia"; Dzukou comes in sooner)
+    vid(6196, 6305, DZ, 103),
     # A RIVER BRINGING LIFE TO CHURCHES, STRENGTH TO LEADERS, HOPE TO COMMUNITIES
     img(6305, 6350, F(19)), img(6350, 6396, F(61), CROP[61]), img(6396, 6446, F(48)), img(6446, 6504, F(49)),
     # AND THE TRANSFORMING POWER OF THE GOSPEL TO THOUSANDS OF LIVES
@@ -391,8 +391,10 @@ to fulfil his [PROMISES]
 # where each caption sits: c centre, lo low, hi high, l / r on a blurred side of the picture.
 # Chosen to keep faces clear (tools/place_titles_v5.py writes tools/v5_place.json); by hand here.
 PLACE_FILE = ROOT / 'tools' / 'v5_place.json'
-PLACE_HAND = {8: 'r', 29: 'l', 55: 'lo', 80: 'c'}  # by eye: 8 the pastor stands left on the Good Friday stage; 29 the pastor stands right of the Bible School wall; 55 keep under the prints; 80 a kneeling man's face is at the low line
-ANCHOR = {'c': (960, 540, 1500), 'lo': (960, 845, 1500), 'hi': (960, 285, 1500), 'l': (540, 540, 760), 'r': (1380, 540, 760)}
+PLACE_HAND = {8: 'r', 29: 'ls', 55: 'lo', 80: 'c'}  # by eye: 8 the pastor stands left on the Good Friday stage; 29 the pastor stands right of the Bible School wall; 55 keep under the prints; 80 a kneeling man's face is at the low line
+ANCHOR = {'c': (960, 540, 1500), 'lo': (960, 845, 1500), 'hi': (960, 285, 1500), 'l': (540, 540, 760), 'r': (1380, 540, 760),
+          # 'ls': left of the picture on a soft shade, not a blurred side (where a blur would reach a face)
+          'ls': (400, 540, 560)}
 FPS = 30000 / 1001
 WORDS_FILE = ROOT / 'tools' / 'v5_words.json'
 
@@ -456,14 +458,14 @@ def layout(words, pos):
     rows = []
     for big, ws in runs:
         if not big:
-            limit = int(width // 31)
+            limit = int(width // 34)
             line = []
             for w in ws:
                 if line and len(' '.join(x['t'] for x in line + [w])) > limit:
-                    rows.append(('s', 30, line))
+                    rows.append(('s', 33, line))
                     line = []
                 line.append(w)
-            rows.append(('s', 30, line))
+            rows.append(('s', 33, line))
         else:
             n = len(' '.join(w['t'] for w in ws))
             size = min(88, width / (n * 0.78))
@@ -474,7 +476,7 @@ def layout(words, pos):
                     rows.append(('b', round(min(88, width / (m * 0.78))), part))
             else:
                 rows.append(('b', round(size), ws))
-    heights = [44 if st == 's' else sz * 1.12 for st, sz, _ in rows]
+    heights = [48 if st == 's' else sz * 1.12 for st, sz, _ in rows]
     total = sum(heights)
     if pos == 'lo':
         cy = min(cy, 1010 - total / 2)
@@ -484,7 +486,7 @@ def layout(words, pos):
     out, wmax = [], 0
     for (st, sz, ws), h in zip(rows, heights):
         chars = len(' '.join(w['t'] for w in ws))
-        wmax = max(wmax, chars * (31 if st == 's' else sz * 0.78))
+        wmax = max(wmax, chars * (34 if st == 's' else sz * 0.78))
         out.append(dict(y=round(y + h / 2), s=st, size=sz, x=cx, words=[dict(f=w['f'], t=w['t']) for w in ws]))
         y += h
     return out, [cx - wmax / 2 - 20, cy - total / 2 - 16, cx + wmax / 2 + 20, cy + total / 2 + 16]

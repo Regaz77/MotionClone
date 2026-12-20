@@ -251,17 +251,7 @@ def main():
     ir = room()
     wet = np.stack([fftconvolve(fx[:, ch], ir[:, ch])[:n] for ch in range(2)], 1)
     fx = fx + wet * 10 ** (-9 / 20)
-    if CUT == 'v5':
-        # V5c: the church's opening clip (public/v5/rising.mp4) brings its own sound effects; they go in from the
-        # first frame, 8 dB down so the reading stays on top, with a 0.1 s fade at the clip's end
-        rw = CACHE / 'rising.wav'
-        subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', str(ROOT / 'public' / 'v5' / 'rising.mp4'), '-vn', '-ar', str(SR),
-                        '-ac', '2', '-c:a', 'pcm_f32le', str(rw)], check=True)
-        r, _ = sf.read(rw, always_2d=True)
-        r = r * 10 ** (-8 / 20)
-        k = int(0.1 * SR)
-        r[-k:] *= np.linspace(1, 0, k)[:, None]
-        add(r, 0)
+    # (V5d: the opening clip's own sound is not used: the reading alone, as the client asked)
     mix = music + fx
 
     # the gentle look-ahead limiter of tools/build_sfx.py: ceiling -1.5 dBFS

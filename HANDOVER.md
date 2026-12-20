@@ -84,6 +84,18 @@ its manner, do not use it), and marked V4 stills: prints leaving empty space, an
   runs on to its shot at 635).
 * Output: `out/SHAN_KIKON_CINE_V5d_HQ.mp4`.
 
+### V5e — fourth V5 review
+
+* The opening clip's own sound is no longer mixed in: only the reading (with the earshot effects) is heard.
+* "A river" no longer repeats the crusade stage (clips1 302, already used at "nations of Asia"): F(20) runs
+  6118–6196 and Dzukou (from 103) 6196–6305.
+* Reframes: u32 ("and minister") closer, no empty top corners; u15 (Nepal hall) without the ceiling; u14 (Bible
+  School) wider, its caption on the left on a soft shade (new anchor `ls` in `v5_edit.py`), clear of the pastor.
+* Power prints: ph_power alone and larger; ev5 moved to the 'pastor' prints.
+* Captions: small rows 33 px; the blurred side panel is darker and carries a dark wash
+  (`rgba(6,8,10,0.55)`), so side captions read on bright pictures (u53 "carrying a message of").
+* Output: `out/SHAN_KIKON_CINE_V5e_HQ.mp4`.
+
 ---------------------------------------------------------------------------------------------------
 
 ## 0. V4 — the film re-cut to a new soundtrack
