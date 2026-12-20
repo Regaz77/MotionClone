@@ -3,3 +3,7 @@
 shan-kikon-lemo/archive/obj/
 shan-kikon-lemo/*/stills/
 shan-kikon-lemo/preview/
+
+# Python bytecode caches
+__pycache__/
+*.pyc
