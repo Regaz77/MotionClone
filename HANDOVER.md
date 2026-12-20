@@ -12,7 +12,34 @@ project and can be ignored).
 
 ---------------------------------------------------------------------------------------------------
 
-## 0. V4 — the film re-cut to a new soundtrack (latest)
+## 00. V5 — third soundtrack and a new opening (latest)
+
+After V4 the client sent a third soundtrack (`audio_senti.mp3`, 4:17.2: the same script read slower over music;
+the only audio of V5, used untouched), the church's reference opening (`FHC_Cinematic_Opening_V4.mp4`: follow
+its manner, do not use it), and marked V4 stills: prints leaving empty space, and five photos to reframe.
+
+* Composition **`ShanKikonV5`** (`src/v5/FilmV5.tsx`), 7708 frames at 29.97 fps; `ShanKikonV5NoCards` for face
+  detection. Media (gitignored, `public/v5/`): `voiceover.mp3`, `voiceover_sfx.m4a` (the earshot effects laid over
+  it), `earth_atmos_2048.jpg` and `earth_lights_2048.png` (three.js example textures, for the globe).
+* **Opening (0–923)**, after the reference: the words of the first lines appear one by one as they are read
+  (`titles` in `tools/v5_edit.py`, frames from the reading), small tracked caps and big bold Montserrat, gold on
+  RISING, "carrying a message of", "its story began in" and INDIA. Pictures: a dawn sky drawn in code (`Sky`),
+  Dzukou, the pastor (u53), the laying on of hands (plate26 473–582), a globe drawn in code with arcs from Kohima
+  to India, Nepal and Myanmar (`Globe`), two prints of 2002 (`Archive`: ph_2002 and a held clean frame of the
+  church's 2002 footage, plate26 112; then con5 and con6 at "an abandoned building"), Kohima.
+* `tools/v5_edit.py` holds the shots and writes `src/v5/edit.json`, with V4's checks. The cards are in
+  `tools/v5_cards.json` (V4's cards moved onto the same words of the new reading, then corrected by hand).
+  Prints are new fuller layouts that drift only a little (`PrintsV5`). `img` shots may carry a `crop`
+  (fractions of the photo): con8, u39, u61, u72 and u41 are reframed this way.
+* Dzukou plays at each "mountains of Nagaland": the opening (its frames 40–102), "a river flowing from the
+  mountains" (117–208) and "from the mountains of Nagaland to the harvest fields" (214–283). To make room, the
+  church cut's ending loses 7 frames of one shot and one laying-on-of-hands shot (plate26 784–816) moves to EQUIPPED.
+* Rebuild: `python3 tools/v5_edit.py`, `CUT=v5 python3 tools/build_sfx_t7.py`, then a half-scale no-cards render
+  and `V5=1 python3 tools/place_cards.py <nocards.mp4> 0.5 <face_model_dir>`.
+
+---------------------------------------------------------------------------------------------------
+
+## 0. V4 — the film re-cut to a new soundtrack
 
 After V3 the client sent a **new soundtrack** (`SHAN_KIKON_INTRO_AUDIO.mp3`, 3:43.8: a new script read over
 music, used untouched), a **Dzukou valley** clip (open the film on it) and a **Kohima** drone clip (play it where

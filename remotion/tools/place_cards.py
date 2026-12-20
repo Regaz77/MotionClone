@@ -12,6 +12,7 @@ Reads the cards from src/t7/FilmT7.tsx and the time map from src/t7/warp26.json;
   V4=1 python3 tools/place_cards.py <v4_nocards.mp4> <scale> <face_model_dir>
 
 places the cards of V4 instead (src/v4/edit.json, ShanKikonV4NoCards; no time map) into src/v4/card_y.json.
+V5=1 does the same for V5 (src/v5/edit.json, ShanKikonV5NoCards) into src/v5/card_y.json.
 """
 import os
 import json, re, sys
@@ -21,11 +22,13 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parent.parent
 vid, scale, mdir = sys.argv[1], float(sys.argv[2]), Path(sys.argv[3])
-V4 = bool(os.environ.get('V4'))
-out = Path(sys.argv[4]) if len(sys.argv) > 4 else ROOT / 'src' / ('v4' if V4 else 't7') / 'card_y.json'
+V5 = bool(os.environ.get('V5'))
+V4 = bool(os.environ.get('V4')) or V5
+CUTDIR = 'v5' if V5 else 'v4' if V4 else 't7'
+out = Path(sys.argv[4]) if len(sys.argv) > 4 else ROOT / 'src' / CUTDIR / 'card_y.json'
 
 if V4:
-    edit = json.load(open(ROOT / 'src' / 'v4' / 'edit.json'))
+    edit = json.load(open(ROOT / 'src' / CUTDIR / 'edit.json'))
     # the lines in the form box() reads them
     cards = [(c['a'], c['b'], c['fig'], ' '.join(repr(l[1]).replace('"', "'") for l in c['lines'])) for c in edit['cards']]
     to_new = lambda f: f
@@ -83,7 +86,8 @@ DROPS = [60, 300, 180, -290]          # centre (as before), low, lower, high: in
 # SHAN KIKON (the close shot after the prints has his chin at the centre), GIFTS (a face just above it)
 # V4: 2002 (the card over the 2002 print's faces), SHAN KIKON (his chin, the close shot), THE WORD and GRACE
 # (the pastor's face just above the card)
-REVIEWED = {380: 300, 3520: 300, 3778: 300, 3826: 300} if V4 else {1931: 300, 2164: 300}
+REVIEWED = ({4180: 300, 4482: 300, 4572: 300} if V5 else {380: 300, 3520: 300, 3778: 300, 3826: 300} if V4
+            else {1931: 300, 2164: 300})
 result = {}
 for a, b, fig, lines in cards:
     n0, n1 = int(to_new(a)), int(to_new(b))
