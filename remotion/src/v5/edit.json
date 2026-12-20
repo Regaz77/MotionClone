@@ -49,11 +49,11 @@
   },
   {
    "a": 334,
-   "b": 373,
+   "b": 450,
    "k": "globe"
   },
   {
-   "a": 373,
+   "a": 450,
    "b": 618,
    "k": "archive"
   },
@@ -109,9 +109,15 @@
   },
   {
    "a": 1209,
-   "b": 1299,
+   "b": 1258,
    "k": "prints",
    "set": "build"
+  },
+  {
+   "a": 1258,
+   "b": 1299,
+   "k": "prints",
+   "set": "build2"
   },
   {
    "a": 1299,
@@ -136,7 +142,13 @@
    "a": 1473,
    "b": 1525,
    "k": "img",
-   "src": "sk_folder/img/u27.jpg"
+   "src": "sk_folder/img/u27.jpg",
+   "crop": [
+    0.008,
+    0.17,
+    0.984,
+    0.83
+   ]
   },
   {
    "a": 1525,
@@ -236,7 +248,13 @@
    "a": 2537,
    "b": 2582,
    "k": "img",
-   "src": "sk_folder/img/u43.jpg"
+   "src": "sk_folder/img/u43.jpg",
+   "crop": [
+    0.1,
+    0.25,
+    0.806,
+    0.68
+   ]
   },
   {
    "a": 2582,
@@ -361,7 +379,13 @@
    "a": 4360,
    "b": 4424,
    "k": "img",
-   "src": "sk_folder/img/u32.jpg"
+   "src": "sk_folder/img/u32.jpg",
+   "crop": [
+    0.02,
+    0.22,
+    0.782,
+    0.66
+   ]
   },
   {
    "a": 4424,
@@ -385,7 +409,13 @@
    "a": 4613,
    "b": 4673,
    "k": "img",
-   "src": "sk_folder/img/u66.jpg"
+   "src": "sk_folder/img/u66.jpg",
+   "crop": [
+    0.026,
+    0.2,
+    0.948,
+    0.8
+   ]
   },
   {
    "a": 4673,
@@ -416,7 +446,13 @@
    "a": 5193,
    "b": 5233,
    "k": "img",
-   "src": "sk_folder/img/u28.jpg"
+   "src": "sk_folder/img/u28.jpg",
+   "crop": [
+    0.026,
+    0.2,
+    0.948,
+    0.8
+   ]
   },
   {
    "a": 5233,
@@ -440,19 +476,13 @@
   },
   {
    "a": 5479,
-   "b": 5499,
-   "k": "old",
-   "start": 2701
-  },
-  {
-   "a": 5499,
-   "b": 5531,
+   "b": 5511,
    "k": "vid",
    "src": "plate26.mp4",
    "start": 784
   },
   {
-   "a": 5531,
+   "a": 5511,
    "b": 5568,
    "k": "img",
    "src": "sk_folder/img/u21.jpg"
@@ -487,7 +517,13 @@
    "a": 5850,
    "b": 5891,
    "k": "img",
-   "src": "sk_folder/img/u16.jpg"
+   "src": "sk_folder/img/u16.jpg",
+   "crop": [
+    0.17,
+    0.39,
+    0.72,
+    0.6075
+   ]
   },
   {
    "a": 5891,
@@ -647,715 +683,7 @@
    "start": 816
   }
  ],
- "cards": [
-  {
-   "a": 933,
-   "b": 1026,
-   "fig": "SHAN KIKON",
-   "lines": [
-    [
-     948,
-     "under the leadership of pastor"
-    ]
-   ]
-  },
-  {
-   "a": 1155,
-   "b": 1209,
-   "fig": "FAITH HARVEST",
-   "lines": [
-    [
-     1155,
-     "church"
-    ]
-   ]
-  },
-  {
-   "a": 1211,
-   "b": 1296,
-   "fig": "OPPOSITION",
-   "lines": [
-    [
-     1211,
-     "came"
-    ],
-    [
-     1258,
-     "challenges arose"
-    ]
-   ]
-  },
-  {
-   "a": 1434,
-   "b": 1525,
-   "fig": "THE WORD",
-   "lines": [
-    [
-     1434,
-     "an uncompromising commitment to"
-    ],
-    [
-     1504,
-     "of god"
-    ]
-   ]
-  },
-  {
-   "a": 1532,
-   "b": 1668,
-   "fig": "GRACE",
-   "lines": [
-    [
-     1532,
-     "a radical message of"
-    ],
-    [
-     1592,
-     "and faith"
-    ]
-   ]
-  },
-  {
-   "a": 1673,
-   "b": 1755,
-   "fig": "POWER",
-   "lines": [
-    [
-     1673,
-     "of god"
-    ],
-    [
-     1709,
-     "was demonstrated"
-    ]
-   ]
-  },
-  {
-   "a": 1821,
-   "b": 1917,
-   "fig": "GIFTS",
-   "lines": [
-    [
-     1821,
-     "of the holy spirit"
-    ],
-    [
-     1875,
-     "were released"
-    ]
-   ]
-  },
-  {
-   "a": 2031,
-   "b": 2084,
-   "fig": "MOVEMENT",
-   "lines": [
-    [
-     2031,
-     "a growing"
-    ]
-   ]
-  },
-  {
-   "a": 2093,
-   "b": 2196,
-   "fig": "EVANGELISM",
-   "lines": [
-    [
-     2093,
-     "a passion for"
-    ],
-    [
-     2145,
-     "a burden for the lost"
-    ]
-   ]
-  },
-  {
-   "a": 2199,
-   "b": 2256,
-   "fig": "NATIONS",
-   "lines": [
-    [
-     2199,
-     "a vision for the"
-    ]
-   ]
-  },
-  {
-   "a": 2274,
-   "b": 2381,
-   "fig": "HARVEST FIELDS",
-   "lines": [
-    [
-     2274,
-     "beyond nagaland"
-    ]
-   ]
-  },
-  {
-   "a": 2398,
-   "b": 2497,
-   "fig": "TODAY",
-   "lines": [
-    [
-     2398,
-     "the story is still unfolding"
-    ]
-   ]
-  },
-  {
-   "a": 2505,
-   "b": 2624,
-   "fig": "3000+",
-   "lines": [
-    [
-     2505,
-     "people gather every week"
-    ]
-   ],
-   "big": true
-  },
-  {
-   "a": 2628,
-   "b": 2749,
-   "fig": "5 CAMPUSES",
-   "lines": [
-    [
-     2628,
-     "in nagaland"
-    ],
-    [
-     2685,
-     "and through online ministry"
-    ]
-   ],
-   "big": true
-  },
-  {
-   "a": 2758,
-   "b": 2924,
-   "fig": "60 BRANCH CHURCHES",
-   "lines": [
-    [
-     2758,
-     "more than"
-    ],
-    [
-     2836,
-     "part of the family of faith harvest churches"
-    ]
-   ],
-   "big": true
-  },
-  {
-   "a": 2950,
-   "b": 2994,
-   "fig": "INDIA",
-   "lines": []
-  },
-  {
-   "a": 2994,
-   "b": 3022,
-   "fig": "NEPAL",
-   "lines": []
-  },
-  {
-   "a": 3022,
-   "b": 3049,
-   "fig": "MYANMAR",
-   "lines": []
-  },
-  {
-   "a": 3115,
-   "b": 3194,
-   "fig": "BOUNDARIES",
-   "lines": [
-    [
-     3115,
-     "never limited by geographical"
-    ]
-   ]
-  },
-  {
-   "a": 3199,
-   "b": 3277,
-   "fig": "NATIONS",
-   "lines": [
-    [
-     3199,
-     "the vision is the"
-    ]
-   ],
-   "big": true
-  },
-  {
-   "a": 3287,
-   "b": 3650,
-   "fig": "BIBLE SCHOOL",
-   "lines": [
-    [
-     3287,
-     "four months \u00b7 faith harvest"
-    ],
-    [
-     3406,
-     "grounded in the truths of god's word"
-    ],
-    [
-     3556,
-     "equipped for the great harvest of souls"
-    ]
-   ]
-  },
-  {
-   "a": 3658,
-   "b": 3939,
-   "fig": "SUPERNATURAL",
-   "lines": [
-    [
-     3658,
-     "three weeks \u00b7 school of the"
-    ],
-    [
-     3751,
-     "pastors and leaders trained and released"
-    ]
-   ]
-  },
-  {
-   "a": 4028,
-   "b": 4115,
-   "fig": "KINGDOM",
-   "lines": [
-    [
-     4028,
-     "the reality of god's"
-    ]
-   ]
-  },
-  {
-   "a": 4180,
-   "b": 4260,
-   "fig": "SHAN KIKON",
-   "lines": [
-    [
-     4180,
-     "the ministry of pastor"
-    ]
-   ],
-   "big": true
-  },
-  {
-   "a": 4262,
-   "b": 4424,
-   "fig": "ANOINTED",
-   "lines": [
-    [
-     4262,
-     "called and"
-    ],
-    [
-     4308,
-     "to teach the word of god"
-    ],
-    [
-     4360,
-     "and minister to the nations"
-    ]
-   ]
-  },
-  {
-   "a": 4482,
-   "b": 4572,
-   "fig": "THE WORD",
-   "lines": [
-    [
-     4482,
-     "a distinctive emphasis on"
-    ]
-   ]
-  },
-  {
-   "a": 4572,
-   "b": 4611,
-   "fig": "GRACE",
-   "lines": [
-    [
-     4572,
-     "the grace of god"
-    ]
-   ]
-  },
-  {
-   "a": 4613,
-   "b": 4670,
-   "fig": "POWER",
-   "lines": [
-    [
-     4613,
-     "of the holy spirit"
-    ]
-   ]
-  },
-  {
-   "a": 4678,
-   "b": 4706,
-   "fig": "HEALINGS",
-   "lines": []
-  },
-  {
-   "a": 4706,
-   "b": 4741,
-   "fig": "DELIVERANCES",
-   "lines": []
-  },
-  {
-   "a": 4741,
-   "b": 4817,
-   "fig": "GIFTS",
-   "lines": [
-    [
-     4741,
-     "the manifestation of spiritual"
-    ]
-   ]
-  },
-  {
-   "a": 4822,
-   "b": 4909,
-   "fig": "TRANSFORMED",
-   "lines": [
-    [
-     4822,
-     "lives are being touched and"
-    ]
-   ]
-  },
-  {
-   "a": 4914,
-   "b": 5065,
-   "fig": "ASIA",
-   "lines": [
-    [
-     4914,
-     "across india"
-    ],
-    [
-     4954,
-     "nepal"
-    ],
-    [
-     4979,
-     "myanmar"
-    ],
-    [
-     5001,
-     "and other nations of"
-    ]
-   ]
-  },
-  {
-   "a": 5134,
-   "b": 5191,
-   "fig": "CONFERENCES",
-   "lines": [
-    [
-     5134,
-     "apostolic"
-    ]
-   ]
-  },
-  {
-   "a": 5194,
-   "b": 5231,
-   "fig": "REVIVAL",
-   "lines": [
-    [
-     5194,
-     "meetings"
-    ]
-   ]
-  },
-  {
-   "a": 5233,
-   "b": 5259,
-   "fig": "CRUSADES",
-   "lines": []
-  },
-  {
-   "a": 5262,
-   "b": 5305,
-   "fig": "LEADERSHIP",
-   "lines": [
-    [
-     5262,
-     "schools"
-    ]
-   ]
-  },
-  {
-   "a": 5307,
-   "b": 5415,
-   "fig": "HUNDREDS",
-   "lines": [
-    [
-     5307,
-     "of pastors and leaders"
-    ],
-    [
-     5375,
-     "have been impacted"
-    ]
-   ],
-   "big": true
-  },
-  {
-   "a": 5420,
-   "b": 5564,
-   "fig": "EQUIPPED",
-   "lines": [
-    [
-     5420,
-     "and strengthened"
-    ],
-    [
-     5475,
-     "to fulfil their god-given assignments"
-    ]
-   ]
-  },
-  {
-   "a": 5579,
-   "b": 5658,
-   "fig": "THE JOURNEY",
-   "lines": [
-    [
-     5579,
-     "is far from over"
-    ]
-   ]
-  },
-  {
-   "a": 5662,
-   "b": 5847,
-   "fig": "20 YEARS",
-   "lines": [
-    [
-     5662,
-     "more than"
-    ],
-    [
-     5713,
-     "ago a prophetic word declared"
-    ]
-   ]
-  },
-  {
-   "a": 5887,
-   "b": 5977,
-   "fig": "VISION",
-   "lines": [
-    [
-     5887,
-     "witnessing the unfolding of that"
-    ]
-   ]
-  },
-  {
-   "a": 5988,
-   "b": 6093,
-   "fig": "KOHIMA",
-   "lines": [
-    [
-     5988,
-     "what began so humbly"
-    ],
-    [
-     6034,
-     "in a small room in"
-    ]
-   ]
-  },
-  {
-   "a": 6100,
-   "b": 6172,
-   "fig": "A RIVER OF GRACE",
-   "lines": [
-    [
-     6100,
-     "has become"
-    ]
-   ],
-   "big": true
-  },
-  {
-   "a": 6214,
-   "b": 6300,
-   "fig": "NAGALAND",
-   "lines": [
-    [
-     6214,
-     "flowing from the mountains of"
-    ],
-    [
-     6264,
-     "to the nations"
-    ]
-   ]
-  },
-  {
-   "a": 6313,
-   "b": 6500,
-   "fig": "A RIVER",
-   "lines": [
-    [
-     6313,
-     "bringing life to churches"
-    ],
-    [
-     6396,
-     "strength to leaders"
-    ],
-    [
-     6446,
-     "hope to communities"
-    ]
-   ]
-  },
-  {
-   "a": 6504,
-   "b": 6651,
-   "fig": "THE GOSPEL",
-   "lines": [
-    [
-     6504,
-     "the transforming power of"
-    ],
-    [
-     6588,
-     "to thousands of lives"
-    ]
-   ]
-  },
-  {
-   "a": 6659,
-   "b": 6733,
-   "fig": "THOUSANDS",
-   "lines": [
-    [
-     6659,
-     "from twenty young people to"
-    ]
-   ],
-   "big": true
-  },
-  {
-   "a": 6740,
-   "b": 6830,
-   "fig": "A FAMILY OF CHURCHES",
-   "lines": [
-    [
-     6740,
-     "from one small fellowship to"
-    ]
-   ]
-  },
-  {
-   "a": 6833,
-   "b": 6895,
-   "fig": "NAGALAND",
-   "lines": [
-    [
-     6833,
-     "from the mountains of"
-    ]
-   ]
-  },
-  {
-   "a": 6897,
-   "b": 6964,
-   "fig": "NATIONS",
-   "lines": [
-    [
-     6897,
-     "to the harvest fields of the"
-    ]
-   ]
-  },
-  {
-   "a": 6972,
-   "b": 7066,
-   "fig": "FAITH HARVEST",
-   "lines": [
-    [
-     6972,
-     "this is the story of"
-    ],
-    [
-     7017,
-     "church"
-    ]
-   ],
-   "big": true
-  },
-  {
-   "a": 7078,
-   "b": 7183,
-   "fig": "TESTIMONY",
-   "lines": [
-    [
-     7078,
-     "this is the"
-    ],
-    [
-     7124,
-     "of god's faithfulness"
-    ]
-   ]
-  },
-  {
-   "a": 7186,
-   "b": 7366,
-   "fig": "HARVEST",
-   "lines": [
-    [
-     7186,
-     "the river is flowing"
-    ],
-    [
-     7227,
-     "the harvest is ready"
-    ],
-    [
-     7276,
-     "and the nations are our field"
-    ]
-   ]
-  },
-  {
-   "a": 7371,
-   "b": 7414,
-   "fig": "GOD IS GOOD",
-   "lines": []
-  },
-  {
-   "a": 7419,
-   "b": 7551,
-   "fig": "FAITHFUL",
-   "lines": [
-    [
-     7419,
-     "and he is always"
-    ],
-    [
-     7483,
-     "to fulfil his promises"
-    ]
-   ],
-   "big": true
-  }
- ],
+ "cards": [],
  "prints": {
   "build": [
    {
@@ -1386,6 +714,28 @@
     "y": 470,
     "rot": 1.8,
     "dx": -36,
+    "depth": 1
+   }
+  ],
+  "build2": [
+   {
+    "src": "img/con5.jpg",
+    "w": 1000,
+    "h": 560,
+    "x": 80,
+    "y": 120,
+    "rot": -2,
+    "dx": 26,
+    "depth": 0.9
+   },
+   {
+    "src": "img/con6.jpg",
+    "w": 900,
+    "h": 560,
+    "x": 940,
+    "y": 400,
+    "rot": 2.5,
+    "dx": -26,
     "depth": 1
    }
   ],
@@ -1740,9 +1090,10 @@
   {
    "a": 156,
    "out": 222,
+   "side": "l",
    "rows": [
     {
-     "y": 760,
+     "y": 490,
      "s": "s",
      "words": [
       {
@@ -1766,11 +1117,11 @@
        "gold": true
       }
      ],
-     "x": 960,
+     "x": 540,
      "align": "center"
     },
     {
-     "y": 842,
+     "y": 578,
      "s": "b",
      "words": [
       {
@@ -1778,7 +1129,7 @@
        "t": "GRACE"
       }
      ],
-     "x": 960,
+     "x": 540,
      "align": "center"
     }
    ]
@@ -1838,7 +1189,7 @@
    "out": 332,
    "rows": [
     {
-     "y": 785,
+     "y": 480,
      "s": "m",
      "words": [
       {
@@ -1850,7 +1201,7 @@
        "t": "BLESSING"
       }
      ],
-     "x": 960,
+     "x": 520,
      "align": "center"
     }
    ]
@@ -1887,10 +1238,10 @@
   },
   {
    "a": 373,
-   "out": 462,
+   "out": 450,
    "rows": [
     {
-     "y": 738,
+     "y": 420,
      "s": "s",
      "words": [
       {
@@ -1914,11 +1265,11 @@
        "gold": true
       }
      ],
-     "x": 960,
+     "x": 470,
      "align": "center"
     },
     {
-     "y": 820,
+     "y": 500,
      "s": "b",
      "words": [
       {
@@ -1926,7 +1277,7 @@
        "t": "2002"
       }
      ],
-     "x": 960,
+     "x": 470,
      "align": "center"
     }
    ]
@@ -2021,7 +1372,7 @@
   },
   {
    "a": 618,
-   "out": 760,
+   "out": 694,
    "rows": [
     {
      "y": 470,
@@ -2056,6 +1407,4527 @@
      "x": 960,
      "align": "center"
     }
+   ]
+  },
+  {
+   "a": 694,
+   "out": 785,
+   "rows": [
+    {
+     "y": 796,
+     "s": "s",
+     "size": 30,
+     "x": 960,
+     "words": [
+      {
+       "f": 697,
+       "t": "WHAT"
+      },
+      {
+       "f": 708,
+       "t": "SEEMED"
+      },
+      {
+       "f": 722,
+       "t": "LIKE"
+      },
+      {
+       "f": 729,
+       "t": "AN"
+      },
+      {
+       "f": 735,
+       "t": "INSIGNIFICANT"
+      }
+     ]
+    },
+    {
+     "y": 867,
+     "s": "b",
+     "size": 88,
+     "x": 960,
+     "words": [
+      {
+       "f": 765,
+       "t": "BEGINNING"
+      }
+     ]
+    }
+   ],
+   "i": 0,
+   "key": "697",
+   "pos": "lo",
+   "shade": [
+    960,
+    845
+   ]
+  },
+  {
+   "a": 785,
+   "out": 928,
+   "rows": [
+    {
+     "y": 796,
+     "s": "s",
+     "size": 30,
+     "x": 960,
+     "words": [
+      {
+       "f": 788,
+       "t": "WAS",
+       "gold": true
+      },
+      {
+       "f": 799,
+       "t": "IN",
+       "gold": true
+      },
+      {
+       "f": 807,
+       "t": "FACT",
+       "gold": true
+      },
+      {
+       "f": 823,
+       "t": "THE",
+       "gold": true
+      },
+      {
+       "f": 833,
+       "t": "BEGINNING",
+       "gold": true
+      },
+      {
+       "f": 851,
+       "t": "OF",
+       "gold": true
+      },
+      {
+       "f": 859,
+       "t": "SOMETHING",
+       "gold": true
+      }
+     ]
+    },
+    {
+     "y": 867,
+     "s": "b",
+     "size": 88,
+     "x": 960,
+     "words": [
+      {
+       "f": 881,
+       "t": "MUCH"
+      },
+      {
+       "f": 897,
+       "t": "GREATER"
+      }
+     ]
+    }
+   ],
+   "i": 1,
+   "key": "788",
+   "pos": "lo",
+   "shade": [
+    960,
+    845
+   ]
+  },
+  {
+   "a": 928,
+   "out": 1023,
+   "rows": [
+    {
+     "y": 796,
+     "s": "s",
+     "size": 30,
+     "x": 960,
+     "words": [
+      {
+       "f": 931,
+       "t": "UNDER"
+      },
+      {
+       "f": 943,
+       "t": "THE"
+      },
+      {
+       "f": 948,
+       "t": "LEADERSHIP"
+      },
+      {
+       "f": 964,
+       "t": "OF"
+      },
+      {
+       "f": 979,
+       "t": "PASTOR"
+      }
+     ]
+    },
+    {
+     "y": 867,
+     "s": "b",
+     "size": 88,
+     "x": 960,
+     "words": [
+      {
+       "f": 995,
+       "t": "SHAN"
+      },
+      {
+       "f": 1010,
+       "t": "KIKON"
+      }
+     ]
+    }
+   ],
+   "i": 2,
+   "key": "931",
+   "pos": "lo",
+   "shade": [
+    960,
+    845
+   ]
+  },
+  {
+   "a": 1023,
+   "out": 1075,
+   "rows": [
+    {
+     "y": 796,
+     "s": "s",
+     "size": 30,
+     "x": 960,
+     "words": [
+      {
+       "f": 1026,
+       "t": "THAT"
+      },
+      {
+       "f": 1035,
+       "t": "SMALL"
+      },
+      {
+       "f": 1047,
+       "t": "GATHERING"
+      }
+     ]
+    },
+    {
+     "y": 867,
+     "s": "b",
+     "size": 88,
+     "x": 960,
+     "words": [
+      {
+       "f": 1066,
+       "t": "GREW"
+      }
+     ]
+    }
+   ],
+   "i": 3,
+   "key": "1026",
+   "pos": "lo",
+   "shade": [
+    960,
+    845
+   ]
+  },
+  {
+   "a": 1075,
+   "out": 1206,
+   "rows": [
+    {
+     "y": 796,
+     "s": "s",
+     "size": 30,
+     "x": 960,
+     "words": [
+      {
+       "f": 1078,
+       "t": "INTO",
+       "gold": true
+      },
+      {
+       "f": 1088,
+       "t": "WHAT",
+       "gold": true
+      },
+      {
+       "f": 1095,
+       "t": "IS",
+       "gold": true
+      },
+      {
+       "f": 1106,
+       "t": "NOW",
+       "gold": true
+      },
+      {
+       "f": 1124,
+       "t": "KNOWN",
+       "gold": true
+      },
+      {
+       "f": 1138,
+       "t": "AS",
+       "gold": true
+      }
+     ]
+    },
+    {
+     "y": 867,
+     "s": "b",
+     "size": 88,
+     "x": 960,
+     "words": [
+      {
+       "f": 1151,
+       "t": "FAITH"
+      },
+      {
+       "f": 1166,
+       "t": "HARVEST"
+      },
+      {
+       "f": 1183,
+       "t": "CHURCH"
+      }
+     ]
+    }
+   ],
+   "i": 4,
+   "key": "1078",
+   "pos": "lo",
+   "shade": [
+    960,
+    845
+   ]
+  },
+  {
+   "a": 1206,
+   "out": 1255,
+   "rows": [
+    {
+     "y": 823,
+     "s": "b",
+     "size": 88,
+     "x": 960,
+     "words": [
+      {
+       "f": 1209,
+       "t": "OPPOSITION"
+      }
+     ]
+    },
+    {
+     "y": 894,
+     "s": "s",
+     "size": 30,
+     "x": 960,
+     "words": [
+      {
+       "f": 1239,
+       "t": "CAME"
+      }
+     ]
+    }
+   ],
+   "i": 5,
+   "key": "1209",
+   "pos": "lo",
+   "shade": [
+    960,
+    845
+   ]
+  },
+  {
+   "a": 1255,
+   "out": 1296,
+   "rows": [
+    {
+     "y": 823,
+     "s": "b",
+     "size": 88,
+     "x": 960,
+     "words": [
+      {
+       "f": 1258,
+       "t": "CHALLENGES"
+      }
+     ]
+    },
+    {
+     "y": 894,
+     "s": "s",
+     "size": 30,
+     "x": 960,
+     "words": [
+      {
+       "f": 1281,
+       "t": "AROSE"
+      }
+     ]
+    }
+   ],
+   "i": 6,
+   "key": "1258",
+   "pos": "lo",
+   "shade": [
+    960,
+    845
+   ]
+  },
+  {
+   "a": 1296,
+   "out": 1413,
+   "rows": [
+    {
+     "y": 796,
+     "s": "s",
+     "size": 30,
+     "x": 960,
+     "words": [
+      {
+       "f": 1299,
+       "t": "BUT",
+       "gold": true
+      },
+      {
+       "f": 1308,
+       "t": "NOTHING",
+       "gold": true
+      },
+      {
+       "f": 1323,
+       "t": "COULD",
+       "gold": true
+      },
+      {
+       "f": 1332,
+       "t": "STOP",
+       "gold": true
+      },
+      {
+       "f": 1347,
+       "t": "WHAT",
+       "gold": true
+      },
+      {
+       "f": 1358,
+       "t": "GOD",
+       "gold": true
+      },
+      {
+       "f": 1373,
+       "t": "HAD",
+       "gold": true
+      }
+     ]
+    },
+    {
+     "y": 867,
+     "s": "b",
+     "size": 88,
+     "x": 960,
+     "words": [
+      {
+       "f": 1383,
+       "t": "ORDAINED"
+      }
+     ]
+    }
+   ],
+   "i": 7,
+   "key": "1299",
+   "pos": "lo",
+   "shade": [
+    960,
+    845
+   ]
+  },
+  {
+   "a": 1413,
+   "out": 1522,
+   "rows": [
+    {
+     "y": 482,
+     "s": "s",
+     "size": 30,
+     "x": 1380,
+     "words": [
+      {
+       "f": 1416,
+       "t": "WITH"
+      },
+      {
+       "f": 1425,
+       "t": "AN"
+      },
+      {
+       "f": 1431,
+       "t": "UNCOMPROMISING"
+      }
+     ]
+    },
+    {
+     "y": 526,
+     "s": "s",
+     "size": 30,
+     "x": 1380,
+     "words": [
+      {
+       "f": 1458,
+       "t": "COMMITMENT"
+      },
+      {
+       "f": 1485,
+       "t": "TO"
+      }
+     ]
+    },
+    {
+     "y": 584,
+     "s": "b",
+     "size": 65,
+     "x": 1380,
+     "words": [
+      {
+       "f": 1490,
+       "t": "THE"
+      },
+      {
+       "f": 1496,
+       "t": "WORD"
+      },
+      {
+       "f": 1504,
+       "t": "OF"
+      },
+      {
+       "f": 1510,
+       "t": "GOD"
+      }
+     ]
+    }
+   ],
+   "i": 8,
+   "key": "1416",
+   "pos": "r",
+   "side": "r"
+  },
+  {
+   "a": 1522,
+   "out": 1665,
+   "rows": [
+    {
+     "y": 774,
+     "s": "s",
+     "size": 30,
+     "x": 960,
+     "words": [
+      {
+       "f": 1525,
+       "t": "A"
+      },
+      {
+       "f": 1531,
+       "t": "RADICAL"
+      },
+      {
+       "f": 1549,
+       "t": "MESSAGE"
+      },
+      {
+       "f": 1567,
+       "t": "OF"
+      }
+     ]
+    },
+    {
+     "y": 845,
+     "s": "b",
+     "size": 88,
+     "x": 960,
+     "words": [
+      {
+       "f": 1576,
+       "t": "GRACE"
+      },
+      {
+       "f": 1591,
+       "t": "AND"
+      },
+      {
+       "f": 1606,
+       "t": "FAITH"
+      }
+     ]
+    },
+    {
+     "y": 916,
+     "s": "s",
+     "size": 30,
+     "x": 960,
+     "words": [
+      {
+       "f": 1620,
+       "t": "BEGAN"
+      },
+      {
+       "f": 1635,
+       "t": "TO"
+      },
+      {
+       "f": 1642,
+       "t": "RESOUND"
+      }
+     ]
+    }
+   ],
+   "i": 9,
+   "key": "1525",
+   "pos": "lo",
+   "shade": [
+    960,
+    845
+   ]
+  },
+  {
+   "a": 1665,
+   "out": 1751,
+   "rows": [
+    {
+     "y": 796,
+     "s": "s",
+     "size": 30,
+     "x": 960,
+     "words": [
+      {
+       "f": 1668,
+       "t": "THE",
+       "gold": true
+      },
+      {
+       "f": 1679,
+       "t": "POWER",
+       "gold": true
+      },
+      {
+       "f": 1691,
+       "t": "OF",
+       "gold": true
+      },
+      {
+       "f": 1697,
+       "t": "GOD",
+       "gold": true
+      },
+      {
+       "f": 1709,
+       "t": "WAS",
+       "gold": true
+      }
+     ]
+    },
+    {
+     "y": 867,
+     "s": "b",
+     "size": 88,
+     "x": 960,
+     "words": [
+      {
+       "f": 1716,
+       "t": "DEMONSTRATED"
+      }
+     ]
+    }
+   ],
+   "i": 10,
+   "key": "1668",
+   "pos": "lo",
+   "shade": [
+    960,
+    845
+   ]
+  },
+  {
+   "a": 1751,
+   "out": 1804,
+   "rows": [
+    {
+     "y": 796,
+     "s": "s",
+     "size": 30,
+     "x": 960,
+     "words": [
+      {
+       "f": 1754,
+       "t": "LIVES"
+      },
+      {
+       "f": 1774,
+       "t": "WERE"
+      }
+     ]
+    },
+    {
+     "y": 867,
+     "s": "b",
+     "size": 88,
+     "x": 960,
+     "words": [
+      {
+       "f": 1781,
+       "t": "TRANSFORMED"
+      }
+     ]
+    }
+   ],
+   "i": 11,
+   "key": "1754",
+   "pos": "lo",
+   "shade": [
+    960,
+    845
+   ]
+  },
+  {
+   "a": 1804,
+   "out": 1913,
+   "rows": [
+    {
+     "y": 796,
+     "s": "s",
+     "size": 30,
+     "x": 960,
+     "words": [
+      {
+       "f": 1807,
+       "t": "AND"
+      },
+      {
+       "f": 1814,
+       "t": "THE"
+      },
+      {
+       "f": 1822,
+       "t": "GIFTS"
+      },
+      {
+       "f": 1837,
+       "t": "OF"
+      },
+      {
+       "f": 1842,
+       "t": "THE"
+      },
+      {
+       "f": 1848,
+       "t": "HOLY"
+      },
+      {
+       "f": 1859,
+       "t": "SPIRIT"
+      },
+      {
+       "f": 1874,
+       "t": "WERE"
+      }
+     ]
+    },
+    {
+     "y": 867,
+     "s": "b",
+     "size": 88,
+     "x": 960,
+     "words": [
+      {
+       "f": 1884,
+       "t": "RELEASED"
+      }
+     ]
+    }
+   ],
+   "i": 12,
+   "key": "1807",
+   "pos": "lo",
+   "shade": [
+    960,
+    845
+   ]
+  },
+  {
+   "a": 1913,
+   "out": 1991,
+   "rows": [
+    {
+     "y": 491,
+     "s": "s",
+     "size": 30,
+     "x": 960,
+     "words": [
+      {
+       "f": 1916,
+       "t": "WHAT",
+       "gold": true
+      },
+      {
+       "f": 1930,
+       "t": "BEGAN",
+       "gold": true
+      },
+      {
+       "f": 1945,
+       "t": "AS",
+       "gold": true
+      },
+      {
+       "f": 1953,
+       "t": "A",
+       "gold": true
+      },
+      {
+       "f": 1956,
+       "t": "SMALL",
+       "gold": true
+      }
+     ]
+    },
+    {
+     "y": 562,
+     "s": "b",
+     "size": 88,
+     "x": 960,
+     "words": [
+      {
+       "f": 1967,
+       "t": "FELLOWSHIP"
+      }
+     ]
+    }
+   ],
+   "i": 13,
+   "key": "1916",
+   "pos": "c",
+   "shade": [
+    960,
+    540
+   ]
+  },
+  {
+   "a": 1991,
+   "out": 2081,
+   "rows": [
+    {
+     "y": 796,
+     "s": "s",
+     "size": 30,
+     "x": 960,
+     "words": [
+      {
+       "f": 1994,
+       "t": "SOON"
+      },
+      {
+       "f": 2012,
+       "t": "BECAME"
+      },
+      {
+       "f": 2029,
+       "t": "A"
+      },
+      {
+       "f": 2036,
+       "t": "GROWING"
+      }
+     ]
+    },
+    {
+     "y": 867,
+     "s": "b",
+     "size": 88,
+     "x": 960,
+     "words": [
+      {
+       "f": 2060,
+       "t": "MOVEMENT"
+      }
+     ]
+    }
+   ],
+   "i": 14,
+   "key": "1994",
+   "pos": "lo",
+   "shade": [
+    960,
+    845
+   ]
+  },
+  {
+   "a": 2081,
+   "out": 2142,
+   "rows": [
+    {
+     "y": 796,
+     "s": "s",
+     "size": 30,
+     "x": 960,
+     "words": [
+      {
+       "f": 2084,
+       "t": "A"
+      },
+      {
+       "f": 2091,
+       "t": "PASSION"
+      },
+      {
+       "f": 2106,
+       "t": "FOR"
+      }
+     ]
+    },
+    {
+     "y": 867,
+     "s": "b",
+     "size": 88,
+     "x": 960,
+     "words": [
+      {
+       "f": 2112,
+       "t": "EVANGELISM"
+      }
+     ]
+    }
+   ],
+   "i": 15,
+   "key": "2084",
+   "pos": "lo",
+   "shade": [
+    960,
+    845
+   ]
+  },
+  {
+   "a": 2142,
+   "out": 2193,
+   "rows": [
+    {
+     "y": 796,
+     "s": "s",
+     "size": 30,
+     "x": 960,
+     "words": [
+      {
+       "f": 2145,
+       "t": "A",
+       "gold": true
+      },
+      {
+       "f": 2152,
+       "t": "BURDEN",
+       "gold": true
+      },
+      {
+       "f": 2168,
+       "t": "FOR",
+       "gold": true
+      }
+     ]
+    },
+    {
+     "y": 867,
+     "s": "b",
+     "size": 88,
+     "x": 960,
+     "words": [
+      {
+       "f": 2173,
+       "t": "THE"
+      },
+      {
+       "f": 2179,
+       "t": "LOST"
+      }
+     ]
+    }
+   ],
+   "i": 16,
+   "key": "2145",
+   "pos": "lo",
+   "shade": [
+    960,
+    845
+   ]
+  },
+  {
+   "a": 2193,
+   "out": 2254,
+   "rows": [
+    {
+     "y": 796,
+     "s": "s",
+     "size": 30,
+     "x": 960,
+     "words": [
+      {
+       "f": 2196,
+       "t": "A"
+      },
+      {
+       "f": 2204,
+       "t": "VISION"
+      },
+      {
+       "f": 2220,
+       "t": "FOR"
+      }
+     ]
+    },
+    {
+     "y": 867,
+     "s": "b",
+     "size": 88,
+     "x": 960,
+     "words": [
+      {
+       "f": 2226,
+       "t": "THE"
+      },
+      {
+       "f": 2233,
+       "t": "NATIONS"
+      }
+     ]
+    }
+   ],
+   "i": 17,
+   "key": "2196",
+   "pos": "lo",
+   "shade": [
+    960,
+    845
+   ]
+  },
+  {
+   "a": 2254,
+   "out": 2302,
+   "rows": [
+    {
+     "y": 796,
+     "s": "s",
+     "size": 30,
+     "x": 960,
+     "words": [
+      {
+       "f": 2257,
+       "t": "AND"
+      },
+      {
+       "f": 2264,
+       "t": "THE"
+      }
+     ]
+    },
+    {
+     "y": 867,
+     "s": "b",
+     "size": 88,
+     "x": 960,
+     "words": [
+      {
+       "f": 2271,
+       "t": "HARVEST"
+      },
+      {
+       "f": 2287,
+       "t": "FIELDS"
+      }
+     ]
+    }
+   ],
+   "i": 18,
+   "key": "2257",
+   "pos": "lo",
+   "shade": [
+    960,
+    845
+   ]
+  },
+  {
+   "a": 2302,
+   "out": 2391,
+   "rows": [
+    {
+     "y": 796,
+     "s": "s",
+     "size": 30,
+     "x": 960,
+     "words": [
+      {
+       "f": 2305,
+       "t": "BEYOND",
+       "gold": true
+      },
+      {
+       "f": 2323,
+       "t": "NAGALAND",
+       "gold": true
+      },
+      {
+       "f": 2342,
+       "t": "BEGAN",
+       "gold": true
+      },
+      {
+       "f": 2360,
+       "t": "TO",
+       "gold": true
+      }
+     ]
+    },
+    {
+     "y": 867,
+     "s": "b",
+     "size": 88,
+     "x": 960,
+     "words": [
+      {
+       "f": 2369,
+       "t": "OPEN"
+      }
+     ]
+    }
+   ],
+   "i": 19,
+   "key": "2305",
+   "pos": "lo",
+   "shade": [
+    960,
+    845
+   ]
+  },
+  {
+   "a": 2391,
+   "out": 2499,
+   "rows": [
+    {
+     "y": 823,
+     "s": "b",
+     "size": 88,
+     "x": 960,
+     "words": [
+      {
+       "f": 2394,
+       "t": "TODAY"
+      }
+     ]
+    },
+    {
+     "y": 894,
+     "s": "s",
+     "size": 30,
+     "x": 960,
+     "words": [
+      {
+       "f": 2420,
+       "t": "THE"
+      },
+      {
+       "f": 2428,
+       "t": "STORY"
+      },
+      {
+       "f": 2445,
+       "t": "IS"
+      },
+      {
+       "f": 2452,
+       "t": "STILL"
+      },
+      {
+       "f": 2467,
+       "t": "UNFOLDING"
+      }
+     ]
+    }
+   ],
+   "i": 20,
+   "key": "2394",
+   "pos": "lo",
+   "shade": [
+    960,
+    845
+   ]
+  },
+  {
+   "a": 2499,
+   "out": 2607,
+   "rows": [
+    {
+     "y": 774,
+     "s": "s",
+     "size": 30,
+     "x": 960,
+     "words": [
+      {
+       "f": 2502,
+       "t": "MORE"
+      },
+      {
+       "f": 2513,
+       "t": "THAN"
+      }
+     ]
+    },
+    {
+     "y": 845,
+     "s": "b",
+     "size": 88,
+     "x": 960,
+     "words": [
+      {
+       "f": 2532,
+       "t": "3,000"
+      }
+     ]
+    },
+    {
+     "y": 916,
+     "s": "s",
+     "size": 30,
+     "x": 960,
+     "words": [
+      {
+       "f": 2550,
+       "t": "PEOPLE"
+      },
+      {
+       "f": 2570,
+       "t": "GATHER"
+      },
+      {
+       "f": 2588,
+       "t": "EVERY"
+      },
+      {
+       "f": 2598,
+       "t": "WEEK"
+      }
+     ]
+    }
+   ],
+   "i": 21,
+   "key": "2502",
+   "pos": "lo",
+   "shade": [
+    960,
+    845
+   ]
+  },
+  {
+   "a": 2607,
+   "out": 2682,
+   "rows": [
+    {
+     "y": 774,
+     "s": "s",
+     "size": 30,
+     "x": 960,
+     "words": [
+      {
+       "f": 2610,
+       "t": "ACROSS",
+       "gold": true
+      }
+     ]
+    },
+    {
+     "y": 845,
+     "s": "b",
+     "size": 88,
+     "x": 960,
+     "words": [
+      {
+       "f": 2626,
+       "t": "FIVE"
+      },
+      {
+       "f": 2643,
+       "t": "CAMPUSES"
+      }
+     ]
+    },
+    {
+     "y": 916,
+     "s": "s",
+     "size": 30,
+     "x": 960,
+     "words": [
+      {
+       "f": 2660,
+       "t": "IN",
+       "gold": true
+      },
+      {
+       "f": 2672,
+       "t": "NAGALAND",
+       "gold": true
+      }
+     ]
+    }
+   ],
+   "i": 22,
+   "key": "2610",
+   "pos": "lo",
+   "shade": [
+    960,
+    845
+   ]
+  },
+  {
+   "a": 2682,
+   "out": 2749,
+   "rows": [
+    {
+     "y": 796,
+     "s": "s",
+     "size": 30,
+     "x": 960,
+     "words": [
+      {
+       "f": 2685,
+       "t": "AND"
+      },
+      {
+       "f": 2693,
+       "t": "THROUGH"
+      }
+     ]
+    },
+    {
+     "y": 867,
+     "s": "b",
+     "size": 88,
+     "x": 960,
+     "words": [
+      {
+       "f": 2703,
+       "t": "ONLINE"
+      },
+      {
+       "f": 2723,
+       "t": "MINISTRY"
+      }
+     ]
+    }
+   ],
+   "i": 23,
+   "key": "2685",
+   "pos": "lo",
+   "shade": [
+    960,
+    845
+   ]
+  },
+  {
+   "a": 2749,
+   "out": 2816,
+   "rows": [
+    {
+     "y": 796,
+     "s": "s",
+     "size": 30,
+     "x": 960,
+     "words": [
+      {
+       "f": 2752,
+       "t": "MORE"
+      },
+      {
+       "f": 2761,
+       "t": "THAN"
+      }
+     ]
+    },
+    {
+     "y": 867,
+     "s": "b",
+     "size": 88,
+     "x": 960,
+     "words": [
+      {
+       "f": 2769,
+       "t": "SIXTY"
+      },
+      {
+       "f": 2784,
+       "t": "BRANCH"
+      },
+      {
+       "f": 2801,
+       "t": "CHURCHES"
+      }
+     ]
+    }
+   ],
+   "i": 24,
+   "key": "2752",
+   "pos": "lo",
+   "shade": [
+    960,
+    845
+   ]
+  },
+  {
+   "a": 2816,
+   "out": 2921,
+   "rows": [
+    {
+     "y": 796,
+     "s": "s",
+     "size": 30,
+     "x": 960,
+     "words": [
+      {
+       "f": 2819,
+       "t": "ARE",
+       "gold": true
+      },
+      {
+       "f": 2826,
+       "t": "NOW",
+       "gold": true
+      },
+      {
+       "f": 2836,
+       "t": "PART",
+       "gold": true
+      },
+      {
+       "f": 2843,
+       "t": "OF",
+       "gold": true
+      },
+      {
+       "f": 2848,
+       "t": "THE",
+       "gold": true
+      },
+      {
+       "f": 2854,
+       "t": "FAMILY",
+       "gold": true
+      },
+      {
+       "f": 2869,
+       "t": "OF",
+       "gold": true
+      }
+     ]
+    },
+    {
+     "y": 867,
+     "s": "b",
+     "size": 87,
+     "x": 960,
+     "words": [
+      {
+       "f": 2876,
+       "t": "FAITH"
+      },
+      {
+       "f": 2884,
+       "t": "HARVEST"
+      },
+      {
+       "f": 2899,
+       "t": "CHURCHES"
+      }
+     ]
+    }
+   ],
+   "i": 25,
+   "key": "2819",
+   "pos": "lo",
+   "shade": [
+    960,
+    845
+   ]
+  },
+  {
+   "a": 2921,
+   "out": 3046,
+   "rows": [
+    {
+     "y": 800,
+     "s": "s",
+     "size": 30,
+     "x": 960,
+     "words": [
+      {
+       "f": 2924,
+       "t": "EXTENDING"
+      },
+      {
+       "f": 2948,
+       "t": "ACROSS"
+      }
+     ]
+    },
+    {
+     "y": 867,
+     "s": "b",
+     "size": 80,
+     "x": 960,
+     "words": [
+      {
+       "f": 2970,
+       "t": "INDIA,"
+      },
+      {
+       "f": 2992,
+       "t": "NEPAL"
+      },
+      {
+       "f": 3014,
+       "t": "AND"
+      },
+      {
+       "f": 3032,
+       "t": "MYANMAR"
+      }
+     ]
+    }
+   ],
+   "i": 26,
+   "key": "2924",
+   "pos": "lo",
+   "shade": [
+    960,
+    845
+   ]
+  },
+  {
+   "a": 3046,
+   "out": 3185,
+   "rows": [
+    {
+     "y": 798,
+     "s": "s",
+     "size": 30,
+     "x": 960,
+     "words": [
+      {
+       "f": 3049,
+       "t": "BUT"
+      },
+      {
+       "f": 3059,
+       "t": "THE"
+      },
+      {
+       "f": 3066,
+       "t": "VISION"
+      },
+      {
+       "f": 3085,
+       "t": "HAS"
+      },
+      {
+       "f": 3095,
+       "t": "NEVER"
+      },
+      {
+       "f": 3105,
+       "t": "BEEN"
+      },
+      {
+       "f": 3120,
+       "t": "LIMITED"
+      },
+      {
+       "f": 3134,
+       "t": "BY"
+      }
+     ]
+    },
+    {
+     "y": 867,
+     "s": "b",
+     "size": 84,
+     "x": 960,
+     "words": [
+      {
+       "f": 3140,
+       "t": "GEOGRAPHICAL"
+      },
+      {
+       "f": 3168,
+       "t": "BOUNDARIES"
+      }
+     ]
+    }
+   ],
+   "i": 27,
+   "key": "3049",
+   "pos": "lo",
+   "shade": [
+    960,
+    845
+   ]
+  },
+  {
+   "a": 3185,
+   "out": 3274,
+   "rows": [
+    {
+     "y": 796,
+     "s": "s",
+     "size": 30,
+     "x": 960,
+     "words": [
+      {
+       "f": 3188,
+       "t": "THE",
+       "gold": true
+      },
+      {
+       "f": 3208,
+       "t": "VISION",
+       "gold": true
+      },
+      {
+       "f": 3228,
+       "t": "IS",
+       "gold": true
+      }
+     ]
+    },
+    {
+     "y": 867,
+     "s": "b",
+     "size": 88,
+     "x": 960,
+     "words": [
+      {
+       "f": 3239,
+       "t": "THE"
+      },
+      {
+       "f": 3246,
+       "t": "NATIONS"
+      }
+     ]
+    }
+   ],
+   "i": 28,
+   "key": "3188",
+   "pos": "lo",
+   "shade": [
+    960,
+    845
+   ]
+  },
+  {
+   "a": 3274,
+   "out": 3366,
+   "rows": [
+    {
+     "y": 804,
+     "s": "s",
+     "size": 30,
+     "x": 960,
+     "words": [
+      {
+       "f": 3277,
+       "t": "THROUGH"
+      },
+      {
+       "f": 3284,
+       "t": "THE"
+      },
+      {
+       "f": 3291,
+       "t": "FOUR"
+      },
+      {
+       "f": 3300,
+       "t": "MONTHS"
+      }
+     ]
+    },
+    {
+     "y": 867,
+     "s": "b",
+     "size": 74,
+     "x": 960,
+     "words": [
+      {
+       "f": 3314,
+       "t": "FAITH"
+      },
+      {
+       "f": 3328,
+       "t": "HARVEST"
+      },
+      {
+       "f": 3341,
+       "t": "BIBLE"
+      },
+      {
+       "f": 3355,
+       "t": "SCHOOL"
+      }
+     ]
+    }
+   ],
+   "i": 29,
+   "key": "3277",
+   "pos": "lo",
+   "shade": [
+    960,
+    845
+   ]
+  },
+  {
+   "a": 3366,
+   "out": 3508,
+   "rows": [
+    {
+     "y": 774,
+     "s": "s",
+     "size": 30,
+     "x": 960,
+     "words": [
+      {
+       "f": 3369,
+       "t": "MEN"
+      },
+      {
+       "f": 3380,
+       "t": "AND"
+      },
+      {
+       "f": 3391,
+       "t": "WOMEN"
+      },
+      {
+       "f": 3406,
+       "t": "ARE"
+      },
+      {
+       "f": 3414,
+       "t": "GROUNDED"
+      },
+      {
+       "f": 3430,
+       "t": "IN"
+      },
+      {
+       "f": 3435,
+       "t": "THE"
+      },
+      {
+       "f": 3440,
+       "t": "UNCHANGING"
+      }
+     ]
+    },
+    {
+     "y": 818,
+     "s": "s",
+     "size": 30,
+     "x": 960,
+     "words": [
+      {
+       "f": 3462,
+       "t": "TRUTHS"
+      },
+      {
+       "f": 3474,
+       "t": "OF"
+      }
+     ]
+    },
+    {
+     "y": 889,
+     "s": "b",
+     "size": 88,
+     "x": 960,
+     "words": [
+      {
+       "f": 3480,
+       "t": "GOD'S"
+      },
+      {
+       "f": 3495,
+       "t": "WORD"
+      }
+     ]
+    }
+   ],
+   "i": 30,
+   "key": "3369",
+   "pos": "lo",
+   "shade": [
+    960,
+    845
+   ]
+  },
+  {
+   "a": 3508,
+   "out": 3552,
+   "rows": [
+    {
+     "y": 823,
+     "s": "b",
+     "size": 88,
+     "x": 960,
+     "words": [
+      {
+       "f": 3511,
+       "t": "STRENGTHENED"
+      }
+     ]
+    },
+    {
+     "y": 894,
+     "s": "s",
+     "size": 30,
+     "x": 960,
+     "words": [
+      {
+       "f": 3533,
+       "t": "IN",
+       "gold": true
+      },
+      {
+       "f": 3539,
+       "t": "FAITH",
+       "gold": true
+      }
+     ]
+    }
+   ],
+   "i": 31,
+   "key": "3511",
+   "pos": "lo",
+   "shade": [
+    960,
+    845
+   ]
+  },
+  {
+   "a": 3552,
+   "out": 3650,
+   "rows": [
+    {
+     "y": 236,
+     "s": "s",
+     "size": 30,
+     "x": 960,
+     "words": [
+      {
+       "f": 3555,
+       "t": "AND"
+      },
+      {
+       "f": 3563,
+       "t": "EQUIPPED"
+      },
+      {
+       "f": 3583,
+       "t": "FOR"
+      },
+      {
+       "f": 3589,
+       "t": "THE"
+      },
+      {
+       "f": 3593,
+       "t": "GREAT"
+      }
+     ]
+    },
+    {
+     "y": 307,
+     "s": "b",
+     "size": 88,
+     "x": 960,
+     "words": [
+      {
+       "f": 3605,
+       "t": "HARVEST"
+      },
+      {
+       "f": 3621,
+       "t": "OF"
+      },
+      {
+       "f": 3627,
+       "t": "SOULS"
+      }
+     ]
+    }
+   ],
+   "i": 32,
+   "key": "3555",
+   "pos": "hi",
+   "shade": [
+    960,
+    285
+   ]
+  },
+  {
+   "a": 3650,
+   "out": 3741,
+   "rows": [
+    {
+     "y": 804,
+     "s": "s",
+     "size": 30,
+     "x": 960,
+     "words": [
+      {
+       "f": 3653,
+       "t": "THROUGH"
+      },
+      {
+       "f": 3663,
+       "t": "THE"
+      },
+      {
+       "f": 3673,
+       "t": "THREE"
+      },
+      {
+       "f": 3683,
+       "t": "WEEKS"
+      }
+     ]
+    },
+    {
+     "y": 867,
+     "s": "b",
+     "size": 74,
+     "x": 960,
+     "words": [
+      {
+       "f": 3693,
+       "t": "SCHOOL"
+      },
+      {
+       "f": 3708,
+       "t": "OF"
+      },
+      {
+       "f": 3713,
+       "t": "THE"
+      },
+      {
+       "f": 3718,
+       "t": "SUPERNATURAL"
+      }
+     ]
+    }
+   ],
+   "i": 33,
+   "key": "3653",
+   "pos": "lo",
+   "shade": [
+    960,
+    845
+   ]
+  },
+  {
+   "a": 3741,
+   "out": 3841,
+   "rows": [
+    {
+     "y": 796,
+     "s": "s",
+     "size": 30,
+     "x": 960,
+     "words": [
+      {
+       "f": 3744,
+       "t": "PASTORS",
+       "gold": true
+      },
+      {
+       "f": 3770,
+       "t": "AND",
+       "gold": true
+      },
+      {
+       "f": 3777,
+       "t": "LEADERS",
+       "gold": true
+      },
+      {
+       "f": 3800,
+       "t": "ARE",
+       "gold": true
+      }
+     ]
+    },
+    {
+     "y": 867,
+     "s": "b",
+     "size": 88,
+     "x": 960,
+     "words": [
+      {
+       "f": 3807,
+       "t": "TRAINED"
+      },
+      {
+       "f": 3824,
+       "t": "AND"
+      },
+      {
+       "f": 3832,
+       "t": "RELEASED"
+      }
+     ]
+    }
+   ],
+   "i": 34,
+   "key": "3744",
+   "pos": "lo",
+   "shade": [
+    960,
+    845
+   ]
+  },
+  {
+   "a": 3841,
+   "out": 3937,
+   "rows": [
+    {
+     "y": 774,
+     "s": "s",
+     "size": 30,
+     "x": 960,
+     "words": [
+      {
+       "f": 3844,
+       "t": "TO"
+      },
+      {
+       "f": 3857,
+       "t": "MINISTER"
+      },
+      {
+       "f": 3875,
+       "t": "IN"
+      },
+      {
+       "f": 3880,
+       "t": "THE"
+      }
+     ]
+    },
+    {
+     "y": 845,
+     "s": "b",
+     "size": 88,
+     "x": 960,
+     "words": [
+      {
+       "f": 3888,
+       "t": "POWER"
+      }
+     ]
+    },
+    {
+     "y": 916,
+     "s": "s",
+     "size": 30,
+     "x": 960,
+     "words": [
+      {
+       "f": 3895,
+       "t": "OF"
+      },
+      {
+       "f": 3900,
+       "t": "THE"
+      },
+      {
+       "f": 3904,
+       "t": "HOLY"
+      },
+      {
+       "f": 3916,
+       "t": "SPIRIT"
+      }
+     ]
+    }
+   ],
+   "i": 35,
+   "key": "3844",
+   "pos": "lo",
+   "shade": [
+    960,
+    845
+   ]
+  },
+  {
+   "a": 3937,
+   "out": 3997,
+   "rows": [
+    {
+     "y": 796,
+     "s": "s",
+     "size": 30,
+     "x": 960,
+     "words": [
+      {
+       "f": 3940,
+       "t": "OPERATING"
+      },
+      {
+       "f": 3967,
+       "t": "IN"
+      },
+      {
+       "f": 3973,
+       "t": "ITS"
+      }
+     ]
+    },
+    {
+     "y": 867,
+     "s": "b",
+     "size": 88,
+     "x": 960,
+     "words": [
+      {
+       "f": 3981,
+       "t": "GIFTS"
+      }
+     ]
+    }
+   ],
+   "i": 36,
+   "key": "3940",
+   "pos": "lo",
+   "shade": [
+    960,
+    845
+   ]
+  },
+  {
+   "a": 3997,
+   "out": 4112,
+   "rows": [
+    {
+     "y": 236,
+     "s": "s",
+     "size": 30,
+     "x": 960,
+     "words": [
+      {
+       "f": 4000,
+       "t": "AND",
+       "gold": true
+      },
+      {
+       "f": 4008,
+       "t": "DEMONSTRATING",
+       "gold": true
+      },
+      {
+       "f": 4036,
+       "t": "THE",
+       "gold": true
+      },
+      {
+       "f": 4044,
+       "t": "REALITY",
+       "gold": true
+      },
+      {
+       "f": 4065,
+       "t": "OF",
+       "gold": true
+      }
+     ]
+    },
+    {
+     "y": 307,
+     "s": "b",
+     "size": 88,
+     "x": 960,
+     "words": [
+      {
+       "f": 4072,
+       "t": "GOD'S"
+      },
+      {
+       "f": 4089,
+       "t": "KINGDOM"
+      }
+     ]
+    }
+   ],
+   "i": 37,
+   "key": "4000",
+   "pos": "hi",
+   "shade": [
+    960,
+    285
+   ]
+  },
+  {
+   "a": 4112,
+   "out": 4170,
+   "rows": [
+    {
+     "y": 796,
+     "s": "s",
+     "size": 30,
+     "x": 960,
+     "words": [
+      {
+       "f": 4115,
+       "t": "AT"
+      },
+      {
+       "f": 4123,
+       "t": "THE"
+      },
+      {
+       "f": 4131,
+       "t": "HEART"
+      },
+      {
+       "f": 4139,
+       "t": "OF"
+      },
+      {
+       "f": 4145,
+       "t": "THIS"
+      }
+     ]
+    },
+    {
+     "y": 867,
+     "s": "b",
+     "size": 88,
+     "x": 960,
+     "words": [
+      {
+       "f": 4154,
+       "t": "MOVEMENT"
+      }
+     ]
+    }
+   ],
+   "i": 38,
+   "key": "4115",
+   "pos": "lo",
+   "shade": [
+    960,
+    845
+   ]
+  },
+  {
+   "a": 4170,
+   "out": 4255,
+   "rows": [
+    {
+     "y": 796,
+     "s": "s",
+     "size": 30,
+     "x": 960,
+     "words": [
+      {
+       "f": 4173,
+       "t": "IS"
+      },
+      {
+       "f": 4179,
+       "t": "THE"
+      },
+      {
+       "f": 4185,
+       "t": "MINISTRY"
+      },
+      {
+       "f": 4203,
+       "t": "OF"
+      },
+      {
+       "f": 4212,
+       "t": "PASTOR"
+      }
+     ]
+    },
+    {
+     "y": 867,
+     "s": "b",
+     "size": 88,
+     "x": 960,
+     "words": [
+      {
+       "f": 4220,
+       "t": "SHAN"
+      },
+      {
+       "f": 4239,
+       "t": "KIKON"
+      }
+     ]
+    }
+   ],
+   "i": 39,
+   "key": "4173",
+   "pos": "lo",
+   "shade": [
+    960,
+    845
+   ]
+  },
+  {
+   "a": 4255,
+   "out": 4304,
+   "rows": [
+    {
+     "y": 796,
+     "s": "s",
+     "size": 30,
+     "x": 960,
+     "words": [
+      {
+       "f": 4258,
+       "t": "CALLED",
+       "gold": true
+      },
+      {
+       "f": 4277,
+       "t": "AND",
+       "gold": true
+      }
+     ]
+    },
+    {
+     "y": 867,
+     "s": "b",
+     "size": 88,
+     "x": 960,
+     "words": [
+      {
+       "f": 4286,
+       "t": "ANOINTED"
+      }
+     ]
+    }
+   ],
+   "i": 40,
+   "key": "4258",
+   "pos": "lo",
+   "shade": [
+    960,
+    845
+   ]
+  },
+  {
+   "a": 4304,
+   "out": 4357,
+   "rows": [
+    {
+     "y": 796,
+     "s": "s",
+     "size": 30,
+     "x": 960,
+     "words": [
+      {
+       "f": 4307,
+       "t": "TO"
+      },
+      {
+       "f": 4314,
+       "t": "TEACH"
+      }
+     ]
+    },
+    {
+     "y": 867,
+     "s": "b",
+     "size": 88,
+     "x": 960,
+     "words": [
+      {
+       "f": 4325,
+       "t": "THE"
+      },
+      {
+       "f": 4331,
+       "t": "WORD"
+      },
+      {
+       "f": 4340,
+       "t": "OF"
+      },
+      {
+       "f": 4344,
+       "t": "GOD"
+      }
+     ]
+    }
+   ],
+   "i": 41,
+   "key": "4307",
+   "pos": "lo",
+   "shade": [
+    960,
+    845
+   ]
+  },
+  {
+   "a": 4357,
+   "out": 4421,
+   "rows": [
+    {
+     "y": 796,
+     "s": "s",
+     "size": 30,
+     "x": 960,
+     "words": [
+      {
+       "f": 4360,
+       "t": "AND"
+      },
+      {
+       "f": 4367,
+       "t": "MINISTER"
+      },
+      {
+       "f": 4388,
+       "t": "TO"
+      }
+     ]
+    },
+    {
+     "y": 867,
+     "s": "b",
+     "size": 88,
+     "x": 960,
+     "words": [
+      {
+       "f": 4392,
+       "t": "THE"
+      },
+      {
+       "f": 4398,
+       "t": "NATIONS"
+      }
+     ]
+    }
+   ],
+   "i": 42,
+   "key": "4360",
+   "pos": "lo",
+   "shade": [
+    960,
+    845
+   ]
+  },
+  {
+   "a": 4421,
+   "out": 4563,
+   "rows": [
+    {
+     "y": 796,
+     "s": "s",
+     "size": 30,
+     "x": 960,
+     "words": [
+      {
+       "f": 4424,
+       "t": "HIS",
+       "gold": true
+      },
+      {
+       "f": 4436,
+       "t": "MINISTRY",
+       "gold": true
+      },
+      {
+       "f": 4461,
+       "t": "CARRIES",
+       "gold": true
+      },
+      {
+       "f": 4478,
+       "t": "A",
+       "gold": true
+      },
+      {
+       "f": 4484,
+       "t": "DISTINCTIVE",
+       "gold": true
+      },
+      {
+       "f": 4508,
+       "t": "EMPHASIS",
+       "gold": true
+      },
+      {
+       "f": 4536,
+       "t": "ON",
+       "gold": true
+      }
+     ]
+    },
+    {
+     "y": 867,
+     "s": "b",
+     "size": 88,
+     "x": 960,
+     "words": [
+      {
+       "f": 4542,
+       "t": "THE"
+      },
+      {
+       "f": 4549,
+       "t": "WORD"
+      }
+     ]
+    }
+   ],
+   "i": 43,
+   "key": "4424",
+   "pos": "lo",
+   "shade": [
+    960,
+    845
+   ]
+  },
+  {
+   "a": 4563,
+   "out": 4601,
+   "rows": [
+    {
+     "y": 845,
+     "s": "b",
+     "size": 88,
+     "x": 960,
+     "words": [
+      {
+       "f": 4566,
+       "t": "THE"
+      },
+      {
+       "f": 4575,
+       "t": "GRACE"
+      },
+      {
+       "f": 4587,
+       "t": "OF"
+      },
+      {
+       "f": 4592,
+       "t": "GOD"
+      }
+     ]
+    }
+   ],
+   "i": 44,
+   "key": "4566",
+   "pos": "lo",
+   "shade": [
+    960,
+    845
+   ]
+  },
+  {
+   "a": 4601,
+   "out": 4663,
+   "rows": [
+    {
+     "y": 796,
+     "s": "s",
+     "size": 30,
+     "x": 960,
+     "words": [
+      {
+       "f": 4604,
+       "t": "AND"
+      },
+      {
+       "f": 4610,
+       "t": "THE"
+      },
+      {
+       "f": 4616,
+       "t": "POWER"
+      },
+      {
+       "f": 4624,
+       "t": "OF"
+      }
+     ]
+    },
+    {
+     "y": 867,
+     "s": "b",
+     "size": 88,
+     "x": 960,
+     "words": [
+      {
+       "f": 4628,
+       "t": "THE"
+      },
+      {
+       "f": 4634,
+       "t": "HOLY"
+      },
+      {
+       "f": 4646,
+       "t": "SPIRIT"
+      }
+     ]
+    }
+   ],
+   "i": 45,
+   "key": "4604",
+   "pos": "lo",
+   "shade": [
+    960,
+    845
+   ]
+  },
+  {
+   "a": 4663,
+   "out": 4703,
+   "rows": [
+    {
+     "y": 796,
+     "s": "s",
+     "size": 30,
+     "x": 960,
+     "words": [
+      {
+       "f": 4666,
+       "t": "THROUGH",
+       "gold": true
+      }
+     ]
+    },
+    {
+     "y": 867,
+     "s": "b",
+     "size": 88,
+     "x": 960,
+     "words": [
+      {
+       "f": 4686,
+       "t": "HEALINGS"
+      }
+     ]
+    }
+   ],
+   "i": 46,
+   "key": "4666",
+   "pos": "lo",
+   "shade": [
+    960,
+    845
+   ]
+  },
+  {
+   "a": 4703,
+   "out": 4730,
+   "rows": [
+    {
+     "y": 845,
+     "s": "b",
+     "size": 88,
+     "x": 960,
+     "words": [
+      {
+       "f": 4706,
+       "t": "DELIVERANCES"
+      }
+     ]
+    }
+   ],
+   "i": 47,
+   "key": "4706",
+   "pos": "lo",
+   "shade": [
+    960,
+    845
+   ]
+  },
+  {
+   "a": 4730,
+   "out": 4819,
+   "rows": [
+    {
+     "y": 796,
+     "s": "s",
+     "size": 30,
+     "x": 960,
+     "words": [
+      {
+       "f": 4733,
+       "t": "AND"
+      },
+      {
+       "f": 4739,
+       "t": "THE"
+      },
+      {
+       "f": 4743,
+       "t": "MANIFESTATION"
+      },
+      {
+       "f": 4774,
+       "t": "OF"
+      }
+     ]
+    },
+    {
+     "y": 867,
+     "s": "b",
+     "size": 88,
+     "x": 960,
+     "words": [
+      {
+       "f": 4781,
+       "t": "SPIRITUAL"
+      },
+      {
+       "f": 4801,
+       "t": "GIFTS"
+      }
+     ]
+    }
+   ],
+   "i": 48,
+   "key": "4733",
+   "pos": "lo",
+   "shade": [
+    960,
+    845
+   ]
+  },
+  {
+   "a": 4819,
+   "out": 4908,
+   "rows": [
+    {
+     "y": 796,
+     "s": "s",
+     "size": 30,
+     "x": 960,
+     "words": [
+      {
+       "f": 4822,
+       "t": "LIVES",
+       "gold": true
+      },
+      {
+       "f": 4838,
+       "t": "ARE",
+       "gold": true
+      },
+      {
+       "f": 4844,
+       "t": "BEING",
+       "gold": true
+      },
+      {
+       "f": 4851,
+       "t": "TOUCHED",
+       "gold": true
+      },
+      {
+       "f": 4868,
+       "t": "AND",
+       "gold": true
+      }
+     ]
+    },
+    {
+     "y": 867,
+     "s": "b",
+     "size": 88,
+     "x": 960,
+     "words": [
+      {
+       "f": 4875,
+       "t": "TRANSFORMED"
+      }
+     ]
+    }
+   ],
+   "i": 49,
+   "key": "4822",
+   "pos": "lo",
+   "shade": [
+    960,
+    845
+   ]
+  },
+  {
+   "a": 4908,
+   "out": 4995,
+   "rows": [
+    {
+     "y": 796,
+     "s": "s",
+     "size": 30,
+     "x": 960,
+     "words": [
+      {
+       "f": 4911,
+       "t": "ACROSS"
+      }
+     ]
+    },
+    {
+     "y": 867,
+     "s": "b",
+     "size": 88,
+     "x": 960,
+     "words": [
+      {
+       "f": 4933,
+       "t": "INDIA,"
+      },
+      {
+       "f": 4955,
+       "t": "NEPAL,"
+      },
+      {
+       "f": 4976,
+       "t": "MYANMAR"
+      }
+     ]
+    }
+   ],
+   "i": 50,
+   "key": "4911",
+   "pos": "lo",
+   "shade": [
+    960,
+    845
+   ]
+  },
+  {
+   "a": 4995,
+   "out": 5064,
+   "rows": [
+    {
+     "y": 796,
+     "s": "s",
+     "size": 30,
+     "x": 960,
+     "words": [
+      {
+       "f": 4998,
+       "t": "AND"
+      },
+      {
+       "f": 5005,
+       "t": "OTHER"
+      },
+      {
+       "f": 5017,
+       "t": "NATIONS"
+      },
+      {
+       "f": 5035,
+       "t": "OF"
+      }
+     ]
+    },
+    {
+     "y": 867,
+     "s": "b",
+     "size": 88,
+     "x": 960,
+     "words": [
+      {
+       "f": 5042,
+       "t": "ASIA"
+      }
+     ]
+    }
+   ],
+   "i": 51,
+   "key": "4998",
+   "pos": "lo",
+   "shade": [
+    960,
+    845
+   ]
+  },
+  {
+   "a": 5064,
+   "out": 5190,
+   "rows": [
+    {
+     "y": 796,
+     "s": "s",
+     "size": 30,
+     "x": 960,
+     "words": [
+      {
+       "f": 5067,
+       "t": "GOD",
+       "gold": true
+      },
+      {
+       "f": 5083,
+       "t": "HAS",
+       "gold": true
+      },
+      {
+       "f": 5095,
+       "t": "OPENED",
+       "gold": true
+      },
+      {
+       "f": 5115,
+       "t": "DOORS",
+       "gold": true
+      },
+      {
+       "f": 5131,
+       "t": "THROUGH",
+       "gold": true
+      }
+     ]
+    },
+    {
+     "y": 867,
+     "s": "b",
+     "size": 88,
+     "x": 960,
+     "words": [
+      {
+       "f": 5146,
+       "t": "APOSTOLIC"
+      },
+      {
+       "f": 5162,
+       "t": "CONFERENCES"
+      }
+     ]
+    }
+   ],
+   "i": 52,
+   "key": "5067",
+   "pos": "lo",
+   "shade": [
+    960,
+    845
+   ]
+  },
+  {
+   "a": 5190,
+   "out": 5230,
+   "rows": [
+    {
+     "y": 845,
+     "s": "b",
+     "size": 88,
+     "x": 960,
+     "words": [
+      {
+       "f": 5193,
+       "t": "REVIVAL"
+      },
+      {
+       "f": 5214,
+       "t": "MEETINGS"
+      }
+     ]
+    }
+   ],
+   "i": 53,
+   "key": "5193",
+   "pos": "lo",
+   "shade": [
+    960,
+    845
+   ]
+  },
+  {
+   "a": 5230,
+   "out": 5304,
+   "rows": [
+    {
+     "y": 540,
+     "s": "b",
+     "size": 62,
+     "x": 960,
+     "words": [
+      {
+       "f": 5233,
+       "t": "CRUSADES"
+      },
+      {
+       "f": 5254,
+       "t": "AND"
+      },
+      {
+       "f": 5262,
+       "t": "LEADERSHIP"
+      },
+      {
+       "f": 5281,
+       "t": "SCHOOLS"
+      }
+     ]
+    }
+   ],
+   "i": 54,
+   "key": "5233",
+   "pos": "c",
+   "shade": [
+    960,
+    540
+   ]
+  },
+  {
+   "a": 5304,
+   "out": 5414,
+   "rows": [
+    {
+     "y": 823,
+     "s": "b",
+     "size": 88,
+     "x": 960,
+     "words": [
+      {
+       "f": 5307,
+       "t": "HUNDREDS"
+      }
+     ]
+    },
+    {
+     "y": 894,
+     "s": "s",
+     "size": 30,
+     "x": 960,
+     "words": [
+      {
+       "f": 5321,
+       "t": "OF",
+       "gold": true
+      },
+      {
+       "f": 5329,
+       "t": "PASTORS",
+       "gold": true
+      },
+      {
+       "f": 5348,
+       "t": "AND",
+       "gold": true
+      },
+      {
+       "f": 5355,
+       "t": "LEADERS",
+       "gold": true
+      },
+      {
+       "f": 5374,
+       "t": "HAVE",
+       "gold": true
+      },
+      {
+       "f": 5388,
+       "t": "BEEN",
+       "gold": true
+      },
+      {
+       "f": 5403,
+       "t": "IMPACTED",
+       "gold": true
+      }
+     ]
+    }
+   ],
+   "i": 55,
+   "key": "5307",
+   "pos": "lo",
+   "shade": [
+    960,
+    845
+   ]
+  },
+  {
+   "a": 5414,
+   "out": 5472,
+   "rows": [
+    {
+     "y": 845,
+     "s": "b",
+     "size": 77,
+     "x": 960,
+     "words": [
+      {
+       "f": 5417,
+       "t": "EQUIPPED"
+      },
+      {
+       "f": 5443,
+       "t": "AND"
+      },
+      {
+       "f": 5451,
+       "t": "STRENGTHENED"
+      }
+     ]
+    }
+   ],
+   "i": 56,
+   "key": "5417",
+   "pos": "lo",
+   "shade": [
+    960,
+    845
+   ]
+  },
+  {
+   "a": 5472,
+   "out": 5565,
+   "rows": [
+    {
+     "y": 796,
+     "s": "s",
+     "size": 30,
+     "x": 960,
+     "words": [
+      {
+       "f": 5475,
+       "t": "TO"
+      },
+      {
+       "f": 5482,
+       "t": "FULFIL"
+      },
+      {
+       "f": 5499,
+       "t": "THEIR"
+      }
+     ]
+    },
+    {
+     "y": 867,
+     "s": "b",
+     "size": 88,
+     "x": 960,
+     "words": [
+      {
+       "f": 5522,
+       "t": "GOD-GIVEN"
+      },
+      {
+       "f": 5545,
+       "t": "ASSIGNMENTS"
+      }
+     ]
+    }
+   ],
+   "i": 57,
+   "key": "5475",
+   "pos": "lo",
+   "shade": [
+    960,
+    845
+   ]
+  },
+  {
+   "a": 5565,
+   "out": 5657,
+   "rows": [
+    {
+     "y": 796,
+     "s": "s",
+     "size": 30,
+     "x": 960,
+     "words": [
+      {
+       "f": 5568,
+       "t": "AND",
+       "gold": true
+      },
+      {
+       "f": 5576,
+       "t": "THE",
+       "gold": true
+      },
+      {
+       "f": 5584,
+       "t": "JOURNEY",
+       "gold": true
+      },
+      {
+       "f": 5601,
+       "t": "IS",
+       "gold": true
+      }
+     ]
+    },
+    {
+     "y": 867,
+     "s": "b",
+     "size": 88,
+     "x": 960,
+     "words": [
+      {
+       "f": 5609,
+       "t": "FAR"
+      },
+      {
+       "f": 5624,
+       "t": "FROM"
+      },
+      {
+       "f": 5637,
+       "t": "OVER"
+      }
+     ]
+    }
+   ],
+   "i": 58,
+   "key": "5568",
+   "pos": "lo",
+   "shade": [
+    960,
+    845
+   ]
+  },
+  {
+   "a": 5657,
+   "out": 5710,
+   "rows": [
+    {
+     "y": 774,
+     "s": "s",
+     "size": 30,
+     "x": 960,
+     "words": [
+      {
+       "f": 5660,
+       "t": "MORE"
+      },
+      {
+       "f": 5669,
+       "t": "THAN"
+      }
+     ]
+    },
+    {
+     "y": 845,
+     "s": "b",
+     "size": 88,
+     "x": 960,
+     "words": [
+      {
+       "f": 5678,
+       "t": "TWENTY"
+      },
+      {
+       "f": 5690,
+       "t": "YEARS"
+      }
+     ]
+    },
+    {
+     "y": 916,
+     "s": "s",
+     "size": 30,
+     "x": 960,
+     "words": [
+      {
+       "f": 5698,
+       "t": "AGO"
+      }
+     ]
+    }
+   ],
+   "i": 59,
+   "key": "5660",
+   "pos": "lo",
+   "shade": [
+    960,
+    845
+   ]
+  },
+  {
+   "a": 5710,
+   "out": 5850,
+   "rows": [
+    {
+     "y": 796,
+     "s": "s",
+     "size": 30,
+     "x": 960,
+     "words": [
+      {
+       "f": 5713,
+       "t": "A"
+      },
+      {
+       "f": 5719,
+       "t": "PROPHETIC"
+      },
+      {
+       "f": 5740,
+       "t": "WORD"
+      },
+      {
+       "f": 5753,
+       "t": "DECLARED"
+      },
+      {
+       "f": 5773,
+       "t": "WHAT"
+      },
+      {
+       "f": 5783,
+       "t": "GOD"
+      },
+      {
+       "f": 5797,
+       "t": "HAD"
+      }
+     ]
+    },
+    {
+     "y": 867,
+     "s": "b",
+     "size": 88,
+     "x": 960,
+     "words": [
+      {
+       "f": 5806,
+       "t": "INTENDED"
+      },
+      {
+       "f": 5827,
+       "t": "TO"
+      },
+      {
+       "f": 5835,
+       "t": "DO"
+      }
+     ]
+    }
+   ],
+   "i": 60,
+   "key": "5713",
+   "pos": "lo",
+   "shade": [
+    960,
+    845
+   ]
+  },
+  {
+   "a": 5850,
+   "out": 5976,
+   "rows": [
+    {
+     "y": 796,
+     "s": "s",
+     "size": 30,
+     "x": 960,
+     "words": [
+      {
+       "f": 5853,
+       "t": "TODAY",
+       "gold": true
+      },
+      {
+       "f": 5871,
+       "t": "WE",
+       "gold": true
+      },
+      {
+       "f": 5882,
+       "t": "ARE",
+       "gold": true
+      },
+      {
+       "f": 5890,
+       "t": "WITNESSING",
+       "gold": true
+      },
+      {
+       "f": 5911,
+       "t": "THE",
+       "gold": true
+      },
+      {
+       "f": 5917,
+       "t": "UNFOLDING",
+       "gold": true
+      },
+      {
+       "f": 5941,
+       "t": "OF",
+       "gold": true
+      },
+      {
+       "f": 5947,
+       "t": "THAT",
+       "gold": true
+      }
+     ]
+    },
+    {
+     "y": 867,
+     "s": "b",
+     "size": 88,
+     "x": 960,
+     "words": [
+      {
+       "f": 5955,
+       "t": "VISION"
+      }
+     ]
+    }
+   ],
+   "i": 61,
+   "key": "5853",
+   "pos": "lo",
+   "shade": [
+    960,
+    845
+   ]
+  },
+  {
+   "a": 5976,
+   "out": 6092,
+   "rows": [
+    {
+     "y": 796,
+     "s": "s",
+     "size": 30,
+     "x": 960,
+     "words": [
+      {
+       "f": 5979,
+       "t": "WHAT"
+      },
+      {
+       "f": 5992,
+       "t": "BEGAN"
+      },
+      {
+       "f": 6005,
+       "t": "SO"
+      },
+      {
+       "f": 6016,
+       "t": "HUMBLY"
+      },
+      {
+       "f": 6034,
+       "t": "IN"
+      },
+      {
+       "f": 6039,
+       "t": "A"
+      },
+      {
+       "f": 6045,
+       "t": "SMALL"
+      },
+      {
+       "f": 6058,
+       "t": "ROOM"
+      },
+      {
+       "f": 6065,
+       "t": "IN"
+      }
+     ]
+    },
+    {
+     "y": 867,
+     "s": "b",
+     "size": 88,
+     "x": 960,
+     "words": [
+      {
+       "f": 6080,
+       "t": "KOHIMA"
+      }
+     ]
+    }
+   ],
+   "i": 62,
+   "key": "5979",
+   "pos": "lo",
+   "shade": [
+    960,
+    845
+   ]
+  },
+  {
+   "a": 6092,
+   "out": 6171,
+   "rows": [
+    {
+     "y": 796,
+     "s": "s",
+     "size": 30,
+     "x": 960,
+     "words": [
+      {
+       "f": 6095,
+       "t": "HAS"
+      },
+      {
+       "f": 6105,
+       "t": "BECOME"
+      }
+     ]
+    },
+    {
+     "y": 867,
+     "s": "b",
+     "size": 88,
+     "x": 960,
+     "words": [
+      {
+       "f": 6122,
+       "t": "A"
+      },
+      {
+       "f": 6130,
+       "t": "RIVER"
+      },
+      {
+       "f": 6144,
+       "t": "OF"
+      },
+      {
+       "f": 6159,
+       "t": "GRACE"
+      }
+     ]
+    }
+   ],
+   "i": 63,
+   "key": "6095",
+   "pos": "lo",
+   "shade": [
+    960,
+    845
+   ]
+  },
+  {
+   "a": 6171,
+   "out": 6261,
+   "rows": [
+    {
+     "y": 796,
+     "s": "s",
+     "size": 30,
+     "x": 960,
+     "words": [
+      {
+       "f": 6174,
+       "t": "A",
+       "gold": true
+      },
+      {
+       "f": 6183,
+       "t": "RIVER",
+       "gold": true
+      },
+      {
+       "f": 6198,
+       "t": "FLOWING",
+       "gold": true
+      },
+      {
+       "f": 6214,
+       "t": "FROM",
+       "gold": true
+      },
+      {
+       "f": 6219,
+       "t": "THE",
+       "gold": true
+      },
+      {
+       "f": 6224,
+       "t": "MOUNTAINS",
+       "gold": true
+      },
+      {
+       "f": 6243,
+       "t": "OF",
+       "gold": true
+      }
+     ]
+    },
+    {
+     "y": 867,
+     "s": "b",
+     "size": 88,
+     "x": 960,
+     "words": [
+      {
+       "f": 6254,
+       "t": "NAGALAND"
+      }
+     ]
+    }
+   ],
+   "i": 64,
+   "key": "6174",
+   "pos": "lo",
+   "shade": [
+    960,
+    845
+   ]
+  },
+  {
+   "a": 6261,
+   "out": 6302,
+   "rows": [
+    {
+     "y": 796,
+     "s": "s",
+     "size": 30,
+     "x": 960,
+     "words": [
+      {
+       "f": 6264,
+       "t": "TO"
+      }
+     ]
+    },
+    {
+     "y": 867,
+     "s": "b",
+     "size": 88,
+     "x": 960,
+     "words": [
+      {
+       "f": 6270,
+       "t": "THE"
+      },
+      {
+       "f": 6276,
+       "t": "NATIONS"
+      }
+     ]
+    }
+   ],
+   "i": 65,
+   "key": "6264",
+   "pos": "lo",
+   "shade": [
+    960,
+    845
+   ]
+  },
+  {
+   "a": 6302,
+   "out": 6393,
+   "rows": [
+    {
+     "y": 796,
+     "s": "s",
+     "size": 30,
+     "x": 960,
+     "words": [
+      {
+       "f": 6305,
+       "t": "A"
+      },
+      {
+       "f": 6315,
+       "t": "RIVER"
+      },
+      {
+       "f": 6331,
+       "t": "BRINGING"
+      },
+      {
+       "f": 6351,
+       "t": "LIFE"
+      },
+      {
+       "f": 6358,
+       "t": "TO"
+      }
+     ]
+    },
+    {
+     "y": 867,
+     "s": "b",
+     "size": 88,
+     "x": 960,
+     "words": [
+      {
+       "f": 6366,
+       "t": "CHURCHES"
+      }
+     ]
+    }
+   ],
+   "i": 66,
+   "key": "6305",
+   "pos": "lo",
+   "shade": [
+    960,
+    845
+   ]
+  },
+  {
+   "a": 6393,
+   "out": 6444,
+   "rows": [
+    {
+     "y": 823,
+     "s": "b",
+     "size": 88,
+     "x": 960,
+     "words": [
+      {
+       "f": 6396,
+       "t": "STRENGTH"
+      }
+     ]
+    },
+    {
+     "y": 894,
+     "s": "s",
+     "size": 30,
+     "x": 960,
+     "words": [
+      {
+       "f": 6415,
+       "t": "TO",
+       "gold": true
+      },
+      {
+       "f": 6421,
+       "t": "LEADERS",
+       "gold": true
+      }
+     ]
+    }
+   ],
+   "i": 67,
+   "key": "6396",
+   "pos": "lo",
+   "shade": [
+    960,
+    845
+   ]
+  },
+  {
+   "a": 6444,
+   "out": 6492,
+   "rows": [
+    {
+     "y": 823,
+     "s": "b",
+     "size": 88,
+     "x": 960,
+     "words": [
+      {
+       "f": 6447,
+       "t": "HOPE"
+      }
+     ]
+    },
+    {
+     "y": 894,
+     "s": "s",
+     "size": 30,
+     "x": 960,
+     "words": [
+      {
+       "f": 6460,
+       "t": "TO"
+      },
+      {
+       "f": 6467,
+       "t": "COMMUNITIES"
+      }
+     ]
+    }
+   ],
+   "i": 68,
+   "key": "6447",
+   "pos": "lo",
+   "shade": [
+    960,
+    845
+   ]
+  },
+  {
+   "a": 6492,
+   "out": 6585,
+   "rows": [
+    {
+     "y": 796,
+     "s": "s",
+     "size": 30,
+     "x": 960,
+     "words": [
+      {
+       "f": 6495,
+       "t": "AND"
+      },
+      {
+       "f": 6499,
+       "t": "THE"
+      },
+      {
+       "f": 6504,
+       "t": "TRANSFORMING"
+      },
+      {
+       "f": 6533,
+       "t": "POWER"
+      },
+      {
+       "f": 6553,
+       "t": "OF"
+      }
+     ]
+    },
+    {
+     "y": 867,
+     "s": "b",
+     "size": 88,
+     "x": 960,
+     "words": [
+      {
+       "f": 6559,
+       "t": "THE"
+      },
+      {
+       "f": 6566,
+       "t": "GOSPEL"
+      }
+     ]
+    }
+   ],
+   "i": 69,
+   "key": "6495",
+   "pos": "lo",
+   "shade": [
+    960,
+    845
+   ]
+  },
+  {
+   "a": 6585,
+   "out": 6650,
+   "rows": [
+    {
+     "y": 774,
+     "s": "s",
+     "size": 30,
+     "x": 960,
+     "words": [
+      {
+       "f": 6588,
+       "t": "TO",
+       "gold": true
+      }
+     ]
+    },
+    {
+     "y": 845,
+     "s": "b",
+     "size": 88,
+     "x": 960,
+     "words": [
+      {
+       "f": 6595,
+       "t": "THOUSANDS"
+      }
+     ]
+    },
+    {
+     "y": 916,
+     "s": "s",
+     "size": 30,
+     "x": 960,
+     "words": [
+      {
+       "f": 6619,
+       "t": "OF",
+       "gold": true
+      },
+      {
+       "f": 6629,
+       "t": "LIVES",
+       "gold": true
+      }
+     ]
+    }
+   ],
+   "i": 70,
+   "key": "6588",
+   "pos": "lo",
+   "shade": [
+    960,
+    845
+   ]
+  },
+  {
+   "a": 6650,
+   "out": 6732,
+   "rows": [
+    {
+     "y": 796,
+     "s": "s",
+     "size": 30,
+     "x": 960,
+     "words": [
+      {
+       "f": 6653,
+       "t": "FROM"
+      },
+      {
+       "f": 6662,
+       "t": "TWENTY"
+      },
+      {
+       "f": 6677,
+       "t": "YOUNG"
+      },
+      {
+       "f": 6689,
+       "t": "PEOPLE"
+      },
+      {
+       "f": 6704,
+       "t": "TO"
+      }
+     ]
+    },
+    {
+     "y": 867,
+     "s": "b",
+     "size": 88,
+     "x": 960,
+     "words": [
+      {
+       "f": 6720,
+       "t": "THOUSANDS"
+      }
+     ]
+    }
+   ],
+   "i": 71,
+   "key": "6653",
+   "pos": "lo",
+   "shade": [
+    960,
+    845
+   ]
+  },
+  {
+   "a": 6732,
+   "out": 6828,
+   "rows": [
+    {
+     "y": 796,
+     "s": "s",
+     "size": 30,
+     "x": 960,
+     "words": [
+      {
+       "f": 6735,
+       "t": "FROM"
+      },
+      {
+       "f": 6744,
+       "t": "ONE"
+      },
+      {
+       "f": 6751,
+       "t": "SMALL"
+      },
+      {
+       "f": 6763,
+       "t": "FELLOWSHIP"
+      },
+      {
+       "f": 6781,
+       "t": "TO"
+      }
+     ]
+    },
+    {
+     "y": 867,
+     "s": "b",
+     "size": 88,
+     "x": 960,
+     "words": [
+      {
+       "f": 6785,
+       "t": "A"
+      },
+      {
+       "f": 6792,
+       "t": "FAMILY"
+      },
+      {
+       "f": 6806,
+       "t": "OF"
+      },
+      {
+       "f": 6812,
+       "t": "CHURCHES"
+      }
+     ]
+    }
+   ],
+   "i": 72,
+   "key": "6735",
+   "pos": "lo",
+   "shade": [
+    960,
+    845
+   ]
+  },
+  {
+   "a": 6828,
+   "out": 6890,
+   "rows": [
+    {
+     "y": 796,
+     "s": "s",
+     "size": 30,
+     "x": 960,
+     "words": [
+      {
+       "f": 6831,
+       "t": "FROM",
+       "gold": true
+      },
+      {
+       "f": 6841,
+       "t": "THE",
+       "gold": true
+      },
+      {
+       "f": 6847,
+       "t": "MOUNTAINS",
+       "gold": true
+      },
+      {
+       "f": 6869,
+       "t": "OF",
+       "gold": true
+      }
+     ]
+    },
+    {
+     "y": 867,
+     "s": "b",
+     "size": 88,
+     "x": 960,
+     "words": [
+      {
+       "f": 6881,
+       "t": "NAGALAND"
+      }
+     ]
+    }
+   ],
+   "i": 73,
+   "key": "6831",
+   "pos": "lo",
+   "shade": [
+    960,
+    845
+   ]
+  },
+  {
+   "a": 6890,
+   "out": 6963,
+   "rows": [
+    {
+     "y": 796,
+     "s": "s",
+     "size": 30,
+     "x": 960,
+     "words": [
+      {
+       "f": 6893,
+       "t": "TO"
+      },
+      {
+       "f": 6897,
+       "t": "THE"
+      },
+      {
+       "f": 6902,
+       "t": "HARVEST"
+      },
+      {
+       "f": 6916,
+       "t": "FIELDS"
+      },
+      {
+       "f": 6930,
+       "t": "OF"
+      }
+     ]
+    },
+    {
+     "y": 867,
+     "s": "b",
+     "size": 88,
+     "x": 960,
+     "words": [
+      {
+       "f": 6933,
+       "t": "THE"
+      },
+      {
+       "f": 6939,
+       "t": "NATIONS"
+      }
+     ]
+    }
+   ],
+   "i": 74,
+   "key": "6893",
+   "pos": "lo",
+   "shade": [
+    960,
+    845
+   ]
+  },
+  {
+   "a": 6963,
+   "out": 7065,
+   "rows": [
+    {
+     "y": 796,
+     "s": "s",
+     "size": 30,
+     "x": 960,
+     "words": [
+      {
+       "f": 6966,
+       "t": "THIS"
+      },
+      {
+       "f": 6978,
+       "t": "IS"
+      },
+      {
+       "f": 6986,
+       "t": "THE"
+      },
+      {
+       "f": 6993,
+       "t": "STORY"
+      },
+      {
+       "f": 7009,
+       "t": "OF"
+      }
+     ]
+    },
+    {
+     "y": 867,
+     "s": "b",
+     "size": 88,
+     "x": 960,
+     "words": [
+      {
+       "f": 7018,
+       "t": "FAITH"
+      },
+      {
+       "f": 7028,
+       "t": "HARVEST"
+      },
+      {
+       "f": 7045,
+       "t": "CHURCH"
+      }
+     ]
+    }
+   ],
+   "i": 75,
+   "key": "6966",
+   "pos": "lo",
+   "shade": [
+    960,
+    845
+   ]
+  },
+  {
+   "a": 7065,
+   "out": 7174,
+   "rows": [
+    {
+     "y": 774,
+     "s": "s",
+     "size": 30,
+     "x": 960,
+     "words": [
+      {
+       "f": 7068,
+       "t": "THIS",
+       "gold": true
+      },
+      {
+       "f": 7083,
+       "t": "IS",
+       "gold": true
+      },
+      {
+       "f": 7090,
+       "t": "THE",
+       "gold": true
+      }
+     ]
+    },
+    {
+     "y": 845,
+     "s": "b",
+     "size": 88,
+     "x": 960,
+     "words": [
+      {
+       "f": 7100,
+       "t": "TESTIMONY"
+      }
+     ]
+    },
+    {
+     "y": 916,
+     "s": "s",
+     "size": 30,
+     "x": 960,
+     "words": [
+      {
+       "f": 7124,
+       "t": "OF",
+       "gold": true
+      },
+      {
+       "f": 7131,
+       "t": "GOD'S",
+       "gold": true
+      },
+      {
+       "f": 7147,
+       "t": "FAITHFULNESS",
+       "gold": true
+      }
+     ]
+    }
+   ],
+   "i": 76,
+   "key": "7068",
+   "pos": "lo",
+   "shade": [
+    960,
+    845
+   ]
+  },
+  {
+   "a": 7174,
+   "out": 7224,
+   "rows": [
+    {
+     "y": 796,
+     "s": "s",
+     "size": 30,
+     "x": 960,
+     "words": [
+      {
+       "f": 7177,
+       "t": "THE"
+      },
+      {
+       "f": 7186,
+       "t": "RIVER"
+      },
+      {
+       "f": 7201,
+       "t": "IS"
+      }
+     ]
+    },
+    {
+     "y": 867,
+     "s": "b",
+     "size": 88,
+     "x": 960,
+     "words": [
+      {
+       "f": 7208,
+       "t": "FLOWING"
+      }
+     ]
+    }
+   ],
+   "i": 77,
+   "key": "7177",
+   "pos": "lo",
+   "shade": [
+    960,
+    845
+   ]
+  },
+  {
+   "a": 7224,
+   "out": 7273,
+   "rows": [
+    {
+     "y": 796,
+     "s": "s",
+     "size": 30,
+     "x": 960,
+     "words": [
+      {
+       "f": 7227,
+       "t": "THE"
+      },
+      {
+       "f": 7237,
+       "t": "HARVEST"
+      },
+      {
+       "f": 7252,
+       "t": "IS"
+      }
+     ]
+    },
+    {
+     "y": 867,
+     "s": "b",
+     "size": 88,
+     "x": 960,
+     "words": [
+      {
+       "f": 7259,
+       "t": "READY"
+      }
+     ]
+    }
+   ],
+   "i": 78,
+   "key": "7227",
+   "pos": "lo",
+   "shade": [
+    960,
+    845
+   ]
+  },
+  {
+   "a": 7273,
+   "out": 7367,
+   "rows": [
+    {
+     "y": 796,
+     "s": "s",
+     "size": 30,
+     "x": 960,
+     "words": [
+      {
+       "f": 7276,
+       "t": "AND",
+       "gold": true
+      },
+      {
+       "f": 7282,
+       "t": "THE",
+       "gold": true
+      },
+      {
+       "f": 7289,
+       "t": "NATIONS",
+       "gold": true
+      },
+      {
+       "f": 7316,
+       "t": "ARE",
+       "gold": true
+      }
+     ]
+    },
+    {
+     "y": 867,
+     "s": "b",
+     "size": 88,
+     "x": 960,
+     "words": [
+      {
+       "f": 7330,
+       "t": "OUR"
+      },
+      {
+       "f": 7344,
+       "t": "FIELD"
+      }
+     ]
+    }
+   ],
+   "i": 79,
+   "key": "7276",
+   "pos": "lo",
+   "shade": [
+    960,
+    845
+   ]
+  },
+  {
+   "a": 7367,
+   "out": 7411,
+   "rows": [
+    {
+     "y": 540,
+     "s": "b",
+     "size": 88,
+     "x": 960,
+     "words": [
+      {
+       "f": 7370,
+       "t": "GOD"
+      },
+      {
+       "f": 7384,
+       "t": "IS"
+      },
+      {
+       "f": 7394,
+       "t": "GOOD"
+      }
+     ]
+    }
+   ],
+   "i": 80,
+   "key": "7370",
+   "pos": "c",
+   "shade": [
+    960,
+    540
+   ]
+  },
+  {
+   "a": 7411,
+   "out": 7481,
+   "rows": [
+    {
+     "y": 796,
+     "s": "s",
+     "size": 30,
+     "x": 960,
+     "words": [
+      {
+       "f": 7414,
+       "t": "AND"
+      },
+      {
+       "f": 7427,
+       "t": "HE"
+      },
+      {
+       "f": 7438,
+       "t": "IS"
+      },
+      {
+       "f": 7449,
+       "t": "ALWAYS"
+      }
+     ]
+    },
+    {
+     "y": 867,
+     "s": "b",
+     "size": 88,
+     "x": 960,
+     "words": [
+      {
+       "f": 7466,
+       "t": "FAITHFUL"
+      }
+     ]
+    }
+   ],
+   "i": 81,
+   "key": "7414",
+   "pos": "lo",
+   "shade": [
+    960,
+    845
+   ]
+  },
+  {
+   "a": 7481,
+   "out": 7592,
+   "rows": [
+    {
+     "y": 796,
+     "s": "s",
+     "size": 30,
+     "x": 960,
+     "words": [
+      {
+       "f": 7484,
+       "t": "TO",
+       "gold": true
+      },
+      {
+       "f": 7492,
+       "t": "FULFIL",
+       "gold": true
+      },
+      {
+       "f": 7510,
+       "t": "HIS",
+       "gold": true
+      }
+     ]
+    },
+    {
+     "y": 867,
+     "s": "b",
+     "size": 88,
+     "x": 960,
+     "words": [
+      {
+       "f": 7522,
+       "t": "PROMISES"
+      }
+     ]
+    }
+   ],
+   "i": 82,
+   "key": "7484",
+   "pos": "lo",
+   "shade": [
+    960,
+    845
    ]
   }
  ]

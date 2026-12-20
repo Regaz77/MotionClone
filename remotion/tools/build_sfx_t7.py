@@ -182,10 +182,13 @@ elif CUT in ('v4', 'v5'):
             prints(sh['a'], 2)
     SCENES = [(sh['a'], sh['b']) for sh in edit['shots'] if sh['k'] in ('prints', 'archive')]
     # V5's opening titles: a soft swell under each big word as it appears
+    # (and V5's captions, every word of the reading: a swell at most every few seconds)
+    last = -999
     for ttl in edit.get('titles', []):
         big = [w['f'] for r in ttl['rows'] if r['s'] == 'b' for w in r['words']]
-        if big:
+        if big and big[0] - last >= 90:
             cue(big[0] + 2, 'swell_short', db=-16, rate=RATES[len(HITS) % len(RATES)])
+            last = big[0]
 else:
     assert not CINE, 'the cinematic pass is made for the 2026 cut only'
     SRC = ROOT / 'public' / 'rewind_mix.m4a'

@@ -35,7 +35,26 @@ its manner, do not use it), and marked V4 stills: prints leaving empty space, an
   mountains" (117–208) and "from the mountains of Nagaland to the harvest fields" (214–283). To make room, the
   church cut's ending loses 7 frames of one shot and one laying-on-of-hands shot (plate26 784–816) moves to EQUIPPED.
 * Rebuild: `python3 tools/v5_edit.py`, `CUT=v5 python3 tools/build_sfx_t7.py`, then a half-scale no-cards render
-  and `V5=1 python3 tools/place_cards.py <nocards.mp4> 0.5 <face_model_dir>`.
+  and `python3 tools/place_titles_v5.py <nocards.mp4> 0.5 <face_model_dir>` (see V5b below), then
+  `python3 tools/v5_edit.py` again.
+
+### V5b — revision after the client's V5 review
+
+* **Captions.** The cards are gone (`tools/v5_cards.json` and `src/v5/card_y.json` are no longer read). Every word
+  of the reading is now captioned word by word in the opening's style: `SCRIPT` in `tools/v5_edit.py` (84 lines,
+  the key words in `[BRACKETS]` set big, the rest small tracked caps, every third block gold), each word timed
+  from the speech recognition (`tools/v5_words.json`, words aligned with difflib; unheard words interpolated).
+  `layout()` places a block at one of five anchors: `lo`, `c`, `hi`, `l`, `r` (`l`/`r` draw a blurred, darkened
+  panel on that side, like "carrying a message of grace" on u53).
+* **Placement.** `tools/place_titles_v5.py` scores each anchor against faces found in a no-cards render and writes
+  `tools/v5_place.json`. `PLACE_HAND` overrides by block index after a look at stills of every block:
+  8 (THE WORD OF GOD on u27) → `r` so the pastor on stage is clear; 55 → `lo`; 80 (GOD IS GOOD) → `c`.
+* **Pictures.** The globe runs 334–450 (about 2.6 s longer) and carries "its story began in 2002"; the 2002 prints
+  follow (450–618). con5 and con6 show the building of the present church, not the 2002 abandoned building: they
+  moved to "challenges arose" (`build2`). Reframed with `crop`: u27, u43, u16, u28, u66 and u32. The old 2701
+  shot at EQUIPPED (a smeared patch) is replaced by clips1 and a laying-on-of-hands shot. "And blessing" sits at
+  (520, 480), off the bowed man's head.
+* Output: `out/SHAN_KIKON_CINE_V5b_HQ.mp4`.
 
 ---------------------------------------------------------------------------------------------------
 

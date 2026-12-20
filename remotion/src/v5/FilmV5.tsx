@@ -12,14 +12,13 @@ import {
   useCurrentFrame,
 } from 'remotion';
 import EDIT from './edit.json';
-import CARD_Y from './card_y.json';
 import {Fonts} from '../components/Fonts';
 import {inOut} from '../components/anim';
 import {E} from '../theme';
 import {RawLook} from '../bold/look';
 import {PlateCrop} from '../components/Plate';
 import {FilmTexture, T7, useAged} from '../rewind/Timeline';
-import {CineCard, CineGrade} from '../t7/Cine';
+import {CineGrade} from '../t7/Cine';
 import {cover, Footage} from '../t7/FilmT7';
 
 /* ==================================================================
@@ -44,14 +43,13 @@ type ShotT = {
   crop?: Crop;
   set?: string;
 };
-type CardT = {a: number; b: number; fig: string; lines: Array<[number, string]>; big?: boolean};
 type PrintT = {src?: string; file?: string; crop?: Crop; start?: number; w: number; h: number; x: number; y: number; rot: number; dx: number; depth: number};
 type WordT = {f: number; t: string; gold?: boolean};
-type RowT = {y: number; s: 's' | 'm' | 'b'; words: WordT[]; x: number; align: string};
-type TitleT = {a: number; out: number; rows: RowT[]};
+type RowT = {y: number; s: 's' | 'm' | 'b'; size?: number; words: WordT[]; x: number};
+/** a caption: its rows of words; `side` puts it on a blurred side of the picture, `shade` darkens behind it */
+type TitleT = {a: number; out: number; rows: RowT[]; side?: 'l' | 'r'; shade?: [number, number]};
 
 const SHOTS = EDIT.shots as ShotT[];
-const CARDS = EDIT.cards as CardT[];
 const TITLES = EDIT.titles as TitleT[];
 export const V5_LEN = EDIT.len;
 /** the opening ends where the pastor's name is first read */
@@ -457,8 +455,8 @@ const Globe: React.FC<{dur: number}> = ({dur}) => {
 
 /* ------------------------------------------------------------------ 2002 */
 
-/** two prints of 2002 on the dark ground; for the abandoned building, the building's two */
-const Archive: React.FC<{dur: number; swap: number}> = ({dur, swap}) => {
+/** two prints of 2002 on the dark ground */
+const Archive: React.FC<{dur: number}> = ({dur}) => {
   const f = useCurrentFrame();
   const aged = useAged(0);
   const t = f / Math.max(1, dur - 1);
@@ -512,14 +510,6 @@ const Archive: React.FC<{dur: number; swap: number}> = ({dur, swap}) => {
           },
         ],
         0,
-        swap - 6,
-      )}
-      {pair(
-        [
-          {node: imgNode('img/con5.jpg'), x: 150, y: 110, w: 860, h: 520, rot: -2, dx: 14},
-          {node: imgNode('img/con6.jpg'), x: 980, y: 80, w: 800, h: 560, rot: 2.5, dx: -16},
-        ],
-        swap,
         -1,
       )}
     </AbsoluteFill>
@@ -546,7 +536,7 @@ const Shot: React.FC<{s: ShotT; i: number}> = ({s, i}) => {
   if (s.k === 'prints') return <PrintsV5 prints={(EDIT.prints as unknown as Record<string, PrintT[]>)[s.set!]} dur={dur} />;
   if (s.k === 'sky') return <Sky dur={dur} />;
   if (s.k === 'globe') return <Globe dur={dur} />;
-  if (s.k === 'archive') return <Archive dur={dur} swap={572 - s.a} />;
+  if (s.k === 'archive') return <Archive dur={dur} />;
   if (s.k === 'old') return <Freeze frame={s.start! + f}><Footage /></Freeze>;
   const dir = i % 2 ? 1 : -1;
   const still = s.k === 'img';
@@ -567,14 +557,39 @@ const Shot: React.FC<{s: ShotT; i: number}> = ({s, i}) => {
 /* ------------------------------------------------------------------ the opening's words */
 
 const SIZE = {s: 30, m: 52, b: 88};
-/** one title: its words come out of a blur as each is read; the whole leaves together */
+/** one caption: its words come out of a blur as each is read; the whole leaves together */
 const Title: React.FC<{t: TitleT}> = ({t}) => {
   const f = useCurrentFrame() + t.a;
+  const on = inOut(f, t.a, t.a + 10, E.out);
   const off = inOut(f, t.out - 9, t.out, E.in);
+  const ys = t.rows.map((r) => r.y);
+  const top = Math.min(...ys);
+  const bottom = Math.max(...ys);
+  const side = t.side;
+  const mask = side === 'l' ? 'linear-gradient(90deg, #000 0%, #000 42%, rgba(0,0,0,0) 62%)' : 'linear-gradient(270deg, #000 0%, #000 42%, rgba(0,0,0,0) 62%)';
   return (
     <AbsoluteFill style={{opacity: 1 - off}}>
+      {side ? (
+        // a side of the picture softened and darkened, the words set on it
+        <AbsoluteFill
+          style={{
+            backdropFilter: 'blur(16px) brightness(0.72)',
+            WebkitBackdropFilter: 'blur(16px) brightness(0.72)',
+            maskImage: mask,
+            WebkitMaskImage: mask,
+            opacity: on,
+          }}
+        />
+      ) : t.shade ? (
+        <AbsoluteFill
+          style={{
+            background: `radial-gradient(${Math.min(1100, 820)}px ${Math.max(150, bottom - top + 190)}px at ${t.shade[0]}px ${t.shade[1]}px, rgba(6,8,10,0.62), rgba(6,8,10,0) 100%)`,
+            opacity: on,
+          }}
+        />
+      ) : null}
       {t.rows.map((r, i) => {
-        const size = SIZE[r.s];
+        const size = r.size ?? SIZE[r.s];
         return (
           <div
             key={i}
@@ -621,10 +636,7 @@ const Title: React.FC<{t: TitleT}> = ({t}) => {
 
 /* ------------------------------------------------------------------ the film */
 
-/** where a card sits (its drop below centre, px): kept off the faces (tools/place_cards.py, V5=1) */
-const cardY = (c: CardT) => (CARD_Y as Record<string, number>)[String(c.a)] ?? 60;
-
-const FLARES = [...CARDS.map((c) => c.a), ...SHOTS.filter((s) => s.k === 'prints' || s.k === 'archive').map((s) => s.a)];
+const FLARES = [...SHOTS.filter((s) => s.k === 'prints' || s.k === 'archive').map((s) => s.a)];
 const Texture: React.FC = () => {
   const f = useCurrentFrame();
   let leak = 0;
@@ -657,11 +669,6 @@ export const FilmV5: React.FC<{noCards?: boolean; audio?: string}> = ({noCards =
       {(noCards ? [] : TITLES).map((t) => (
         <Sequence key={'t' + t.a} from={t.a} durationInFrames={t.out - t.a} layout="none">
           <Title t={t} />
-        </Sequence>
-      ))}
-      {(noCards ? [] : CARDS).map((c) => (
-        <Sequence key={'c' + c.a} from={c.a} durationInFrames={c.b - c.a} layout="none">
-          <CineCard fig={c.fig} lines={c.lines.map(([t, l]) => [t - c.a, l] as [number, string])} dur={c.b - c.a} drop={cardY(c)} />
         </Sequence>
       ))}
       <Fade />

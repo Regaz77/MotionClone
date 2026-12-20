@@ -43,6 +43,11 @@ PRINTS = {
         pr('img/con7.jpg', 600, 584, 1190, 90, 3, -24, 0.85),
         pr('img/con4.jpg', 940, 527, 640, 470, 1.8, -36, 1),
     ],
+    # the construction of the present church (not the abandoned building of 2002)
+    'build2': [
+        pr('img/con5.jpg', 1000, 560, 80, 120, -2, 26, 0.9),
+        pr('img/con6.jpg', 900, 560, 940, 400, 2.5, -26, 1),
+    ],
     'grace': [
         pr(F(62), 1060, 707, 120, 200, -2, 28, 0.85),
         pr('img/ph_grace.jpg', 640, 701, 1120, 150, 2.5, -30, 1),
@@ -110,6 +115,13 @@ CROP = {
     61: [0.20, 0.38, 0.734, 0.62],       # the empty top half
     72: [0.22, 0.15, 0.78, 0.658],       # the speaker blurred on the left
     41: [0.20, 0.33, 0.794, 0.67],       # the empty wall above
+    # V5 review: the lights and empty tops cut, the stage people brought in
+    27: [0.008, 0.17, 0.984, 0.83],
+    43: [0.10, 0.25, 0.806, 0.68],
+    16: [0.17, 0.39, 0.72, 0.6075],
+    28: [0.026, 0.20, 0.948, 0.80],
+    66: [0.026, 0.20, 0.948, 0.80],
+    32: [0.02, 0.22, 0.782, 0.66],
 }
 
 SHOTS = [
@@ -123,9 +135,9 @@ SHOTS = [
     # DEMONSTRATING THE POWER OF THE HOLY SPIRIT, AND BLESSING
     vid(225, 241, P26, 473), vid(241, 287, P26, 489), vid(287, 311, P26, 535), vid(311, 334, P26, 559),
     # THE NATIONS
-    scene(334, 373, 'globe'),
+    scene(334, 450, 'globe'),
     # ITS STORY BEGAN IN 2002 / 20 YOUNG MEN AND WOMEN / ONE SMALL ROOM / AN ABANDONED BUILDING
-    scene(373, 618, 'archive'),
+    scene(450, 618, 'archive'),
     # IN KOHIMA, NAGALAND, INDIA ... THE BEGINNING OF SOMETHING MUCH GREATER
     vid(618, 923, 'v4/kohima.mp4'),
     # ---- the film ----
@@ -134,11 +146,11 @@ SHOTS = [
     # THAT SMALL GATHERING GREW INTO WHAT IS NOW KNOWN AS / FAITH HARVEST CHURCH
     img(1047, 1153, 'img/con8.jpg', CROP['con8']), vid(1153, 1209, 'plate.mp4', 392, AERIAL),
     # OPPOSITION CAME, CHALLENGES AROSE
-    prints(1209, 1299, 'build'),
+    prints(1209, 1258, 'build'), prints(1258, 1299, 'build2'),
     # BUT NOTHING COULD STOP WHAT GOD HAD ORDAINED
     img(1299, 1347, F(42)), vid(1347, 1381, P26, 400),
     # WITH AN UNCOMPROMISING COMMITMENT TO THE WORD OF GOD
-    old(1381, 1473, 1992), img(1473, 1525, F(27)),
+    old(1381, 1473, 1992), img(1473, 1525, F(27), CROP[27]),
     # A RADICAL MESSAGE OF GRACE AND FAITH BEGAN TO RESOUND
     prints(1525, 1668, 'grace'),
     # THE POWER OF GOD WAS DEMONSTRATED
@@ -156,7 +168,7 @@ SHOTS = [
     # TODAY THE STORY IS STILL UNFOLDING
     vid(2392, 2482, 'drone2.mp4', 0),
     # MORE THAN THREE THOUSAND PEOPLE GATHER EVERY WEEK
-    img(2482, 2537, F(36)), img(2537, 2582, F(43)), img(2582, 2626, F(44)),
+    img(2482, 2537, F(36)), img(2537, 2582, F(43), CROP[43]), img(2582, 2626, F(44)),
     # ACROSS FIVE CAMPUSES IN NAGALAND AND THROUGH ONLINE MINISTRY
     prints(2626, 2752, 'campus'),
     # MORE THAN SIXTY BRANCH CHURCHES ... THE FAMILY OF FAITH HARVEST CHURCHES
@@ -176,9 +188,9 @@ SHOTS = [
     # AT THE HEART OF THIS MOVEMENT IS THE MINISTRY OF PASTOR SHAN KIKON
     prints(4115, 4211, 'pastor'), old(4211, 4267, 2084),
     # CALLED AND ANOINTED TO TEACH THE WORD OF GOD AND MINISTER TO THE NATIONS
-    old(4267, 4305, 2326), img(4305, 4360, F(46)), img(4360, 4424, F(32)),
+    old(4267, 4305, 2326), img(4305, 4360, F(46)), img(4360, 4424, F(32), CROP[32]),
     # HIS MINISTRY CARRIES A DISTINCTIVE EMPHASIS ON THE WORD, THE GRACE OF GOD AND THE POWER OF THE HOLY SPIRIT
-    img(4424, 4484, F(31)), img(4484, 4549, F(50)), img(4549, 4613, F(52)), img(4613, 4673, F(66)),
+    img(4424, 4484, F(31)), img(4484, 4549, F(50)), img(4549, 4613, F(52)), img(4613, 4673, F(66), CROP[66]),
     # THROUGH HEALINGS, DELIVERANCES AND THE MANIFESTATION OF SPIRITUAL GIFTS
     old(4673, 4791, 2543),
     # LIVES ARE BEING TOUCHED AND TRANSFORMED
@@ -188,19 +200,19 @@ SHOTS = [
     # GOD HAS OPENED DOORS THROUGH APOSTOLIC CONFERENCES
     img(5067, 5193, F(70)),
     # REVIVAL MEETINGS
-    img(5193, 5233, F(28)),
+    img(5193, 5233, F(28), CROP[28]),
     # CRUSADES AND LEADERSHIP SCHOOLS
     vid(5233, 5307, V('clips1'), 63),
     # HUNDREDS OF PASTORS AND LEADERS HAVE BEEN IMPACTED
     prints(5307, 5417, 'leaders'),
     # EQUIPPED AND STRENGTHENED TO FULFIL THEIR GOD-GIVEN ASSIGNMENTS
-    vid(5417, 5479, V('clips1'), 0), old(5479, 5499, 2701), vid(5499, 5531, P26, 784), img(5531, 5568, F(21)),
+    vid(5417, 5479, V('clips1'), 0), vid(5479, 5511, P26, 784), img(5511, 5568, F(21)),
     # AND THE JOURNEY IS FAR FROM OVER
     vid(5568, 5660, P26, 0),
     # MORE THAN TWENTY YEARS AGO A PROPHETIC WORD DECLARED WHAT GOD INTENDED TO DO
     vid(5660, 5732, P26, 294), img(5732, 5850, F(39), CROP[39]),
     # TODAY WE ARE WITNESSING THE UNFOLDING OF THAT VISION
-    img(5850, 5891, F(16)), img(5891, 5941, F(23)), img(5941, 5979, F(18)),
+    img(5850, 5891, F(16), CROP[16]), img(5891, 5941, F(23)), img(5941, 5979, F(18)),
     # WHAT BEGAN SO HUMBLY IN A SMALL ROOM IN KOHIMA
     vid(5979, 6058, P26, 196), img(6058, 6096, F(67)),
     # HAS BECOME A RIVER OF GRACE
@@ -240,22 +252,22 @@ TITLES = [
         row(430, 's', [(94, 'FROM'), (100, 'THE'), (104, 'MOUNTAINS'), (123, 'OF')]),
         row(512, 'b', [(128, 'NAGALAND')]),
     ]),
-    dict(a=156, out=222, rows=[
-        row(760, 's', [(156, 'CARRYING', True), (171, 'A', True), (177, 'MESSAGE', True), (195, 'OF', True)]),
-        row(842, 'b', [(204, 'GRACE')]),
+    dict(a=156, out=222, side='l', rows=[
+        row(490, 's', [(156, 'CARRYING', True), (171, 'A', True), (177, 'MESSAGE', True), (195, 'OF', True)], x=540),
+        row(578, 'b', [(204, 'GRACE')], x=540),
     ]),
     dict(a=225, out=305, rows=[
         row(770, 'm', [(225, 'DEMONSTRATING'), (255, 'THE'), (261, 'POWER')]),
         row(842, 'm', [(271, 'OF'), (275, 'THE'), (281, 'HOLY'), (291, 'SPIRIT')]),
     ]),
-    dict(a=309, out=332, rows=[row(785, 'm', [(309, 'AND'), (319, 'BLESSING')])]),
+    dict(a=309, out=332, rows=[row(480, 'm', [(309, 'AND'), (319, 'BLESSING')], x=520)]),
     dict(a=337, out=371, rows=[
         row(420, 's', [(337, 'THE')], x=470),
         row(500, 'b', [(344, 'NATIONS')], x=470),
     ]),
-    dict(a=373, out=462, rows=[
-        row(738, 's', [(373, 'ITS', True), (385, 'STORY', True), (399, 'BEGAN', True), (414, 'IN', True)]),
-        row(820, 'b', [(420, '2002')]),
+    dict(a=373, out=450, rows=[
+        row(420, 's', [(373, 'ITS', True), (385, 'STORY', True), (399, 'BEGAN', True), (414, 'IN', True)], x=470),
+        row(500, 'b', [(420, '2002')], x=470),
     ]),
     dict(a=466, out=526, rows=[
         row(770, 'b', [(468, '20')]),
@@ -265,56 +277,238 @@ TITLES = [
         row(770, 'm', [(530, 'ONE'), (545, 'SMALL'), (560, 'ROOM')]),
         row(880, 's', [(575, 'AN'), (581, 'ABANDONED'), (602, 'BUILDING')]),
     ]),
-    dict(a=618, out=760, rows=[
+    dict(a=618, out=694, rows=[
         row(470, 'b', [(618, 'IN'), (625, 'KOHIMA')]),
         row(600, 's', [(648, 'NAGALAND,'), (676, 'INDIA', True)]),
     ]),
 ]
 
-# ---- the cards of the rest of the film: V4's, moved onto the same words of the new reading ----
-_M = json.loads((Path('/tmp/claude-0/s/288308348316/scratchpad/v5/map.json')).read_text()) \
-    if Path('/tmp/claude-0/s/288308348316/scratchpad/v5/map.json').exists() else None
+# ---- the rest of the film: every word of the reading, in the opening's manner ----
+# one line per caption; [WORDS] in brackets are the big words, the rest small tracked caps.
+# The words are the script as read; their frames come from the recognised reading (w.json, kept as
+# tools/v5_words.json), matched word for word, a word the recogniser heard otherwise taking the time
+# between its neighbours.
+SCRIPT = """
+what seemed like an insignificant [BEGINNING]
+was in fact the beginning of something [MUCH GREATER]
+under the leadership of pastor [SHAN KIKON]
+that small gathering [GREW]
+into what is now known as [FAITH HARVEST CHURCH]
+[OPPOSITION] came
+[CHALLENGES] arose
+but nothing could stop what god had [ORDAINED]
+with an uncompromising commitment to [THE WORD OF GOD]
+a radical message of [GRACE AND FAITH] began to resound
+the power of god was [DEMONSTRATED]
+lives were [TRANSFORMED]
+and the gifts of the holy spirit were [RELEASED]
+what began as a small [FELLOWSHIP]
+soon became a growing [MOVEMENT]
+a passion for [EVANGELISM]
+a burden for [THE LOST]
+a vision for [THE NATIONS]
+and the [HARVEST FIELDS]
+beyond nagaland began to [OPEN]
+[TODAY] the story is still unfolding
+more than [3,000] people gather every week
+across [FIVE CAMPUSES] in nagaland
+and through [ONLINE MINISTRY]
+more than [SIXTY BRANCH CHURCHES]
+are now part of the family of [FAITH HARVEST CHURCHES]
+extending across [INDIA, NEPAL AND MYANMAR]
+but the vision has never been limited by [GEOGRAPHICAL BOUNDARIES]
+the vision is [THE NATIONS]
+through the four months [FAITH HARVEST BIBLE SCHOOL]
+men and women are grounded in the unchanging truths of [GOD'S WORD]
+[STRENGTHENED] in faith
+and equipped for the great [HARVEST OF SOULS]
+through the three weeks [SCHOOL OF THE SUPERNATURAL]
+pastors and leaders are [TRAINED AND RELEASED]
+to minister in the [POWER] of the holy spirit
+operating in its [GIFTS]
+and demonstrating the reality of [GOD'S KINGDOM]
+at the heart of this [MOVEMENT]
+is the ministry of pastor [SHAN KIKON]
+called and [ANOINTED]
+to teach [THE WORD OF GOD]
+and minister to [THE NATIONS]
+his ministry carries a distinctive emphasis on [THE WORD]
+[THE GRACE OF GOD]
+and the power of [THE HOLY SPIRIT]
+through [HEALINGS]
+[DELIVERANCES]
+and the manifestation of [SPIRITUAL GIFTS]
+lives are being touched and [TRANSFORMED]
+across [INDIA, NEPAL, MYANMAR]
+and other nations of [ASIA]
+god has opened doors through [APOSTOLIC CONFERENCES]
+[REVIVAL MEETINGS]
+[CRUSADES AND LEADERSHIP SCHOOLS]
+[HUNDREDS] of pastors and leaders have been impacted
+[EQUIPPED AND STRENGTHENED]
+to fulfil their [GOD-GIVEN ASSIGNMENTS]
+and the journey is [FAR FROM OVER]
+more than [TWENTY YEARS] ago
+a prophetic word declared what god had [INTENDED TO DO]
+today we are witnessing the unfolding of that [VISION]
+what began so humbly in a small room in [KOHIMA]
+has become [A RIVER OF GRACE]
+a river flowing from the mountains of [NAGALAND]
+to [THE NATIONS]
+a river bringing life to [CHURCHES]
+[STRENGTH] to leaders
+[HOPE] to communities
+and the transforming power of [THE GOSPEL]
+to [THOUSANDS] of lives
+from twenty young people to [THOUSANDS]
+from one small fellowship to [A FAMILY OF CHURCHES]
+from the mountains of [NAGALAND]
+to the harvest fields of [THE NATIONS]
+this is the story of [FAITH HARVEST CHURCH]
+this is the [TESTIMONY] of god's faithfulness
+the river is [FLOWING]
+the harvest is [READY]
+and the nations are [OUR FIELD]
+[GOD IS GOOD]
+and he is always [FAITHFUL]
+to fulfil his [PROMISES]
+"""
+
+# where each caption sits: c centre, lo low, hi high, l / r on a blurred side of the picture.
+# Chosen to keep faces clear (tools/place_titles_v5.py writes tools/v5_place.json); by hand here.
+PLACE_FILE = ROOT / 'tools' / 'v5_place.json'
+PLACE_HAND = {8: 'r', 55: 'lo', 80: 'c'}  # by eye: 8 the pastor stands left on the Good Friday stage; 55 keep under the prints; 80 a kneeling man's face is at the low line
+ANCHOR = {'c': (960, 540, 1500), 'lo': (960, 845, 1500), 'hi': (960, 285, 1500), 'l': (540, 540, 760), 'r': (1380, 540, 760)}
+FPS = 30000 / 1001
+WORDS_FILE = ROOT / 'tools' / 'v5_words.json'
 
 
-def _remap(f):
-    pts = _M
-    for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
-        if x0 <= f <= x1:
-            return round(y0 + (y1 - y0) * (f - x0) / max(1e-9, x1 - x0))
-    return round(pts[-1][1])
+def _key(t):
+    return ''.join(ch for ch in t.upper() if ch.isalnum())
 
 
-def _cards_from_v4():
-    import importlib.util
-    spec = importlib.util.spec_from_file_location('v4', ROOT / 'tools' / 'v4_edit.py')
-    v4 = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(v4)
-    out = []
-    for c in v4.CARDS:
-        if c['a'] < 847:  # the opening's cards: its titles now
+def _parse():
+    blocks = []
+    for line in SCRIPT.strip().splitlines():
+        words, big = [], False
+        for tok in line.replace('[', ' [ ').replace(']', ' ] ').split():
+            if tok == '[':
+                big = True
+            elif tok == ']':
+                big = False
+            else:
+                words.append(dict(t=tok.upper(), big=big))
+        blocks.append(words)
+    return blocks
+
+
+def _timed(blocks):
+    """each word's frame: matched against the recognised reading after the opening"""
+    import difflib
+    rec = [w for w in json.loads(WORDS_FILE.read_text()) if w[1] * FPS > 690]
+    rk = [_key(w[0]) for w in rec]
+    flat = [w for b in blocks for w in b]
+    fk = [_key(w['t']) for w in flat]
+    sm = difflib.SequenceMatcher(None, fk, rk, autojunk=False)
+    got = {}
+    for a, b, n in sm.get_matching_blocks():
+        for k in range(n):
+            got[a + k] = round(rec[b + k][1] * FPS)
+    known = sorted(got)
+    for i in range(len(flat)):
+        if i in got:
+            flat[i]['f'] = got[i]
             continue
-        d = dict(c)
-        d['a'], d['b'] = _remap(c['a']), _remap(c['b'])
-        d['lines'] = [[_remap(t), l] for t, l in c['lines']]
+        lo = max([k for k in known if k < i], default=None)
+        hi = min([k for k in known if k > i], default=None)
+        if lo is None:
+            flat[i]['f'] = got[hi] - 6 * (hi - i)
+        elif hi is None:
+            flat[i]['f'] = got[lo] + 8 * (i - lo)
+        else:
+            flat[i]['f'] = round(got[lo] + (got[hi] - got[lo]) * (i - lo) / (hi - lo))
+    return len(got), len(flat)
+
+
+def layout(words, pos):
+    """the rows of one caption at one place: small rows wrap, big rows shrink to fit"""
+    cx, cy, width = ANCHOR[pos]
+    runs = []
+    for w in words:
+        if runs and runs[-1][0] == w['big']:
+            runs[-1][1].append(w)
+        else:
+            runs.append((w['big'], [w]))
+    rows = []
+    for big, ws in runs:
+        if not big:
+            limit = int(width // 31)
+            line = []
+            for w in ws:
+                if line and len(' '.join(x['t'] for x in line + [w])) > limit:
+                    rows.append(('s', 30, line))
+                    line = []
+                line.append(w)
+            rows.append(('s', 30, line))
+        else:
+            n = len(' '.join(w['t'] for w in ws))
+            size = min(88, width / (n * 0.78))
+            if size < 60 and len(ws) > 1:
+                half = (len(ws) + 1) // 2
+                for part in (ws[:half], ws[half:]):
+                    m = max(len(' '.join(w['t'] for w in ws[:half])), len(' '.join(w['t'] for w in ws[half:])))
+                    rows.append(('b', round(min(88, width / (m * 0.78))), part))
+            else:
+                rows.append(('b', round(size), ws))
+    heights = [44 if st == 's' else sz * 1.12 for st, sz, _ in rows]
+    total = sum(heights)
+    if pos == 'lo':
+        cy = min(cy, 1010 - total / 2)
+    if pos == 'hi':
+        cy = max(cy, 80 + total / 2)
+    y = cy - total / 2
+    out, wmax = [], 0
+    for (st, sz, ws), h in zip(rows, heights):
+        chars = len(' '.join(w['t'] for w in ws))
+        wmax = max(wmax, chars * (31 if st == 's' else sz * 0.78))
+        out.append(dict(y=round(y + h / 2), s=st, size=sz, x=cx, words=[dict(f=w['f'], t=w['t']) for w in ws]))
+        y += h
+    return out, [cx - wmax / 2 - 20, cy - total / 2 - 16, cx + wmax / 2 + 20, cy + total / 2 + 16]
+
+
+def captions(alts=False):
+    blocks = _parse()
+    _timed(blocks)
+    place = json.loads(PLACE_FILE.read_text()) if PLACE_FILE.exists() else {}
+    out = []
+    for i, ws in enumerate(blocks):
+        a = ws[0]['f'] - 3
+        nxt = blocks[i + 1][0]['f'] - 3 if i + 1 < len(blocks) else LEN - 30
+        end = min(nxt, ws[-1]['f'] + 70)
+        key = str(ws[0]['f'])
+        pos = PLACE_HAND.get(i, place.get(key, 'lo'))
+        rows, bb = layout(ws, pos)
+        if i % 3 == 1:  # a gold small line now and then, as in the reference
+            for r in rows:
+                if r['s'] == 's':
+                    for w in r['words']:
+                        w['gold'] = True
+        d = dict(a=a, out=end, rows=rows, i=i, key=key, pos=pos)
+        if pos in ('l', 'r'):
+            d['side'] = pos
+        else:
+            d['shade'] = [round((bb[0] + bb[2]) / 2), round((bb[1] + bb[3]) / 2)]
+        if alts:
+            d['alts'] = {p: layout(ws, p)[1] for p in ANCHOR}
         out.append(d)
     return out
-
-
-CARDS_FILE = ROOT / 'tools' / 'v5_cards.json'
-
-
-def cards():
-    """the cards, from tools/v5_cards.json once written (and reviewed), else remapped from V4"""
-    if CARDS_FILE.exists():
-        return json.loads(CARDS_FILE.read_text())
-    return _cards_from_v4()
 
 
 SRC_LEN = {DZ: 283, 'v4/kohima.mp4': 305, 'drone2.mp4': 164, 'drone3.mp4': 102, P26: 1429,
            'plate.mp4': 2898, V('clips1'): 675, V('sots'): 702, V('bible_school'): 226, V('conf_clips'): 114}
 
 
-def check(CARDS):
+def check():
     t = 0
     for s in SHOTS:
         assert s['a'] == t, f'gap or overlap at {t}: {s}'
@@ -339,26 +533,21 @@ def check(CARDS):
             assert a1 >= b0, f'{key} plays twice: {a0}-{b0} (film {f0}) and {a1}-{b1} (film {f1})'
     olds = [(s['start'], s['start'] + s['b'] - s['a']) for s in SHOTS if s['k'] == 'old']
     assert all(b <= 2898 for _, b in olds), olds
-    # the archive scene's prints: ph_2002, con5, con6 (and a still of plate26's 2002 footage)
-    used = [s['src'] for s in SHOTS if s['k'] == 'img'] + ['img/ph_2002.jpg', 'img/con5.jpg', 'img/con6.jpg']
+    # the archive scene's prints: ph_2002 (and a still of plate26's 2002 footage)
+    used = [s['src'] for s in SHOTS if s['k'] == 'img'] + ['img/ph_2002.jpg']
     for name, ps in PRINTS.items():
         assert len(ps) <= 3, name
         used += [p['src'] for p in ps if 'src' in p]
     dup = {u for u in used if used.count(u) > 1}
     assert not dup, f'photographs used twice: {dup}'
-    for c in CARDS:
-        assert c['b'] > c['a'] and all(c['a'] <= l[0] < c['b'] for l in c['lines']), c
-    for c0, c1 in zip(CARDS, CARDS[1:]):
-        assert c1['a'] >= c0['b'], (c0, c1)
-    assert CARDS[0]['a'] >= TITLES[-1]['out']
+    for t0, t1 in zip(TITLES, TITLES[1:]):
+        assert t1['a'] >= t0['out'] - 1 and t0['out'] > t0['a'], (t0['a'], t1['a'])
 
 
 if __name__ == '__main__':
-    CARDS = cards()
-    check(CARDS)
-    if not CARDS_FILE.exists():
-        CARDS_FILE.write_text(json.dumps(CARDS, indent=0))
+    TITLES += captions()
+    check()
     out = ROOT / 'src' / 'v5' / 'edit.json'
     out.parent.mkdir(exist_ok=True)
-    out.write_text(json.dumps(dict(len=LEN, shots=SHOTS, cards=CARDS, prints=PRINTS, titles=TITLES), indent=1))
-    print('wrote', out, len(SHOTS), 'shots', len(CARDS), 'cards')
+    out.write_text(json.dumps(dict(len=LEN, shots=SHOTS, cards=[], prints=PRINTS, titles=TITLES), indent=1))
+    print('wrote', out, len(SHOTS), 'shots', len(TITLES), 'titles')
