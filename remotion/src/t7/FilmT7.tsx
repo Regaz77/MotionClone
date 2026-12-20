@@ -45,7 +45,7 @@ const CROPS: Array<{a: number; b: number; c: Crop}> = [
   {a: 3332, b: 3371, c: [300, 85, 1620, 911]},
 ];
 const cropAt = (f: number) => CROPS.find((k) => f >= k.a && f < k.b)?.c;
-const cover = (c?: Crop): React.CSSProperties => {
+export const cover = (c?: Crop): React.CSSProperties => {
   if (!c) return {};
   const s = Math.max(1920 / c[2], 1080 / c[3]);
   return {transformOrigin: '0 0', transform: `translate(${-c[0] * s - (c[2] * s - 1920) / 2}px, ${-c[1] * s - (c[3] * s - 1080) / 2}px) scale(${s})`};
@@ -70,7 +70,7 @@ const onScreen = (r: Crop, c?: Crop): Crop => {
 };
 
 /** the cut's footage (cleaned plates), with the cut's slow camera moves, aged */
-const Footage: React.FC = () => {
+export const Footage: React.FC = () => {
   const f = useCurrentFrame();
   const cam = camera(f, CAM_SHOTS_2026);
   const aged = useAged(0);

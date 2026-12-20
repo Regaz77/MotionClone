@@ -43,8 +43,8 @@ const counted = (fig: string, p: number): string => {
   const m = fig.match(/^(\d+)(.*)$/);
   if (!m) return fig;
   const n = parseInt(m[1], 10);
-  // years stay; small numbers too, which would read "1 CAMPUSES" on the way up
-  if ((n >= 1900 && n <= 2100) || n < 20) return fig;
+  // years stay; small numbers too, which would read "1 CAMPUSES" on the way up, or "19 YEARS" on the way to 20
+  if ((n >= 1900 && n <= 2100) || n <= 20) return fig;
   return String(Math.round(n * p)) + m[2];
 };
 

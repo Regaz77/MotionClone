@@ -15,6 +15,7 @@ taken out: it did not sound good.)
 
     python3 tools/build_sfx_t7.py               # the 2026 cut: public/audio26_sfx_t7.m4a
     CUT=rewind python3 tools/build_sfx_t7.py    # Rewind: public/rewind_mix_t7.m4a
+    CUT=v4 python3 tools/build_sfx_t7.py        # V4 (cinematic): public/v4/voiceover_sfx.m4a, cues from src/v4/edit.json
 
 Needs: earshot (pip install "earshot @ git+https://github.com/Leonxlnx/earshot"), numpy,
 scipy, soundfile and ffmpeg; public/audio26.m4a, or public/rewind_mix.m4a
@@ -40,7 +41,7 @@ CACHE = Path(os.environ.get('SFX_CACHE', ROOT / 'out' / 'sfx_takes_t7'))
 SR = 48000
 FPS = 30000 / 1001
 CUT = os.environ.get('CUT', '2026')
-assert CUT in ('2026', 'rewind'), CUT
+assert CUT in ('2026', 'rewind', 'v4'), CUT
 t = lambda f: f / FPS
 # the 2026 cut's picture follows the new reading through a time map (tools/build_vo_flow.py): an effect
 # placed on a frame of the picture as cut sounds where that frame now plays
@@ -63,7 +64,7 @@ SOUNDS = {
     'cape': ('sfx', 'whoosh_big/cape', []),          # a big soft whoosh
     'sleeve': ('sfx', 'whoosh_fast/sleeve', []),     # a fast whoosh
 }
-CINE = bool(os.environ.get('CINE'))
+CINE = bool(os.environ.get('CINE')) or CUT == 'v4'
 # in place of the projector (tried; the choice was none, so ALT stays unset): ALT=crackle (a crackle bed under the photographs),
 # ALT=shutter (a film camera's shutter as each photograph lands) or ALT=both; unset, neither
 ALT = os.environ.get('ALT', '')
@@ -165,6 +166,18 @@ if CUT == '2026':
         prints(a, n)
     # the opening (the aerial and the first two photograph scenes), then each photograph scene
     SCENES = [(0, 256), (330, 390), (448, 587), (641, 746), (1000, 1313), (1638, 1740), (1908, 1992), (2459, 2543)]
+elif CUT == 'v4':
+    # the new soundtrack (the new script read over music), untouched; the cues from the edit itself
+    SRC = ROOT / 'public' / 'v4' / 'voiceover.mp3'
+    DST = ROOT / 'public' / 'v4' / 'voiceover_sfx.m4a'
+    edit = json.loads((ROOT / 'src' / 'v4' / 'edit.json').read_text())
+    for c in edit['cards']:
+        card(c['a'], c['b'], bool(c.get('big')))
+    for sh in edit['shots']:
+        if sh['k'] == 'prints':
+            ps = edit['prints'][sh['set']]
+            prints(sh['a'], 3 if isinstance(ps, str) else len(ps))
+    SCENES = [(sh['a'], sh['b']) for sh in edit['shots'] if sh['k'] == 'prints']
 else:
     assert not CINE, 'the cinematic pass is made for the 2026 cut only'
     SRC = ROOT / 'public' / 'rewind_mix.m4a'

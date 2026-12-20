@@ -12,6 +12,37 @@ project and can be ignored).
 
 ---------------------------------------------------------------------------------------------------
 
+## 0. V4 — the film re-cut to a new soundtrack (latest)
+
+After V3 the client sent a **new soundtrack** (`SHAN_KIKON_INTRO_AUDIO.mp3`, 3:43.8: a new script read over
+music, used untouched), a **Dzukou valley** clip (open the film on it) and a **Kohima** drone clip (play it where
+Kohima is named). V4 is a new edit cut to that reading, in the same cinematic style 7.
+
+* Composition **`ShanKikonV4`** (`src/v4/FilmV4.tsx`), 6706 frames at 29.97 fps. `ShanKikonV4NoCards` is the
+  same without cards and effects (for face detection).
+* Media (gitignored, under `public/v4/`): `voiceover.mp3` (the soundtrack as received), `voiceover_sfx.m4a`
+  (with the earshot effects laid over it), `dzukou.mp4`, `kohima.mp4`.
+* **The edit is data.** `tools/v4_edit.py` holds every shot and card, each set on a word of the reading (word
+  timings: `tools/words.py`), and writes `src/v4/edit.json`. It refuses an edit with gaps, footage played twice,
+  a photograph used twice, more than three prints, or a card line outside its card.
+  Shot kinds: `vid` (a clip at its own speed), `img` (a photo with a slow push), `old` (the church cut's
+  footage from a frame of its timeline, through `Footage` of `FilmT7.tsx`, so its crops and holds apply),
+  `prints`.
+* Rebuild after editing `tools/v4_edit.py`:
+  ```bash
+  python3 tools/v4_edit.py                       # src/v4/edit.json
+  CUT=v4 python3 tools/build_sfx_t7.py           # public/v4/voiceover_sfx.m4a (cues follow edit.json)
+  # half-scale no-cards render, then: V4=1 python3 tools/place_cards.py <nocards.mp4> 0.5 <face_model_dir>
+  ```
+* Card placement for V4 was reviewed by eye after `place_cards.py`; its overrides are `REVIEWED` (V4) in that
+  script. Figures of 20 or less no longer count up (a "19 YEARS" flashed on the way to 20).
+* Card text uses only words of the new reading. Kohima's drone shot plays once (at "in Kohima, Nagaland,
+  India"); the second mention ("a small room in Kohima") has the church's 2002 footage and the church building.
+* From "from the mountains of Nagaland to the harvest fields" (frame 5859) to the end, the church cut's own
+  footage plays unbroken (plate26 582–1429: laying on of hands, the hall, the stage, the SK mark on the last bars).
+
+---------------------------------------------------------------------------------------------------
+
 ## 1. Read this first — rules the client set (do not break them)
 
 On-screen / content

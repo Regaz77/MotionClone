@@ -1,0 +1,1549 @@
+{
+ "len": 6706,
+ "shots": [
+  {
+   "a": 0,
+   "b": 283,
+   "k": "vid",
+   "src": "v4/dzukou.mp4",
+   "start": 0
+  },
+  {
+   "a": 283,
+   "b": 364,
+   "k": "vid",
+   "src": "drone3.mp4",
+   "start": 0
+  },
+  {
+   "a": 364,
+   "b": 454,
+   "k": "prints",
+   "set": "origins"
+  },
+  {
+   "a": 454,
+   "b": 540,
+   "k": "vid",
+   "src": "plate26.mp4",
+   "start": 110
+  },
+  {
+   "a": 540,
+   "b": 566,
+   "k": "img",
+   "src": "img/con5.jpg"
+  },
+  {
+   "a": 566,
+   "b": 593,
+   "k": "img",
+   "src": "img/con6.jpg"
+  },
+  {
+   "a": 593,
+   "b": 847,
+   "k": "vid",
+   "src": "v4/kohima.mp4",
+   "start": 0
+  },
+  {
+   "a": 847,
+   "b": 890,
+   "k": "img",
+   "src": "sk_folder/img/u38.jpg"
+  },
+  {
+   "a": 890,
+   "b": 935,
+   "k": "img",
+   "src": "sk_folder/img/u22.jpg"
+  },
+  {
+   "a": 935,
+   "b": 969,
+   "k": "img",
+   "src": "sk_folder/img/u37.jpg"
+  },
+  {
+   "a": 969,
+   "b": 1023,
+   "k": "img",
+   "src": "img/con8.jpg"
+  },
+  {
+   "a": 1023,
+   "b": 1072,
+   "k": "vid",
+   "src": "plate.mp4",
+   "start": 392,
+   "crop": [
+    0,
+    72,
+    1776,
+    999
+   ]
+  },
+  {
+   "a": 1072,
+   "b": 1163,
+   "k": "prints",
+   "set": "build"
+  },
+  {
+   "a": 1163,
+   "b": 1218,
+   "k": "img",
+   "src": "sk_folder/img/u42.jpg"
+  },
+  {
+   "a": 1218,
+   "b": 1252,
+   "k": "vid",
+   "src": "plate26.mp4",
+   "start": 400
+  },
+  {
+   "a": 1252,
+   "b": 1344,
+   "k": "old",
+   "start": 1992
+  },
+  {
+   "a": 1344,
+   "b": 1458,
+   "k": "prints",
+   "set": "grace"
+  },
+  {
+   "a": 1458,
+   "b": 1528,
+   "k": "prints",
+   "set": "power"
+  },
+  {
+   "a": 1528,
+   "b": 1582,
+   "k": "old",
+   "start": 587
+  },
+  {
+   "a": 1582,
+   "b": 1602,
+   "k": "vid",
+   "src": "sk_folder/vid/clips1.mp4",
+   "start": 634
+  },
+  {
+   "a": 1602,
+   "b": 1659,
+   "k": "old",
+   "start": 2160
+  },
+  {
+   "a": 1659,
+   "b": 1713,
+   "k": "old",
+   "start": 746
+  },
+  {
+   "a": 1713,
+   "b": 1752,
+   "k": "img",
+   "src": "sk_folder/img/u29.jpg"
+  },
+  {
+   "a": 1752,
+   "b": 1790,
+   "k": "img",
+   "src": "sk_folder/img/u17.jpg"
+  },
+  {
+   "a": 1790,
+   "b": 1959,
+   "k": "prints",
+   "set": "evang"
+  },
+  {
+   "a": 1959,
+   "b": 2027,
+   "k": "vid",
+   "src": "sk_folder/vid/clips1.mp4",
+   "start": 499
+  },
+  {
+   "a": 2027,
+   "b": 2060,
+   "k": "old",
+   "start": 2745
+  },
+  {
+   "a": 2060,
+   "b": 2094,
+   "k": "vid",
+   "src": "plate26.mp4",
+   "start": 366,
+   "crop": [
+    310,
+    90,
+    1610,
+    906
+   ]
+  },
+  {
+   "a": 2094,
+   "b": 2164,
+   "k": "vid",
+   "src": "drone2.mp4",
+   "start": 0
+  },
+  {
+   "a": 2164,
+   "b": 2196,
+   "k": "img",
+   "src": "sk_folder/img/u36.jpg"
+  },
+  {
+   "a": 2196,
+   "b": 2228,
+   "k": "img",
+   "src": "sk_folder/img/u43.jpg"
+  },
+  {
+   "a": 2228,
+   "b": 2258,
+   "k": "img",
+   "src": "sk_folder/img/u44.jpg"
+  },
+  {
+   "a": 2258,
+   "b": 2356,
+   "k": "prints",
+   "set": "campus"
+  },
+  {
+   "a": 2356,
+   "b": 2497,
+   "k": "prints",
+   "set": "branch"
+  },
+  {
+   "a": 2497,
+   "b": 2545,
+   "k": "img",
+   "src": "sk_folder/img/u73.jpg"
+  },
+  {
+   "a": 2545,
+   "b": 2588,
+   "k": "img",
+   "src": "sk_folder/img/u71.jpg"
+  },
+  {
+   "a": 2588,
+   "b": 2662,
+   "k": "vid",
+   "src": "drone2.mp4",
+   "start": 90
+  },
+  {
+   "a": 2662,
+   "b": 2708,
+   "k": "img",
+   "src": "sk_folder/img/u21.jpg"
+  },
+  {
+   "a": 2708,
+   "b": 2747,
+   "k": "vid",
+   "src": "plate26.mp4",
+   "start": 434,
+   "crop": [
+    310,
+    90,
+    1610,
+    906
+   ]
+  },
+  {
+   "a": 2747,
+   "b": 2779,
+   "k": "img",
+   "src": "sk_folder/img/u25.jpg"
+  },
+  {
+   "a": 2779,
+   "b": 2876,
+   "k": "img",
+   "src": "sk_folder/img/u14.jpg"
+  },
+  {
+   "a": 2876,
+   "b": 3102,
+   "k": "vid",
+   "src": "sk_folder/vid/bible_school.mp4",
+   "start": 0
+  },
+  {
+   "a": 3102,
+   "b": 3178,
+   "k": "prints",
+   "set": "super"
+  },
+  {
+   "a": 3178,
+   "b": 3466,
+   "k": "vid",
+   "src": "sk_folder/vid/sots.mp4",
+   "start": 140
+  },
+  {
+   "a": 3466,
+   "b": 3548,
+   "k": "prints",
+   "set": "pastor"
+  },
+  {
+   "a": 3548,
+   "b": 3604,
+   "k": "old",
+   "start": 2084
+  },
+  {
+   "a": 3604,
+   "b": 3642,
+   "k": "old",
+   "start": 2326
+  },
+  {
+   "a": 3642,
+   "b": 3681,
+   "k": "img",
+   "src": "sk_folder/img/u46.jpg"
+  },
+  {
+   "a": 3681,
+   "b": 3720,
+   "k": "img",
+   "src": "sk_folder/img/u32.jpg"
+  },
+  {
+   "a": 3720,
+   "b": 3762,
+   "k": "img",
+   "src": "sk_folder/img/u31.jpg"
+  },
+  {
+   "a": 3762,
+   "b": 3809,
+   "k": "img",
+   "src": "sk_folder/img/u50.jpg"
+  },
+  {
+   "a": 3809,
+   "b": 3868,
+   "k": "img",
+   "src": "sk_folder/img/u52.jpg"
+  },
+  {
+   "a": 3868,
+   "b": 3924,
+   "k": "img",
+   "src": "sk_folder/img/u66.jpg"
+  },
+  {
+   "a": 3924,
+   "b": 4042,
+   "k": "old",
+   "start": 2543
+  },
+  {
+   "a": 4042,
+   "b": 4127,
+   "k": "vid",
+   "src": "sk_folder/vid/conf_clips.mp4",
+   "start": 6
+  },
+  {
+   "a": 4127,
+   "b": 4280,
+   "k": "prints",
+   "set": "asia"
+  },
+  {
+   "a": 4280,
+   "b": 4379,
+   "k": "img",
+   "src": "sk_folder/img/u70.jpg"
+  },
+  {
+   "a": 4379,
+   "b": 4417,
+   "k": "img",
+   "src": "sk_folder/img/u28.jpg"
+  },
+  {
+   "a": 4417,
+   "b": 4491,
+   "k": "vid",
+   "src": "sk_folder/vid/clips1.mp4",
+   "start": 63
+  },
+  {
+   "a": 4491,
+   "b": 4585,
+   "k": "prints",
+   "set": "leaders"
+  },
+  {
+   "a": 4585,
+   "b": 4629,
+   "k": "vid",
+   "src": "sk_folder/vid/clips1.mp4",
+   "start": 0
+  },
+  {
+   "a": 4629,
+   "b": 4649,
+   "k": "old",
+   "start": 2701
+  },
+  {
+   "a": 4649,
+   "b": 4695,
+   "k": "vid",
+   "src": "plate26.mp4",
+   "start": 489
+  },
+  {
+   "a": 4695,
+   "b": 4711,
+   "k": "vid",
+   "src": "plate26.mp4",
+   "start": 473
+  },
+  {
+   "a": 4711,
+   "b": 4801,
+   "k": "vid",
+   "src": "plate26.mp4",
+   "start": 0
+  },
+  {
+   "a": 4801,
+   "b": 4873,
+   "k": "vid",
+   "src": "plate26.mp4",
+   "start": 294
+  },
+  {
+   "a": 4873,
+   "b": 4961,
+   "k": "img",
+   "src": "sk_folder/img/u39.jpg"
+  },
+  {
+   "a": 4961,
+   "b": 5001,
+   "k": "img",
+   "src": "sk_folder/img/u16.jpg"
+  },
+  {
+   "a": 5001,
+   "b": 5049,
+   "k": "img",
+   "src": "sk_folder/img/u23.jpg"
+  },
+  {
+   "a": 5049,
+   "b": 5088,
+   "k": "img",
+   "src": "sk_folder/img/u18.jpg"
+  },
+  {
+   "a": 5088,
+   "b": 5155,
+   "k": "vid",
+   "src": "plate26.mp4",
+   "start": 196
+  },
+  {
+   "a": 5155,
+   "b": 5187,
+   "k": "img",
+   "src": "sk_folder/img/u67.jpg"
+  },
+  {
+   "a": 5187,
+   "b": 5256,
+   "k": "img",
+   "src": "sk_folder/img/u20.jpg"
+  },
+  {
+   "a": 5256,
+   "b": 5383,
+   "k": "vid",
+   "src": "sk_folder/vid/clips1.mp4",
+   "start": 302
+  },
+  {
+   "a": 5383,
+   "b": 5420,
+   "k": "img",
+   "src": "sk_folder/img/u19.jpg"
+  },
+  {
+   "a": 5420,
+   "b": 5456,
+   "k": "img",
+   "src": "sk_folder/img/u61.jpg"
+  },
+  {
+   "a": 5456,
+   "b": 5498,
+   "k": "img",
+   "src": "sk_folder/img/u48.jpg"
+  },
+  {
+   "a": 5498,
+   "b": 5544,
+   "k": "img",
+   "src": "sk_folder/img/u49.jpg"
+  },
+  {
+   "a": 5544,
+   "b": 5589,
+   "k": "img",
+   "src": "sk_folder/img/u40.jpg"
+  },
+  {
+   "a": 5589,
+   "b": 5617,
+   "k": "img",
+   "src": "sk_folder/img/u47.jpg"
+  },
+  {
+   "a": 5617,
+   "b": 5642,
+   "k": "img",
+   "src": "sk_folder/img/u45.jpg"
+  },
+  {
+   "a": 5642,
+   "b": 5666,
+   "k": "img",
+   "src": "sk_folder/img/u72.jpg"
+  },
+  {
+   "a": 5666,
+   "b": 5690,
+   "k": "vid",
+   "src": "plate26.mp4",
+   "start": 535
+  },
+  {
+   "a": 5690,
+   "b": 5749,
+   "k": "img",
+   "src": "sk_folder/img/u26.jpg"
+  },
+  {
+   "a": 5749,
+   "b": 5800,
+   "k": "img",
+   "src": "sk_folder/img/u68.jpg"
+  },
+  {
+   "a": 5800,
+   "b": 5823,
+   "k": "vid",
+   "src": "plate26.mp4",
+   "start": 559
+  },
+  {
+   "a": 5823,
+   "b": 5859,
+   "k": "img",
+   "src": "sk_folder/img/u41.jpg"
+  },
+  {
+   "a": 5859,
+   "b": 6706,
+   "k": "vid",
+   "src": "plate26.mp4",
+   "start": 582
+  }
+ ],
+ "cards": [
+  {
+   "a": 80,
+   "b": 205,
+   "fig": "NAGALAND",
+   "lines": [
+    [
+     80,
+     "rising from the mountains of"
+    ]
+   ],
+   "big": true
+  },
+  {
+   "a": 380,
+   "b": 454,
+   "fig": "2002",
+   "lines": [
+    [
+     380,
+     "its story began in"
+    ]
+   ]
+  },
+  {
+   "a": 456,
+   "b": 540,
+   "fig": "20",
+   "lines": [
+    [
+     456,
+     "young men and women"
+    ]
+   ]
+  },
+  {
+   "a": 600,
+   "b": 760,
+   "fig": "KOHIMA",
+   "lines": [
+    [
+     600,
+     "nagaland \u00b7 india"
+    ]
+   ],
+   "big": true
+  },
+  {
+   "a": 862,
+   "b": 969,
+   "fig": "SHAN KIKON",
+   "lines": [
+    [
+     862,
+     "under the leadership of pastor"
+    ]
+   ]
+  },
+  {
+   "a": 1025,
+   "b": 1072,
+   "fig": "FAITH HARVEST",
+   "lines": [
+    [
+     1025,
+     "church"
+    ]
+   ]
+  },
+  {
+   "a": 1074,
+   "b": 1160,
+   "fig": "OPPOSITION",
+   "lines": [
+    [
+     1074,
+     "came"
+    ],
+    [
+     1117,
+     "challenges arose"
+    ]
+   ]
+  },
+  {
+   "a": 1266,
+   "b": 1344,
+   "fig": "THE WORD",
+   "lines": [
+    [
+     1266,
+     "an uncompromising commitment to"
+    ],
+    [
+     1314,
+     "of god"
+    ]
+   ]
+  },
+  {
+   "a": 1350,
+   "b": 1458,
+   "fig": "GRACE",
+   "lines": [
+    [
+     1350,
+     "a radical message of"
+    ],
+    [
+     1398,
+     "and faith"
+    ]
+   ]
+  },
+  {
+   "a": 1462,
+   "b": 1528,
+   "fig": "POWER",
+   "lines": [
+    [
+     1462,
+     "of god"
+    ],
+    [
+     1496,
+     "was demonstrated"
+    ]
+   ]
+  },
+  {
+   "a": 1584,
+   "b": 1659,
+   "fig": "GIFTS",
+   "lines": [
+    [
+     1584,
+     "of the holy spirit"
+    ],
+    [
+     1629,
+     "were released"
+    ]
+   ]
+  },
+  {
+   "a": 1748,
+   "b": 1790,
+   "fig": "MOVEMENT",
+   "lines": [
+    [
+     1748,
+     "a growing"
+    ]
+   ]
+  },
+  {
+   "a": 1800,
+   "b": 1900,
+   "fig": "EVANGELISM",
+   "lines": [
+    [
+     1800,
+     "a passion for"
+    ],
+    [
+     1850,
+     "a burden for the lost"
+    ]
+   ]
+  },
+  {
+   "a": 1902,
+   "b": 1959,
+   "fig": "NATIONS",
+   "lines": [
+    [
+     1902,
+     "a vision for the"
+    ]
+   ]
+  },
+  {
+   "a": 1970,
+   "b": 2058,
+   "fig": "HARVEST FIELDS",
+   "lines": [
+    [
+     1970,
+     "beyond nagaland"
+    ]
+   ]
+  },
+  {
+   "a": 2074,
+   "b": 2160,
+   "fig": "TODAY",
+   "lines": [
+    [
+     2074,
+     "the story is still unfolding"
+    ]
+   ]
+  },
+  {
+   "a": 2166,
+   "b": 2256,
+   "fig": "3000+",
+   "lines": [
+    [
+     2166,
+     "people gather every week"
+    ]
+   ],
+   "big": true
+  },
+  {
+   "a": 2260,
+   "b": 2354,
+   "fig": "5 CAMPUSES",
+   "lines": [
+    [
+     2260,
+     "in nagaland"
+    ],
+    [
+     2307,
+     "and through online ministry"
+    ]
+   ],
+   "big": true
+  },
+  {
+   "a": 2362,
+   "b": 2497,
+   "fig": "60 BRANCH CHURCHES",
+   "lines": [
+    [
+     2362,
+     "more than"
+    ],
+    [
+     2423,
+     "part of the family of faith harvest churches"
+    ]
+   ],
+   "big": true
+  },
+  {
+   "a": 2514,
+   "b": 2545,
+   "fig": "INDIA",
+   "lines": []
+  },
+  {
+   "a": 2545,
+   "b": 2567,
+   "fig": "NEPAL",
+   "lines": []
+  },
+  {
+   "a": 2567,
+   "b": 2600,
+   "fig": "MYANMAR",
+   "lines": []
+  },
+  {
+   "a": 2640,
+   "b": 2706,
+   "fig": "BOUNDARIES",
+   "lines": [
+    [
+     2640,
+     "never limited by geographical"
+    ]
+   ]
+  },
+  {
+   "a": 2710,
+   "b": 2779,
+   "fig": "NATIONS",
+   "lines": [
+    [
+     2710,
+     "the vision is the"
+    ]
+   ],
+   "big": true
+  },
+  {
+   "a": 2790,
+   "b": 3100,
+   "fig": "BIBLE SCHOOL",
+   "lines": [
+    [
+     2790,
+     "four months \u00b7 faith harvest"
+    ],
+    [
+     2884,
+     "grounded in the truths of god's word"
+    ],
+    [
+     3019,
+     "equipped for the great harvest of souls"
+    ]
+   ]
+  },
+  {
+   "a": 3106,
+   "b": 3330,
+   "fig": "SUPERNATURAL",
+   "lines": [
+    [
+     3106,
+     "three weeks \u00b7 school of the"
+    ],
+    [
+     3178,
+     "pastors and leaders trained and released"
+    ]
+   ]
+  },
+  {
+   "a": 3400,
+   "b": 3466,
+   "fig": "KINGDOM",
+   "lines": [
+    [
+     3400,
+     "the reality of god's"
+    ]
+   ]
+  },
+  {
+   "a": 3520,
+   "b": 3600,
+   "fig": "SHAN KIKON",
+   "lines": [
+    [
+     3520,
+     "the ministry of pastor"
+    ]
+   ],
+   "big": true
+  },
+  {
+   "a": 3606,
+   "b": 3720,
+   "fig": "ANOINTED",
+   "lines": [
+    [
+     3606,
+     "called and"
+    ],
+    [
+     3632,
+     "to teach the word of god"
+    ],
+    [
+     3670,
+     "and minister to the nations"
+    ]
+   ]
+  },
+  {
+   "a": 3778,
+   "b": 3826,
+   "fig": "THE WORD",
+   "lines": [
+    [
+     3778,
+     "a distinctive emphasis on"
+    ]
+   ]
+  },
+  {
+   "a": 3826,
+   "b": 3866,
+   "fig": "GRACE",
+   "lines": [
+    [
+     3826,
+     "the grace of god"
+    ]
+   ]
+  },
+  {
+   "a": 3868,
+   "b": 3922,
+   "fig": "POWER",
+   "lines": [
+    [
+     3868,
+     "of the holy spirit"
+    ]
+   ]
+  },
+  {
+   "a": 3928,
+   "b": 3952,
+   "fig": "HEALINGS",
+   "lines": []
+  },
+  {
+   "a": 3952,
+   "b": 3983,
+   "fig": "DELIVERANCES",
+   "lines": []
+  },
+  {
+   "a": 3983,
+   "b": 4044,
+   "fig": "GIFTS",
+   "lines": [
+    [
+     3983,
+     "the manifestation of spiritual"
+    ]
+   ]
+  },
+  {
+   "a": 4060,
+   "b": 4125,
+   "fig": "TRANSFORMED",
+   "lines": [
+    [
+     4060,
+     "lives are being touched and"
+    ]
+   ]
+  },
+  {
+   "a": 4130,
+   "b": 4278,
+   "fig": "ASIA",
+   "lines": [
+    [
+     4130,
+     "across india"
+    ],
+    [
+     4172,
+     "nepal"
+    ],
+    [
+     4199,
+     "myanmar"
+    ],
+    [
+     4222,
+     "and other nations of"
+    ]
+   ]
+  },
+  {
+   "a": 4326,
+   "b": 4377,
+   "fig": "CONFERENCES",
+   "lines": [
+    [
+     4326,
+     "apostolic"
+    ]
+   ]
+  },
+  {
+   "a": 4379,
+   "b": 4415,
+   "fig": "REVIVAL",
+   "lines": [
+    [
+     4379,
+     "meetings"
+    ]
+   ]
+  },
+  {
+   "a": 4417,
+   "b": 4444,
+   "fig": "CRUSADES",
+   "lines": []
+  },
+  {
+   "a": 4446,
+   "b": 4489,
+   "fig": "LEADERSHIP",
+   "lines": [
+    [
+     4446,
+     "schools"
+    ]
+   ]
+  },
+  {
+   "a": 4491,
+   "b": 4583,
+   "fig": "HUNDREDS",
+   "lines": [
+    [
+     4491,
+     "of pastors and leaders"
+    ],
+    [
+     4548,
+     "have been impacted"
+    ]
+   ],
+   "big": true
+  },
+  {
+   "a": 4587,
+   "b": 4708,
+   "fig": "EQUIPPED",
+   "lines": [
+    [
+     4587,
+     "and strengthened"
+    ],
+    [
+     4634,
+     "to fulfil their god-given assignments"
+    ]
+   ]
+  },
+  {
+   "a": 4725,
+   "b": 4799,
+   "fig": "THE JOURNEY",
+   "lines": [
+    [
+     4725,
+     "is far from over"
+    ]
+   ]
+  },
+  {
+   "a": 4805,
+   "b": 4958,
+   "fig": "20 YEARS",
+   "lines": [
+    [
+     4805,
+     "more than"
+    ],
+    [
+     4858,
+     "ago a prophetic word declared"
+    ]
+   ]
+  },
+  {
+   "a": 4998,
+   "b": 5086,
+   "fig": "VISION",
+   "lines": [
+    [
+     4998,
+     "witnessing the unfolding of that"
+    ]
+   ]
+  },
+  {
+   "a": 5096,
+   "b": 5185,
+   "fig": "KOHIMA",
+   "lines": [
+    [
+     5096,
+     "what began so humbly"
+    ],
+    [
+     5135,
+     "in a small room in"
+    ]
+   ]
+  },
+  {
+   "a": 5190,
+   "b": 5300,
+   "fig": "A RIVER OF GRACE",
+   "lines": [
+    [
+     5190,
+     "has become"
+    ]
+   ],
+   "big": true
+  },
+  {
+   "a": 5390,
+   "b": 5540,
+   "fig": "A RIVER",
+   "lines": [
+    [
+     5390,
+     "bringing life to churches"
+    ],
+    [
+     5456,
+     "strength to leaders"
+    ],
+    [
+     5498,
+     "hope to communities"
+    ]
+   ]
+  },
+  {
+   "a": 5544,
+   "b": 5664,
+   "fig": "THE GOSPEL",
+   "lines": [
+    [
+     5544,
+     "the transforming power of"
+    ],
+    [
+     5610,
+     "to thousands of lives"
+    ]
+   ]
+  },
+  {
+   "a": 5672,
+   "b": 5747,
+   "fig": "THOUSANDS",
+   "lines": [
+    [
+     5672,
+     "from twenty young people to"
+    ]
+   ],
+   "big": true
+  },
+  {
+   "a": 5755,
+   "b": 5853,
+   "fig": "A FAMILY OF CHURCHES",
+   "lines": [
+    [
+     5755,
+     "from one small fellowship to"
+    ]
+   ]
+  },
+  {
+   "a": 5915,
+   "b": 5990,
+   "fig": "NATIONS",
+   "lines": [
+    [
+     5915,
+     "to the harvest fields of the"
+    ]
+   ]
+  },
+  {
+   "a": 6000,
+   "b": 6088,
+   "fig": "FAITH HARVEST",
+   "lines": [
+    [
+     6000,
+     "this is the story of"
+    ],
+    [
+     6044,
+     "church"
+    ]
+   ],
+   "big": true
+  },
+  {
+   "a": 6100,
+   "b": 6200,
+   "fig": "TESTIMONY",
+   "lines": [
+    [
+     6100,
+     "this is the"
+    ],
+    [
+     6143,
+     "of god's faithfulness"
+    ]
+   ]
+  },
+  {
+   "a": 6209,
+   "b": 6385,
+   "fig": "HARVEST",
+   "lines": [
+    [
+     6209,
+     "the river is flowing"
+    ],
+    [
+     6255,
+     "the harvest is ready"
+    ],
+    [
+     6305,
+     "and the nations are our field"
+    ]
+   ]
+  },
+  {
+   "a": 6392,
+   "b": 6440,
+   "fig": "GOD IS GOOD",
+   "lines": []
+  },
+  {
+   "a": 6445,
+   "b": 6566,
+   "fig": "FAITHFUL",
+   "lines": [
+    [
+     6445,
+     "and he is always"
+    ],
+    [
+     6506,
+     "to fulfil his promises"
+    ]
+   ],
+   "big": true
+  }
+ ],
+ "prints": {
+  "origins": [
+   {
+    "src": "img/ph_2002.jpg",
+    "w": 600,
+    "h": 600,
+    "y": 150,
+    "x0": 150,
+    "rot": 3,
+    "speed": 1.6,
+    "depth": 0.95
+   }
+  ],
+  "build": [
+   {
+    "src": "img/con1.jpg",
+    "w": 760,
+    "h": 430,
+    "y": 110,
+    "x0": 160,
+    "rot": -2.5,
+    "speed": 4,
+    "depth": 0.7
+   },
+   {
+    "src": "img/con4.jpg",
+    "w": 700,
+    "h": 400,
+    "y": 560,
+    "x0": 760,
+    "rot": 2,
+    "speed": 6,
+    "depth": 0.95
+   },
+   {
+    "src": "img/con7.jpg",
+    "w": 420,
+    "h": 410,
+    "y": 160,
+    "x0": 1150,
+    "rot": 3.5,
+    "speed": 5,
+    "depth": 0.85
+   }
+  ],
+  "grace": [
+   {
+    "src": "img/ph_grace.jpg",
+    "w": 560,
+    "h": 620,
+    "y": 230,
+    "x0": 700,
+    "rot": -2,
+    "speed": 1.4,
+    "depth": 0.95
+   },
+   {
+    "src": "sk_folder/img/u53.jpg",
+    "w": 620,
+    "h": 410,
+    "y": 90,
+    "x0": 60,
+    "rot": 2.5,
+    "speed": 2.4,
+    "depth": 0.7
+   }
+  ],
+  "power": [
+   {
+    "src": "img/ph_power.jpg",
+    "w": 820,
+    "h": 480,
+    "y": 110,
+    "x0": 560,
+    "rot": 1.5,
+    "speed": 2.4,
+    "depth": 0.95
+   }
+  ],
+  "evang": [
+   {
+    "src": "img/ev1.jpg",
+    "w": 760,
+    "h": 320,
+    "y": 100,
+    "x0": 520,
+    "rot": -2,
+    "speed": 2.0,
+    "depth": 0.85
+   },
+   {
+    "src": "img/ev2.jpg",
+    "w": 330,
+    "h": 540,
+    "y": 380,
+    "x0": 180,
+    "rot": 3,
+    "speed": 1.7,
+    "depth": 0.7
+   },
+   {
+    "src": "sk_folder/img/u24.jpg",
+    "w": 560,
+    "h": 380,
+    "y": 300,
+    "x0": 900,
+    "rot": 1.5,
+    "speed": 1.9,
+    "depth": 1
+   }
+  ],
+  "campus": "CAMPUS_PRINTS",
+  "branch": [
+   {
+    "src": "img/mosaic40.jpg",
+    "w": 1100,
+    "h": 610,
+    "y": 240,
+    "x0": 420,
+    "rot": -1.5,
+    "speed": 1.0,
+    "depth": 0.45
+   },
+   {
+    "src": "img/ev5.jpg",
+    "w": 640,
+    "h": 270,
+    "y": 760,
+    "x0": 100,
+    "rot": 2,
+    "speed": 2.6,
+    "depth": 0.9
+   },
+   {
+    "src": "sk_folder/img/u74.jpg",
+    "w": 560,
+    "h": 420,
+    "y": 60,
+    "x0": 1180,
+    "rot": -3,
+    "speed": 2.0,
+    "depth": 0.8
+   }
+  ],
+  "super": [
+   {
+    "src": "img/sup_left.jpg",
+    "w": 820,
+    "h": 520,
+    "y": 160,
+    "x0": 180,
+    "rot": -2,
+    "speed": 1.8,
+    "depth": 0.9
+   },
+   {
+    "src": "img/sup_right.jpg",
+    "w": 600,
+    "h": 520,
+    "y": 400,
+    "x0": 1120,
+    "rot": 2.5,
+    "speed": 2.6,
+    "depth": 0.95
+   }
+  ],
+  "pastor": [
+   {
+    "src": "sk_folder/img/u33.jpg",
+    "w": 820,
+    "h": 540,
+    "y": 60,
+    "x0": 360,
+    "rot": -1.5,
+    "speed": 1.8,
+    "depth": 1
+   },
+   {
+    "src": "sk_folder/img/u51.jpg",
+    "w": 560,
+    "h": 380,
+    "y": 150,
+    "x0": 1240,
+    "rot": 2.5,
+    "speed": 2.6,
+    "depth": 0.8
+   }
+  ],
+  "asia": [
+   {
+    "src": "img/ev3.jpg",
+    "w": 340,
+    "h": 560,
+    "y": 120,
+    "x0": 300,
+    "rot": -3,
+    "speed": 1.6,
+    "depth": 0.9
+   },
+   {
+    "src": "img/ev4.jpg",
+    "w": 560,
+    "h": 430,
+    "y": 90,
+    "x0": 860,
+    "rot": 2,
+    "speed": 2.0,
+    "depth": 1
+   }
+  ],
+  "leaders": [
+   {
+    "src": "sk_folder/img/u60.jpg",
+    "w": 760,
+    "h": 430,
+    "y": 300,
+    "x0": 560,
+    "rot": -1.5,
+    "speed": 2,
+    "depth": 1
+   },
+   {
+    "src": "sk_folder/img/u63.jpg",
+    "w": 560,
+    "h": 370,
+    "y": 60,
+    "x0": 120,
+    "rot": 2,
+    "speed": 2.6,
+    "depth": 0.75
+   },
+   {
+    "src": "sk_folder/img/u64.jpg",
+    "w": 540,
+    "h": 360,
+    "y": 80,
+    "x0": 1250,
+    "rot": -2.5,
+    "speed": 3,
+    "depth": 0.8
+   }
+  ]
+ }
+}

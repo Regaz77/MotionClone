@@ -6,6 +6,7 @@ import {FilmB26} from './FilmB26';
 import {FILM_LEN_26} from './timeline';
 import {FilmRewind, REWIND_LEN} from './rewind/FilmRewind';
 import {FilmT7} from './t7/FilmT7';
+import {FilmV4, V4_LEN} from './v4/FilmV4';
 
 /* Two looks on one timeline: A "Cinematic Gold", B "Editorial Bold". */
 export const RemotionRoot: React.FC = () => (
@@ -21,5 +22,8 @@ export const RemotionRoot: React.FC = () => (
     {/* the 2026 cut, its own voiceover and music, edited in style 7 (see ./t7) */}
     <Composition id="ShanKikonT7" component={FilmT7} durationInFrames={FILM_LEN_26} fps={30000 / 1001} width={1920} height={1080} />
     <Composition id="ShanKikonT7Cine" component={FilmT7} defaultProps={{cine: true}} durationInFrames={FILM_LEN_26} fps={30000 / 1001} width={1920} height={1080} />
+    {/* V4: re-cut to the new soundtrack (3:44), Dzukou at the open, Kohima where it is named (see ./v4) */}
+    <Composition id="ShanKikonV4" component={FilmV4} durationInFrames={V4_LEN} fps={30000 / 1001} width={1920} height={1080} />
+    <Composition id="ShanKikonV4NoCards" component={FilmV4} defaultProps={{noCards: true, audio: 'v4/voiceover.mp3'}} durationInFrames={V4_LEN} fps={30000 / 1001} width={1920} height={1080} />
   </>
 );
