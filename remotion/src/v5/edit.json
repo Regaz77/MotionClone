@@ -223,9 +223,15 @@
   },
   {
    "a": 2012,
-   "b": 2084,
+   "b": 2048,
    "k": "img",
    "src": "sk_folder/img/u17.jpg"
+  },
+  {
+   "a": 2048,
+   "b": 2084,
+   "k": "img",
+   "src": "sk_folder/img/u36.jpg"
   },
   {
    "a": 2084,
@@ -242,9 +248,15 @@
   {
    "a": 2257,
    "b": 2325,
-   "k": "vid",
-   "src": "sk_folder/vid/clips1.mp4",
-   "start": 499
+   "k": "img",
+   "src": "img/nb/np_prayer.jpg",
+   "crop": [
+    0.0,
+    0.0,
+    1.0,
+    0.6606
+   ],
+   "soft": true
   },
   {
    "a": 2325,
@@ -282,7 +294,7 @@
    "a": 2482,
    "b": 2532,
    "k": "img",
-   "src": "sk_folder/img/u36.jpg"
+   "src": "img/nb/hall_3000.jpg"
   },
   {
    "a": 2532,
@@ -540,12 +552,18 @@
   },
   {
    "a": 4424,
-   "b": 4484,
+   "b": 4466,
    "k": "img",
    "src": "sk_folder/img/u31.jpg"
   },
   {
-   "a": 4484,
+   "a": 4466,
+   "b": 4508,
+   "k": "img",
+   "src": "img/nb/pastor_blue.jpg"
+  },
+  {
+   "a": 4508,
    "b": 4549,
    "k": "img",
    "src": "sk_folder/img/u50.jpg"
@@ -602,21 +620,34 @@
   },
   {
    "a": 5067,
-   "b": 5109,
+   "b": 5098,
    "k": "img",
    "src": "sk_folder/img/u70.jpg"
   },
   {
-   "a": 5109,
-   "b": 5151,
+   "a": 5098,
+   "b": 5131,
    "k": "img",
    "src": "sk_folder/img/u71.jpg"
   },
   {
-   "a": 5151,
+   "a": 5131,
+   "b": 5162,
+   "k": "img",
+   "src": "img/nb/np_seminar.jpg",
+   "crop": [
+    0.0,
+    0.2163,
+    1.0,
+    0.7837
+   ],
+   "soft": true
+  },
+  {
+   "a": 5162,
    "b": 5193,
    "k": "img",
-   "src": "sk_folder/img/u21.jpg"
+   "src": "v5/p26_tent.jpg"
   },
   {
    "a": 5193,
@@ -876,10 +907,23 @@
   },
   {
    "a": 7095,
-   "b": 7708,
+   "b": 7481,
    "k": "vid",
    "src": "plate26.mp4",
    "start": 816
+  },
+  {
+   "a": 7481,
+   "b": 7492,
+   "k": "img",
+   "src": "sk_folder/img/u21.jpg"
+  },
+  {
+   "a": 7492,
+   "b": 7708,
+   "k": "vid",
+   "src": "plate26.mp4",
+   "start": 1213
   }
  ],
  "cards": [],
@@ -1237,11 +1281,11 @@
   ],
   "teach": [
    {
-    "src": "img/nb/tc_hall.jpg",
+    "src": "img/nb/lh_conf.jpg",
     "w": 900,
-    "h": 544,
+    "h": 596,
     "x": 90,
-    "y": 70,
+    "y": 60,
     "rot": -2,
     "dx": 28,
     "depth": 0.9
@@ -2195,15 +2239,18 @@
       },
       {
        "f": 1496,
-       "t": "WORD"
+       "t": "WORD",
+       "hl": true
       },
       {
        "f": 1504,
-       "t": "OF"
+       "t": "OF",
+       "hl": true
       },
       {
        "f": 1510,
-       "t": "GOD"
+       "t": "GOD",
+       "hl": true
       }
      ]
     }
@@ -2712,7 +2759,7 @@
    "out": 2302,
    "rows": [
     {
-     "y": 796,
+     "y": 236,
      "s": "s",
      "size": 33,
      "x": 960,
@@ -2728,7 +2775,7 @@
      ]
     },
     {
-     "y": 869,
+     "y": 309,
      "s": "b",
      "size": 88,
      "x": 960,
@@ -2746,10 +2793,10 @@
    ],
    "i": 18,
    "key": "2257",
-   "pos": "lo",
+   "pos": "hi",
    "shade": [
     960,
-    845
+    285
    ]
   },
   {
@@ -3807,8 +3854,8 @@
        "t": "IN"
       },
       {
-       "f": 3973,
-       "t": "ITS"
+       "f": 3974,
+       "t": "HIS"
       }
      ]
     },
@@ -4080,15 +4127,18 @@
       },
       {
        "f": 4331,
-       "t": "WORD"
+       "t": "WORD",
+       "hl": true
       },
       {
        "f": 4340,
-       "t": "OF"
+       "t": "OF",
+       "hl": true
       },
       {
        "f": 4344,
-       "t": "GOD"
+       "t": "GOD",
+       "hl": true
       }
      ]
     }

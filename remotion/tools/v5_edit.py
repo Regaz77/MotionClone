@@ -95,7 +95,7 @@ PRINTS = {
         pr('img/nb/lh_youth.jpg', 720, 490, 600, 170, 1.5, -16, 1),
     ],
     'teach': [
-        pr('img/nb/tc_hall.jpg', 900, 544, 90, 70, -2, 28, 0.9),
+        pr('img/nb/lh_conf.jpg', 900, 596, 90, 60, -2, 28, 0.9),
         pr('img/nb/tc_notes.jpg', 880, 533, 940, 230, 2.5, -28, 1),
     ],
     'hands': [
@@ -152,6 +152,8 @@ CROP = {
     14: [0.0, 0.07, 0.86, 0.86],
     'bs_seated': [0.07, 0.31, 0.818, 0.69],  # V5g: the red mark and the cameraman above cut away
     'pw_kneel': [0.0, 0.17, 1.0, 0.4498],
+    'np_prayer': [0.0, 0.0, 1.0, 0.6606],    # V5h: the top kept, the caption high over the curtains
+    'np_seminar': [0.0, 0.2163, 1.0, 0.7837],  # V5h: down to the front row's knees, the caption below their faces
     'bs_class': [0.0, 0.1213, 1.0, 0.8787],  # V5g: down to the stage floor, the caption below the front row    # V5g: a portrait; the pastor's raised arm and the people kneeling         # V5d: wider again (0.72 was too close); the caption beside him, left
 }
 
@@ -194,16 +196,19 @@ SHOTS = [
     # AND THE GIFTS OF THE HOLY SPIRIT WERE RELEASED
     vid(1807, 1827, V('clips1'), 634), old(1827, 1891, 2160),
     # WHAT BEGAN AS A SMALL FELLOWSHIP SOON BECAME A GROWING MOVEMENT
-    old(1891, 1945, 746), img(1945, 2012, F(29)), img(2012, 2084, F(17)),
+    old(1891, 1945, 746), img(1945, 2012, F(29)),
+    # (V5h review: u17 half as long; u36, the hall from the side, moved here from 3,000 PEOPLE)
+    img(2012, 2048, F(17)), img(2048, 2084, F(36)),
     # A PASSION FOR EVANGELISM, A BURDEN FOR THE LOST, A VISION FOR THE NATIONS
     prints(2084, 2145, 'evang'), prints(2145, 2257, 'youth'),
     # AND THE HARVEST FIELDS BEYOND NAGALAND BEGAN TO OPEN
-    vid(2257, 2325, V('clips1'), 499), old(2325, 2358, 2745), vid(2358, 2392, P26, 366, P26_BAR),
+    # (V5h review: the crusade crowd from clips1 at 499 taken out; the pastor praying in Nepal, beyond Nagaland)
+    dict(img(2257, 2325, 'img/nb/np_prayer.jpg', CROP['np_prayer']), soft=True), old(2325, 2358, 2745), vid(2358, 2392, P26, 366, P26_BAR),
     # TODAY THE STORY IS STILL UNFOLDING
     vid(2392, 2440, 'drone2.mp4', 0), img(2440, 2482, 'img/nb/ch_xmas.jpg'),
     # MORE THAN THREE THOUSAND PEOPLE GATHER EVERY WEEK
     # (V5g: u44 left out, the same stage as u43 a moment apart; the new wide hall in its place)
-    img(2482, 2532, F(36)), img(2532, 2582, 'img/nb/ch_hall_wide.jpg'), img(2582, 2626, F(43), CROP[43]),
+    img(2482, 2532, 'img/nb/hall_3000.jpg'), img(2532, 2582, 'img/nb/ch_hall_wide.jpg'), img(2582, 2626, F(43), CROP[43]),
     # ACROSS FIVE CAMPUSES IN NAGALAND AND THROUGH ONLINE MINISTRY
     # all five campuses (the five panels of the church's own film), three then two
     prints(2626, 2689, 'campus'), prints(2689, 2752, 'campus2'),
@@ -235,7 +240,7 @@ SHOTS = [
     # CALLED AND ANOINTED TO TEACH THE WORD OF GOD AND MINISTER TO THE NATIONS
     old(4267, 4305, 2326), img(4305, 4360, F(46)), img(4360, 4424, F(32), CROP[32]),
     # HIS MINISTRY CARRIES A DISTINCTIVE EMPHASIS ON THE WORD, THE GRACE OF GOD AND THE POWER OF THE HOLY SPIRIT
-    img(4424, 4484, F(31)), img(4484, 4549, F(50)), img(4549, 4613, F(52)), img(4613, 4673, F(66), CROP[66]),
+    img(4424, 4466, F(31)), img(4466, 4508, 'img/nb/pastor_blue.jpg'), img(4508, 4549, F(50)), img(4549, 4613, F(52)), img(4613, 4673, F(66), CROP[66]),
     # THROUGH HEALINGS, DELIVERANCES AND THE MANIFESTATION OF SPIRITUAL GIFTS
     old(4673, 4733, 2543), img(4733, 4791, 'img/nb/lh_bw.jpg'),
     # LIVES ARE BEING TOUCHED AND TRANSFORMED
@@ -245,7 +250,9 @@ SHOTS = [
     prints(4899, 4983, 'asia'), vid(4983, 5067, V('clips1'), 345),
     # GOD HAS OPENED DOORS THROUGH APOSTOLIC CONFERENCES
     # (V5g: u21, the tent conference, moved here from GOD-GIVEN ASSIGNMENTS)
-    img(5067, 5109, F(70)), img(5109, 5151, F(71)), img(5151, 5193, F(21)),
+    # (V5h review: the tent conference from the church cut's ending (plate26 frame 1207, public/v5/p26_tent.jpg)
+    #  and the seminar in Nepal here; u21 takes the tent's flash in the ending)
+    img(5067, 5098, F(70)), img(5098, 5131, F(71)), dict(img(5131, 5162, 'img/nb/np_seminar.jpg', CROP['np_seminar']), soft=True), img(5162, 5193, 'v5/p26_tent.jpg'),
     # REVIVAL MEETINGS
     img(5193, 5233, F(28), CROP[28]),
     # CRUSADES AND LEADERSHIP SCHOOLS
@@ -281,7 +288,7 @@ SHOTS = [
     vid(6831, 6900, DZ, 214),
     # TO THE HARVEST FIELDS OF THE NATIONS ... HIS PROMISES: the church cut's own ending,
     # its mark on the music's last bars (one laying-on-of-hands shot moved to EQUIPPED, one trimmed)
-    vid(6900, 6943, P26, 582), vid(6943, 7095, P26, 632), vid(7095, LEN, P26, 816),
+    vid(6900, 6943, P26, 582), vid(6943, 7095, P26, 632), vid(7095, 7481, P26, 816), img(7481, 7492, F(21)), vid(7492, LEN, P26, 1213),
 ]
 
 # ---- the opening's words, each appearing as it is read (frames of the soundtrack) ----
@@ -342,7 +349,7 @@ into what is now known as [FAITH HARVEST CHURCH]
 [OPPOSITION] came
 [CHALLENGES] arose
 but nothing could stop what god had [ORDAINED]
-with an uncompromising commitment to [THE WORD OF GOD]
+with an uncompromising commitment to [THE] {WORD OF GOD}
 a radical message of [GRACE AND FAITH] began to resound
 the power of god was [DEMONSTRATED]
 lives were [TRANSFORMED]
@@ -370,12 +377,12 @@ and equipped for the great [HARVEST OF SOULS]
 through the three weeks [SCHOOL OF THE SUPERNATURAL]
 pastors and leaders are [TRAINED AND RELEASED]
 to minister in the [POWER] of the holy spirit
-operating in its [GIFTS]
+operating in his [GIFTS]
 and demonstrating the reality of [GOD'S KINGDOM]
 at the heart of this [MOVEMENT]
 is the ministry of pastor [SHAN KIKON]
 called and [ANOINTED]
-to teach [THE WORD OF GOD]
+to teach [THE] {WORD OF GOD}
 and minister to [THE NATIONS]
 his ministry carries a distinctive emphasis on [THE WORD]
 [THE GRACE OF GOD]
@@ -422,7 +429,7 @@ to fulfil his [PROMISES]
 # where each caption sits: c centre, lo low, hi high, l / r on a blurred side of the picture.
 # Chosen to keep faces clear (tools/place_titles_v5.py writes tools/v5_place.json); by hand here.
 PLACE_FILE = ROOT / 'tools' / 'v5_place.json'
-PLACE_HAND = {8: 'r', 29: 'ls', 55: 'lo', 80: 'c'}  # by eye: 8 the pastor stands left on the Good Friday stage; 29 the pastor stands right of the Bible School wall; 55 keep under the prints; 80 a kneeling man's face is at the low line
+PLACE_HAND = {8: 'r', 18: 'hi', 29: 'ls', 55: 'lo', 80: 'c'}  # by eye: 8 the pastor stands left on the Good Friday stage; 29 the pastor stands right of the Bible School wall; 55 keep under the prints; 80 a kneeling man's face is at the low line
 ANCHOR = {'c': (960, 540, 1500), 'lo': (960, 845, 1500), 'hi': (960, 285, 1500), 'l': (540, 540, 760), 'r': (1380, 540, 760),
           # 'ls': left of the picture on a soft shade, not a blurred side (where a blur would reach a face)
           'ls': (400, 540, 560)}
@@ -437,14 +444,14 @@ def _key(t):
 def _parse():
     blocks = []
     for line in SCRIPT.strip().splitlines():
-        words, big = [], False
-        for tok in line.replace('[', ' [ ').replace(']', ' ] ').split():
-            if tok == '[':
-                big = True
-            elif tok == ']':
-                big = False
+        words, big, hl = [], False, False
+        for tok in line.replace('[', ' [ ').replace(']', ' ] ').replace('{', ' { ').replace('}', ' } ').split():
+            if tok in '[{':
+                big, hl = True, tok == '{'
+            elif tok in ']}':
+                big, hl = False, False
             else:
-                words.append(dict(t=tok.upper(), big=big))
+                words.append(dict(t=tok.upper(), big=big, **({'hl': True} if hl else {})))
         blocks.append(words)
     return blocks
 
@@ -518,7 +525,7 @@ def layout(words, pos):
     for (st, sz, ws), h in zip(rows, heights):
         chars = len(' '.join(w['t'] for w in ws))
         wmax = max(wmax, chars * (34 if st == 's' else sz * 0.78))
-        out.append(dict(y=round(y + h / 2), s=st, size=sz, x=cx, words=[dict(f=w['f'], t=w['t']) for w in ws]))
+        out.append(dict(y=round(y + h / 2), s=st, size=sz, x=cx, words=[dict(f=w['f'], t=w['t'], **({'hl': True} if w.get('hl') else {})) for w in ws]))
         y += h
     return out, [cx - wmax / 2 - 20, cy - total / 2 - 16, cx + wmax / 2 + 20, cy + total / 2 + 16]
 

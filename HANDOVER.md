@@ -122,6 +122,18 @@ its manner, do not use it), and marked V4 stills: prints leaving empty space, an
 * Captions re-placed (`place_titles_v5.py` on a new no-cards render) and checked frame by frame.
 * Output: `out/Shan Kikon Ministry and Faith Harvest Church.mp4` (the client's name for the film).
 
+### V5h — review of V5g
+
+* Taken out: the crusade crowd at HARVEST FIELDS (clips1 499) and the hall print in 'teach' (its single photo,
+  `nb/hall_3000.jpg`, now at MORE THAN 3,000; `tc_hall.jpg` deleted).
+* u17 (GROWING MOVEMENT) half as long, u36 after it (moved from 3,000 PEOPLE).
+* New photos: the pastor praying in Nepal at HARVEST FIELDS BEYOND NAGALAND (caption high, PLACE_HAND 18);
+  the Nepal seminar and the tent conference (`v5/p26_tent.jpg`, plate26 frame 1207, taken out of the ending's
+  flashes, where u21 now flashes instead) at APOSTOLIC CONFERENCES; the pastor close up at HIS MINISTRY CARRIES;
+  laying on of hands at a conference in the 'teach' prints.
+* Captions: "operating in HIS gifts" (the script on screen; the reading says "its"); `{...}` in SCRIPT marks
+  highlighted big words (gold, a warm glow): WORD OF GOD, both times.
+
 ---------------------------------------------------------------------------------------------------
 
 ## 0. V4 — the film re-cut to a new soundtrack

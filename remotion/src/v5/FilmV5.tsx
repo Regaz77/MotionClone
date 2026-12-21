@@ -48,7 +48,7 @@ type ShotT = {
   soft?: boolean;
 };
 type PrintT = {src?: string; file?: string; crop?: Crop; start?: number; w: number; h: number; x: number; y: number; rot: number; dx: number; depth: number};
-type WordT = {f: number; t: string; gold?: boolean};
+type WordT = {f: number; t: string; gold?: boolean; hl?: boolean};
 type RowT = {y: number; s: 's' | 'm' | 'b'; size?: number; words: WordT[]; x: number};
 /** a caption: its rows of words; `side` puts it on a blurred side of the picture, `shade` darkens behind it */
 type TitleT = {a: number; out: number; rows: RowT[]; side?: 'l' | 'r'; shade?: [number, number]};
@@ -650,7 +650,9 @@ const Title: React.FC<{t: TitleT}> = ({t}) => {
                     opacity: p,
                     filter: `blur(${(1 - p) * 10}px)`,
                     translate: `0px ${(1 - p) * 8}px`,
-                    color: w.gold ? GOLD : undefined,
+                    color: w.gold || w.hl ? GOLD : undefined,
+                    // a highlighted word: gold with a warm glow
+                    ...(w.hl ? {textShadow: '0 0 22px rgba(232,194,126,0.55), 0 2px 18px rgba(0,0,0,0.72)'} : {}),
                   }}
                 >
                   {w.t}
