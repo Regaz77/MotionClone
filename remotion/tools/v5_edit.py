@@ -226,7 +226,7 @@ SHOTS = [
     # THROUGH THE FOUR MONTHS FAITH HARVEST BIBLE SCHOOL, MEN AND WOMEN ... THE GREAT HARVEST OF SOULS
     # (V5g: the Bible School's own photographs: graduates, prayer, certificates, the class of 2026)
     img(3277, 3369, F(14), CROP[14]), img(3369, 3410, 'img/nb/bs_seated.jpg', CROP['bs_seated']),
-    vid(3410, 3545, V('bible_school'), 0), img(3545, 3580, 'img/nb/bs_pray.jpg'),
+    vid(3410, 3542, V('bible_school'), 0), img(3542, 3580, 'img/nb/bs_pray.jpg'),
     img(3580, 3617, 'img/nb/bs_cert.jpg'), dict(img(3617, 3653, 'img/nb/bs_class.jpg', CROP['bs_class']), soft=True),
     # THROUGH THE THREE WEEKS SCHOOL OF THE SUPERNATURAL
     prints(3653, 3749, 'super'),

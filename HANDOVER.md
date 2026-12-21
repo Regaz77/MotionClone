@@ -145,6 +145,13 @@ its manner, do not use it), and marked V4 stills: prints leaving empty space, an
 * The ending's 11 frames where the tent flashed (moved to the conferences at the client's request) now hold the
   last frame of the shot before it (`v5/p26_newbeg.jpg`, plate26 frame 1201; `hold: true`), not another picture.
 
+### V5j — the flash at the end of the Bible School clip removed (client asked)
+
+* `bible_school.mp4` cuts to another classroom (chalkboard, guitar) at 4.40 s; the last 3 frames of the shot
+  (film 3542–3544, under STRENGTHENED IN FAITH) showed it as a flash. The clip now ends at 3542 and
+  `bs_pray.jpg` starts 3 frames earlier. A scan of every video shot for scene cuts within 15 frames of a shot's
+  edge found no other such flash (the rest are light changes, transitions or whole shots).
+
 ---------------------------------------------------------------------------------------------------
 
 ## 0. V4 — the film re-cut to a new soundtrack
