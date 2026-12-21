@@ -83,6 +83,29 @@ PRINTS = {
         pr('img/ev3.jpg', 520, 854, 200, 110, -3, 26, 0.9),
         pr('img/ev4.jpg', 1000, 772, 760, 160, 2, -30, 1),
     ],
+    # V5g: the church's new photographs (img/nb/, the collages cut into their photographs)
+    'embrace': [
+        pr('img/nb/pr_embrace.jpg', 980, 686, 90, 80, -2, 28, 0.9),
+        pr('img/nb/ch_hall2.jpg', 900, 569, 930, 460, 2.5, -28, 1),
+    ],
+    # three in a row above the caption line; the prayer for the youth on top, in the middle
+    'youth': [
+        pr('img/nb/yt_decided.jpg', 700, 453, 30, 230, -2.5, 20, 0.9),
+        pr('img/nb/yt_newcreation.jpg', 700, 453, 1190, 240, 3, -20, 0.9),
+        pr('img/nb/lh_youth.jpg', 720, 490, 600, 170, 1.5, -16, 1),
+    ],
+    'teach': [
+        pr('img/nb/tc_hall.jpg', 900, 544, 90, 70, -2, 28, 0.9),
+        pr('img/nb/tc_notes.jpg', 880, 533, 940, 230, 2.5, -28, 1),
+    ],
+    'hands': [
+        pr('img/nb/lh_polo.jpg', 860, 583, 90, 50, -2, 28, 0.9),
+        pr('img/nb/lh_suit.jpg', 1100, 475, 760, 300, 2, -28, 1),
+    ],
+    'family': [
+        pr('img/nb/ch_sundayschool.jpg', 980, 622, 80, 50, -2, 28, 0.9),
+        pr('img/nb/ch_balcony.jpg', 900, 577, 960, 180, 2.5, -28, 1),
+    ],
     'leaders': [
         pr(F(63), 900, 600, 80, 80, 2, 30, 0.85),
         pr(F(64), 860, 573, 1000, 60, -2.5, -24, 0.85),
@@ -126,7 +149,10 @@ CROP = {
     66: [0.026, 0.20, 0.948, 0.80],
     32: [0.18, 0.25, 0.60, 0.506],       # V5d: in closer on the pastor and the stage
     15: [0.08, 0.33, 0.84, 0.63],        # V5d: the draped ceiling cut
-    14: [0.0, 0.07, 0.86, 0.86],         # V5d: wider again (0.72 was too close); the caption beside him, left
+    14: [0.0, 0.07, 0.86, 0.86],
+    'bs_seated': [0.07, 0.31, 0.818, 0.69],  # V5g: the red mark and the cameraman above cut away
+    'pw_kneel': [0.0, 0.17, 1.0, 0.4498],
+    'bs_class': [0.0, 0.1213, 1.0, 0.8787],  # V5g: down to the stage floor, the caption below the front row    # V5g: a portrait; the pastor's raised arm and the people kneeling         # V5d: wider again (0.72 was too close); the caption beside him, left
 }
 
 SHOTS = [
@@ -160,9 +186,9 @@ SHOTS = [
     # WITH AN UNCOMPROMISING COMMITMENT TO THE WORD OF GOD
     old(1381, 1473, 1992), img(1473, 1525, F(27), CROP[27]),
     # A RADICAL MESSAGE OF GRACE AND FAITH BEGAN TO RESOUND
-    prints(1525, 1668, 'grace'),
+    prints(1525, 1606, 'grace'), prints(1606, 1668, 'embrace'),
     # THE POWER OF GOD WAS DEMONSTRATED
-    prints(1668, 1754, 'power'),
+    prints(1668, 1716, 'power'), dict(img(1716, 1754, 'img/nb/pw_kneel.jpg', CROP['pw_kneel']), soft=True),
     # LIVES WERE TRANSFORMED
     old(1754, 1807, 587),
     # AND THE GIFTS OF THE HOLY SPIRIT WERE RELEASED
@@ -170,13 +196,14 @@ SHOTS = [
     # WHAT BEGAN AS A SMALL FELLOWSHIP SOON BECAME A GROWING MOVEMENT
     old(1891, 1945, 746), img(1945, 2012, F(29)), img(2012, 2084, F(17)),
     # A PASSION FOR EVANGELISM, A BURDEN FOR THE LOST, A VISION FOR THE NATIONS
-    prints(2084, 2257, 'evang'),
+    prints(2084, 2145, 'evang'), prints(2145, 2257, 'youth'),
     # AND THE HARVEST FIELDS BEYOND NAGALAND BEGAN TO OPEN
     vid(2257, 2325, V('clips1'), 499), old(2325, 2358, 2745), vid(2358, 2392, P26, 366, P26_BAR),
     # TODAY THE STORY IS STILL UNFOLDING
-    vid(2392, 2482, 'drone2.mp4', 0),
+    vid(2392, 2440, 'drone2.mp4', 0), img(2440, 2482, 'img/nb/ch_xmas.jpg'),
     # MORE THAN THREE THOUSAND PEOPLE GATHER EVERY WEEK
-    img(2482, 2537, F(36)), img(2537, 2582, F(43), CROP[43]), img(2582, 2626, F(44)),
+    # (V5g: u44 left out, the same stage as u43 a moment apart; the new wide hall in its place)
+    img(2482, 2532, F(36)), img(2532, 2582, 'img/nb/ch_hall_wide.jpg'), img(2582, 2626, F(43), CROP[43]),
     # ACROSS FIVE CAMPUSES IN NAGALAND AND THROUGH ONLINE MINISTRY
     # all five campuses (the five panels of the church's own film), three then two
     prints(2626, 2689, 'campus'), prints(2689, 2752, 'campus2'),
@@ -191,7 +218,10 @@ SHOTS = [
     # THE VISION IS THE NATIONS
     vid(3200, 3239, P26, 434, P26_BAR), img(3239, 3277, F(25)),
     # THROUGH THE FOUR MONTHS FAITH HARVEST BIBLE SCHOOL, MEN AND WOMEN ... THE GREAT HARVEST OF SOULS
-    img(3277, 3427, F(14), CROP[14]), vid(3427, 3653, V('bible_school'), 0),
+    # (V5g: the Bible School's own photographs: graduates, prayer, certificates, the class of 2026)
+    img(3277, 3369, F(14), CROP[14]), img(3369, 3430, 'img/nb/bs_seated.jpg', CROP['bs_seated']),
+    vid(3430, 3511, V('bible_school'), 0), img(3511, 3555, 'img/nb/bs_pray.jpg'),
+    img(3555, 3605, 'img/nb/bs_cert.jpg'), dict(img(3605, 3653, 'img/nb/bs_class.jpg', CROP['bs_class']), soft=True),
     # THROUGH THE THREE WEEKS SCHOOL OF THE SUPERNATURAL
     prints(3653, 3749, 'super'),
     # PASTORS AND LEADERS ARE TRAINED AND RELEASED ... THE REALITY OF GOD'S KINGDOM
@@ -207,26 +237,27 @@ SHOTS = [
     # HIS MINISTRY CARRIES A DISTINCTIVE EMPHASIS ON THE WORD, THE GRACE OF GOD AND THE POWER OF THE HOLY SPIRIT
     img(4424, 4484, F(31)), img(4484, 4549, F(50)), img(4549, 4613, F(52)), img(4613, 4673, F(66), CROP[66]),
     # THROUGH HEALINGS, DELIVERANCES AND THE MANIFESTATION OF SPIRITUAL GIFTS
-    old(4673, 4791, 2543),
+    old(4673, 4733, 2543), img(4733, 4791, 'img/nb/lh_bw.jpg'),
     # LIVES ARE BEING TOUCHED AND TRANSFORMED
     vid(4791, 4899, V('conf_clips'), 6),
     # ACROSS INDIA, NEPAL, MYANMAR AND OTHER NATIONS OF ASIA
     # (V5c review: the prints half as long; a crusade crowd at "other nations of Asia")
     prints(4899, 4983, 'asia'), vid(4983, 5067, V('clips1'), 345),
     # GOD HAS OPENED DOORS THROUGH APOSTOLIC CONFERENCES
-    img(5067, 5130, F(70)), img(5130, 5193, F(71)),
+    # (V5g: u21, the tent conference, moved here from GOD-GIVEN ASSIGNMENTS)
+    img(5067, 5109, F(70)), img(5109, 5151, F(71)), img(5151, 5193, F(21)),
     # REVIVAL MEETINGS
     img(5193, 5233, F(28), CROP[28]),
     # CRUSADES AND LEADERSHIP SCHOOLS
     vid(5233, 5307, V('clips1'), 63),
     # HUNDREDS OF PASTORS AND LEADERS HAVE BEEN IMPACTED
-    prints(5307, 5417, 'leaders'),
+    prints(5307, 5362, 'leaders'), prints(5362, 5417, 'teach'),
     # EQUIPPED AND STRENGTHENED TO FULFIL THEIR GOD-GIVEN ASSIGNMENTS
-    vid(5417, 5479, V('clips1'), 0), vid(5479, 5511, P26, 784), img(5511, 5568, F(21)),
+    vid(5417, 5479, V('clips1'), 0), vid(5479, 5511, P26, 784), prints(5511, 5568, 'hands'),
     # AND THE JOURNEY IS FAR FROM OVER
     vid(5568, 5660, P26, 0),
     # MORE THAN TWENTY YEARS AGO A PROPHETIC WORD DECLARED WHAT GOD INTENDED TO DO
-    vid(5660, 5732, P26, 294), img(5732, 5850, F(39), CROP[39]),
+    vid(5660, 5732, P26, 294), img(5732, 5797, F(39), CROP[39]), img(5797, 5850, 'img/nb/ch_stage_back.jpg'),
     # TODAY WE ARE WITNESSING THE UNFOLDING OF THAT VISION
     img(5850, 5891, F(16), CROP[16]), img(5891, 5941, F(23)), img(5941, 5979, F(18)),
     # WHAT BEGAN SO HUMBLY IN A SMALL ROOM IN KOHIMA
@@ -234,7 +265,7 @@ SHOTS = [
     #  public/v5/p26_slain.jpg = plate26 frame 238, public/v5/p26_dark.jpg = plate26 frame 270)
     vid(5979, 6010, P26, 196), img(6010, 6062, 'v5/p26_slain.jpg'), img(6062, 6118, 'v5/p26_dark.jpg'),
     # HAS BECOME A RIVER OF GRACE
-    img(6118, 6196, F(20)),
+    img(6118, 6150, F(20)), img(6150, 6196, 'img/nb/ch_satisfy.jpg'),
     # A RIVER FLOWING FROM THE MOUNTAINS OF NAGALAND TO THE NATIONS: Dzukou again
     # (V5d review: the crusade stage shot here repeated the crowd at "nations of Asia"; Dzukou comes in sooner)
     vid(6196, 6305, DZ, 103),
@@ -243,9 +274,9 @@ SHOTS = [
     # AND THE TRANSFORMING POWER OF THE GOSPEL TO THOUSANDS OF LIVES
     img(6504, 6566, F(40)), img(6566, 6595, F(47)), img(6595, 6629, F(45)), img(6629, 6662, F(72), CROP[72]),
     # FROM TWENTY YOUNG PEOPLE TO THOUSANDS
-    img(6662, 6735, F(26)),
+    img(6662, 6704, F(26)), img(6704, 6735, F(41), CROP[41]),
     # FROM ONE SMALL FELLOWSHIP TO A FAMILY OF CHURCHES
-    img(6735, 6785, F(68)), img(6785, 6831, F(41), CROP[41]),
+    img(6735, 6781, F(68)), prints(6781, 6831, 'family'),
     # FROM THE MOUNTAINS OF NAGALAND: Dzukou's last shot
     vid(6831, 6900, DZ, 214),
     # TO THE HARVEST FIELDS OF THE NATIONS ... HIS PROMISES: the church cut's own ending,

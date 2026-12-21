@@ -104,6 +104,24 @@ its manner, do not use it), and marked V4 stills: prints leaving empty space, an
   they pass behind the earth.
 * Output: `out/SHAN_KIKON_CINE_V5f_HQ.mp4`.
 
+### V5g — the church's new photographs
+
+* 17 photographs from the client, kept in `public/img/nb/` (the four collages cut into their photographs;
+  the red mark and the cameraman cut off the first). Where each went:
+  * Bible School (3277–3653): u14, graduates seated, the classroom clip (now 81 frames), prayer over the
+    graduates, the certificate, the class of 2026 (cropped down to the stage floor so the caption is below the
+    front row).
+  * GRACE AND FAITH: 'embrace' prints (the "Embrace" sermon and its hall). DEMONSTRATED: the pastor with his arm
+    raised over people kneeling. THE LOST / THE NATIONS: 'youth' prints ("I have decided", the prayer for the
+    youth, "a new creation"). TODAY: the Christmas congregation. 3,000 PEOPLE: the wide hall (u44 left out,
+    the same stage as u43). SPIRITUAL GIFTS: the black-and-white laying on of hands. HUNDREDS OF PASTORS:
+    'teach' prints. GOD-GIVEN ASSIGNMENTS: 'hands' prints (u21 moved to APOSTOLIC CONFERENCES). INTENDED TO DO:
+    the pastor before the congregation. A RIVER OF GRACE: worship. A FAMILY OF CHURCHES: 'family' prints
+    (Sunday School day and the balcony); u41 moved to "to thousands".
+* `soft: true` on an img shot: a gentler push-in and no drift, for a photograph whose subject is near its edge.
+* Captions re-placed (`place_titles_v5.py` on a new no-cards render) and checked frame by frame.
+* Output: `out/Shan Kikon Ministry and Faith Harvest Church.mp4` (the client's name for the film).
+
 ---------------------------------------------------------------------------------------------------
 
 ## 0. V4 — the film re-cut to a new soundtrack
