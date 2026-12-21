@@ -279,32 +279,20 @@
   },
   {
    "a": 2392,
-   "b": 2440,
+   "b": 2434,
    "k": "vid",
    "src": "drone2.mp4",
    "start": 0
   },
   {
-   "a": 2440,
-   "b": 2482,
+   "a": 2434,
+   "b": 2472,
    "k": "img",
    "src": "img/nb/ch_xmas.jpg"
   },
   {
-   "a": 2482,
-   "b": 2532,
-   "k": "img",
-   "src": "img/nb/hall_3000.jpg"
-  },
-  {
-   "a": 2532,
-   "b": 2582,
-   "k": "img",
-   "src": "img/nb/ch_hall_wide.jpg"
-  },
-  {
-   "a": 2582,
-   "b": 2626,
+   "a": 2472,
+   "b": 2506,
    "k": "img",
    "src": "sk_folder/img/u43.jpg",
    "crop": [
@@ -313,6 +301,24 @@
     0.806,
     0.68
    ]
+  },
+  {
+   "a": 2506,
+   "b": 2552,
+   "k": "img",
+   "src": "img/nb/hall_3000.jpg"
+  },
+  {
+   "a": 2552,
+   "b": 2590,
+   "k": "img",
+   "src": "img/nb/ch_hall_wide.jpg"
+  },
+  {
+   "a": 2590,
+   "b": 2626,
+   "k": "img",
+   "src": "sk_folder/img/u44.jpg"
   },
   {
    "a": 2626,
@@ -403,7 +409,7 @@
   },
   {
    "a": 3369,
-   "b": 3430,
+   "b": 3410,
    "k": "img",
    "src": "img/nb/bs_seated.jpg",
    "crop": [
@@ -414,26 +420,26 @@
    ]
   },
   {
-   "a": 3430,
-   "b": 3511,
+   "a": 3410,
+   "b": 3545,
    "k": "vid",
    "src": "sk_folder/vid/bible_school.mp4",
    "start": 0
   },
   {
-   "a": 3511,
-   "b": 3555,
+   "a": 3545,
+   "b": 3580,
    "k": "img",
    "src": "img/nb/bs_pray.jpg"
   },
   {
-   "a": 3555,
-   "b": 3605,
+   "a": 3580,
+   "b": 3617,
    "k": "img",
    "src": "img/nb/bs_cert.jpg"
   },
   {
-   "a": 3605,
+   "a": 3617,
    "b": 3653,
    "k": "img",
    "src": "img/nb/bs_class.jpg",
@@ -696,12 +702,18 @@
   },
   {
    "a": 5511,
-   "b": 5568,
+   "b": 5555,
    "k": "prints",
    "set": "hands"
   },
   {
-   "a": 5568,
+   "a": 5555,
+   "b": 5598,
+   "k": "img",
+   "src": "sk_folder/img/u21.jpg"
+  },
+  {
+   "a": 5598,
    "b": 5660,
    "k": "vid",
    "src": "plate26.mp4",
@@ -916,7 +928,8 @@
    "a": 7481,
    "b": 7492,
    "k": "img",
-   "src": "sk_folder/img/u21.jpg"
+   "src": "v5/p26_newbeg.jpg",
+   "hold": true
   },
   {
    "a": 7492,

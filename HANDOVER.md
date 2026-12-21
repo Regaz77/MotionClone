@@ -134,6 +134,17 @@ its manner, do not use it), and marked V4 stills: prints leaving empty space, an
 * Captions: "operating in HIS gifts" (the script on screen; the reading says "its"); `{...}` in SCRIPT marks
   highlighted big words (gold, a warm glow): WORD OF GOD, both times.
 
+### V5i — the client's rule: nothing already in the film is replaced or removed unless they say so
+
+* **Rule:** when new pictures are added, make room by shortening pictures or clips that run long; never drop,
+  replace or overwrite what is there without an explicit request.
+* Put back what V5g/V5h had dropped or cut too far: u44 (after the wide hall at 3,000 PEOPLE, u43 moved before
+  it); u21 its own 43 frames at GOD-GIVEN ASSIGNMENTS (the 'hands' prints shortened, the church cut's shot at
+  FAR FROM OVER trimmed from 92 to 62 frames); the Bible School clip 135 frames again (was cut to 81; the new
+  graduation photos shortened instead).
+* The ending's 11 frames where the tent flashed (moved to the conferences at the client's request) now hold the
+  last frame of the shot before it (`v5/p26_newbeg.jpg`, plate26 frame 1201; `hold: true`), not another picture.
+
 ---------------------------------------------------------------------------------------------------
 
 ## 0. V4 — the film re-cut to a new soundtrack

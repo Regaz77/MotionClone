@@ -46,6 +46,8 @@ type ShotT = {
   raw?: boolean;
   /** a gentler push-in, no drift: for a photograph whose subject is close to its edge */
   soft?: boolean;
+  /** a frame of the church's cut held, as the shot before it ends: no push-in, no drift */
+  hold?: boolean;
 };
 type PrintT = {src?: string; file?: string; crop?: Crop; start?: number; w: number; h: number; x: number; y: number; rot: number; dx: number; depth: number};
 type WordT = {f: number; t: string; gold?: boolean; hl?: boolean};
@@ -568,14 +570,14 @@ const Shot: React.FC<{s: ShotT; i: number}> = ({s, i}) => {
   if (s.raw) return <OffthreadVideo src={staticFile(s.src!)} startFrom={s.start ?? 0} muted style={{width: 1920, height: 1080}} />;
   const dir = i % 2 ? 1 : -1;
   const still = s.k === 'img';
-  const z = s.soft ? 1.02 + 0.03 * t : still ? 1.05 + 0.07 * t : 1.01 + 0.04 * t;
+  const z = s.hold ? 1.05 : s.soft ? 1.02 + 0.03 * t : still ? 1.05 + 0.07 * t : 1.01 + 0.04 * t;
   const look = s.a < OPENING_END ? {...aged, filter: OPEN_GRADE} : aged;
   let style: React.CSSProperties = {width: 1920, height: 1080, objectFit: 'cover'};
   if (s.crop && still) style = imgCrop(s.crop);
   else if (s.crop) style = {width: 1920, height: 1080, ...cover(s.crop)};
   return (
     <AbsoluteFill style={{overflow: 'hidden', backgroundColor: T7.dark, ...look}}>
-      <AbsoluteFill style={{scale: String(z), translate: still && !s.soft ? `${dir * (t - 0.5) * 36}px 0px` : undefined}}>
+      <AbsoluteFill style={{scale: String(z), translate: still && !s.soft && !s.hold ? `${dir * (t - 0.5) * 36}px 0px` : undefined}}>
         {still ? <Img src={staticFile(s.src!)} style={style} /> : <OffthreadVideo src={staticFile(s.src!)} startFrom={s.start ?? 0} muted style={style} />}
       </AbsoluteFill>
     </AbsoluteFill>

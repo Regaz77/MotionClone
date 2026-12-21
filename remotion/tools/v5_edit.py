@@ -205,10 +205,11 @@ SHOTS = [
     # (V5h review: the crusade crowd from clips1 at 499 taken out; the pastor praying in Nepal, beyond Nagaland)
     dict(img(2257, 2325, 'img/nb/np_prayer.jpg', CROP['np_prayer']), soft=True), old(2325, 2358, 2745), vid(2358, 2392, P26, 366, P26_BAR),
     # TODAY THE STORY IS STILL UNFOLDING
-    vid(2392, 2440, 'drone2.mp4', 0), img(2440, 2482, 'img/nb/ch_xmas.jpg'),
+    vid(2392, 2434, 'drone2.mp4', 0), img(2434, 2472, 'img/nb/ch_xmas.jpg'),
     # MORE THAN THREE THOUSAND PEOPLE GATHER EVERY WEEK
-    # (V5g: u44 left out, the same stage as u43 a moment apart; the new wide hall in its place)
-    img(2482, 2532, 'img/nb/hall_3000.jpg'), img(2532, 2582, 'img/nb/ch_hall_wide.jpg'), img(2582, 2626, F(43), CROP[43]),
+    # (V5i: every picture already in the film kept; the new ones fitted in by shortening, not replacing)
+    img(2472, 2506, F(43), CROP[43]), img(2506, 2552, 'img/nb/hall_3000.jpg'), img(2552, 2590, 'img/nb/ch_hall_wide.jpg'),
+    img(2590, 2626, F(44)),
     # ACROSS FIVE CAMPUSES IN NAGALAND AND THROUGH ONLINE MINISTRY
     # all five campuses (the five panels of the church's own film), three then two
     prints(2626, 2689, 'campus'), prints(2689, 2752, 'campus2'),
@@ -224,9 +225,9 @@ SHOTS = [
     vid(3200, 3239, P26, 434, P26_BAR), img(3239, 3277, F(25)),
     # THROUGH THE FOUR MONTHS FAITH HARVEST BIBLE SCHOOL, MEN AND WOMEN ... THE GREAT HARVEST OF SOULS
     # (V5g: the Bible School's own photographs: graduates, prayer, certificates, the class of 2026)
-    img(3277, 3369, F(14), CROP[14]), img(3369, 3430, 'img/nb/bs_seated.jpg', CROP['bs_seated']),
-    vid(3430, 3511, V('bible_school'), 0), img(3511, 3555, 'img/nb/bs_pray.jpg'),
-    img(3555, 3605, 'img/nb/bs_cert.jpg'), dict(img(3605, 3653, 'img/nb/bs_class.jpg', CROP['bs_class']), soft=True),
+    img(3277, 3369, F(14), CROP[14]), img(3369, 3410, 'img/nb/bs_seated.jpg', CROP['bs_seated']),
+    vid(3410, 3545, V('bible_school'), 0), img(3545, 3580, 'img/nb/bs_pray.jpg'),
+    img(3580, 3617, 'img/nb/bs_cert.jpg'), dict(img(3617, 3653, 'img/nb/bs_class.jpg', CROP['bs_class']), soft=True),
     # THROUGH THE THREE WEEKS SCHOOL OF THE SUPERNATURAL
     prints(3653, 3749, 'super'),
     # PASTORS AND LEADERS ARE TRAINED AND RELEASED ... THE REALITY OF GOD'S KINGDOM
@@ -251,7 +252,7 @@ SHOTS = [
     # GOD HAS OPENED DOORS THROUGH APOSTOLIC CONFERENCES
     # (V5g: u21, the tent conference, moved here from GOD-GIVEN ASSIGNMENTS)
     # (V5h review: the tent conference from the church cut's ending (plate26 frame 1207, public/v5/p26_tent.jpg)
-    #  and the seminar in Nepal here; u21 takes the tent's flash in the ending)
+    #  and the seminar in Nepal here; in the ending the shot before the tent holds its last frame for those 11 frames)
     img(5067, 5098, F(70)), img(5098, 5131, F(71)), dict(img(5131, 5162, 'img/nb/np_seminar.jpg', CROP['np_seminar']), soft=True), img(5162, 5193, 'v5/p26_tent.jpg'),
     # REVIVAL MEETINGS
     img(5193, 5233, F(28), CROP[28]),
@@ -260,9 +261,9 @@ SHOTS = [
     # HUNDREDS OF PASTORS AND LEADERS HAVE BEEN IMPACTED
     prints(5307, 5362, 'leaders'), prints(5362, 5417, 'teach'),
     # EQUIPPED AND STRENGTHENED TO FULFIL THEIR GOD-GIVEN ASSIGNMENTS
-    vid(5417, 5479, V('clips1'), 0), vid(5479, 5511, P26, 784), prints(5511, 5568, 'hands'),
+    vid(5417, 5479, V('clips1'), 0), vid(5479, 5511, P26, 784), prints(5511, 5555, 'hands'), img(5555, 5598, F(21)),
     # AND THE JOURNEY IS FAR FROM OVER
-    vid(5568, 5660, P26, 0),
+    vid(5598, 5660, P26, 0),
     # MORE THAN TWENTY YEARS AGO A PROPHETIC WORD DECLARED WHAT GOD INTENDED TO DO
     vid(5660, 5732, P26, 294), img(5732, 5797, F(39), CROP[39]), img(5797, 5850, 'img/nb/ch_stage_back.jpg'),
     # TODAY WE ARE WITNESSING THE UNFOLDING OF THAT VISION
@@ -288,7 +289,7 @@ SHOTS = [
     vid(6831, 6900, DZ, 214),
     # TO THE HARVEST FIELDS OF THE NATIONS ... HIS PROMISES: the church cut's own ending,
     # its mark on the music's last bars (one laying-on-of-hands shot moved to EQUIPPED, one trimmed)
-    vid(6900, 6943, P26, 582), vid(6943, 7095, P26, 632), vid(7095, 7481, P26, 816), img(7481, 7492, F(21)), vid(7492, LEN, P26, 1213),
+    vid(6900, 6943, P26, 582), vid(6943, 7095, P26, 632), vid(7095, 7481, P26, 816), dict(img(7481, 7492, 'v5/p26_newbeg.jpg'), hold=True), vid(7492, LEN, P26, 1213),
 ]
 
 # ---- the opening's words, each appearing as it is read (frames of the soundtrack) ----
