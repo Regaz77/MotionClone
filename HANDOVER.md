@@ -7,7 +7,7 @@ project and can be ignored).
 
 ---------------------------------------------------------------------------------------------------
 
-## START HERE — current state (V5j, 22 Dec 2026)
+## START HERE — current state (V5k, 22 Dec 2026)
 
 * **Current film:** `Shan Kikon Ministry and Faith Harvest Church.mp4` — 1920×1080, 29.97 fps, **7708 frames,
   4:17.2**, H.264 + AAC, about 376 MB. Sent to the client; not in the package (render it, see below).
@@ -73,7 +73,7 @@ then run `v5_edit.py` again.
 * **Sound effects:** the client was asked twice whether to keep the effects under the voiceover; no answer yet.
   They are in. To remove: in `FilmV5.tsx` the `audio` default `'v5/voiceover_sfx.m4a'` → `'v5/voiceover.mp3'`.
 * **Google Drive upload** of the film was not done (the Drive connector caps uploads at about 7 MB).
-* Nothing is mid-edit. The last note (V5j) is done. Version notes V5b–V5j below list every change and why.
+* Nothing is mid-edit. The last note (V5k) is done. Version notes V5b–V5k below list every change and why.
 
 ### What is in the package
 
@@ -227,6 +227,17 @@ its manner, do not use it), and marked V4 stills: prints leaving empty space, an
   (film 3542–3544, under STRENGTHENED IN FAITH) showed it as a flash. The clip now ends at 3542 and
   `bs_pray.jpg` starts 3 frames earlier. A scan of every video shot for scene cuts within 15 frames of a shot's
   edge found no other such flash (the rest are light changes, transitions or whole shots).
+
+### V5k — 14 more photographs, the first eight in the beginning years
+
+* `public/img/nb/`: `by_*` (the eight old ones), `in_*`, `fh_hands`, `mm_yangon`. `CROP` reframes them to 16:9; the
+  `by_*` crops also cut the camera's orange date stamp. `nb(a, b, name)` places one with the gentle push-in.
+* Beginning years: by_prayer, by_2006, by_hall, by_crowd at "an insignificant beginning ... much greater" (the
+  Kohima drone shot shortened from 305 to 117 frames); by_concrete at "that small gathering grew"; by_crusade at
+  "began to resound"; by_hands at DEMONSTRATED; by_worship at "a small fellowship" (caption low, PLACE_HAND 13).
+* The rest: in_kneel at "minister to the nations"; in_hand at THE HOLY SPIRIT; 'touch' prints (in_bowed, in_group)
+  at "touched and transformed"; mm_yangon at MYANMAR; fh_hands at "the transforming power of the gospel".
+* Room made only by shortening; compared with V5j no picture or clip is missing.
 
 ---------------------------------------------------------------------------------------------------
 

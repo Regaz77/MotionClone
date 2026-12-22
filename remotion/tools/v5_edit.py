@@ -106,6 +106,11 @@ PRINTS = {
         pr('img/nb/ch_sundayschool.jpg', 980, 622, 80, 50, -2, 28, 0.9),
         pr('img/nb/ch_balcony.jpg', 900, 577, 960, 180, 2.5, -28, 1),
     ],
+    # V5k: the prayers at the conference, side by side above the caption line
+    'touch': [
+        pr('img/nb/in_bowed.jpg', 540, 733, 170, 18, -2, 24, 0.9),
+        pr('img/nb/in_group.jpg', 1000, 676, 780, 54, 2, -28, 1),
+    ],
     'leaders': [
         pr(F(63), 900, 600, 80, 80, 2, 30, 0.85),
         pr(F(64), 860, 573, 1000, 60, -2.5, -24, 0.85),
@@ -157,6 +162,28 @@ CROP = {
     'bs_class': [0.0, 0.1213, 1.0, 0.8787],  # V5g: down to the stage floor, the caption below the front row    # V5g: a portrait; the pastor's raised arm and the people kneeling         # V5d: wider again (0.72 was too close); the caption beside him, left
 }
 
+# V5k: 14 more photographs. The old ones (by_*) are cut above the camera's orange date stamp.
+CROP.update({
+    'by_prayer': [0.0, 0.13, 1.0, 0.75],
+    'by_2006': [0.0, 0.07, 1.0, 0.75],
+    'by_hall': [0.0, 0.10, 1.0, 0.847],
+    'by_crowd': [0.22, 0.295, 0.78, 0.585],
+    'by_concrete': [0.0, 0.04, 1.0, 0.7511],
+    'by_crusade': [0.0, 0.03, 1.0, 0.75],
+    'by_hands': [0.0, 0.13, 1.0, 0.75],
+    'by_worship': [0.0, 0.125, 1.0, 0.7511],
+    'in_hand': [0.0, 0.05, 1.0, 0.8438],
+    'in_kneel': [0.0, 0.10, 1.0, 0.8438],
+    'fh_hands': [0.0, 0.13, 1.0, 0.8438],
+    'mm_yangon': [0.0, 0.19, 1.0, 0.7511],
+})
+
+
+def nb(a, b, name):
+    """one of the V5k photographs, reframed, with the gentle push-in"""
+    return dict(img(a, b, f'img/nb/{name}.jpg', CROP[name]), soft=True)
+
+
 SHOTS = [
     # ---- the opening, after the reference: one word at a time ----
     # THERE IS AN APOSTOLIC MINISTRY RISING: the dawn
@@ -174,13 +201,15 @@ SHOTS = [
     # ITS STORY BEGAN IN 2002 / 20 YOUNG MEN AND WOMEN / ONE SMALL ROOM / AN ABANDONED BUILDING
     scene(450, 618, 'archive'),
     # IN KOHIMA, NAGALAND, INDIA ... THE BEGINNING OF SOMETHING MUCH GREATER
-    vid(618, 923, 'v4/kohima.mp4'),
+    # (V5k: the beginning years' photographs at "an insignificant beginning ... something much greater")
+    vid(618, 735, 'v4/kohima.mp4'),
+    nb(735, 782, 'by_prayer'), nb(782, 829, 'by_2006'), nb(829, 875, 'by_hall'), nb(875, 923, 'by_crowd'),
     # ---- the film ----
     # UNDER THE LEADERSHIP OF PASTOR SHAN KIKON
-    img(923, 973, F(38)), img(973, 1003, F(22)), img(1003, 1047, F(37)),
+    img(923, 973, F(38)), img(973, 1003, F(22)), img(1003, 1036, F(37)),
     # THAT SMALL GATHERING GREW INTO WHAT IS NOW KNOWN AS / FAITH HARVEST CHURCH
     # (V5b review: the present church's building, u67, moved here from "a small room in Kohima")
-    img(1047, 1110, 'img/con8.jpg', CROP['con8']), vid(1110, 1151, 'plate.mp4', 392, AERIAL), img(1151, 1209, F(67)),
+    nb(1036, 1077, 'by_concrete'), img(1077, 1114, 'img/con8.jpg', CROP['con8']), vid(1114, 1151, 'plate.mp4', 392, AERIAL), img(1151, 1209, F(67)),
     # OPPOSITION CAME, CHALLENGES AROSE
     prints(1209, 1258, 'build'), prints(1258, 1299, 'build2'),
     # BUT NOTHING COULD STOP WHAT GOD HAD ORDAINED
@@ -188,15 +217,15 @@ SHOTS = [
     # WITH AN UNCOMPROMISING COMMITMENT TO THE WORD OF GOD
     old(1381, 1473, 1992), img(1473, 1525, F(27), CROP[27]),
     # A RADICAL MESSAGE OF GRACE AND FAITH BEGAN TO RESOUND
-    prints(1525, 1606, 'grace'), prints(1606, 1668, 'embrace'),
+    prints(1525, 1578, 'grace'), prints(1578, 1622, 'embrace'), nb(1622, 1664, 'by_crusade'),
     # THE POWER OF GOD WAS DEMONSTRATED
-    prints(1668, 1716, 'power'), dict(img(1716, 1754, 'img/nb/pw_kneel.jpg', CROP['pw_kneel']), soft=True),
+    prints(1664, 1702, 'power'), nb(1702, 1744, 'by_hands'), dict(img(1744, 1778, 'img/nb/pw_kneel.jpg', CROP['pw_kneel']), soft=True),
     # LIVES WERE TRANSFORMED
-    old(1754, 1807, 587),
+    old(1778, 1818, 587),
     # AND THE GIFTS OF THE HOLY SPIRIT WERE RELEASED
-    vid(1807, 1827, V('clips1'), 634), old(1827, 1891, 2160),
+    vid(1818, 1838, V('clips1'), 634), old(1838, 1876, 2160),
     # WHAT BEGAN AS A SMALL FELLOWSHIP SOON BECAME A GROWING MOVEMENT
-    old(1891, 1945, 746), img(1945, 2012, F(29)),
+    old(1876, 1913, 746), nb(1913, 1960, 'by_worship'), img(1960, 2012, F(29)),
     # (V5h review: u17 half as long; u36, the hall from the side, moved here from 3,000 PEOPLE)
     img(2012, 2048, F(17)), img(2048, 2084, F(36)),
     # A PASSION FOR EVANGELISM, A BURDEN FOR THE LOST, A VISION FOR THE NATIONS
@@ -239,16 +268,16 @@ SHOTS = [
     # AT THE HEART OF THIS MOVEMENT IS THE MINISTRY OF PASTOR SHAN KIKON
     prints(4115, 4211, 'pastor'), old(4211, 4267, 2084),
     # CALLED AND ANOINTED TO TEACH THE WORD OF GOD AND MINISTER TO THE NATIONS
-    old(4267, 4305, 2326), img(4305, 4360, F(46)), img(4360, 4424, F(32), CROP[32]),
+    old(4267, 4305, 2326), img(4305, 4349, F(46)), img(4349, 4384, F(32), CROP[32]), nb(4384, 4424, 'in_kneel'),
     # HIS MINISTRY CARRIES A DISTINCTIVE EMPHASIS ON THE WORD, THE GRACE OF GOD AND THE POWER OF THE HOLY SPIRIT
-    img(4424, 4466, F(31)), img(4466, 4508, 'img/nb/pastor_blue.jpg'), img(4508, 4549, F(50)), img(4549, 4613, F(52)), img(4613, 4673, F(66), CROP[66]),
+    img(4424, 4466, F(31)), img(4466, 4508, 'img/nb/pastor_blue.jpg'), img(4508, 4549, F(50)), img(4549, 4591, F(52)), img(4591, 4631, F(66), CROP[66]), nb(4631, 4673, 'in_hand'),
     # THROUGH HEALINGS, DELIVERANCES AND THE MANIFESTATION OF SPIRITUAL GIFTS
     old(4673, 4733, 2543), img(4733, 4791, 'img/nb/lh_bw.jpg'),
     # LIVES ARE BEING TOUCHED AND TRANSFORMED
-    vid(4791, 4899, V('conf_clips'), 6),
+    vid(4791, 4847, V('conf_clips'), 6), prints(4847, 4899, 'touch'),
     # ACROSS INDIA, NEPAL, MYANMAR AND OTHER NATIONS OF ASIA
     # (V5c review: the prints half as long; a crusade crowd at "other nations of Asia")
-    prints(4899, 4983, 'asia'), vid(4983, 5067, V('clips1'), 345),
+    prints(4899, 4966, 'asia'), nb(4966, 5012, 'mm_yangon'), vid(5012, 5067, V('clips1'), 345),
     # GOD HAS OPENED DOORS THROUGH APOSTOLIC CONFERENCES
     # (V5g: u21, the tent conference, moved here from GOD-GIVEN ASSIGNMENTS)
     # (V5h review: the tent conference from the church cut's ending (plate26 frame 1207, public/v5/p26_tent.jpg)
@@ -278,9 +307,9 @@ SHOTS = [
     # (V5d review: the crusade stage shot here repeated the crowd at "nations of Asia"; Dzukou comes in sooner)
     vid(6196, 6305, DZ, 103),
     # A RIVER BRINGING LIFE TO CHURCHES, STRENGTH TO LEADERS, HOPE TO COMMUNITIES
-    img(6305, 6350, F(19)), img(6350, 6396, F(61), CROP[61]), img(6396, 6446, F(48)), img(6446, 6504, F(49)),
+    img(6305, 6350, F(19)), img(6350, 6396, F(61), CROP[61]), img(6396, 6442, F(48)), img(6442, 6484, F(49)),
     # AND THE TRANSFORMING POWER OF THE GOSPEL TO THOUSANDS OF LIVES
-    img(6504, 6566, F(40)), img(6566, 6595, F(47)), img(6595, 6629, F(45)), img(6629, 6662, F(72), CROP[72]),
+    img(6484, 6524, F(40)), nb(6524, 6566, 'fh_hands'), img(6566, 6595, F(47)), img(6595, 6629, F(45)), img(6629, 6662, F(72), CROP[72]),
     # FROM TWENTY YOUNG PEOPLE TO THOUSANDS
     img(6662, 6704, F(26)), img(6704, 6735, F(41), CROP[41]),
     # FROM ONE SMALL FELLOWSHIP TO A FAMILY OF CHURCHES
@@ -430,7 +459,7 @@ to fulfil his [PROMISES]
 # where each caption sits: c centre, lo low, hi high, l / r on a blurred side of the picture.
 # Chosen to keep faces clear (tools/place_titles_v5.py writes tools/v5_place.json); by hand here.
 PLACE_FILE = ROOT / 'tools' / 'v5_place.json'
-PLACE_HAND = {8: 'r', 18: 'hi', 29: 'ls', 55: 'lo', 80: 'c'}  # by eye: 8 the pastor stands left on the Good Friday stage; 29 the pastor stands right of the Bible School wall; 55 keep under the prints; 80 a kneeling man's face is at the low line
+PLACE_HAND = {8: 'r', 13: 'lo', 18: 'hi', 29: 'ls', 55: 'lo', 80: 'c'}  # by eye: 8 the pastor stands left on the Good Friday stage; 29 the pastor stands right of the Bible School wall; 55 keep under the prints; 80 a kneeling man's face is at the low line
 ANCHOR = {'c': (960, 540, 1500), 'lo': (960, 845, 1500), 'hi': (960, 285, 1500), 'l': (540, 540, 760), 'r': (1380, 540, 760),
           # 'ls': left of the picture on a soft shade, not a blurred side (where a blur would reach a face)
           'ls': (400, 540, 560)}
