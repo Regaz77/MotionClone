@@ -5,10 +5,86 @@ Re-edit and redesign of the **SHAN KIKON** introduction film for **Faith Harvest
 (`Regaz77/MotionClone`, a fork of the MotionClone research code; the research code is **not** part of this
 project and can be ignored).
 
-* Branch with all the work: `claude/determined-hamilton-vwqitg` (latest commit at the time of writing: `a0b5258`; this file and two helper scripts were added after it).
-* Delivered file: `SHAN_KIKON_CINE_V3_HQ.mp4` — 1920×1080, 29.97 fps, 4327 frames, 2:24.4, H.264 + AAC. It was sent to the client (the user) and is **not** in this package.
-* Composition that produces it: **`ShanKikonT7Cine`** (`FilmT7` with `cine=true`).
-* The user is the church's media person. They review renders by screenshot and give short, exact feedback. Version history: V1 (cinematic base) → V2 → **V3 (current)**. The next step is whatever feedback V3 brings.
+---------------------------------------------------------------------------------------------------
+
+## START HERE — current state (V5j, 22 Dec 2026)
+
+* **Current film:** `Shan Kikon Ministry and Faith Harvest Church.mp4` — 1920×1080, 29.97 fps, **7708 frames,
+  4:17.2**, H.264 + AAC, about 376 MB. Sent to the client; not in the package (render it, see below).
+* **Composition:** **`ShanKikonV5`** (`remotion/src/v5/FilmV5.tsx`). Everything older (`ShanKikonT7Cine` = V3,
+  `ShanKikonV4`) is history. §0–§14 further down describe those earlier versions; their rules (§1) and tools
+  still apply.
+* **Branch:** `claude/determined-hamilton-vwqitg` of `Regaz77/MotionClone`; last commit before this file was
+  refreshed: `b21cd5c`.
+* **Client:** the church's media person. They review on a phone by screenshot (with the timestamp) and give
+  short, exact notes ("3rd pic cut time by half", "Remove"). Frame = seconds × 29.97.
+
+### How the V5 film is made (the only files you normally touch)
+
+| File | What it is |
+|---|---|
+| `remotion/tools/v5_edit.py` | **The edit, as data.** `SHOTS` (every picture/clip with its frame range), `PRINTS` (sets of 1–3 photos laid out as prints), `CROP` (reframes, `[x, y, w, h]` fractions, must be 16:9 in pixels), `SCRIPT` (the narration words; `[WORD]` = big, `{WORD}` = big + gold highlight), `PLACE_HAND` (caption position overrides). Run it to write `src/v5/edit.json`; its `check()` refuses gaps, overlaps, a clip or photo used twice, more than 3 prints. |
+| `remotion/src/v5/edit.json` | generated; never edit by hand |
+| `remotion/src/v5/FilmV5.tsx` | the renderer: shot types (`vid`, `img`, `old`, `prints`, globe, sky, archive), zoom/pan (`soft: true` = gentle zoom, `hold: true` = still frame), caption look, side panel, grade |
+| `remotion/tools/v5_place.json` | caption positions chosen by face detection (`place_titles_v5.py`) |
+| `remotion/tools/build_sfx_t7.py` | `CUT=v5` builds `public/v5/voiceover_sfx.m4a` = the soundtrack + synthesised effects timed to the cuts. **Re-run after any cut changes.** |
+
+Shot helpers in `v5_edit.py`: `img(a, b, path, crop)`, `vid(a, b, path, start_frame)`, `old(a, b, frame)` (the church's
+original cut from that frame on, via `Footage` in `src/t7/FilmT7.tsx`), `prints(a, b, set_name)`, `F(n)` = `sk_folder/img/u{n}.jpg` (the
+folder photos),
+`V(name)` = `sk_folder/vid/{name}.mp4`, `P26` = `plate26.mp4`. Frames `a`–`b` are film frames, `b` exclusive.
+
+### Run and render (from `remotion/`)
+
+```bash
+npm ci
+python3 tools/v5_edit.py                       # writes src/v5/edit.json and runs the checks
+CUT=v5 python3 tools/build_sfx_t7.py           # rebuilds the soundtrack with effects
+npx tsc --noEmit                               # type check
+npx remotion studio src/index.ts               # preview; pick ShanKikonV5
+npx remotion bundle src/index.ts --out-dir=/tmp/bundleV5      # public/ is copied now: build audio first
+npx remotion still /tmp/bundleV5 ShanKikonV5 out/f.jpg --frame=3540 --scale=0.25   # check one frame
+npx remotion render /tmp/bundleV5 ShanKikonV5 out/V5.mp4 --codec=h264 --crf=17 --image-format=jpeg \
+  --jpeg-quality=95 --concurrency=4          # ~30 min on 4 cores; add --browser-executable=... if Chrome is not found
+ffmpeg -i out/V5.mp4 -c:v libx264 -preset slow -crf 18 -pix_fmt yuv420p -profile:v high -c:a copy \
+  -movflags +faststart "out/Shan Kikon Ministry and Faith Harvest Church.mp4"
+```
+
+Check after every render: 7708 video frames, video 257.19 s, audio 257.195 s (`ffprobe`).
+Caption re-placement (only when many shots change): render `ShanKikonV5NoCards --scale=0.5 --crf=23`, then
+`PYTHONPATH=./cv4 python3 tools/place_titles_v5.py nocards.mp4 0.5 inputs/face_model` (OpenCV 4.10, see §3),
+then run `v5_edit.py` again.
+
+### The client's rules (all versions; break none)
+
+1. **Do not remove, replace or overwrite any footage or picture already in the film unless told to
+   specifically.** When new pictures are added, make room by shortening pictures or clips that run long.
+2. Never invent facts: on-screen words only from the narration script or the client.
+3. **Faces never covered by text.** Look at every caption over every shot; move the caption or reframe the photo.
+4. Full 1920×1080 (no letterbox). No clip or photo twice. At most 3 prints on screen. Keep every laying-on-of-hands
+   clip. Never speed footage up. Never cut or stretch the soundtrack (`public/v5/voiceover.mp3`, 4:17.2).
+5. Preview any new sound effect with the client before it goes in. Never regenerate the ElevenLabs voice without
+   permission (it spends their credits).
+6. Never change the client's original files. No keys or tokens in the repo or in chat.
+7. Output name: `Shan Kikon Ministry and Faith Harvest Church.mp4`.
+
+### Open items
+
+* **Sound effects:** the client was asked twice whether to keep the effects under the voiceover; no answer yet.
+  They are in. To remove: in `FilmV5.tsx` the `audio` default `'v5/voiceover_sfx.m4a'` → `'v5/voiceover.mp3'`.
+* **Google Drive upload** of the film was not done (the Drive connector caps uploads at about 7 MB).
+* Nothing is mid-edit. The last note (V5j) is done. Version notes V5b–V5j below list every change and why.
+
+### What is in the package
+
+Two ZIPs; unzip **both into one folder** (they merge into `MotionClone-handover/`):
+* `ShanKikon_V5_Handover_part1.zip` (216 MB) — this file, the repo's source (`remotion/` with `src/`, `tools/`, fonts, tracked photos),
+  all media V5 needs except the two plates, `inputs/face_model/`.
+* `ShanKikon_V5_Handover_part2_plates.zip` (372 MB) — `remotion/public/plate.mp4` and `plate26.mp4` (the church's cut, cleaned; V5 uses both).
+
+Left out: `node_modules/`, `out/` (renders), caches, `.git/`, the MotionClone research code, and the media only
+the older compositions (T7/V3, V4, Rewind) use — those compositions will not render from this package. No
+credentials exist anywhere in the project.
 
 ---------------------------------------------------------------------------------------------------
 
