@@ -259,7 +259,7 @@ its manner, do not use it), and marked V4 stills: prints leaving empty space, an
   power, by_hands and pw_kneel. Do not bring it back.
 * by_prayer cropped in, past the man filming at the left and the man at the right edge.
 * The prayer in white (1:17) 26 frames, was 11. The church cut has only 11 frames of it (plate.mp4 2747-2757), so it is
-  now a held still, `public/v5/np_white.jpg` (plate.mp4 frame 2751; gitignored, make it again from the plate),
+  now a held still, `public/v5/np_white.jpg` (plate.mp4 frame 2752; gitignored, make it again from the plate),
   cropped above the smears of its cleaned title. np_prayer gave the 15 frames.
 * 'power' print: `ph_power_b.jpg`, ph_power without the slideshow dots at its foot.
 * Rendered in part: frames 720-799 and 1510-2379 from this edit, joined to the V5l master, with the whole new soundtrack.
