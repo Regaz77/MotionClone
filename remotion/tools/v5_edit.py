@@ -52,7 +52,7 @@ PRINTS = {
         pr(F(62), 1060, 707, 120, 200, -2, 28, 0.85),
         pr('img/ph_grace.jpg', 640, 701, 1120, 150, 2.5, -30, 1),
     ],
-    'power': [pr('img/ph_power.jpg', 1560, 906, 180, 87, 1.2, -36, 1)],
+    'power': [pr('img/ph_power_b.jpg', 1560, 906, 180, 87, 1.2, -36, 1)],
     'evang': [
         pr('img/ev2.jpg', 470, 790, 110, 150, -3, 26, 0.85),
         pr(F(24), 1000, 667, 520, 330, 1.5, -24, 1),
@@ -164,12 +164,11 @@ CROP = {
 
 # V5k: 14 more photographs. The old ones (by_*) are cut above the camera's orange date stamp.
 CROP.update({
-    'by_prayer': [0.0, 0.13, 1.0, 0.75],
+    'by_prayer': [0.277, 0.235, 0.588, 0.441],  # V5m review: in past the man filming and the man at the right edge
     'by_2006': [0.0, 0.07, 1.0, 0.75],
     'by_hall': [0.0, 0.10, 1.0, 0.847],
     'by_crowd': [0.22, 0.295, 0.78, 0.585],
     'by_concrete': [0.0, 0.04, 1.0, 0.7511],
-    'by_crusade': [0.0, 0.0, 1.0, 0.75],
     'by_hands': [0.0, 0.13, 1.0, 0.75],
     'by_worship': [0.0, 0.125, 1.0, 0.7511],
     'in_hand': [0.0, 0.05, 1.0, 0.8438],
@@ -217,9 +216,10 @@ SHOTS = [
     # WITH AN UNCOMPROMISING COMMITMENT TO THE WORD OF GOD
     old(1385, 1473, 1996), img(1473, 1525, F(27), CROP[27]),
     # A RADICAL MESSAGE OF GRACE AND FAITH BEGAN TO RESOUND
-    prints(1525, 1578, 'grace'), prints(1578, 1622, 'embrace'), dict(img(1622, 1664, 'img/nb/by_crusade.jpg', CROP['by_crusade']), fit=True),
+    # (V5m review: the Kohima Healing Crusade photograph taken out, its time shared by its neighbours)
+    prints(1525, 1586, 'grace'), prints(1586, 1642, 'embrace'),
     # THE POWER OF GOD WAS DEMONSTRATED
-    prints(1664, 1702, 'power'), nb(1702, 1744, 'by_hands'), dict(img(1744, 1778, 'img/nb/pw_kneel.jpg', CROP['pw_kneel']), soft=True),
+    prints(1642, 1690, 'power'), nb(1690, 1738, 'by_hands'), dict(img(1738, 1778, 'img/nb/pw_kneel.jpg', CROP['pw_kneel']), soft=True),
     # LIVES WERE TRANSFORMED
     old(1778, 1818, 587),
     # AND THE GIFTS OF THE HOLY SPIRIT WERE RELEASED
@@ -232,7 +232,10 @@ SHOTS = [
     prints(2084, 2145, 'evang'), prints(2145, 2257, 'youth'),
     # AND THE HARVEST FIELDS BEYOND NAGALAND BEGAN TO OPEN
     # (V5h review: the crusade crowd from clips1 at 499 taken out; the pastor praying in Nepal, beyond Nagaland)
-    dict(img(2257, 2327, 'img/nb/np_prayer.jpg', CROP['np_prayer']), soft=True), old(2327, 2358, 2747), vid(2358, 2392, P26, 366, P26_BAR),
+    # (V5m review: the prayer in white half a second longer; the church cut has 11 frames of it, so one is held, and
+    # cropped above the smears where its old title was cleaned off)
+    dict(img(2257, 2312, 'img/nb/np_prayer.jpg', CROP['np_prayer']), soft=True),
+    dict(img(2312, 2338, 'v5/np_white.jpg', [0.158, 0.0, 0.74, 0.74]), soft=True), old(2338, 2358, 2758), vid(2358, 2392, P26, 366, P26_BAR),
     # TODAY THE STORY IS STILL UNFOLDING
     vid(2392, 2434, 'drone2.mp4', 0), img(2434, 2472, 'img/nb/ch_xmas.jpg'),
     # MORE THAN THREE THOUSAND PEOPLE GATHER EVERY WEEK

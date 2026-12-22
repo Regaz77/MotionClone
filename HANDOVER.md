@@ -7,7 +7,7 @@ project and can be ignored).
 
 ---------------------------------------------------------------------------------------------------
 
-## START HERE — current state (V5l, 23 Dec 2026)
+## START HERE — current state (V5m, 23 Dec 2026)
 
 * **Current film:** `Shan Kikon Ministry and Faith Harvest Church.mp4` — 1920×1080, 29.97 fps, **7708 frames,
   4:17.2**, H.264 + AAC, about 376 MB. Sent to the client; not in the package (render it, see below).
@@ -73,7 +73,7 @@ then run `v5_edit.py` again.
 * **Sound effects:** the client was asked twice whether to keep the effects under the voiceover; no answer yet.
   They are in. To remove: in `FilmV5.tsx` the `audio` default `'v5/voiceover_sfx.m4a'` → `'v5/voiceover.mp3'`.
 * **Google Drive upload** of the film was not done (the Drive connector caps uploads at about 7 MB).
-* Nothing is mid-edit. The last note (V5l) is done. Version notes V5b–V5l below list every change and why.
+* Nothing is mid-edit. The last note (V5m) is done. Version notes V5b–V5m below list every change and why.
 
 ### What is in the package
 
@@ -252,6 +252,17 @@ its manner, do not use it), and marked V4 stills: prints leaving empty space, an
 * by_crusade: `fit`, the full width of the banner, almost still. The client circled the banner without a word on
   it; asked what they meant.
 * Two stray flashes at the head of church-cut shots trimmed (4 frames at 1381, 2 at 2325).
+
+### V5m — review of V5l
+
+* by_crusade (the Kohima Healing Crusade banner) taken out at the client's word; its 42 frames shared by grace, embrace,
+  power, by_hands and pw_kneel. Do not bring it back.
+* by_prayer cropped in, past the man filming at the left and the man at the right edge.
+* The prayer in white (1:17) 26 frames, was 11. The church cut has only 11 frames of it (plate.mp4 2747-2757), so it is
+  now a held still, `public/v5/np_white.jpg` (plate.mp4 frame 2751; gitignored, make it again from the plate),
+  cropped above the smears of its cleaned title. np_prayer gave the 15 frames.
+* 'power' print: `ph_power_b.jpg`, ph_power without the slideshow dots at its foot.
+* Rendered in part: frames 720-799 and 1510-2379 from this edit, joined to the V5l master, with the whole new soundtrack.
 
 ---------------------------------------------------------------------------------------------------
 

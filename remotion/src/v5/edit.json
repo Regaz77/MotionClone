@@ -73,10 +73,10 @@
    "k": "img",
    "src": "img/nb/by_prayer.jpg",
    "crop": [
-    0.0,
-    0.13,
-    1.0,
-    0.75
+    0.277,
+    0.235,
+    0.588,
+    0.441
    ],
    "soft": true
   },
@@ -226,38 +226,25 @@
   },
   {
    "a": 1525,
-   "b": 1578,
+   "b": 1586,
    "k": "prints",
    "set": "grace"
   },
   {
-   "a": 1578,
-   "b": 1622,
+   "a": 1586,
+   "b": 1642,
    "k": "prints",
    "set": "embrace"
   },
   {
-   "a": 1622,
-   "b": 1664,
-   "k": "img",
-   "src": "img/nb/by_crusade.jpg",
-   "crop": [
-    0.0,
-    0.0,
-    1.0,
-    0.75
-   ],
-   "fit": true
-  },
-  {
-   "a": 1664,
-   "b": 1702,
+   "a": 1642,
+   "b": 1690,
    "k": "prints",
    "set": "power"
   },
   {
-   "a": 1702,
-   "b": 1744,
+   "a": 1690,
+   "b": 1738,
    "k": "img",
    "src": "img/nb/by_hands.jpg",
    "crop": [
@@ -269,7 +256,7 @@
    "soft": true
   },
   {
-   "a": 1744,
+   "a": 1738,
    "b": 1778,
    "k": "img",
    "src": "img/nb/pw_kneel.jpg",
@@ -351,7 +338,7 @@
   },
   {
    "a": 2257,
-   "b": 2327,
+   "b": 2312,
    "k": "img",
    "src": "img/nb/np_prayer.jpg",
    "crop": [
@@ -363,10 +350,23 @@
    "soft": true
   },
   {
-   "a": 2327,
+   "a": 2312,
+   "b": 2338,
+   "k": "img",
+   "src": "v5/np_white.jpg",
+   "crop": [
+    0.158,
+    0.0,
+    0.74,
+    0.74
+   ],
+   "soft": true
+  },
+  {
+   "a": 2338,
    "b": 2358,
    "k": "old",
-   "start": 2747
+   "start": 2758
   },
   {
    "a": 2358,
@@ -1181,7 +1181,7 @@
   ],
   "power": [
    {
-    "src": "img/ph_power.jpg",
+    "src": "img/ph_power_b.jpg",
     "w": 1560,
     "h": 906,
     "x": 180,
