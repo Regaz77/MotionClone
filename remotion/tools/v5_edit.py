@@ -169,11 +169,11 @@ CROP.update({
     'by_hall': [0.0, 0.10, 1.0, 0.847],
     'by_crowd': [0.22, 0.295, 0.78, 0.585],
     'by_concrete': [0.0, 0.04, 1.0, 0.7511],
-    'by_crusade': [0.0, 0.03, 1.0, 0.75],
+    'by_crusade': [0.0, 0.0, 1.0, 0.75],
     'by_hands': [0.0, 0.13, 1.0, 0.75],
     'by_worship': [0.0, 0.125, 1.0, 0.7511],
     'in_hand': [0.0, 0.05, 1.0, 0.8438],
-    'in_kneel': [0.0, 0.10, 1.0, 0.8438],
+    'in_kneel': [0.395, 0.14, 0.60, 0.50625],  # V5l review: in on the right, on the prayer,
     'fh_hands': [0.0, 0.13, 1.0, 0.8438],
     'mm_yangon': [0.0, 0.19, 1.0, 0.7511],
 })
@@ -213,11 +213,11 @@ SHOTS = [
     # OPPOSITION CAME, CHALLENGES AROSE
     prints(1209, 1258, 'build'), prints(1258, 1299, 'build2'),
     # BUT NOTHING COULD STOP WHAT GOD HAD ORDAINED
-    img(1299, 1347, F(42)), vid(1347, 1381, P26, 400),
+    img(1299, 1351, F(42)), vid(1351, 1385, P26, 400),
     # WITH AN UNCOMPROMISING COMMITMENT TO THE WORD OF GOD
-    old(1381, 1473, 1992), img(1473, 1525, F(27), CROP[27]),
+    old(1385, 1473, 1996), img(1473, 1525, F(27), CROP[27]),
     # A RADICAL MESSAGE OF GRACE AND FAITH BEGAN TO RESOUND
-    prints(1525, 1578, 'grace'), prints(1578, 1622, 'embrace'), nb(1622, 1664, 'by_crusade'),
+    prints(1525, 1578, 'grace'), prints(1578, 1622, 'embrace'), dict(img(1622, 1664, 'img/nb/by_crusade.jpg', CROP['by_crusade']), fit=True),
     # THE POWER OF GOD WAS DEMONSTRATED
     prints(1664, 1702, 'power'), nb(1702, 1744, 'by_hands'), dict(img(1744, 1778, 'img/nb/pw_kneel.jpg', CROP['pw_kneel']), soft=True),
     # LIVES WERE TRANSFORMED
@@ -232,7 +232,7 @@ SHOTS = [
     prints(2084, 2145, 'evang'), prints(2145, 2257, 'youth'),
     # AND THE HARVEST FIELDS BEYOND NAGALAND BEGAN TO OPEN
     # (V5h review: the crusade crowd from clips1 at 499 taken out; the pastor praying in Nepal, beyond Nagaland)
-    dict(img(2257, 2325, 'img/nb/np_prayer.jpg', CROP['np_prayer']), soft=True), old(2325, 2358, 2745), vid(2358, 2392, P26, 366, P26_BAR),
+    dict(img(2257, 2327, 'img/nb/np_prayer.jpg', CROP['np_prayer']), soft=True), old(2327, 2358, 2747), vid(2358, 2392, P26, 366, P26_BAR),
     # TODAY THE STORY IS STILL UNFOLDING
     vid(2392, 2434, 'drone2.mp4', 0), img(2434, 2472, 'img/nb/ch_xmas.jpg'),
     # MORE THAN THREE THOUSAND PEOPLE GATHER EVERY WEEK
@@ -274,10 +274,11 @@ SHOTS = [
     # THROUGH HEALINGS, DELIVERANCES AND THE MANIFESTATION OF SPIRITUAL GIFTS
     old(4673, 4733, 2543), img(4733, 4791, 'img/nb/lh_bw.jpg'),
     # LIVES ARE BEING TOUCHED AND TRANSFORMED
-    vid(4791, 4847, V('conf_clips'), 6), prints(4847, 4899, 'touch'),
+    vid(4791, 4847, V('conf_clips'), 6), prints(4847, 4906, 'touch'),
     # ACROSS INDIA, NEPAL, MYANMAR AND OTHER NATIONS OF ASIA
     # (V5c review: the prints half as long; a crusade crowd at "other nations of Asia")
-    prints(4899, 4966, 'asia'), nb(4966, 5012, 'mm_yangon'), vid(5012, 5067, V('clips1'), 345),
+    # (V5l review: the prints half as long)
+    prints(4906, 4940, 'asia'), nb(4940, 4996, 'mm_yangon'), vid(4996, 5067, V('clips1'), 345),
     # GOD HAS OPENED DOORS THROUGH APOSTOLIC CONFERENCES
     # (V5g: u21, the tent conference, moved here from GOD-GIVEN ASSIGNMENTS)
     # (V5h review: the tent conference from the church cut's ending (plate26 frame 1207, public/v5/p26_tent.jpg)
@@ -290,7 +291,8 @@ SHOTS = [
     # HUNDREDS OF PASTORS AND LEADERS HAVE BEEN IMPACTED
     prints(5307, 5362, 'leaders'), prints(5362, 5417, 'teach'),
     # EQUIPPED AND STRENGTHENED TO FULFIL THEIR GOD-GIVEN ASSIGNMENTS
-    vid(5417, 5479, V('clips1'), 0), vid(5479, 5511, P26, 784), prints(5511, 5555, 'hands'), img(5555, 5598, F(21)),
+    # (V5l review: the first clip half a second shorter)
+    vid(5417, 5463, V('clips1'), 0), vid(5463, 5495, P26, 784), prints(5495, 5549, 'hands'), img(5549, 5598, F(21)),
     # AND THE JOURNEY IS FAR FROM OVER
     vid(5598, 5660, P26, 0),
     # MORE THAN TWENTY YEARS AGO A PROPHETIC WORD DECLARED WHAT GOD INTENDED TO DO
@@ -302,10 +304,11 @@ SHOTS = [
     #  public/v5/p26_slain.jpg = plate26 frame 238, public/v5/p26_dark.jpg = plate26 frame 270)
     vid(5979, 6010, P26, 196), img(6010, 6062, 'v5/p26_slain.jpg'), img(6062, 6118, 'v5/p26_dark.jpg'),
     # HAS BECOME A RIVER OF GRACE
-    img(6118, 6150, F(20)), img(6150, 6196, 'img/nb/ch_satisfy.jpg'),
+    img(6118, 6158, F(20)), img(6158, 6210, 'img/nb/ch_satisfy.jpg'),
     # A RIVER FLOWING FROM THE MOUNTAINS OF NAGALAND TO THE NATIONS: Dzukou again
     # (V5d review: the crusade stage shot here repeated the crowd at "nations of Asia"; Dzukou comes in sooner)
-    vid(6196, 6305, DZ, 103),
+    # (V5l review: the wide valley, seen in the opening, taken out; Dzukou starts on its next shot)
+    vid(6210, 6305, DZ, 118),
     # A RIVER BRINGING LIFE TO CHURCHES, STRENGTH TO LEADERS, HOPE TO COMMUNITIES
     img(6305, 6350, F(19)), img(6350, 6396, F(61), CROP[61]), img(6396, 6442, F(48)), img(6442, 6484, F(49)),
     # AND THE TRANSFORMING POWER OF THE GOSPEL TO THOUSANDS OF LIVES
@@ -335,8 +338,8 @@ TITLES = [
         row(512, 'b', [(128, 'NAGALAND')]),
     ]),
     dict(a=156, out=222, side='l', rows=[
-        row(490, 's', [(156, 'CARRYING', True), (171, 'A', True), (177, 'MESSAGE', True), (195, 'OF', True)], x=540),
-        row(578, 'b', [(204, 'GRACE')], x=540),
+        row(490, 's', [(156, 'CARRYING', True), (171, 'A', True), (177, 'MESSAGE', True), (195, 'OF', True)], x=510),
+        row(578, 'b', [(204, 'GRACE')], x=510),
     ]),
     dict(a=225, out=305, rows=[
         row(770, 'm', [(225, 'DEMONSTRATING'), (255, 'THE'), (261, 'POWER')]),
@@ -460,7 +463,8 @@ to fulfil his [PROMISES]
 # Chosen to keep faces clear (tools/place_titles_v5.py writes tools/v5_place.json); by hand here.
 PLACE_FILE = ROOT / 'tools' / 'v5_place.json'
 PLACE_HAND = {8: 'r', 13: 'lo', 18: 'hi', 29: 'ls', 55: 'lo', 80: 'c'}  # by eye: 8 the pastor stands left on the Good Friday stage; 29 the pastor stands right of the Bible School wall; 55 keep under the prints; 80 a kneeling man's face is at the low line
-ANCHOR = {'c': (960, 540, 1500), 'lo': (960, 845, 1500), 'hi': (960, 285, 1500), 'l': (540, 540, 760), 'r': (1380, 540, 760),
+ANCHOR = {'c': (960, 540, 1500), 'lo': (960, 845, 1500), 'hi': (960, 285, 1500), 'l': (540, 540, 760), 'r': (1450, 540, 620),  # V5l: farther out, clear of the pastor's face
+         
           # 'ls': left of the picture on a soft shade, not a blurred side (where a blur would reach a face)
           'ls': (400, 540, 560)}
 FPS = 30000 / 1001
@@ -628,8 +632,16 @@ def check():
         assert t1['a'] >= t0['out'] - 1 and t0['out'] > t0['a'], (t0['a'], t1['a'])
 
 
+def panels():
+    """a side caption's dark side lasts from the cut before it to the cut after it, so it never fades on its own"""
+    for t in TITLES:
+        if t.get('side'):
+            t['panel'] = [max(s['a'] for s in SHOTS if s['a'] <= t['a']), min(s['b'] for s in SHOTS if s['b'] >= t['out'])]
+
+
 if __name__ == '__main__':
     TITLES += captions()
+    panels()
     check()
     out = ROOT / 'src' / 'v5' / 'edit.json'
     out.parent.mkdir(exist_ok=True)

@@ -48,12 +48,14 @@ type ShotT = {
   soft?: boolean;
   /** a frame of the church's cut held, as the shot before it ends: no push-in, no drift */
   hold?: boolean;
+  /** the whole width shown, all but still (a photograph with writing across it) */
+  fit?: boolean;
 };
 type PrintT = {src?: string; file?: string; crop?: Crop; start?: number; w: number; h: number; x: number; y: number; rot: number; dx: number; depth: number};
 type WordT = {f: number; t: string; gold?: boolean; hl?: boolean};
 type RowT = {y: number; s: 's' | 'm' | 'b'; size?: number; words: WordT[]; x: number};
 /** a caption: its rows of words; `side` puts it on a blurred side of the picture, `shade` darkens behind it */
-type TitleT = {a: number; out: number; rows: RowT[]; side?: 'l' | 'r'; shade?: [number, number]};
+type TitleT = {a: number; out: number; rows: RowT[]; side?: 'l' | 'r'; panel?: [number, number]; shade?: [number, number]};
 
 const SHOTS = EDIT.shots as ShotT[];
 const TITLES = EDIT.titles as TitleT[];
@@ -570,14 +572,14 @@ const Shot: React.FC<{s: ShotT; i: number}> = ({s, i}) => {
   if (s.raw) return <OffthreadVideo src={staticFile(s.src!)} startFrom={s.start ?? 0} muted style={{width: 1920, height: 1080}} />;
   const dir = i % 2 ? 1 : -1;
   const still = s.k === 'img';
-  const z = s.hold ? 1.05 : s.soft ? 1.02 + 0.03 * t : still ? 1.05 + 0.07 * t : 1.01 + 0.04 * t;
+  const z = s.fit ? 1.004 + 0.008 * t : s.hold ? 1.05 : s.soft ? 1.02 + 0.03 * t : still ? 1.05 + 0.07 * t : 1.01 + 0.04 * t;
   const look = s.a < OPENING_END ? {...aged, filter: OPEN_GRADE} : aged;
   let style: React.CSSProperties = {width: 1920, height: 1080, objectFit: 'cover'};
   if (s.crop && still) style = imgCrop(s.crop);
   else if (s.crop) style = {width: 1920, height: 1080, ...cover(s.crop)};
   return (
     <AbsoluteFill style={{overflow: 'hidden', backgroundColor: T7.dark, ...look}}>
-      <AbsoluteFill style={{scale: String(z), translate: still && !s.soft && !s.hold ? `${dir * (t - 0.5) * 36}px 0px` : undefined}}>
+      <AbsoluteFill style={{scale: String(z), translate: still && !s.soft && !s.hold && !s.fit ? `${dir * (t - 0.5) * 36}px 0px` : undefined}}>
         {still ? <Img src={staticFile(s.src!)} style={style} /> : <OffthreadVideo src={staticFile(s.src!)} startFrom={s.start ?? 0} muted style={style} />}
       </AbsoluteFill>
     </AbsoluteFill>
@@ -587,39 +589,61 @@ const Shot: React.FC<{s: ShotT; i: number}> = ({s, i}) => {
 /* ------------------------------------------------------------------ the opening's words */
 
 const SIZE = {s: 33, m: 52, b: 88};
+
+/** gradient stops falling from `a` to nothing between two places (%), along a smoothstep: no visible edge */
+const melt = (from: number, to: number, a: number, rgb = '6,8,10') =>
+  Array.from({length: 13}, (_, i) => {
+    const u = i / 12;
+    return `rgba(${rgb},${(a * (1 - u * u * (3 - 2 * u))).toFixed(4)}) ${(from + (to - from) * u).toFixed(2)}%`;
+  }).join(', ');
+
+/**
+ * The dark side of a picture that carries its caption. It is there for the whole of its pictures (`panel`), so
+ * it never comes in or leaves on its own; the blur (a blurred copy of the same shots, not a backdrop filter, which
+ * leaves ghosts here) and the dark both melt away before the middle, clear of the speaker. Drawn under the grade.
+ */
+const SidePanel: React.FC<{side: 'l' | 'r'; span: [number, number]}> = ({side, span}) => {
+  const deg = side === 'l' ? 90 : 270;
+  const mask = `linear-gradient(${deg}deg, ${melt(16, 46, 1, '0,0,0')})`;
+  return (
+    <AbsoluteFill style={{pointerEvents: 'none'}}>
+      <AbsoluteFill style={{maskImage: mask, WebkitMaskImage: mask}}>
+        <AbsoluteFill style={{filter: 'blur(16px)'}}>
+          {SHOTS.map((s, i) =>
+            s.a < span[1] && s.b > span[0] ? (
+              <Sequence key={s.a} from={s.a - span[0]} durationInFrames={s.b - s.a} layout="none">
+                <Shot s={s} i={i} />
+              </Sequence>
+            ) : null,
+          )}
+        </AbsoluteFill>
+      </AbsoluteFill>
+      <AbsoluteFill style={{background: `linear-gradient(${deg}deg, ${melt(10, 56, 0.82)})`}} />
+    </AbsoluteFill>
+  );
+};
+
+/** the soft dark behind the centred captions: one caption's melts into the next one's, never dipping between */
+const Shades: React.FC = () => {
+  const f = useCurrentFrame();
+  const R = 11;
+  return (
+    <AbsoluteFill style={{pointerEvents: 'none'}}>
+      {TITLES.filter((t) => t.shade && f > t.a - R && f < t.out + R).map((t) => {
+        const ys = t.rows.map((r) => r.y);
+        const h = Math.max(150, Math.max(...ys) - Math.min(...ys) + 190) * 1.25;
+        const p = inOut(f, t.a - R, t.a + R, E.io) * (1 - inOut(f, t.out - R, t.out + R, E.io));
+        return <AbsoluteFill key={t.a} style={{opacity: p, background: `radial-gradient(1000px ${h}px at ${t.shade![0]}px ${t.shade![1]}px, ${melt(0, 100, 0.6)})`}} />;
+      })}
+    </AbsoluteFill>
+  );
+};
 /** one caption: its words come out of a blur as each is read; the whole leaves together */
 const Title: React.FC<{t: TitleT}> = ({t}) => {
   const f = useCurrentFrame() + t.a;
-  const on = inOut(f, t.a, t.a + 10, E.out);
   const off = inOut(f, t.out - 9, t.out, E.in);
-  const ys = t.rows.map((r) => r.y);
-  const top = Math.min(...ys);
-  const bottom = Math.max(...ys);
-  const side = t.side;
-  const mask = side === 'l' ? 'linear-gradient(90deg, #000 0%, #000 42%, rgba(0,0,0,0) 62%)' : 'linear-gradient(270deg, #000 0%, #000 42%, rgba(0,0,0,0) 62%)';
   return (
     <AbsoluteFill style={{opacity: 1 - off}}>
-      {side ? (
-        // a side of the picture softened and darkened, the words set on it
-        <AbsoluteFill
-          style={{
-            backdropFilter: 'blur(16px) brightness(0.52)',
-            WebkitBackdropFilter: 'blur(16px) brightness(0.52)',
-            // a dark wash as well, so the words read on a bright picture
-            background: 'rgba(6,8,10,0.55)',
-            maskImage: mask,
-            WebkitMaskImage: mask,
-            opacity: on,
-          }}
-        />
-      ) : t.shade ? (
-        <AbsoluteFill
-          style={{
-            background: `radial-gradient(${Math.min(1100, 820)}px ${Math.max(150, bottom - top + 190)}px at ${t.shade[0]}px ${t.shade[1]}px, rgba(6,8,10,0.62), rgba(6,8,10,0) 100%)`,
-            opacity: on,
-          }}
-        />
-      ) : null}
       {t.rows.map((r, i) => {
         const size = r.size ?? SIZE[r.s];
         return (
@@ -699,6 +723,12 @@ export const FilmV5: React.FC<{noCards?: boolean; audio?: string}> = ({noCards =
         ),
       )}
 
+      {(noCards ? [] : TITLES.filter((t) => t.panel)).map((t) => (
+        <Sequence key={'p' + t.a} from={t.panel![0]} durationInFrames={t.panel![1] - t.panel![0]} layout="none">
+          <SidePanel side={t.side!} span={t.panel!} />
+        </Sequence>
+      ))}
+
       <CineGrade />
       <Texture />
       {/* finished clips (the church's opening) sit above the grade and the grain, as they were made */}
@@ -710,6 +740,7 @@ export const FilmV5: React.FC<{noCards?: boolean; audio?: string}> = ({noCards =
         ) : null,
       )}
 
+      {noCards ? null : <Shades />}
       {(noCards ? [] : TITLES).map((t) => (
         <Sequence key={'t' + t.a} from={t.a} durationInFrames={t.out - t.a} layout="none">
           <Title t={t} />

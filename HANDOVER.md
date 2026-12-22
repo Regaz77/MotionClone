@@ -7,7 +7,7 @@ project and can be ignored).
 
 ---------------------------------------------------------------------------------------------------
 
-## START HERE — current state (V5k, 22 Dec 2026)
+## START HERE — current state (V5l, 23 Dec 2026)
 
 * **Current film:** `Shan Kikon Ministry and Faith Harvest Church.mp4` — 1920×1080, 29.97 fps, **7708 frames,
   4:17.2**, H.264 + AAC, about 376 MB. Sent to the client; not in the package (render it, see below).
@@ -73,7 +73,7 @@ then run `v5_edit.py` again.
 * **Sound effects:** the client was asked twice whether to keep the effects under the voiceover; no answer yet.
   They are in. To remove: in `FilmV5.tsx` the `audio` default `'v5/voiceover_sfx.m4a'` → `'v5/voiceover.mp3'`.
 * **Google Drive upload** of the film was not done (the Drive connector caps uploads at about 7 MB).
-* Nothing is mid-edit. The last note (V5k) is done. Version notes V5b–V5k below list every change and why.
+* Nothing is mid-edit. The last note (V5l) is done. Version notes V5b–V5l below list every change and why.
 
 ### What is in the package
 
@@ -238,6 +238,20 @@ its manner, do not use it), and marked V4 stills: prints leaving empty space, an
 * The rest: in_kneel at "minister to the nations"; in_hand at THE HOLY SPIRIT; 'touch' prints (in_bowed, in_group)
   at "touched and transformed"; mm_yangon at MYANMAR; fh_hands at "the transforming power of the gospel".
 * Room made only by shortening; compared with V5j no picture or clip is missing.
+
+### V5l — review of V5k
+
+* Side captions (CARRYING A MESSAGE OF GRACE; THE WORD OF GOD): the dark side is `SidePanel`, under the grade, present
+  from the cut before the caption to the cut after it (`panel`, set by `panels()` in `v5_edit.py`), so it never fades
+  on its own. Its blur is a blurred copy of the shots: `backdrop-filter` snapped off in a fading parent, and leaves
+  ghosts when layered. The dark follows a smoothstep (`melt`) and ends before the middle, off the pastor's face;
+  the `r` anchor moved out to x 1450.
+* `Shades`: the dark behind the centred captions melts from one caption to the next instead of pulsing.
+* 'asia' prints 34 frames (was 67); clips1 at EQUIPPED 46 (was 62); Dzukou at "a river flowing" starts on its next
+  shot (118): the wide valley repeated the opening. in_kneel cropped to the right, on the prayer.
+* by_crusade: `fit`, the full width of the banner, almost still. The client circled the banner without a word on
+  it; asked what they meant.
+* Two stray flashes at the head of church-cut shots trimmed (4 frames at 1381, 2 at 2325).
 
 ---------------------------------------------------------------------------------------------------
 
