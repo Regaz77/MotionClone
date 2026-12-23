@@ -125,7 +125,7 @@ def design():
     bed(80, 162, LIGHTBIRDS, 62, -14, hp=1500, fi=0.8, fo=0.8, duck=2)
     hit(36, 'air', -12, 'peak')
     hit(90, 'cym_soft', -14, 'peak', fade=1.0)
-    hit(90, 'wh1', -4, 'peak')
+    hit(90, 'wh1', -9, 'peak')
     soft(128, 'imp3', -1)          # its rumble runs under CARRYING THE MESSAGE: a little lower (client)
     soft(204, 'imp5', -5)
     # the globe: a slow pass, then 2002, where the story begins
