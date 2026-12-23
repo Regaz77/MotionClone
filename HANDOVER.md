@@ -274,7 +274,9 @@ its manner, do not use it), and marked V4 stills: prints leaving empty space, an
 * `under_voice` holds every effect under the reading between 250 Hz and 4.5 kHz. The soundtrack is not cut or ducked; the finished mix
   is brought up from -20.5 to -16 LUFS, true peak -1.4 dB.
 * Hits are placed by hand on film frames in `design()`: move them when cuts move. The prints follow `edit.json` by themselves.
-* The film with it: `out/... - Cinematic Sound.mp4` (V5m picture, copied). `public/v5/voiceover_sfx.m4a` still holds the earlier effects until the
+* The client asked for it more subtle: `HIT_TRIM`, `BED_TRIM` and `SUB_TRIM` at the top of the script (hits -6 dB, beds -4, the deep end -3
+  more), one photograph heard per set of prints instead of all. First, stronger version: `out/... - Cinematic Sound.mp4`.
+* The film with it: `out/... - Subtle Sound.mp4` (V5m picture, copied). `public/v5/voiceover_sfx.m4a` still holds the earlier effects until the
   client approves; then run the script without `DST`.
 
 ---------------------------------------------------------------------------------------------------

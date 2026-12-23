@@ -26,6 +26,8 @@ OUT = ROOT / 'out' / 'sfx_cine'
 SR, FPS = 48000, 30000 / 1001
 EDIT = json.loads((ROOT / 'src' / 'v5' / 'edit.json').read_text())
 TARGET_LUFS, CEIL_DB = -16.0, -1.5
+# the client asked for it more subtle: every hit and every bed this much lower than first designed, the deep end more so
+HIT_TRIM, BED_TRIM, SUB_TRIM = -6.0, -4.0, -3.0
 
 
 def load(path):
@@ -105,7 +107,7 @@ def big(frame, swell='cym_big', lv=4.0, body='imp1'):
     if swell:
         hit(frame - 1, swell, -7 if swell == 'cym_big' else -9, 'peak', fade=0.9)
     hit(frame, body, lv)
-    hit(frame, 'boom', lv - 3)
+    hit(frame, 'boom', lv - 6)
 
 
 def soft(frame, body='imp3', lv=0.0, rate=1.0):
@@ -222,7 +224,7 @@ def design():
     for s in EDIT['shots']:
         if s['k'] in ('prints', 'archive'):
             ps = 2 if s['k'] == 'archive' else len(EDIT['prints'][s['set']])
-            for j in range(ps):
+            for j in range(min(ps, 1)):          # one photograph heard for each set
                 hit(s['a'] + 3 + 4 * j, PAPER[n % len(PAPER)], -13 - 2 * j, 'peak', rate=(1.0, 0.95, 1.05)[n % 3],
                     pan=(-0.25, 0.25, 0.1)[j % 3])
                 hit(s['a'] + 6 + 4 * j, 'drop', -11 - 2 * j, 'peak', rate=(1.0, 0.92, 1.08)[n % 3])
@@ -296,7 +298,7 @@ def main():
                 x = x[:q + int(h['fade'] * SR)]
                 x[q:] *= (np.cos(np.linspace(0, np.pi / 2, len(x) - q)) ** 2)[:, None]
         at = int(round(h['f'] / FPS * SR))
-        g = ref(at) + h['db'] - db(v.max())
+        g = ref(at) + h['db'] + HIT_TRIM - db(v.max())
         x = x * amp(g) * np.array([np.cos((h['pan'] + 1) * np.pi / 4), np.sin((h['pan'] + 1) * np.pi / 4)]) * np.sqrt(2)
         i0 = at - on
         a, b = max(0, i0), min(n, i0 + len(x))
@@ -312,13 +314,14 @@ def main():
         w[:fi] = np.sin(np.linspace(0, np.pi / 2, fi)) ** 2
         w[-fo:] *= np.cos(np.linspace(0, np.pi / 2, fo)) ** 2
         lv = max(floor, 10 * np.log10(np.mean(music[a:b] ** 2) + 1e-12))
-        g = lv + d['db'] - 10 * np.log10(np.mean(x ** 2) + 1e-14)
+        g = lv + d['db'] + BED_TRIM - 10 * np.log10(np.mean(x ** 2) + 1e-14)
         # a passing bump in the field recording is held to the rest of it
         v = env100(x)
         x *= np.minimum(1, 2.0 * np.median(v) / v)[:, None]
         amb[a:b] += x * (w * amp(g - d['duck'] * talk[a:b]))[:, None]
         log.append((d['a'], 'bed ' + d['id'], round(d['a'] / FPS, 2), d['db']))
-    fx, amb = under_voice(fx, music, -5.0), under_voice(amb, music, -10.0)
+    fx += sosfiltfilt(butter(2, 90, 'low', fs=SR, output='sos'), fx, axis=0) * (amp(SUB_TRIM) - 1)
+    fx, amb = under_voice(fx, music, -9.0), under_voice(amb, music, -13.0)
     mix = music + fx + amb
     i0, _, _ = loudness(mix)
     mix, red = limit(mix * amp(TARGET_LUFS - i0), CEIL_DB)
