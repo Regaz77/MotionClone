@@ -49,10 +49,12 @@ PRINTS = {
         pr('img/con6.jpg', 900, 560, 940, 400, 2.5, -26, 1),
     ],
     'grace': [
-        pr(F(62), 1060, 707, 120, 200, -2, 28, 0.85),
-        pr('img/ph_grace.jpg', 640, 701, 1120, 150, 2.5, -30, 1),
+        # (V5o review: the old photograph moved to WHAT BEGAN AS)
+        pr(F(62), 1480, 906, 220, 87, -1.2, 30, 1),
     ],
     'power': [pr('img/ph_power_b.jpg', 1560, 906, 180, 87, 1.2, -36, 1)],
+    # V5o: the first picture of WHAT BEGAN AS: ph_grace_print cut to the pastor and the raised hands, its greys lifted
+    'began': [pr('v5/ph_grace_wide.jpg', 1420, 902, 250, 89, -1.2, 26, 1)],
     'evang': [
         pr('img/ev2.jpg', 470, 790, 110, 150, -3, 26, 0.85),
         pr(F(24), 1000, 667, 520, 330, 1.5, -24, 1),
@@ -178,6 +180,7 @@ CROP.update({
 })
 
 
+
 def nb(a, b, name):
     """one of the V5k photographs, reframed, with the gentle push-in"""
     return dict(img(a, b, f'img/nb/{name}.jpg', CROP[name]), soft=True)
@@ -218,15 +221,17 @@ SHOTS = [
     old(1385, 1473, 1996), img(1473, 1525, F(27), CROP[27]),
     # A RADICAL MESSAGE OF GRACE AND FAITH BEGAN TO RESOUND
     # (V5m review: the Kohima Healing Crusade photograph taken out, its time shared by its neighbours)
-    prints(1525, 1586, 'grace'), prints(1586, 1642, 'embrace'),
+    prints(1525, 1586, 'grace'), prints(1586, 1656, 'embrace'),
     # THE POWER OF GOD WAS DEMONSTRATED
-    prints(1642, 1690, 'power'), nb(1690, 1738, 'by_hands'), dict(img(1738, 1778, 'img/nb/pw_kneel.jpg', CROP['pw_kneel']), soft=True),
+    # (V5o review: the print of the prayer on DEMONSTRATED; pw_kneel moved to THE MINISTRY OF PASTOR SHAN KIKON)
+    nb(1656, 1708, 'by_hands'), prints(1708, 1778, 'power'),
     # LIVES WERE TRANSFORMED
     old(1778, 1818, 587),
     # AND THE GIFTS OF THE HOLY SPIRIT WERE RELEASED
     vid(1818, 1838, V('clips1'), 634), old(1838, 1876, 2160),
     # WHAT BEGAN AS A SMALL FELLOWSHIP SOON BECAME A GROWING MOVEMENT
-    old(1876, 1913, 746), nb(1913, 1960, 'by_worship'), img(1960, 2012, F(29)),
+    old(1876, 1913, 746), prints(1913, 1953, 'began'), nb(1953, 2012, 'by_worship'),
+    # (V5o review: WHAT BEGAN AS the old photograph, SMALL FELLOWSHIP by_worship; u29 moved to THE FAMILY OF ...)
     # (V5h review: u17 half as long; u36, the hall from the side, moved here from 3,000 PEOPLE)
     img(2012, 2048, F(17)), img(2048, 2084, F(36)),
     # A PASSION FOR EVANGELISM, A BURDEN FOR THE LOST, A VISION FOR THE NATIONS
@@ -247,7 +252,7 @@ SHOTS = [
     # all five campuses (the five panels of the church's own film), three then two
     prints(2626, 2689, 'campus'), prints(2689, 2752, 'campus2'),
     # MORE THAN SIXTY BRANCH CHURCHES ... THE FAMILY OF FAITH HARVEST CHURCHES
-    prints(2752, 2924, 'branch'),
+    prints(2752, 2862, 'branch'), img(2862, 2924, F(29)),
     # EXTENDING ACROSS INDIA, NEPAL AND MYANMAR
     # (V5b review: u15, not the Bible School, and u74, out of the branch prints, at India and Nepal;
     #  u73, Myanmar, on MYANMAR; u71, a conference, moved to the conferences)
@@ -270,7 +275,7 @@ SHOTS = [
     vid(3924, 3958, V('sots'), 433), vid(3958, 4009, V('sots'), 502), vid(4009, 4034, V('sots'), 555),
     vid(4034, 4058, V('sots'), 582), vid(4058, 4083, V('sots'), 608), vid(4083, 4115, V('sots'), 635),
     # AT THE HEART OF THIS MOVEMENT IS THE MINISTRY OF PASTOR SHAN KIKON
-    prints(4115, 4211, 'pastor'), old(4211, 4267, 2084),
+    prints(4115, 4166, 'pastor'), dict(img(4166, 4211, 'img/nb/pw_kneel.jpg', CROP['pw_kneel']), soft=True), old(4211, 4267, 2084),
     # CALLED AND ANOINTED TO TEACH THE WORD OF GOD AND MINISTER TO THE NATIONS
     old(4267, 4305, 2326), img(4305, 4349, F(46)), img(4349, 4384, F(32), CROP[32]), nb(4384, 4424, 'in_kneel'),
     # HIS MINISTRY CARRIES A DISTINCTIVE EMPHASIS ON THE WORD, THE GRACE OF GOD AND THE POWER OF THE HOLY SPIRIT

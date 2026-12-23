@@ -7,7 +7,7 @@ project and can be ignored).
 
 ---------------------------------------------------------------------------------------------------
 
-## START HERE — current state (V5n, 23 Dec 2026)
+## START HERE — current state (V5o, 23 Dec 2026)
 
 * **Current film:** `Shan Kikon Ministry and Faith Harvest Church.mp4` — 1920×1080, 29.97 fps, **7708 frames,
   4:17.2**, H.264 + AAC, about 376 MB. Sent to the client; not in the package (render it, see below).
@@ -73,7 +73,7 @@ then run `v5_edit.py` again.
 * **Sound effects:** the client was asked twice whether to keep the effects under the voiceover; no answer yet.
   They are in. To remove: in `FilmV5.tsx` the `audio` default `'v5/voiceover_sfx.m4a'` → `'v5/voiceover.mp3'`.
 * **Google Drive upload** of the film was not done (the Drive connector caps uploads at about 7 MB).
-* Nothing is mid-edit. The last note (V5n) is done. Version notes V5b–V5n below list every change and why.
+* Nothing is mid-edit. The last note (V5o) is done. Version notes V5b–V5o below list every change and why.
 
 ### What is in the package
 
@@ -285,6 +285,15 @@ its manner, do not use it), and marked V4 stills: prints leaving empty space, an
   moved to 5710, A PROPHETIC WORD DECLARED. Nothing taken out. Checked with the subtle sound.
 * In `out/... - Subtle Sound.mp4` (the main film file is still V5m). Rendered in part and joined (720-922, 5650-5854, 6725-6789). A still's sideways drift follows its shot's index (`dir` in `Shot`), so a full
   render drifts some stills between 830 and 5710 the other way.
+
+### V5o — five pictures moved (screenshots at 0:52, 0:55, 0:58, 1:04, 1:05)
+
+* WHAT BEGAN AS: the old black-and-white photograph (`began`), out of the pair at A RADICAL MESSAGE, where u62 now stands alone, larger.
+  `public/v5/ph_grace_wide.jpg` (gitignored) is `img/ph_grace_print.jpg` cut to rows 56-516, its greys lifted.
+* SMALL FELLOWSHIP: by_worship. DEMONSTRATED: the `power` print, by_hands before it.
+* pw_kneel to THE MINISTRY OF PASTOR SHAN KIKON (4166), u29 to THE FAMILY OF FAITH HARVEST CHURCHES (2862): the `pastor` prints and the
+  branch mosaic shortened to make room. Nothing taken out.
+* Rendered in part and joined (1525-2011, 2752-2923, 4115-4210); the sound rebuilt so the prints' small sounds follow them.
 
 ---------------------------------------------------------------------------------------------------
 
