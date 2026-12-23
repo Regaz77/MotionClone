@@ -140,7 +140,7 @@ def design():
     # the pastor's name
     big(995, 'cym_soft2', 2.5, 'imp2')
     hit(1114, 'wh2', -7, 'peak', pan=0.2)
-    hit(1151, 'imp5', 0)
+    hit(1151, 'imp5', -8)         # Faith Harvest Church: only a touch (client)
     # opposition, challenges: weather, far away; then the turn
     hit(1206, 'thunder1', 0)
     hit(1258, 'thunder2', -1)
@@ -191,7 +191,7 @@ def design():
     # a prophetic word; then TODAY, over the anniversary photographs, and the hall applauds
     hit(5660, 'wh5', -7, 'peak')
     big(5678, 'cym_soft', 2.5, 'imp2')
-    bed(5838, 5990, CLAP, 1.0, -10, hp=150, lp=6000, fi=0.8, fo=1.6)
+    bed(5838, 5990, CLAP, 1.0, -17, hp=150, lp=6000, fi=0.8, fo=1.6)
     hit(5955, 'imp3', -1)
     # Kohima, a river of grace, down from the mountains
     hit(6122, 'imp4', 0)
