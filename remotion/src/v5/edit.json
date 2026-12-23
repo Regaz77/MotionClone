@@ -69,7 +69,7 @@
   },
   {
    "a": 735,
-   "b": 782,
+   "b": 797,
    "k": "img",
    "src": "img/nb/by_prayer.jpg",
    "crop": [
@@ -81,21 +81,8 @@
    "soft": true
   },
   {
-   "a": 782,
-   "b": 829,
-   "k": "img",
-   "src": "img/nb/by_2006.jpg",
-   "crop": [
-    0.0,
-    0.07,
-    1.0,
-    0.75
-   ],
-   "soft": true
-  },
-  {
-   "a": 829,
-   "b": 875,
+   "a": 797,
+   "b": 860,
    "k": "img",
    "src": "img/nb/by_hall.jpg",
    "crop": [
@@ -107,7 +94,7 @@
    "soft": true
   },
   {
-   "a": 875,
+   "a": 860,
    "b": 923,
    "k": "img",
    "src": "img/nb/by_crowd.jpg",
@@ -870,14 +857,20 @@
   },
   {
    "a": 5660,
-   "b": 5732,
+   "b": 5710,
    "k": "vid",
    "src": "plate26.mp4",
    "start": 294
   },
   {
-   "a": 5732,
-   "b": 5797,
+   "a": 5710,
+   "b": 5756,
+   "k": "img",
+   "src": "sk_folder/img/u68.jpg"
+  },
+  {
+   "a": 5756,
+   "b": 5804,
    "k": "img",
    "src": "sk_folder/img/u39.jpg",
    "crop": [
@@ -888,7 +881,7 @@
    ]
   },
   {
-   "a": 5797,
+   "a": 5804,
    "b": 5850,
    "k": "img",
    "src": "img/nb/ch_stage_back.jpg"
@@ -1050,7 +1043,14 @@
    "a": 6735,
    "b": 6781,
    "k": "img",
-   "src": "sk_folder/img/u68.jpg"
+   "src": "img/nb/by_2006.jpg",
+   "crop": [
+    0.0,
+    0.07,
+    1.0,
+    0.75
+   ],
+   "soft": true
   },
   {
    "a": 6781,

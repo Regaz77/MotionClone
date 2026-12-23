@@ -202,7 +202,8 @@ SHOTS = [
     # IN KOHIMA, NAGALAND, INDIA ... THE BEGINNING OF SOMETHING MUCH GREATER
     # (V5k: the beginning years' photographs at "an insignificant beginning ... something much greater")
     vid(618, 735, 'v4/kohima.mp4'),
-    nb(735, 782, 'by_prayer'), nb(782, 829, 'by_2006'), nb(829, 875, 'by_hall'), nb(875, 923, 'by_crowd'),
+    # (V5n review: by_2006 moved to FROM ONE SMALL FELLOWSHIP)
+    nb(735, 797, 'by_prayer'), nb(797, 860, 'by_hall'), nb(860, 923, 'by_crowd'),
     # ---- the film ----
     # UNDER THE LEADERSHIP OF PASTOR SHAN KIKON
     img(923, 973, F(38)), img(973, 1003, F(22)), img(1003, 1036, F(37)),
@@ -299,7 +300,7 @@ SHOTS = [
     # AND THE JOURNEY IS FAR FROM OVER
     vid(5598, 5660, P26, 0),
     # MORE THAN TWENTY YEARS AGO A PROPHETIC WORD DECLARED WHAT GOD INTENDED TO DO
-    vid(5660, 5732, P26, 294), img(5732, 5797, F(39), CROP[39]), img(5797, 5850, 'img/nb/ch_stage_back.jpg'),
+    vid(5660, 5710, P26, 294), img(5710, 5756, F(68)), img(5756, 5804, F(39), CROP[39]), img(5804, 5850, 'img/nb/ch_stage_back.jpg'),
     # TODAY WE ARE WITNESSING THE UNFOLDING OF THAT VISION
     img(5850, 5891, F(16), CROP[16]), img(5891, 5941, F(23)), img(5941, 5979, F(18)),
     # WHAT BEGAN SO HUMBLY IN A SMALL ROOM IN KOHIMA
@@ -319,7 +320,8 @@ SHOTS = [
     # FROM TWENTY YOUNG PEOPLE TO THOUSANDS
     img(6662, 6704, F(26)), img(6704, 6735, F(41), CROP[41]),
     # FROM ONE SMALL FELLOWSHIP TO A FAMILY OF CHURCHES
-    img(6735, 6781, F(68)), prints(6781, 6831, 'family'),
+    # (V5n review: an early picture here; u68 moved to A PROPHETIC WORD DECLARED)
+    nb(6735, 6781, 'by_2006'), prints(6781, 6831, 'family'),
     # FROM THE MOUNTAINS OF NAGALAND: Dzukou's last shot
     vid(6831, 6900, DZ, 214),
     # TO THE HARVEST FIELDS OF THE NATIONS ... HIS PROMISES: the church cut's own ending,

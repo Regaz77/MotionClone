@@ -7,7 +7,7 @@ project and can be ignored).
 
 ---------------------------------------------------------------------------------------------------
 
-## START HERE — current state (V5m, 23 Dec 2026)
+## START HERE — current state (V5n, 23 Dec 2026)
 
 * **Current film:** `Shan Kikon Ministry and Faith Harvest Church.mp4` — 1920×1080, 29.97 fps, **7708 frames,
   4:17.2**, H.264 + AAC, about 376 MB. Sent to the client; not in the package (render it, see below).
@@ -73,7 +73,7 @@ then run `v5_edit.py` again.
 * **Sound effects:** the client was asked twice whether to keep the effects under the voiceover; no answer yet.
   They are in. To remove: in `FilmV5.tsx` the `audio` default `'v5/voiceover_sfx.m4a'` → `'v5/voiceover.mp3'`.
 * **Google Drive upload** of the film was not done (the Drive connector caps uploads at about 7 MB).
-* Nothing is mid-edit. The last note (V5m) is done. Version notes V5b–V5m below list every change and why.
+* Nothing is mid-edit. The last note (V5n) is done. Version notes V5b–V5n below list every change and why.
 
 ### What is in the package
 
@@ -278,6 +278,13 @@ its manner, do not use it), and marked V4 stills: prints leaving empty space, an
   more), one photograph heard per set of prints instead of all. First, stronger version: `out/... - Cinematic Sound.mp4`.
 * The film with it: `out/... - Subtle Sound.mp4` (V5m picture, copied). `public/v5/voiceover_sfx.m4a` still holds the earlier effects until the
   client approves; then run the script without `DST`.
+
+### V5n — early picture at FROM ONE SMALL FELLOWSHIP
+
+* by_2006 (guitar, cross) moved from 782 to 6735, the early years' other three a little longer; u68 (the pastor with the band), which was there,
+  moved to 5710, A PROPHETIC WORD DECLARED. Nothing taken out. Checked with the subtle sound.
+* Rendered in part and joined (720-934, 5650-5854, 6725-6789). A still's sideways drift follows its shot's index (`dir` in `Shot`), so a full
+  render drifts some stills between 830 and 5710 the other way.
 
 ---------------------------------------------------------------------------------------------------
 
