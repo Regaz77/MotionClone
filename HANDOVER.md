@@ -264,6 +264,19 @@ its manner, do not use it), and marked V4 stills: prints leaving empty space, an
 * 'power' print: `ph_power_b.jpg`, ph_power without the slideshow dots at its foot.
 * Rendered in part: frames 720-799 and 1510-2379 from this edit, joined to the V5l master, with the whole new soundtrack.
 
+### V5m sound — the cinematic sound design (waiting for the client's ear)
+
+* `remotion/tools/build_sfx_cine.py` replaces the earshot effects (`build_sfx_t7.py`, synthesised) with 31 real recordings
+  from Freesound, all CC0 (no credit owed; list in `tools/sfx_cine_sources.json`, trims in `tools/sfx_cine_takes.json`). The files go in
+  `public/v5/sfx/<id>.ogg` (gitignored; the page's HQ preview).
+* Impacts with mallet swells on the chapter words, whooshes on the aerials and the globe, thunder under opposition, photographs put
+  down on a table for the prints, pages at the Bible school; beds of wind, birds, a stream, a church hall and applause.
+* `under_voice` holds every effect under the reading between 250 Hz and 4.5 kHz. The soundtrack is not cut or ducked; the finished mix
+  is brought up from -20.5 to -16 LUFS, true peak -1.4 dB.
+* Hits are placed by hand on film frames in `design()`: move them when cuts move. The prints follow `edit.json` by themselves.
+* The film with it: `out/... - Cinematic Sound.mp4` (V5m picture, copied). `public/v5/voiceover_sfx.m4a` still holds the earlier effects until the
+  client approves; then run the script without `DST`.
+
 ---------------------------------------------------------------------------------------------------
 
 ## 0. V4 — the film re-cut to a new soundtrack
