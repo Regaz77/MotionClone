@@ -283,7 +283,7 @@ its manner, do not use it), and marked V4 stills: prints leaving empty space, an
 
 * by_2006 (guitar, cross) moved from 782 to 6735, the early years' other three a little longer; u68 (the pastor with the band), which was there,
   moved to 5710, A PROPHETIC WORD DECLARED. Nothing taken out. Checked with the subtle sound.
-* Rendered in part and joined (720-934, 5650-5854, 6725-6789). A still's sideways drift follows its shot's index (`dir` in `Shot`), so a full
+* In `out/... - Subtle Sound.mp4` (the main film file is still V5m). Rendered in part and joined (720-922, 5650-5854, 6725-6789). A still's sideways drift follows its shot's index (`dir` in `Shot`), so a full
   render drifts some stills between 830 and 5710 the other way.
 
 ---------------------------------------------------------------------------------------------------
