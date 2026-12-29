@@ -9,13 +9,13 @@ project and can be ignored).
 
 ## START HERE — current state (V5o, 23 Dec 2026)
 
-* **Current film:** `Shan Kikon Ministry and Faith Harvest Church.mp4` — 1920×1080, 29.97 fps, **7708 frames,
-  4:17.2**, H.264 + AAC, about 376 MB. Sent to the client; not in the package (render it, see below).
+* **Current film:** `out/Shan Kikon Ministry and Faith Harvest Church - Subtle Sound.mp4` — 1920×1080, 29.97 fps,
+  **7708 frames, 4:17.2**, H.264 + AAC, 370 MB. Sent to the client 23 Dec 2026; not in the package. The file of the same name without
+  "- Subtle Sound" is older (V5m picture, synthesised effects).
 * **Composition:** **`ShanKikonV5`** (`remotion/src/v5/FilmV5.tsx`). Everything older (`ShanKikonT7Cine` = V3,
   `ShanKikonV4`) is history. §0–§14 further down describe those earlier versions; their rules (§1) and tools
   still apply.
-* **Branch:** `claude/determined-hamilton-vwqitg` of `Regaz77/MotionClone`; last commit before this file was
-  refreshed: `b21cd5c`.
+* **Branch:** `claude/determined-hamilton-vwqitg` of `Regaz77/MotionClone`; V5o's edit is commit `e5e70b0`.
 * **Client:** the church's media person. They review on a phone by screenshot (with the timestamp) and give
   short, exact notes ("3rd pic cut time by half", "Remove"). Frame = seconds × 29.97.
 
@@ -27,7 +27,7 @@ project and can be ignored).
 | `remotion/src/v5/edit.json` | generated; never edit by hand |
 | `remotion/src/v5/FilmV5.tsx` | the renderer: shot types (`vid`, `img`, `old`, `prints`, globe, sky, archive), zoom/pan (`soft: true` = gentle zoom, `hold: true` = still frame), caption look, side panel, grade |
 | `remotion/tools/v5_place.json` | caption positions chosen by face detection (`place_titles_v5.py`) |
-| `remotion/tools/build_sfx_t7.py` | `CUT=v5` builds `public/v5/voiceover_sfx.m4a` = the soundtrack + synthesised effects timed to the cuts. **Re-run after any cut changes.** |
+| `remotion/tools/build_sfx_cine.py` | **The sound:** the soundtrack + real recorded effects, placed on film frames in `design()`. Writes `public/v5/voiceover_sfx.m4a`, or the file named in `DST`. **Re-run after any cut changes**; hits placed by hand must be moved with the cuts. Needs `public/v5/sfx/` (31 recordings, gitignored; sources in `tools/sfx_cine_sources.json`). The older `build_sfx_t7.py` is not used any more. |
 
 Shot helpers in `v5_edit.py`: `img(a, b, path, crop)`, `vid(a, b, path, start_frame)`, `old(a, b, frame)` (the church's
 original cut from that frame on, via `Footage` in `src/t7/FilmT7.tsx`), `prints(a, b, set_name)`, `F(n)` = `sk_folder/img/u{n}.jpg` (the
@@ -39,7 +39,7 @@ folder photos),
 ```bash
 npm ci
 python3 tools/v5_edit.py                       # writes src/v5/edit.json and runs the checks
-CUT=v5 python3 tools/build_sfx_t7.py           # rebuilds the soundtrack with effects
+python3 tools/build_sfx_cine.py                # rebuilds the soundtrack with effects (about 25 s)
 npx tsc --noEmit                               # type check
 npx remotion studio src/index.ts               # preview; pick ShanKikonV5
 npx remotion bundle src/index.ts --out-dir=/tmp/bundleV5      # public/ is copied now: build audio first
@@ -70,14 +70,18 @@ then run `v5_edit.py` again.
 
 ### Open items
 
-* **Sound effects:** the client was asked twice whether to keep the effects under the voiceover; no answer yet.
-  They are in. To remove: in `FilmV5.tsx` the `audio` default `'v5/voiceover_sfx.m4a'` → `'v5/voiceover.mp3'`.
+* **Final approval:** the client has not yet said that V5o with the subtle sound is final. They reviewed the sound three times and every
+  note is in (softer overall; Faith Harvest Church hit and 3:15 applause; opening swell and the hits around CARRYING A MESSAGE).
+* **`public/v5/voiceover_sfx.m4a` still holds the old synthesised effects.** Run `build_sfx_cine.py` (without `DST`) before any full
+  render, or the render will have the old sound. For the soundtrack without effects: `audio` default in `FilmV5.tsx` → `'v5/voiceover.mp3'`.
+* The current film was rendered in parts and joined, so a few stills drift sideways the other way in a full render. Harmless.
 * **Google Drive upload** of the film was not done (the Drive connector caps uploads at about 7 MB).
 * Nothing is mid-edit. The last note (V5o) is done. Version notes V5b–V5o below list every change and why.
 
 ### What is in the package
 
-Two ZIPs; unzip **both into one folder** (they merge into `MotionClone-handover/`):
+**The ZIPs date from V5j (22 Dec): they lack the photographs added in V5k–V5o, the recorded effects and the later code. Ask for new ones
+before rendering from them.** Two ZIPs; unzip **both into one folder** (they merge into `MotionClone-handover/`):
 * `ShanKikon_V5_Handover_part1.zip` (216 MB) — this file, the repo's source (`remotion/` with `src/`, `tools/`, fonts, tracked photos),
   all media V5 needs except the two plates, `inputs/face_model/`.
 * `ShanKikon_V5_Handover_part2_plates.zip` (372 MB) — `remotion/public/plate.mp4` and `plate26.mp4` (the church's cut, cleaned; V5 uses both).
@@ -264,7 +268,7 @@ its manner, do not use it), and marked V4 stills: prints leaving empty space, an
 * 'power' print: `ph_power_b.jpg`, ph_power without the slideshow dots at its foot.
 * Rendered in part: frames 720-799 and 1510-2379 from this edit, joined to the V5l master, with the whole new soundtrack.
 
-### V5m sound — the cinematic sound design (waiting for the client's ear)
+### V5m sound — the cinematic sound design
 
 * `remotion/tools/build_sfx_cine.py` replaces the earshot effects (`build_sfx_t7.py`, synthesised) with 31 real recordings
   from Freesound, all CC0 (no credit owed; list in `tools/sfx_cine_sources.json`, trims in `tools/sfx_cine_takes.json`). The files go in
@@ -276,7 +280,7 @@ its manner, do not use it), and marked V4 stills: prints leaving empty space, an
 * Hits are placed by hand on film frames in `design()`: move them when cuts move. The prints follow `edit.json` by themselves.
 * The client asked for it more subtle: `HIT_TRIM`, `BED_TRIM` and `SUB_TRIM` at the top of the script (hits -6 dB, beds -4, the deep end -3
   more), one photograph heard per set of prints instead of all. First, stronger version: `out/... - Cinematic Sound.mp4`.
-* The film with it: `out/... - Subtle Sound.mp4` (V5m picture, copied). `public/v5/voiceover_sfx.m4a` still holds the earlier effects until the
+* The film with it: `out/... - Subtle Sound.mp4` (now with the V5o picture). `public/v5/voiceover_sfx.m4a` still holds the earlier effects until the
   client approves; then run the script without `DST`.
 
 ### V5n — early picture at FROM ONE SMALL FELLOWSHIP
