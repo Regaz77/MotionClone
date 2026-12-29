@@ -549,7 +549,7 @@ const Rings: React.FC<{t: TitleT; f: number}> = ({t, f}) => {
   if (op <= 0) return null;
   const cx = globe ? 1330 : t.x - t.w * 0.16;
   const cy = globe ? 548 : t.y;
-  const r1 = globe ? 484 : Math.max(250, t.h * 0.62);
+  const r1 = globe ? 484 : Math.max(250 * t.s, t.h * 0.62);
   const rings: Array<[number, number, number]> = [
     [r1, 7, 40],
     [r1 * (globe ? 1.1 : 1.24), 9, 33],

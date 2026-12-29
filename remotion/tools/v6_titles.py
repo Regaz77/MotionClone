@@ -254,7 +254,7 @@ def lay(kind, P, B, Q, s, o):
         if Q:
             qs = split(Q, o.get('qn', 1))
             ls += [line(q, 'Bebas', 54 * s, color=WHITE, track=0.03, anim='drop') for q in qs]
-            gaps += [20 * s] + [14 * s] * (len(qs) - 1)
+            gaps += [(48 if any(',' in w['t'] for w in B) else 20) * s] + [14 * s] * (len(qs) - 1)
         deco = ['ring']
     elif kind == 'burst':                  # MUMBAI / GET READY: rises from behind the skyline, red rays behind it
         ls = [line(p, 'League', 62 * s, color=WHITE, track=0.03, anim='type') for p in split(P, 1)] if P else []
@@ -289,6 +289,8 @@ def hull(ls, bw, bh, o, deco, s):
 
 # ------------------------------------------------------------------ the designs, by hand: caption -> design
 # at: where it would like to sit (lo low, c middle, hi high, l / r a side; several = in that order). s: its largest scale.
+# xy: its middle set by hand, for pictures whose people are too small for the face finder (a stage seen from the hall, a
+# choir, a class photograph): there the words stand on the floor, the dark or the empty ground, never on the people.
 D = {
     0: ('burst', dict(art='hills', at='burst')),
     1: ('copper', dict(at='l', c=YEL)),
@@ -314,13 +316,13 @@ D = {
     21: ('wide', dict(at='c lo hi', c=PINK)),
     22: ('script', dict(at='lo l r', c=RED, hot=1)),
     23: ('iso', dict(at='c lo l r')),
-    24: ('script', dict(at='l lo r', c=RED, hot=1)),
-    25: ('script', dict(at='r lo l', c=RED)),
-    26: ('script', dict(at='l lo r', c=RED)),
+    24: ('script', dict(at='lo', c=RED, hot=1, s=0.9)),
+    25: ('script', dict(at='r', xy=(1330, 856), c=RED)),
+    26: ('script', dict(at='l', xy=(590, 856), c=RED)),
     27: ('wide', dict(at='hi c lo', c=YEL, n=2)),
     28: ('ring', dict(at='c lo')),
-    29: ('line', dict(at='c lo', c=RED)),
-    30: ('ring', dict(at='c lo', qn=1)),
+    29: ('line', dict(at='lo', c=RED)),
+    30: ('ring', dict(at='r', xy=(1384, 560), qn=1)),
     31: ('stack', dict(at='lo c', n=1)),
     32: ('duo', dict(at='lo c')),
     33: ('stack', dict(at='c lo', n=2, bh=140)),
@@ -331,9 +333,9 @@ D = {
     38: ('stack', dict(at='l', al='l', n=2, mw=850)),
     39: ('bar', dict(at='lo c', pn=2)),
     40: ('bar', dict(at='lo c', c=ORANGE, bh=110)),
-    41: ('skew', dict(at='lo c')),
+    41: ('skew', dict(at='lo', n=1, s=0.74)),
     42: ('stack', dict(at='lo c', n=2)),
-    43: ('duo', dict(at='lo c')),
+    43: ('duo', dict(at='lo c', n=1)),
     44: ('line', dict(at='hi c lo', c=RED)),
     45: ('copper', dict(at='lo c l r')),
     46: ('hero', dict(at='lo c hi')),
@@ -350,7 +352,7 @@ D = {
     57: ('duo', dict(at='lo l r')),
     58: ('script', dict(at='lo l r', c=RED, hot=1)),
     59: ('wide', dict(at='lo c', c=CYAN, n=1)),
-    60: ('ring', dict(at='c lo l r')),
+    60: ('ring', dict(at='lo', xy=(960, 790), s=0.84)),
     61: ('stack', dict(at='lo c l r', n=2)),
     62: ('skew', dict(at='lo c l r', n=1)),
     63: ('duo', dict(at='c lo l r', n=2)),
@@ -362,7 +364,7 @@ D = {
     69: ('hero', dict(at='lo c')),
     70: ('copper', dict(at='lo c l r', pn=2)),
     71: ('bar', dict(at='lo c', pn=2)),
-    72: ('copper', dict(at='lo c l r')),
+    72: ('copper', dict(at='lo c l r', n=1, bh=130)),
     73: ('burst', dict(art='hills', at='burst')),
     75: ('script', dict(at='l r lo', c=RED, hot=1)),
     76: ('bar', dict(at='lo l r', c=ORANGE, bh=130)),
@@ -499,6 +501,8 @@ def main():
                 cand = [(960, 402, 0)]
             elif at == 'globe':
                 cand = [(470, 540, 0)]
+            elif o0.get('xy'):
+                cand = [(*o0['xy'], 0)]
             else:
                 cand = spots(at, bx)
             for x, y, p in cand:

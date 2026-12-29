@@ -53,6 +53,8 @@ CUT=v6 python3 tools/build_sfx_cine.py         # its soundtrack: public/v6/voice
   `line`, `iso`, `ring`, `burst`), where it would like to stand, its colour and widest size; `CUTS` = how the picture comes in at a shot.
   It measures the letters with the real fonts and keeps them off the faces listed in `tools/v6_faces.json` (found in V5's picture with
   `inputs/face_model`, every 6th frame; find them again if many shots change).
+  **The face finder misses small people** (the pastor on a stage seen from the hall, a choir, a class photograph). Those captions are
+  placed by hand with `xy` or `at='lo'`; after any change, look at one frame of every shot, not only at the script's face figures.
 * `tools/build_poster.py` cuts the yellow and red posters out of the film's own aerials (`public/v6/poster_*.png`).
 * Two captions differ from V5 because NAGALAND was read too fast there to be seen (3:29 and 3:49): the first runs on into TO THE NATIONS,
   the second stays till the cut.
