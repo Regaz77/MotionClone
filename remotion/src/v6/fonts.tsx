@@ -7,7 +7,7 @@ export const FACE: Record<string, string> = {
   Bebas: 'BebasNeue',
   Black: 'ArchivoBlack',
   Barlow: 'BarlowCondensed-500',
-  Copper: 'PinyonScript',
+  Brush: 'KaushanScript',
   Mono: 'Sacramento',
   League: 'LeagueGothic',
   Mont: 'Montserrat-900',

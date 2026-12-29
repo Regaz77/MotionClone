@@ -22,7 +22,7 @@ V5 = json.loads((ROOT / 'src' / 'v5' / 'edit.json').read_text())
 FACES = {int(k): v for k, v in json.loads(Path(sys.argv[1] if len(sys.argv) > 1 else ROOT / 'tools' / 'v6_faces.json').read_text()).items()}
 
 # family -> file. `cap` is the capital's height in the em; scripts are measured by their x-height and ascenders
-FILES = {'Anton': 'Anton', 'Bebas': 'BebasNeue', 'Black': 'ArchivoBlack', 'Barlow': 'BarlowCondensed-500', 'Copper': 'PinyonScript',
+FILES = {'Anton': 'Anton', 'Bebas': 'BebasNeue', 'Black': 'ArchivoBlack', 'Barlow': 'BarlowCondensed-500', 'Brush': 'KaushanScript',
          'Mono': 'Sacramento', 'League': 'LeagueGothic', 'Mont': 'Montserrat-900'}
 
 W, H = 1920, 1080
@@ -66,11 +66,11 @@ def line(words, fam, h, color=WHITE, track=0.0, space=None, **o):
     """one line: `h` is the height of its capitals in px; words are V5's {t, f}"""
     size = h / cap(fam)
     if space is None:
-        space = {'Mono': 0.26, 'Copper': 0.26, 'Black': 0.28, 'Mont': 0.26}.get(fam, 0.22) + track
+        space = {'Mono': 0.26, 'Brush': 0.26, 'Black': 0.28, 'Mont': 0.26}.get(fam, 0.22) + track
     out, x = [], 0.0
     for i, w in enumerate(words):
         t = w['t']
-        if fam in ('Mono', 'Copper'):
+        if fam in ('Mono', 'Brush'):
             t = nice(t, first=i == 0 and o.get('open', True))
         xs, adv = shape(fam, t)
         wid = (adv + track * (len(t) - 1)) * size
@@ -168,7 +168,7 @@ def lay(kind, P, B, Q, s, o):
         if Q:
             ls.append(line(Q, 'Barlow', 46 * s, color=WHITE, track=0.02, anim='type'))
             gaps.append(22 * s)
-    elif kind == 'bar':                    # JAN 21 / THURSDAY: a heavy word out of a blur, thin spaced capitals on a bar
+    elif kind == 'bar':                    # JAN 21 / THURSDAY: a heavy word out of a blur, thin spaced capitals under it (no strip: the client)
         big = split(B, n)
         k = min(fit(b, 'Mont', o.get('bh', 150) * s, mw)['h'] for b in big)
         ls, gaps = [], []
@@ -178,9 +178,9 @@ def lay(kind, P, B, Q, s, o):
         ls += [line(b, 'Mont', k, color=WHITE, track=-0.03, anim='blur') for b in big]
         gaps += [16 * s] * (len(big) - 1)
         if Q:
-            q = line(Q, 'Barlow', 40 * s, color=WHITE, track=0.2, space=0.62, anim='fade', bar=dict(c=ac, px=30 * s, py=17 * s))
+            q = line(Q, 'Barlow', 48 * s, color=YEL, track=0.16, space=0.56, anim='fade')
             ls.append(q)
-            gaps.append(42 * s)
+            gaps.append(28 * s)
     elif kind == 'skew':                   # FAMILY BLESSING CONFERENCE: types on in orange, a magenta sweep leaves it white
         big = split(B, n)
         k = min(fit(b, 'Anton', o.get('bh', 178) * s, mw)['h'] for b in big)
@@ -216,14 +216,14 @@ def lay(kind, P, B, Q, s, o):
         if Q:
             ls.append(line(Q, 'Mono', 60 * s, color=WHITE, anim='write', open=False))
             gaps.append(34 * s)
-    elif kind == 'copper':                 # Worship / SHELLY REDDY: copperplate over a heavy white
+    elif kind == 'brush':                 # Worship / SHELLY REDDY: a brush line over a heavy white
         big = split(B, n)
         k = min(fit(b, 'Mont', o.get('bh', 150) * s, mw)['h'] for b in big)
-        ls = [line(p, 'Copper', 74 * s, color=WHITE, anim='write', open=i == 0) for i, p in enumerate(split(P, o.get('pn', 2 if chars(P) > 24 else 1)))]
+        ls = [line(p, 'Brush', 58 * s, color=WHITE, anim='write', open=i == 0) for i, p in enumerate(split(P, o.get('pn', 2 if chars(P) > 24 else 1)))]
         np = len(ls)
         ls += [line(b, 'Mont', k, color=WHITE, track=-0.03, anim='up') for b in big]
         gaps = [34 * s] * (np - 1) + [44 * s] + [16 * s] * (len(big) - 1)
-    elif kind == 'line':                   # REGISTER NOW: tall and tight over a red strip
+    elif kind == 'line':                   # REGISTER NOW: tall and tight, a small line under it (no strip: the client)
         big = split(B, n)
         k = min(fit(b, 'Anton', o.get('bh', 190) * s, mw)['h'] for b in big)
         ls, gaps = [], []
@@ -233,8 +233,8 @@ def lay(kind, P, B, Q, s, o):
         ls += [line(b, 'Anton', k, color=WHITE, track=-0.01, anim='mix') for b in big]
         gaps += [18 * s] * (len(big) - 1)
         if Q:
-            ls.append(line(Q, 'Black', 30 * s, color=WHITE, track=0.04, space=0.42, anim='fade', bar=dict(c=ac, px=22 * s, py=15 * s)))
-            gaps.append(38 * s)
+            ls.append(line(Q, 'Black', 34 * s, color=YEL, track=0.04, space=0.42, anim='fade'))
+            gaps.append(28 * s)
     elif kind == 'iso':                    # PS. AKUMTILA KIKON: laid on a slope
         big = split(B, n)
         k = min(fit(b, 'Anton', o.get('bh', 176) * s, mw)['h'] for b in big)
@@ -243,26 +243,25 @@ def lay(kind, P, B, Q, s, o):
         gaps = 20 * s
         d = o.get('dir', 1)
         o = dict(rot=-11 * d, skx=-24 * d, **o)
-    elif kind == 'ring':                   # 2 DAYS: thin double rings, blue into violet into magenta, open on the right
+    elif kind == 'tall':                   # 2 DAYS: tall and narrow (the reference's rings are not used: the client)
         big = split(B, 1)
         k = fit(B, 'Bebas', o.get('bh', 230) * s, mw)['h']
         ls, gaps = [], []
         if P:
-            ls += [line(p, 'Bebas', 54 * s, color=WHITE, track=0.03, anim='drop') for p in split(P, o.get('pn', 2 if chars(P) > 24 else 1))]
+            ls += [line(p, 'Bebas', 58 * s, color=YEL, track=0.03, anim='drop') for p in split(P, o.get('pn', 2 if chars(P) > 24 else 1))]
             gaps += [14 * s] * (len(ls) - 1) + [20 * s]
         ls += [line(B, 'Bebas', k, color=WHITE, anim='drop')]
         if Q:
             qs = split(Q, o.get('qn', 1))
             ls += [line(q, 'Bebas', 54 * s, color=WHITE, track=0.03, anim='drop') for q in qs]
             gaps += [(48 if any(',' in w['t'] for w in B) else 20) * s] + [14 * s] * (len(qs) - 1)
-        deco = ['ring']
-    elif kind == 'burst':                  # MUMBAI / GET READY: rises from behind the skyline, red rays behind it
+    elif kind == 'place':                  # a place name, wide and black, over the real view (no poster: the client)
         ls = [line(p, 'League', 62 * s, color=WHITE, track=0.03, anim='type') for p in split(P, 1)] if P else []
-        ls += [line(b, 'Black', o.get('bh', 176) * s, color=WHITE, track=-0.02, anim='rise') for b in split(B, n)]
-        gaps = 26 * s
+        ls += [line(b, 'Black', o.get('bh', 176) * s, color=WHITE, track=-0.02, anim='flip') for b in split(B, n)]
+        gaps = [26 * s] * (len(ls) - 1)
         if Q:
-            ls.append(line(Q, 'Black', 34 * s, color=WHITE, track=0.05, space=0.5, anim='fade', bar=dict(c=RED, px=26 * s, py=16 * s)))
-            gaps = [26 * s] * (len(ls) - 2) + [46 * s]
+            ls.append(line(Q, 'League', 62 * s, color=YEL, track=0.05, anim='type'))
+            gaps.append(28 * s)
     else:
         raise KeyError(kind)
     ls, bw, bh = stack(ls, gaps, al)
@@ -274,8 +273,8 @@ def hull(ls, bw, bh, o, deco, s):
     r, k = math.radians(o.get('rot', 0)), math.tan(math.radians(o.get('skx', 0)))
     boxes = []
     for l in ls:
-        up = {'Mono': 0.55, 'Copper': 0.35}.get(l['font'], 0) * l['h']
-        dn = {'Mono': 0.35, 'Copper': 0.3}.get(l['font'], 0) * l['h']
+        up = {'Mono': 0.55, 'Brush': 0.12}.get(l['font'], 0) * l['h']
+        dn = {'Mono': 0.35, 'Brush': 0.3}.get(l['font'], 0) * l['h']
         px, py = (l['bar']['px'], l['bar']['py']) if l.get('bar') else (0, 0)
         c = []
         for x in (l['x'] - px, l['x'] + l['w'] + px):
@@ -292,15 +291,15 @@ def hull(ls, bw, bh, o, deco, s):
 # xy: its middle set by hand, for pictures whose people are too small for the face finder (a stage seen from the hall, a
 # choir, a class photograph): there the words stand on the floor, the dark or the empty ground, never on the people.
 D = {
-    0: ('burst', dict(art='hills', at='burst')),
-    1: ('copper', dict(at='l', c=YEL)),
+    0: ('place', dict(at='view')),
+    1: ('brush', dict(at='l', c=YEL)),
     2: ('bar', dict(at='lo c', big='POWER', c=ORANGE)),
     3: ('duo', dict(at='l lo')),
     4: ('wide', dict(at='globe', c=CYAN, cut=1, mw=690)),
-    5: ('ring', dict(at='globe', ringat='globe')),
+    5: ('tall', dict(at='globe')),
     6: ('line', dict(at='lo', c=RED, s=0.86)),
     7: ('skew', dict(at='lo', big='ONE SMALL ROOM', bh=140, s=0.86)),
-    8: ('burst', dict(art='city', at='burst', big='KOHIMA', bh=196)),
+    8: ('place', dict(at='view', big='KOHIMA', bh=196)),
     9: ('duo', dict(at='lo')),
     10: ('skew', dict(at='lo l r', c=YEL)),
     11: ('hero', dict(at='l lo r')),
@@ -320,9 +319,9 @@ D = {
     25: ('script', dict(at='r', xy=(1330, 856), c=RED)),
     26: ('script', dict(at='l', xy=(590, 856), c=RED)),
     27: ('wide', dict(at='hi c lo', c=YEL, n=2)),
-    28: ('ring', dict(at='c lo')),
+    28: ('tall', dict(at='c lo')),
     29: ('line', dict(at='lo', c=RED)),
-    30: ('ring', dict(at='r', xy=(1384, 560), qn=1)),
+    30: ('tall', dict(at='r', xy=(1384, 560), qn=1)),
     31: ('stack', dict(at='lo c', n=1)),
     32: ('duo', dict(at='lo c')),
     33: ('stack', dict(at='c lo', n=2, bh=140)),
@@ -336,12 +335,12 @@ D = {
     41: ('skew', dict(at='lo', n=1, s=0.74)),
     42: ('stack', dict(at='lo c', n=2)),
     43: ('duo', dict(at='lo c', n=1)),
-    44: ('line', dict(at='hi c lo', c=RED)),
-    45: ('copper', dict(at='lo c l r')),
+    44: ('line', dict(at='hi', xy=(1534, 238), c=RED)),
+    45: ('brush', dict(at='lo c l r')),
     46: ('hero', dict(at='lo c hi')),
     47: ('wide', dict(at='lo c', c=ORANGE)),
     48: ('hero', dict(at='l r lo')),
-    49: ('copper', dict(at='lo l r')),
+    49: ('brush', dict(at='lo l r')),
     50: ('stack', dict(at='lo l r', n=1)),
     51: ('script', dict(at='l r lo', c=RED)),
     52: ('bar', dict(at='l r lo', pn=2, mw=880)),
@@ -352,7 +351,7 @@ D = {
     57: ('duo', dict(at='lo l r')),
     58: ('script', dict(at='lo l r', c=RED, hot=1)),
     59: ('wide', dict(at='lo c', c=CYAN, n=1)),
-    60: ('ring', dict(at='lo', xy=(960, 790), s=0.84)),
+    60: ('tall', dict(at='lo', xy=(960, 790), s=0.84)),
     61: ('stack', dict(at='lo c l r', n=2)),
     62: ('skew', dict(at='lo c l r', n=1)),
     63: ('duo', dict(at='c lo l r', n=2)),
@@ -360,12 +359,12 @@ D = {
     65: ('wide', dict(at='lo c', c=ORANGE, n=2)),
     66: ('duo', dict(at='lo hi l r', n=1)),
     67: ('skew', dict(at='c lo l r', hollow=1)),
-    68: ('ring', dict(at='c lo l r', bh=200)),
+    68: ('tall', dict(at='c lo l r', bh=200)),
     69: ('hero', dict(at='lo c')),
-    70: ('copper', dict(at='lo c l r', pn=2)),
+    70: ('brush', dict(at='lo c l r', pn=2)),
     71: ('bar', dict(at='lo c', pn=2)),
-    72: ('copper', dict(at='lo c l r', n=1, bh=130)),
-    73: ('burst', dict(art='hills', at='burst')),
+    72: ('brush', dict(at='lo c l r', n=1, bh=130)),
+    73: ('place', dict(at='view')),
     75: ('script', dict(at='l r lo', c=RED, hot=1)),
     76: ('bar', dict(at='lo l r', c=ORANGE, bh=130)),
     77: ('bar', dict(at='lo l r', c=ORANGE, bh=130)),
@@ -373,7 +372,7 @@ D = {
     79: ('line', dict(at='lo c l r', c=RED)),
     80: ('duo', dict(at='lo c')),
     81: ('stack', dict(at='lo c', n=2)),
-    82: ('burst', dict(art='hills', at='burst')),
+    82: ('place', dict(at='view')),
     83: ('wide', dict(at='lo c l r', c=YEL, n=1)),
     84: ('stack', dict(at='lo c', n=2)),
     85: ('line', dict(at='lo c', c=RED)),
@@ -381,7 +380,7 @@ D = {
     87: ('script', dict(at='r l lo c', c=RED, hot=1)),
     88: ('script', dict(at='l r lo c', c=RED, n=1)),
     89: ('hero', dict(at='c lo', s=1.15, bh=230)),
-    90: ('copper', dict(at='lo c l r')),
+    90: ('brush', dict(at='lo c l r')),
     91: ('skew', dict(at='lo c')),
 }
 
@@ -497,7 +496,7 @@ def main():
             if bx[2] - bx[0] > W - 150 or bx[3] - bx[1] > H - 140:
                 continue
             at = o0['at']
-            if at == 'burst':
+            if at == 'view':
                 cand = [(960, 402, 0)]
             elif at == 'globe':
                 cand = [(470, 540, 0)]
@@ -506,7 +505,7 @@ def main():
             else:
                 cand = spots(at, bx)
             for x, y, p in cand:
-                c = cost(boxes, x, y, seen) if not at.startswith('burst') and at != 'globe' else 0
+                c = cost(boxes, x, y, seen) if not at.startswith('view') and at != 'globe' else 0
                 sc = 6.0 * c + 0.9 * (1.0 - s / o0.get('s', 1.0)) + p
                 if best is None or sc < best[0] - 1e-9:
                     best = (sc, c, s, x, y, ls, bw, bh, o, deco, bx, boxes)
@@ -526,7 +525,7 @@ def main():
         bigf = min(w['f'] for l in ls for w in l['words'] if l['h'] == max(m['h'] for m in ls))
         titles.append(dict(a=t['a'], out=t['out'], k=kind, x=round(x, 1), y=round(y, 1), w=round(bw, 1), h=round(bh, 1), s=round(s, 3), hit=bigf,
                            box=[round(bx[0] + x), round(bx[1] + y), round(bx[2] + x), round(bx[3] + y)], lines=ls,
-                           **{k: o[k] for k in ('rot', 'skx', 'art', 'ringat', 'dir') if k in o},
+                           **{k: o[k] for k in ('rot', 'skx', 'dir') if k in o},
                            **{k: t[k] for k in ('side', 'panel') if t.get('panel')}))
         words = ' '.join(w['t'] for l in ls for w in l['words'])
         report.append(f"{i:3d} {t['a']:5d} {kind:7s} s{s:.2f} face{c:5.2f} box{titles[-1]['box']} {words[:60]}")

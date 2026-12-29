@@ -14,8 +14,8 @@ import {Globe} from '../v5/FilmV5';
  *  V6 (composition ShanKikonBold): V5's film, picture for picture and
  *  word for word, in the manner of the client's conference promo: clean
  *  coloured pictures that darken under big kinetic titles and light up
- *  between them, posters cut out of the city and the hills, rings,
- *  strips, scripts, fast blurred cuts. No old film.
+ *  between them, scripts, fast blurred cuts. No old film; and, by the
+ *  client's word, no posters, no rings and no strips behind the words.
  *
  *  Everything is data: tools/v6_titles.py takes src/v5/edit.json and
  *  writes ./edit.json (each caption's design, its letters' places, and
@@ -51,7 +51,6 @@ type LineT = {
   anim: string;
   slant?: number;
   hollow?: boolean;
-  bar?: {c: string; px: number; py: number};
   words: WordT[];
 };
 type TitleT = {
@@ -70,8 +69,6 @@ type TitleT = {
   lines: LineT[];
   rot?: number;
   skx?: number;
-  art?: 'hills' | 'city';
-  ringat?: string;
   /** a side of the picture softened for the whole of these frames (writing behind the letters) */
   side?: 'l' | 'r';
   panel?: [number, number];
@@ -83,10 +80,6 @@ const PRINTS = EDIT.prints as unknown as Record<string, PrintT[]>;
 export const V6_LEN = EDIT.len;
 
 const clamp = (v: number) => Math.max(0, Math.min(1, v));
-const rnd = (n: number) => {
-  const x = Math.sin(n * 12.9898 + 78.233) * 43758.5453;
-  return x - Math.floor(x);
-};
 const hex = (c: string) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16));
 const mix = (a: string, b: string, u: number) => {
   const p = hex(a);
@@ -377,7 +370,7 @@ const Dim: React.FC = () => {
   return (
     <AbsoluteFill style={{pointerEvents: 'none'}}>
       <AbsoluteFill style={{background: '#04040C', opacity: all}} />
-      {TITLES.filter((t) => f > t.a - 9 && f < t.out + 9 && t.k !== 'burst' && !t.panel).map((t) => (
+      {TITLES.filter((t) => f > t.a - 9 && f < t.out + 9 && !t.panel).map((t) => (
         <AbsoluteFill key={t.a} style={{opacity: inOut(f, t.a - 8, t.a + 8, E.io) * (1 - inOut(f, t.out - 8, t.out + 8, E.io)), background: shadeOf(t)}} />
       ))}
     </AbsoluteFill>
@@ -396,22 +389,8 @@ const Line: React.FC<{l: LineT; f: number; out: number; go: number}> = ({l, f, o
   const base: React.CSSProperties = {position: 'absolute', lineHeight: 1, whiteSpace: 'pre', fontFamily: `'V6 ${l.font}'`, fontSize: l.size};
   const small = l.h < 70;
   const shadow = small ? '0 2px 14px rgba(0,0,0,0.75), 0 0 3px rgba(0,0,0,0.4)' : '0 6px 34px rgba(0,0,0,0.5)';
-  const bar = l.bar;
-  let strip: React.ReactNode = null;
-  if (bar) {
-    // a hairline draws across, then opens into the strip
-    const s = l.words[0].f - 8;
-    const draw = inOut(f, s, s + 8, E.io);
-    const open = inOut(f, s + 5, s + 13, E.out) * (1 - inOut(f, out - 6, out, E.in));
-    const h = 4 + (l.h + 2 * bar.py - 4) * open;
-    const shut = 1 - inOut(f, out - 2, out + 3, E.in);
-    strip = (
-      <div style={{position: 'absolute', left: l.x - bar.px, top: l.y + l.h / 2 - h / 2, width: (l.w + 2 * bar.px) * draw * shut, height: h, background: bar.c, boxShadow: '0 12px 40px rgba(0,0,0,0.35)'}} />
-    );
-  }
   return (
     <>
-      {strip}
       {l.words.map((w, wi) => {
         const len = w.t.length;
         const st = Math.min(1, 7 / len);
@@ -426,7 +405,7 @@ const Line: React.FC<{l: LineT; f: number; out: number; go: number}> = ({l, f, o
           return (
             <div
               key={wi}
-              style={{...base, left: l.x + w.x, top: l.top, color: w.c, textShadow: '0 2px 16px rgba(0,0,0,0.8), 0 0 2px rgba(255,255,255,0.5)', WebkitTextStroke: '1.6px #fff', opacity: 1 - q, clipPath: `inset(-60% ${(100 - 130 * p).toFixed(1)}% -60% -30%)`}}
+              style={{...base, left: l.x + w.x, top: l.top, color: w.c, textShadow: '0 2px 16px rgba(0,0,0,0.8), 0 0 2px rgba(255,255,255,0.5)', WebkitTextStroke: l.font === 'Mono' ? '1.6px #fff' : undefined, opacity: 1 - q, clipPath: `inset(-60% ${(100 - 130 * p).toFixed(1)}% -60% -30%)`}}
             >
               {w.t}
             </div>
@@ -514,7 +493,7 @@ const Line: React.FC<{l: LineT; f: number; out: number; go: number}> = ({l, f, o
                 top: l.top + y + (small ? 0 : l.h * 0.12 * q),
                 color,
                 opacity: op * (1 - q),
-                textShadow: l.hollow || bar || (l.anim === 'outline' && u < 1) ? undefined : w.hl ? '0 0 34px rgba(245,162,27,0.55), 0 6px 34px rgba(0,0,0,0.5)' : shadow,
+                textShadow: l.hollow || (l.anim === 'outline' && u < 1) ? undefined : w.hl ? '0 0 34px rgba(245,162,27,0.55), 0 6px 34px rgba(0,0,0,0.5)' : shadow,
                 filter: blur > 0.4 ? `blur(${blur.toFixed(1)}px)` : undefined,
                 transform: tf || undefined,
               }}
@@ -528,113 +507,13 @@ const Line: React.FC<{l: LineT; f: number; out: number; go: number}> = ({l, f, o
   );
 };
 
-const Lockup: React.FC<{t: TitleT; f: number; only?: (l: LineT) => boolean}> = ({t, f, only}) => {
+const Lockup: React.FC<{t: TitleT; f: number}> = ({t, f}) => {
   // the whole of it goes on growing a little while it is read
   const z = 1 + 0.025 * clamp((f - t.a) / Math.max(1, t.out - t.a));
   return (
     <div style={{position: 'absolute', left: t.x - t.w / 2, top: t.y - t.h / 2, width: t.w, height: t.h, transformOrigin: '50% 50%', transform: `scale(${z.toFixed(4)}) rotate(${t.rot ?? 0}deg) skewX(${t.skx ?? 0}deg)`}}>
-      {t.lines.map((l, i) => (!only || only(l) ? <Line key={i} l={l} f={f} out={t.out} go={t.go ?? 0} /> : null))}
+      {t.lines.map((l, i) => <Line key={i} l={l} f={f} out={t.out} go={t.go ?? 0} />)}
     </div>
-  );
-};
-
-/* ------------------------------------------------------------------ rings */
-
-const Rings: React.FC<{t: TitleT; f: number}> = ({t, f}) => {
-  const globe = t.ringat === 'globe';
-  const s = (globe ? t.hit : t.a) - 3;
-  const g = inOut(f, s, s + 16, E.out) * (1 - 0.35 * inOut(f, t.out - 8, t.out + 2, E.in));
-  const open = inOut(f, s + 7, s + 20, E.io) * (1 - inOut(f, t.out - 9, t.out - 2, E.io));
-  const op = clamp((f - s) / 4) * (1 - clamp((f - (t.out - 4)) / 6));
-  if (op <= 0) return null;
-  const cx = globe ? 1330 : t.x - t.w * 0.16;
-  const cy = globe ? 548 : t.y;
-  const r1 = globe ? 484 : Math.max(250 * t.s, t.h * 0.62);
-  const rings: Array<[number, number, number]> = [
-    [r1, 7, 40],
-    [r1 * (globe ? 1.1 : 1.24), 9, 33],
-  ];
-  return (
-    <svg width={1920} height={1080} style={{position: 'absolute', left: 0, top: 0, opacity: op}}>
-      <defs>
-        <linearGradient id={`rg${t.a}`} x1="0.85" y1="0" x2="0.35" y2="1">
-          <stop offset="0" stopColor="#46C0F2" />
-          <stop offset="0.5" stopColor="#8F8BE6" />
-          <stop offset="1" stopColor="#D8498F" />
-        </linearGradient>
-      </defs>
-      {rings.map(([r, w, gap], i) => {
-        const R = r * (0.12 + 0.88 * (i ? g * g : g)) * (1 + 0.0006 * (f - s));
-        // it opens towards the letters; around the globe, to the left, where the year stands
-        const half = (gap * (globe ? 0.55 : 1) * open * Math.PI) / 180;
-        const c = 2 * Math.PI * R;
-        const turn = globe ? 180 : 0;
-        return (
-          <circle key={i} cx={cx} cy={cy} r={R} fill="none" stroke={`url(#rg${t.a})`} strokeWidth={w} strokeDasharray={`${c - 2 * half * R} ${2 * half * R}`} transform={`rotate(${turn + (half * 180) / Math.PI} ${cx} ${cy})`} />
-        );
-      })}
-    </svg>
-  );
-};
-
-/* ------------------------------------------------------------------ the poster */
-
-const POSTER = {city: {lift: 288, sink: 26}, hills: {lift: 118, sink: 42}};
-
-/** the picture bursts into a two-colour poster of itself: red rays, the word rising from behind the skyline */
-const Burst: React.FC<{t: TitleT; f: number}> = ({t, f}) => {
-  const big = t.lines.reduce((m, l) => (l.h > m.h ? l : m));
-  const s = Math.max(t.a, big.words[0].f - 13);
-  const end = t.out - 2;
-  const wordFoot = t.y - t.h / 2 + big.y + big.h;
-  const art = POSTER[t.art!];
-  const p = inOut(f, s, s + 13, E.out);
-  const q = inOut(f, end - 5, end + 4, E.in);
-  const on = f >= s && f <= end + 4;
-  const cx = 960;
-  const cy = wordFoot - big.h * 0.4;
-  const ray = inOut(f, s + 6, s + 18, E.out) * (1 - inOut(f, end - 10, end - 3, E.in));
-  const step = Math.floor(f / 3);
-  const rays = Array.from({length: 17}, (_, i) => {
-    const ang = Math.PI + (Math.PI * (i + 0.5)) / 17 + (rnd(i * 5.1) - 0.5) * 0.06;
-    const L = 1250 * ray;
-    const N = 13;
-    let d = '';
-    for (let k = 0; k <= N; k++) {
-      const r = 60 + (L * k) / N;
-      const off = k === 0 ? 0 : (rnd(i * 31 + k * 7 + step * 13) - 0.5) * (18 + 26 * (k / N));
-      d += `${k ? 'L' : 'M'}${(cx + Math.cos(ang) * r - Math.sin(ang) * off).toFixed(0)} ${(cy + Math.sin(ang) * r + Math.cos(ang) * off).toFixed(0)}`;
-    }
-    return d;
-  });
-  const rise = (1 - inOut(f, big.words[0].f - 6, big.words[0].f + 8, E.out)) + 1.4 * inOut(f, end - 10, end - 3, E.in);
-  const strip = (l: LineT) => Boolean(l.bar);
-  const z = 1 + 0.05 * clamp((f - s) / Math.max(1, end - s));
-  return (
-    <AbsoluteFill>
-      {on ? <AbsoluteFill style={{background: '#050409', opacity: 0.8 * p * (1 - q)}} /> : null}
-      {on ? (
-        <svg width={1920} height={1080} style={{position: 'absolute', left: 0, top: 0}}>
-          {ray > 0.01 ? rays.map((d, i) => <path key={i} d={d} stroke="#F0243A" strokeWidth={17} strokeLinejoin="miter" fill="none" />) : null}
-        </svg>
-      ) : null}
-      <AbsoluteFill style={{translate: `0px ${(rise * 330).toFixed(1)}px`, opacity: on && f < end - 3 ? 1 : 0}}>
-        <Lockup t={{...t, lines: t.lines.map((l) => ({...l, anim: 'none'}))}} f={Math.min(f, t.out - LEAVE - 1)} only={(l) => l === l && l.h === big.h} />
-      </AbsoluteFill>
-      {on ? (
-        <AbsoluteFill
-          style={{
-            translate: `0px ${(wordFoot - art.lift - art.sink + 560 * (1 - p) + 640 * q).toFixed(1)}px`,
-            scale: String(z * (1.12 - 0.12 * p)),
-            transformOrigin: '50% 20%',
-          }}
-        >
-          <Img src={staticFile(`v6/poster_${t.art}.png`)} style={{position: 'absolute', left: 0, top: 0, width: 1920, height: 1080}} />
-        </AbsoluteFill>
-      ) : null}
-      <Lockup t={t} f={f} only={(l) => l.h !== big.h && !strip(l)} />
-      <Lockup t={t} f={f} only={strip} />
-    </AbsoluteFill>
   );
 };
 
@@ -642,10 +521,8 @@ const Burst: React.FC<{t: TitleT; f: number}> = ({t, f}) => {
 
 const Title: React.FC<{t: TitleT; from: number}> = ({t, from}) => {
   const f = useCurrentFrame() + from;
-  if (t.k === 'burst') return <Burst t={t} f={f} />;
   return (
     <AbsoluteFill>
-      {t.k === 'ring' ? <Rings t={t} f={f} /> : null}
       <Lockup t={t} f={f} />
     </AbsoluteFill>
   );
