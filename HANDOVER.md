@@ -72,19 +72,19 @@ then run `v5_edit.py` again.
 
 * **Final approval:** the client has not yet said that V5o with the subtle sound is final. They reviewed the sound three times and every
   note is in (softer overall; Faith Harvest Church hit and 3:15 applause; opening swell and the hits around CARRYING A MESSAGE).
-* **`public/v5/voiceover_sfx.m4a` still holds the old synthesised effects.** Run `build_sfx_cine.py` (without `DST`) before any full
-  render, or the render will have the old sound. For the soundtrack without effects: `audio` default in `FilmV5.tsx` → `'v5/voiceover.mp3'`.
+* **`public/v5/voiceover_sfx.m4a`:** in the ZIPs it is the film's own subtle mix, ready to render. (On the machine the film was made on it
+  still held the old effects: there, run `build_sfx_cine.py` without `DST` first.) Without effects: `audio` default in `FilmV5.tsx` →
+  `'v5/voiceover.mp3'`.
 * The current film was rendered in parts and joined, so a few stills drift sideways the other way in a full render. Harmless.
 * **Google Drive upload** of the film was not done (the Drive connector caps uploads at about 7 MB).
 * Nothing is mid-edit. The last note (V5o) is done. Version notes V5b–V5o below list every change and why.
 
 ### What is in the package
 
-**The ZIPs date from V5j (22 Dec): they lack the photographs added in V5k–V5o, the recorded effects and the later code. Ask for new ones
-before rendering from them.** Two ZIPs; unzip **both into one folder** (they merge into `MotionClone-handover/`):
-* `ShanKikon_V5_Handover_part1.zip` (216 MB) — this file, the repo's source (`remotion/` with `src/`, `tools/`, fonts, tracked photos),
-  all media V5 needs except the two plates, `inputs/face_model/`.
-* `ShanKikon_V5_Handover_part2_plates.zip` (372 MB) — `remotion/public/plate.mp4` and `plate26.mp4` (the church's cut, cleaned; V5 uses both).
+Made 29 Dec 2026, at V5o. Two ZIPs; unzip **both into one folder** (they merge into `MotionClone-handover/`):
+* `ShanKikon_V5o_Handover_part1.zip` — this file, the repo's source (`remotion/` with `src/`, `tools/`, fonts, photos), all media V5 needs
+  except the two plates, the recorded effects (`public/v5/sfx/`), `inputs/face_model/`.
+* `ShanKikon_V5o_Handover_part2_plates.zip` — `remotion/public/plate.mp4` and `plate26.mp4` (the church's cut, cleaned; V5 uses both).
 
 Left out: `node_modules/`, `out/` (renders), caches, `.git/`, the MotionClone research code, and the media only
 the older compositions (T7/V3, V4, Rewind) use — those compositions will not render from this package. No
