@@ -5,6 +5,7 @@ Nothing here is synthesised: recordings are trimmed, placed on the frames of src
 soundtrack around them, filtered, panned and mixed. The soundtrack (the reading over its music) is never cut,
 stretched or ducked; only the finished mix is brought up to web loudness, all of it together.
 
+    CUT=v6 python3 tools/build_sfx_cine.py     # the bold version: public/v6/voiceover_sfx.m4a
     python3 tools/build_sfx_cine.py            # writes public/v5/voiceover_sfx.m4a (and stems in out/sfx_cine/)
     DST=/path/x.m4a python3 tools/build_sfx_cine.py
 
@@ -22,9 +23,11 @@ from scipy.signal import butter, resample_poly, sosfiltfilt
 
 ROOT = Path(__file__).resolve().parent.parent
 LIB = ROOT / 'public' / 'v5' / 'sfx'
-OUT = ROOT / 'out' / 'sfx_cine'
+OUT = ROOT / 'out' / ('sfx_cine_v6' if os.environ.get('CUT') == 'v6' else 'sfx_cine')
 SR, FPS = 48000, 30000 / 1001
-EDIT = json.loads((ROOT / 'src' / 'v5' / 'edit.json').read_text())
+# CUT=v6: the bold version (same reading, same cuts; its own light air on the slides in place of the paper)
+BOLD = os.environ.get('CUT') == 'v6'
+EDIT = json.loads((ROOT / 'src' / ('v6' if BOLD else 'v5') / 'edit.json').read_text())
 TARGET_LUFS, CEIL_DB = -16.0, -1.5
 # the client asked for it more subtle: every hit and every bed this much lower than first designed, the deep end more so
 HIT_TRIM, BED_TRIM, SUB_TRIM = -6.0, -4.0, -3.0
@@ -219,6 +222,13 @@ def design():
     hit(7596, 'wh3', 3, 'peak')
     hit(7600, 'boom', 10)
     hit(7600, 'imp1', 8)
+    if BOLD:                                  # V6: pictures slide in and flash instead of being put down as prints
+        for i, s in enumerate(EDIT['shots']):
+            if s['k'] in ('prints', 'archive'):
+                hit(s['a'] + 5, 'air', -13, 'peak', rate=(1.0, 0.94, 1.06)[i % 3], pan=(0.2, -0.2, 0.0)[i % 3])
+            elif s.get('tr') == 'flash' and s['a'] > 156:
+                hit(s['a'], 'air', -14, 'peak', rate=(1.0, 0.94, 1.06)[i % 3])
+        return
     # every set of prints: photographs put down on a table
     n = 0
     for s in EDIT['shots']:
@@ -332,7 +342,7 @@ def main():
     for name, x in (('mix', mix), ('fx', fx * k), ('amb', amb * k), ('music', music * k)):
         x.astype(np.float32).tofile(OUT / f'{name}.f32')
     (OUT / 'cues.json').write_text(json.dumps(sorted(log), indent=0))
-    dst = Path(os.environ.get('DST', ROOT / 'public' / 'v5' / 'voiceover_sfx.m4a'))
+    dst = Path(os.environ.get('DST', ROOT / 'public' / ('v6' if BOLD else 'v5') / 'voiceover_sfx.m4a'))
     subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', str(OUT / 'mix.f32'),
                     '-c:a', 'aac', '-b:a', '320k', str(dst)], check=True)
     print(f'{len(HITS)} hits, {len(BEDS)} beds; {i1:.1f} LUFS, LRA {lra}, true peak {tp}; limiter at most {red:.1f} dB; wrote {dst}')

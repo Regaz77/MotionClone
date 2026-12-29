@@ -293,8 +293,8 @@ const useTex = () => {
   return tex;
 };
 
-/** the earth, India facing, golden arcs going out from Kohima to the nations */
-const Globe: React.FC<{dur: number}> = ({dur}) => {
+/** the earth, India facing, golden arcs going out from Kohima to the nations (`arc`: other colours for them, r,g,b) */
+export const Globe: React.FC<{dur: number; arc?: (i: number) => string}> = ({dur, arc}) => {
   const f = useCurrentFrame();
   const tex = useTex();
   const ref = useRef<HTMLCanvasElement>(null);
@@ -393,8 +393,8 @@ const Globe: React.FC<{dur: number}> = ({dur}) => {
         pts.push(proj(la, lo, lift * Math.sin(Math.PI * t)));
       }
       for (const [w, col] of [
-        [7, 'rgba(255,190,90,0.18)'],
-        [2.4, 'rgba(255,214,140,0.95)'],
+        [arc ? 9 : 7, arc ? `rgba(${arc(i)},0.28)` : 'rgba(255,190,90,0.18)'],
+        [arc ? 3.4 : 2.4, arc ? `rgba(${arc(i)},0.98)` : 'rgba(255,214,140,0.95)'],
       ] as Array<[number, string]>) {
         g.strokeStyle = col;
         g.lineWidth = w;

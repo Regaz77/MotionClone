@@ -52,3 +52,6 @@ public/sk_folder/
 # V4: the new soundtrack and the Dzukou and Kohima clips (client media)
 public/v4/
 public/v5/
+
+# the bold version's soundtrack (CUT=v6 tools/build_sfx_cine.py)
+public/v6/voiceover_sfx.m4a

@@ -34,6 +34,30 @@ original cut from that frame on, via `Footage` in `src/t7/FilmT7.tsx`), `prints(
 folder photos),
 `V(name)` = `sk_folder/vid/{name}.mp4`, `P26` = `plate26.mp4`. Frames `a`–`b` are film frames, `b` exclusive.
 
+### The second film: V6, the bold version (29 Dec 2026)
+
+The client sent a promo of a Mumbai conference and asked for the whole film "in this style". It is a **separate film**; V5 stays as it is.
+
+* **File:** `out/Shan Kikon Ministry and Faith Harvest Church - Bold Style.mp4`. **Composition:** `ShanKikonBold` (`src/v6/FilmV6.tsx`).
+* **Same** pictures, order, cuts, reading and length as V5 (7708 frames). **New:** titles, colour, the way pictures come in, and prints as
+  rounded pictures instead of paper ones. No old-film look (`CleanLook` in `src/rewind/Timeline.tsx` switches it off).
+* **It follows V5's data.** After any change to `tools/v5_edit.py`, run in this order:
+
+```bash
+python3 tools/v5_edit.py
+python3 tools/v6_titles.py                     # each caption's design, size and place, and each cut -> src/v6/edit.json
+CUT=v6 python3 tools/build_sfx_cine.py         # its soundtrack: public/v6/voiceover_sfx.m4a (gitignored)
+```
+
+* `tools/v6_titles.py`: `D` = the design of every caption by its V5 number (`hero`, `duo`, `stack`, `bar`, `skew`, `wide`, `script`, `copper`,
+  `line`, `iso`, `ring`, `burst`), where it would like to stand, its colour and widest size; `CUTS` = how the picture comes in at a shot.
+  It measures the letters with the real fonts and keeps them off the faces listed in `tools/v6_faces.json` (found in V5's picture with
+  `inputs/face_model`, every 6th frame; find them again if many shots change).
+* `tools/build_poster.py` cuts the yellow and red posters out of the film's own aerials (`public/v6/poster_*.png`).
+* Two captions differ from V5 because NAGALAND was read too fast there to be seen (3:29 and 3:49): the first runs on into TO THE NATIONS,
+  the second stays till the cut.
+* Nothing from the reference itself is used: no names, dates, footage or sound.
+
 ### Run and render (from `remotion/`)
 
 ```bash

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {createContext, useContext} from 'react';
 import {AbsoluteFill, Img, staticFile, useCurrentFrame} from 'remotion';
 import {inOut} from '../components/anim';
 import {PlateCrop} from '../components/Plate';
@@ -25,9 +25,14 @@ const rnd = (n: number) => {
   return x - Math.floor(x);
 };
 
+/** inside <CleanLook.Provider value>, footage plays clean: no old-film grade, weave or flicker (V6, the bold version) */
+export const CleanLook = createContext(false);
+
 /** grade + weave + flicker for the footage; `hard` is 0..1 (stronger while the years run) */
 export const useAged = (hard = 0) => {
   const f = useCurrentFrame();
+  const clean = useContext(CleanLook);
+  if (clean) return {filter: 'none', translate: '0px 0px'};
   const fl = 1 + (rnd(f * 3.1) - 0.5) * (0.05 + 0.12 * hard);
   const wx = (rnd(f * 1.7) - 0.5) * (2 + 10 * hard);
   const wy = (rnd(f * 2.3) - 0.5) * (2 + 8 * hard);
