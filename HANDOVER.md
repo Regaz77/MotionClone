@@ -120,6 +120,14 @@ credentials exist anywhere in the project.
 
 ---------------------------------------------------------------------------------------------------
 
+### The third soundtrack, under way (1 Jan 2027)
+
+The client: "Remove audio. Same script, use Indian male cinematic deep voice. And make sound effects and background music. Cinematic. Powerful". It is for the bold version; nothing of the old reading or its music is in it.
+
+* **Done:** music and effects, `python3 tools/build_sound_v7.py` -> `public/v7/music_sfx.m4a` (gitignored; sources and licences in `tools/sound_v7_sources.json`). The music is "We Will Get It" (Mixkit), cut at bar lines: near silence under "a prophetic word", in again on TODAY (195.2 s), its top on the church's name (253.6 s). The client reviews it on `out/Preview - New Music and Effects (no voice yet).mp4`.
+* **Waiting:** the voice. The ElevenLabs account had 123 credits left (full again on 13 Jan 2027); the whole reading is about 3,230 on `eleven_v4`. Six voices were sent as `out/Six Indian Male Voices.mp4`: 1 Mani `HUGrrwnVKECouyf6wSZZ`, 2 Shardul `KlhjbO6ojVZPbMdaYohO`, 3 Ratnesh `cM72JG31QgJp7MvyWIY5`, 4 Ranbir `MgKG6W05zBkvXijkNguO`, 5 Lovekesh `RdIqmYG6PHfQ62pRoH08`, 6 Kundan `2W8HrWcBFzCEf5cQQdIL`.
+* **Then:** make the reading once, lay its phrases on the captions' times (or re-time the cut for a slower reader; no picture removed), finish the `VOICE` part of `build_sound_v7.py` (music about 10 dB down under the words), render, save under a new name.
+
 ## 00. V5 — third soundtrack and a new opening (latest)
 
 After V4 the client sent a third soundtrack (`audio_senti.mp3`, 4:17.2: the same script read slower over music;
