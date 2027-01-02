@@ -110,6 +110,20 @@ def fit_clips(shots):
             s['rate'] = round((dur(old, i) - 0.5) / dur(shots, i), 4)
 
 
+def straight(titles):
+    """the client, 2 Jan 2027: \"Keep all the words straight\". No caption slopes and no letter leans; the ones low in the
+    picture stand on the same line as every other low caption"""
+    for t in titles:
+        if t.pop('rot', 0):
+            if t['y'] > 740:
+                t['y'] = 1006 - t['h'] / 2
+            if t['x'] < 640:
+                t['x'] = 84 + t['w'] / 2
+        t.pop('skx', 0)
+        for l in t['lines']:
+            l.pop('slant', 0)
+
+
 def main():
     pieces, t, end = lay()
     words = [w for c in V6['titles'] for l in c['lines'] for w in l['words']]
@@ -172,6 +186,7 @@ def main():
             c['panel'] = [M(x) for x in c0['panel']]
     for a0, b0, a, b in zip(V6['titles'], V6['titles'][1:], E['titles'], E['titles'][1:]):   # no more overlap than V6 had
         a['out'] = min(a['out'], b['a'] + max(0, a0['out'] - b0['a']))
+    straight(E['titles'])
     (ROOT / 'src/v7').mkdir(exist_ok=True)
     (ROOT / 'src/v7/edit.json').write_text(json.dumps(E))
     src = (ROOT / 'src/v6/FilmV6.tsx').read_text()
