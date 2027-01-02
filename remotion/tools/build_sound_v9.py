@@ -164,7 +164,8 @@ def roll(t, lv, beats=2):
         hit(t - (n - i) * BEAT / 4, 'drum', lv - 13 * (1 - i / n) ** 0.8, rate=0.86 + 0.05 * (i % 2), pan=0.25 * (-1) ** i, fade=0.25)
 
 
-def design():
+def design(grid=True):
+    """grid: with the drums that lie on the bars of this piece (not with another one)"""
     W, F = said, lambda f: A.M(f) / FPS
     # the hills, a voice far away, NAGALAND
     bed(0, 6.2, A.WIND, 20, -36, hp=90, lp=7000)
@@ -265,12 +266,14 @@ def design():
     roll(W('GOD', 258.2), -20, 2)
     big(W('GOD', 258.2), -14.5, 'imp1', 'boom2', 2.5)
     deep(W('FAITHFUL', 261), -18)
+    if not grid:
+        HITS[:] = [h for h in HITS if h[1] not in ('drum', 'choir')]
     # great drums on the music's own bar lines
     # lay: 0 a heartbeat, 1 two strokes a bar, 2 with the smaller drums, 3 all of them
     k0 = -int(T2 / BAR)
     for a, b, l0, l1, lay in ((14.5, 32, -29, -26, 0), (45.5, 66, -24, -22.5, 1), (66, 83, -22, -21, 1), (83.4, Q0, -20.5, -20, 2),
                               (127, 143, -29, -27, 0), (143, Q1 - 1, -26, -22, 1), (Q1, 195.5, -20, -20, 2),
-                              (T2 + 0.5, AGAIN - 0.1, -19.5, -19, 2), (AGAIN - 0.1, LOGO - 7, -18.5, -18, 3)):
+                              (T2 + 0.5, AGAIN - 0.1, -19.5, -19, 2), (AGAIN - 0.1, LOGO - 7, -18.5, -18, 3)) * grid:
         bar, beat = (BAR, BEAT) if a < T2 else (BAR2, BEAT2)
         bars = [k for k in range(k0, 30) if a <= T2 + k * bar < b]
         for n, k in enumerate(bars):
