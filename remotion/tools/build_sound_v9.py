@@ -11,8 +11,8 @@ better. Can you improve on that? Make it 10 times better"). The same music, voic
   choir     in the music's own key (D minor), and a choir that follows its chords in the full parts
   ending    smooth (client, of an impact after a silence: "thats worse. Be smooth"; of a tuned choir and orchestra: "sounds
             unnatural"). Only the piece, never cut: from "Today we are witnessing" it runs 1.3 % faster, like a tape, so that
-            its home chord, B flat, comes on the name. It swells as the reading ends, crests there with a soft low boom
-            and a breath of air, and melts away into a hall
+            its home chord, B flat, comes on the name. It swells as the reading ends, and melts away into a hall;
+            a kettle drum roll and a cymbal grow into the name with it (ending; the client's choice of five, tools/endings.py)
   effects   film-trailer recordings licensed on the client's Envato plan (tools/sound_v9_sources.json) in place of the small
             web copies; three sizes only: a few big moments, deep words, touches
 
@@ -91,7 +91,7 @@ R = {**{f'boom{i}': (f'boom{i}', 24, 9000) for i in range(1, 9)}, 'bighit': ('bi
      'soft': ('boom6', 26, 500), 'breath': ('airy', 150, 3500),
      **{f'wh{i}': (f'wh{i}', 55, 9000) for i in (1, 2, 3, 4, 6, 7, 8, 9, 10)}}
 LEAD = {'imp1': 0.095, 'imp3': 0.065}            # how long before their top these two strike
-OLD = ('thunder1', 'thunder2', 'drum')
+OLD = ('thunder1', 'thunder2', 'drum', 'timp', 'swell')
 _c, HITS, BEDS = {}, [], []
 
 
@@ -265,11 +265,6 @@ def design():
     roll(W('GOD', 258.2), -20, 2)
     big(W('GOD', 258.2), -14.5, 'imp1', 'boom2', 2.5)
     deep(W('FAITHFUL', 261), -18)
-    # his promises; the music swells; two far drums on its bars, and a soft low boom and a breath of air under the name
-    hit(LOGO - 8 * BEAT2, 'taiko', -25)
-    hit(LOGO - 4 * BEAT2, 'taiko', -24)
-    hit(LOGO, 'soft', -17.5)
-    hit(LOGO + 0.15, 'breath', -25, 'peak', rate=0.72)
     # great drums on the music's own bar lines
     # lay: 0 a heartbeat, 1 two strokes a bar, 2 with the smaller drums, 3 all of them
     k0 = -int(T2 / BAR)
@@ -315,6 +310,23 @@ def hall(x):
     ir *= np.clip((t - 0.018) / 0.05, 0, 1)[:, None]
     ir /= np.sqrt((ir ** 2).sum(0))
     return np.stack([fftconvolve(x[:, c], ir[:, c])[:len(x)] for c in (0, 1)], 1)
+
+
+def ending():
+    """the concert hall: a kettle drum roll and a cymbal grow into the name; a great drum and a soft low boom under it.
+    In the hall the music is in"""
+    n = len(HITS)
+    hit(LOGO - 2.25, 'timp', -18)
+    hit(LOGO + 0.12, 'swell', -22, 'end', rate=0.85)
+    hit(LOGO, 'taiko', -19)
+    hit(LOGO, 'soft', -17)
+    mine, i = HITS[n:], int(250 * SR)
+    del HITS[n:]
+    x = np.zeros((N, 2))
+    lay(mine, x, x)
+    h = hall(x[i:])
+    x[i:] += h * amp(-5) * np.sqrt((x[i:] ** 2).mean() / (h ** 2).mean())
+    return x
 
 
 def chorus(mus):
@@ -435,7 +447,8 @@ def main():
     room = lambda x, all_, mid: x * amp(-all_ * on)[:, None] - sosfiltfilt(words, x, axis=0) * (amp(-all_ * on) * (1 - amp(-mid * on)))[:, None]
     mus, sing, fx, amb = room(mus, 3.0, 7.5), room(sing, 2.0, 3.0), room(fx, 1.5, 5.0), amb * amp(-4.0 * on)[:, None]
     f = np.cos(np.clip((t - LOGO - 2.4) / (N / SR - LOGO - 2.43), 0, 1) * np.pi / 2)[:, None] ** 1.3      # to silence with the picture
-    fx, sing, mus = fx * f, sing * f, mus * f
+    mus, sing = mus * f, sing * f
+    fx = (fx + ending()) * f
     # one even line from the last word up to the name and down to nothing
     lev = 10 * np.log10(uniform_filter1d((mus ** 2).mean(1), size=int(0.9 * SR)) + 1e-9)
     top = lev[int((LOGO + 0.3) * SR)]

@@ -58,7 +58,6 @@ ENDINGS = {
 def main():
     out = V.ROOT / 'out' / 'endings'
     out.mkdir(exist_ok=True)
-    V.OLD = V.OLD + ('timp', 'swell')
     S = {n: np.fromfile(V.OUT / f'{n}.f32', np.float32).reshape(-1, 2).astype(float) for n in ('music', 'voice', 'fx')}
     i, t = int(250 * SR), np.arange(N) / SR
     V.design()
