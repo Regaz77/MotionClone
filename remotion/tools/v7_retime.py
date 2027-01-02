@@ -20,6 +20,8 @@ FPS = 30000 / 1001
 V6 = json.loads((ROOT / 'src/v6/edit.json').read_text())
 LATE = 0.12                                    # the voice starts this much after the times Envato gives (measured at 71 captions)
 W = [[w, a + LATE, b + LATE] for w, a, b in json.loads((ROOT / 'tools/v7_words.json').read_text())]
+_i = next(i for i, w in enumerate(W) if w[0] == 'Hundreds')
+W[_i - 1][2], W[_i][1] = 177.06, 177.28         # measured: Envato puts the end of "schools" inside "Hundreds", and the breath cut it: Hun-dreds (the client)
 LEAD = 0.8                                     # the opening clip writes its own first words: the voice waits for them
 OPEN = 118                                     # the opening clip stands until "rising" has been said
 SECOND = 'Today, we'                           # the music's second rise comes in here
