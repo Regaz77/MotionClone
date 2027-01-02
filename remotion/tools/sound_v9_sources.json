@@ -56,6 +56,30 @@
   "files": "public/v9/env: fifth"
  },
  {
+  "title": "Epic Choir Orchestral Stinger",
+  "author": "applehillstudios",
+  "url": "https://app.envato.com/sound-effects/4038c5fd-a714-4b02-a688-5406b0bc56d9",
+  "licence": "Envato, licensed on the client's plan for this film",
+  "license_id": "add8b76e-05e1-4739-a88b-5416bc6171f2",
+  "files": "public/v9/env: ahh_bflat (up 5 semitones, formants kept: rubberband=pitch=1.334840:formant=preserved)"
+ },
+ {
+  "title": "Orchestral Finale Ending",
+  "author": "applehillstudios",
+  "url": "https://app.envato.com/sound-effects/db364e2a-6d83-4f81-ba48-19454fa1e058",
+  "licence": "Envato, licensed on the client's plan for this film",
+  "license_id": "424da71f-bcde-4880-82fa-e7a1cab36ac9",
+  "files": "public/v9/env: orch_bflat (down 2 semitones: rubberband=pitch=0.890899)"
+ },
+ {
+  "title": "Blockbuster Hit Epic Trailer Smack Massive Orchestral Drum 01",
+  "author": "ESMTeam",
+  "url": "https://app.envato.com/sound-effects/6e08a9e0-2683-48b5-959d-15cf2c59f2cd",
+  "licence": "Envato, licensed on the client's plan for this film",
+  "license_id": "e44982b1-ecb2-4160-8267-d58d593e97c5",
+  "files": "public/v9/env: smack"
+ },
+ {
   "title": "We Will Get It",
   "author": "Eugenio Mininni",
   "licence": "Mixkit Stock Music Free License",
