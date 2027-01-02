@@ -1,0 +1,69 @@
+[
+ {
+  "title": "Cinematic Hits & Impacts Pack",
+  "author": "MountainAudio",
+  "url": "https://app.envato.com/sound-effects/d8258ca8-c053-4d57-a6a9-6aefb0b67941",
+  "licence": "Envato, licensed on the client's plan for this film",
+  "license_id": "4c8f8630-2584-4d32-a2df-3c5a34b58dd9",
+  "files": "public/v9/env: bighit imp1 imp2 imp3 lowex"
+ },
+ {
+  "title": "Cinematic Boom Pack",
+  "author": "GameChestAudio",
+  "url": "https://app.envato.com/sound-effects/e6afea2a-61bb-45e3-adb4-879d8a40c5d9",
+  "licence": "Envato, licensed on the client's plan for this film",
+  "license_id": "37d7f0fb-182a-4217-9543-664f832162af",
+  "files": "public/v9/env: boom1 to boom8"
+ },
+ {
+  "title": "Cinematic Whoosh Transition Elements Pack",
+  "author": "Ghetty",
+  "url": "https://app.envato.com/sound-effects/37a4a664-f519-437b-a1ff-799dab9b7216",
+  "licence": "Envato, licensed on the client's plan for this film",
+  "license_id": "db85c76e-be8d-459d-9fe7-d4fa4b043b47",
+  "files": "public/v9/env: wh1 to wh10, airy"
+ },
+ {
+  "title": "Epic Cinematic Riser",
+  "author": "OhmLab",
+  "url": "https://app.envato.com/sound-effects/6977125c-1684-4126-90a4-6fefde0ff41b",
+  "licence": "Envato, licensed on the client's plan for this film",
+  "license_id": "689e8163-9e0a-423c-b107-4d2f43ab6830",
+  "files": "public/v9/env: riser"
+ },
+ {
+  "title": "Ethereal Holy Choral Choir Swell",
+  "author": "AetherFX",
+  "url": "https://app.envato.com/sound-effects/85ef7bdc-a36a-47f4-811f-2be1838ad080",
+  "licence": "Envato, licensed on the client's plan for this film",
+  "license_id": "fd9c809b-df09-435d-9e1d-b588ff24877c",
+  "files": "public/v9/env: choir"
+ },
+ {
+  "title": "IMPACT Epic Taiko Drum",
+  "author": "SmartSoundFX",
+  "url": "https://app.envato.com/sound-effects/cce36253-5864-4107-a5b7-7b243246ad4c",
+  "licence": "Envato, licensed on the client's plan for this film",
+  "license_id": "65da0656-3421-43f1-963f-7b9fb8352176",
+  "files": "public/v9/env: taiko"
+ },
+ {
+  "title": "Dark Minor Choir Pad Chord 2",
+  "author": "applehillstudios",
+  "url": "https://app.envato.com/sound-effects/33f20f7e-50a4-4acc-9d80-f417535176ab",
+  "licence": "Envato, licensed on the client's plan for this film",
+  "license_id": "68f1c1f6-29bc-4f57-82a8-31995abd8773",
+  "files": "public/v9/env: fifth"
+ },
+ {
+  "title": "We Will Get It",
+  "author": "Eugenio Mininni",
+  "licence": "Mixkit Stock Music Free License",
+  "files": "public/v7/music_we_will_get_it.mp3"
+ },
+ {
+  "title": "thunder, drum, wind, birds, crowd, applause, stream",
+  "licence": "CC0",
+  "files": "see sfx_cine_sources.json and sound_v7_sources.json"
+ }
+]
