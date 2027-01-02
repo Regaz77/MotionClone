@@ -40,7 +40,7 @@ type ShotT = {
   /** how it comes in */
   tr: 'cut' | 'flash' | 'pushl' | 'pushr' | 'pushu' | 'zoom' | 'dip';
 };
-type PrintT = {src?: string; file?: string; crop?: Crop; start?: number; w: number; h: number; x: number; y: number; rot: number; dx: number; depth: number};
+type PrintT = {src?: string; /** the part of the picture that is shown: x, y, width in fractions of it (V7) */ view?: [number, number, number]; file?: string; crop?: Crop; start?: number; w: number; h: number; x: number; y: number; rot: number; dx: number; depth: number};
 type WordT = {t: string; f: number; x: number; w: number; g: number[]; c: string; hl?: boolean};
 type LineT = {
   font: string;
@@ -186,6 +186,11 @@ const Frames: React.FC<{prints: PrintT[]; dur: number; bw?: boolean; nodes?: Rea
                 nodes[i]
               ) : p.crop ? (
                 <PlateCrop src={p.file} crop={p.crop} startFrom={p.start ?? 0} cw={p.w} ch={p.h} filter="none" />
+              ) : p.view ? (
+                <Img
+                  src={staticFile(p.src!)}
+                  style={{position: 'absolute', width: p.w / p.view[2], height: 'auto', maxWidth: 'none', left: (-p.view[0] * p.w) / p.view[2], top: 0, translate: `0 ${(-p.view[1] * 100).toFixed(3)}%`}}
+                />
               ) : (
                 <Img src={staticFile(p.src!)} style={{width: '100%', height: '100%', objectFit: 'cover'}} />
               )}

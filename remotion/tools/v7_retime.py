@@ -113,8 +113,7 @@ def fit_clips(shots):
 
 def opening(E, t):
     """the client's Dzukou opening (2 Jan 2027: \"Replace the opening, put words\"): their clip without writing, its 90 frames
-    spread over OPEN with in-between frames (public/v7/opening.mp4), and the first words of the reading set on it, under
-    the cross on the hill"""
+    spread over OPEN with in-between frames (public/v7/opening.mp4), and the first words of the reading set in its middle"""
     import sys
     sys.argv = sys.argv[:1]
     sys.path.insert(0, str(ROOT / 'tools'))
@@ -127,7 +126,7 @@ def opening(E, t):
                         line(w[5:], 'Anton', 104, color=YEL, track=0.14, anim='rise')], [28, 32])
     for l in ls:
         l['top'] = line_top(l)
-    x, y = 960, 1006 - bh / 2
+    x, y = 960, 540 + 24                       # the middle (the client); the cross stands beside the small line, clear of it
     E['titles'].insert(0, dict(a=w[0]['f'], out=OPEN + 3, k='open', x=x, y=y, w=bw, h=bh, s=1.0, hit=w[3]['f'],
                                box=[x - bw / 2, y - bh / 2, x + bw / 2, y + bh / 2], lines=ls))
 
@@ -217,6 +216,7 @@ def main():
         a['out'] = min(a['out'], b['a'] + max(0, a0['out'] - b0['a']))
     straight(E['titles'])
     opening(E, t)
+    E['prints']['grace'][0]['view'] = [320 / 1500, 388 / 1000, 960 / 1500]     # the client: too much headspace, zoom in and bring it up
     (ROOT / 'src/v7').mkdir(exist_ok=True)
     (ROOT / 'src/v7/edit.json').write_text(json.dumps(E))
     src = (ROOT / 'src/v6/FilmV6.tsx').read_text()

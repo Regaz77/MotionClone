@@ -35,8 +35,8 @@ def M(f):
     return float(np.interp(f, MAP['old'], MAP['new']))
 
 
-TARGET, CEIL = -15.0, -1.5
-DUCK = 10.0                            # how far the music steps down under the voice, dB
+TARGET, CEIL = -14.0, -1.5
+DUCK = 8.5                             # how far the music steps down under the voice, dB
 
 # ------------------------------------------------------------------ the music, cut at bar lines
 # 76.98 beats a minute; the piece has two rises with a near silence between them (its 178 to 183.9 s).
