@@ -9,9 +9,10 @@ better. Can you improve on that? Make it 10 times better"). The same music, voic
             Spirit", goes out for the prophetic word, and is biggest at the end (SHAPE)
   voice     the music makes room only where words live (300 Hz to 4.5 kHz), so that it stays big under the reading
   choir     in the music's own key (D minor), and a choir that follows its chords in the full parts
-  ending    only the piece itself (client, of a choir and an orchestra tuned to it: "that ending sound so bad, sounds
-            unnatural"). From "Today we are witnessing" it runs 1.3 % faster, like a tape, and its bars are ordered so that
-            its home chord, B flat, comes on the name (MUSIC); there it stops and rings in a hall, or (END=soft) plays on
+  ending    smooth (client, of an impact after a silence: "thats worse. Be smooth"; of a tuned choir and orchestra: "sounds
+            unnatural"). Only the piece, never cut: from "Today we are witnessing" it runs 1.3 % faster, like a tape, so that
+            its home chord, B flat, comes on the name. It swells as the reading ends, crests there with a soft low boom
+            and a breath of air, and melts away into a hall
   effects   film-trailer recordings licensed on the client's Envato plan (tools/sound_v9_sources.json) in place of the small
             web copies; three sizes only: a few big moments, deep words, touches
 
@@ -36,13 +37,10 @@ TARGET, CEIL = -14.0, -1.5
 # ------------------------------------------------------------------ the music: (film from, piece from), cut at bar lines
 Q0 = 110.23                                    # "the vision is the nations" has landed: back 28 bars, to the quiet strings
 Q1 = Q0 + 16 * BAR                             # "the power of the Holy Spirit": on 16 bars, in full voice again
-END = os.environ.get('END', 'hall')
 FAST = 80 / 79                                 # 20 bars in the 19.75 there are between "Today" and the name
 BAR2, BEAT2 = BAR / FAST, BEAT / FAST
 AGAIN = T2 + 8 * BAR2                           # "to thousands of lives": its second bar again (B flat after G minor, as the first time)
 MUSIC = [(0.0, 12 * BAR - SHIFT, 1), (Q0, 127.05 - 28 * BAR, 1), (Q1, Q1 - SHIFT, 1), (T2, HIT2, FAST), (AGAIN, HIT2 + BAR, FAST)]
-if END == 'hall':                              # two bars of its last rise once more, and it is still in full voice at the name
-    MUSIC.append((T2 + 18 * BAR2, HIT2 + 9 * BAR, FAST))
 FADES, RING = [0, 0.06, 0.06, 0.02, 0.03, 0.03], [1.6, 0.06, 0.5, 0.05, 0.05, 0]
 # how loud the music is meant to be under the voice, dB (the voice is at about -18.5)
 SHAPE = [(0, -26), (14, -25), (32, -24.5), (45, -24), (66, -23.5), (84, -22.5), (110, -21.8), (114, -26), (140, -25), (154, -23.8),
@@ -90,10 +88,9 @@ def music():
 R = {**{f'boom{i}': (f'boom{i}', 24, 9000) for i in range(1, 9)}, 'bighit': ('bighit', 28, None), 'imp1': ('imp1', 28, 12000),
      'imp2': ('imp2', 28, 11000), 'imp3': ('imp3', 28, 9000), 'lowex': ('lowex', 24, None), 'taiko': ('taiko', 28, None), 'smack': ('smack', 28, 9000),
      'riser': ('riser', 50, 11000), 'airy': ('airy', 60, None), 'choir': ('choir', 90, None),
-     'wh11': ('wh11', 60, None), 'imp1x': ('imp1', 28, None), 'imp3x': ('imp3', 60, None), 'smackx': ('smack', 60, None),
-     'bighitx': ('bighit', 50, None),                     # the same, with more of what a telephone can play
+     'soft': ('boom6', 26, 500), 'breath': ('airy', 150, 3500),
      **{f'wh{i}': (f'wh{i}', 55, 9000) for i in (1, 2, 3, 4, 6, 7, 8, 9, 10)}}
-LEAD = {'imp1': 0.095, 'imp3': 0.065, 'imp1x': 0.095, 'imp3x': 0.065}            # how long before their top these two strike
+LEAD = {'imp1': 0.095, 'imp3': 0.065}            # how long before their top these two strike
 OLD = ('thunder1', 'thunder2', 'drum')
 _c, HITS, BEDS = {}, [], []
 
@@ -105,14 +102,12 @@ def take(name):
         else:
             f, lo, hi = R[name]
             x = filt(load(LIB / 'env' / f'{f}.wav'), lo, hi)
-            if name.endswith('x'):
-                x = x + (amp(13) - 1) * filt(x, 300, 7000)
-            if name.startswith(('boom', 'bighit', 'lowex', 'taiko', 'smack')):       # from its stroke on
+            if name.startswith(('boom', 'bighit', 'lowex', 'taiko', 'smack', 'soft')):       # from its stroke on
                 v = np.abs(x).max(1)
                 x = x[max(0, int(np.argmax(v > 0.25 * v.max())) - int(0.004 * SR)):]
             if name == 'riser':
                 x = x[:int(6.66 * SR)]
-            k = int(0.004 * SR)
+            k = int({'soft': 0.09, 'breath': 0.5}.get(name, 0.004) * SR)       # the soft ones come in without an edge
             x[:k] *= np.linspace(0, 1, k)[:, None]
             k = int((0.05 if name == 'riser' else 0.3) * SR)
             x[-k:] *= (np.cos(np.linspace(0, np.pi / 2, k)) ** 2)[:, None]
@@ -270,19 +265,11 @@ def design():
     roll(W('GOD', 258.2), -20, 2)
     big(W('GOD', 258.2), -14.5, 'imp1', 'boom2', 2.5)
     deep(W('FAITHFUL', 261), -18)
-    # his promises; the music climbs; slow great drums, each a little more, and the last of them on the name
-    for n, lv in ((8, -23), (6, -22), (4, -21), (3, -20), (2, -19), (1, -18)):
-        hit(LOGO - n * BEAT2, 'taiko', lv, rate=(1.0, 1.03)[n % 2], pan=(0.1, -0.1)[n % 2])
-    # the logo draws itself: air rushes into it, all of it stops for a tenth of a second, and the blow falls on the cut
-    hit(LOGO - 0.10, 'riser', -14.5, 'end', head=4.6)
-    hit(LOGO - 0.10, 'wh8', -15, 'end')
-    hit(LOGO - 0.16, 'wh11', -15, 'peak')
-    hit(LOGO, 'imp1x', -10.5, 'peak', head=0.06)
-    hit(LOGO, 'imp3x', -13, 'peak', head=0.06)
-    hit(LOGO, 'bighitx', -15)
-    hit(LOGO + 0.004, 'smackx', -15)
-    hit(LOGO, 'boom2', -17)
-    hit(LOGO + 0.55, 'airy', -21, 'peak')              # and the air goes out again
+    # his promises; the music swells; two far drums on its bars, and a soft low boom and a breath of air under the name
+    hit(LOGO - 8 * BEAT2, 'taiko', -25)
+    hit(LOGO - 4 * BEAT2, 'taiko', -24)
+    hit(LOGO, 'soft', -17.5)
+    hit(LOGO + 0.15, 'breath', -25, 'peak', rate=0.72)
     # great drums on the music's own bar lines
     # lay: 0 a heartbeat, 1 two strokes a bar, 2 with the smaller drums, 3 all of them
     k0 = -int(T2 / BAR)
@@ -391,13 +378,6 @@ def lay(hits, fx, sing):
         (sing if name == 'choir' else fx)[a:b] += x[a - i:b - i]
 
 
-def before(fx, sing, t):
-    """every sound in its place, and a tenth of a second of nothing before the last blow"""
-    lay([h for h in HITS if h[0] < LOGO - 0.005], fx, sing)
-    fx *= (1 - 0.97 * np.interp(t, [LOGO - 0.13, LOGO - 0.09, LOGO + 0.3, LOGO + 0.5], [0, 1, 1, 0]))[:, None]
-    lay([h for h in HITS if h[0] >= LOGO - 0.005], fx, sing)
-
-
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     t = np.arange(N) / SR
@@ -411,6 +391,8 @@ def main():
     say = db(np.sqrt(uniform_filter1d((vo ** 2).mean(1), size=int(0.08 * SR)) + 1e-12))
     on = maximum_filter1d(np.clip((say[::48] + 42) / 12, 0, 1), size=600)
     on = np.interp(np.arange(N), np.arange(len(on)) * 48, uniform_filter1d(on, size=450))
+    u = np.clip((t - (MAP['end'] - 0.35)) / (LOGO - MAP['end'] + 0.35), 0, 1)     # after the last word slowly, up to the name
+    on = np.where(u > 0, 0.5 + 0.5 * np.cos(np.pi * u), on)
     mus = music()
     # the shape: a hand on the fader, slow, towards SHAPE; the piece's own near silence stays one
     lev = 10 * np.log10(uniform_filter1d((mus ** 2).mean(1), size=int(7 * SR)) + 1e-9)
@@ -427,20 +409,16 @@ def main():
     for at in (said('TODAY', 83.5), said('GOD', 258.2)):
         mus *= (1 - 0.8 * np.interp(t, [at - 0.42, at - 0.3, at - 0.03, at - 0.005], [0, 1, 1, 0]))[:, None]
     mus *= np.clip(t / 0.4, 0, 1)[:, None]
-    mus *= amp(np.interp(t, [MAP['end'] - 0.6, MAP['end'] + 0.2, LOGO - 0.4, LOGO - 0.02, LOGO - 0.01], [0, -5, -3.5, -3.5, 0]))[:, None]      # held back, so that the blow is the loudest
-    mus *= (1 - 0.97 * np.interp(t, [LOGO - 0.34, LOGO - 0.14, LOGO - 0.03, LOGO - 0.005], [0, 1, 1, 0]))[:, None]
-    if END == 'hall':                                  # the chord is struck, held for its beat, and the hall keeps it
-        i = int((LOGO - 0.02) * SR)
-        x = mus[i:].copy()
-        z = np.arange(len(x)) / SR
-        x *= (np.clip(z / 0.02, 0, 1) * np.clip((0.02 + BEAT2 - 0.03 - z) / 0.12, 0, 1))[:, None]
-        wet = hall(x)
-        wet *= amp(-2.0 - 10 * np.log10(np.mean(wet[int(.5 * SR):int(.9 * SR)] ** 2) / np.mean(x[int(.1 * SR):int(.6 * SR)] ** 2)))
-        mus[i:] = mus[i:] * np.clip((0.02 + BEAT2 - 0.03 - z) / 0.12, 0, 1)[:, None] + wet
+    # from the name on the orchestra itself goes slowly down and the hall around it stays
+    i = int((LOGO - 1.5) * SR)
+    z = np.arange(N - i) / SR - 1.5
+    wet = hall(mus[i:] * np.clip((z + 1.5) / 1.5, 0, 1)[:, None])
+    wet *= amp(-7 - 10 * np.log10(np.mean(wet[int(1.5 * SR):int(3 * SR)] ** 2) / np.mean(mus[i:][int(1.5 * SR):int(3 * SR)] ** 2)))
+    mus[i:] = mus[i:] * (np.cos(np.clip((z - 0.3) / 3.3, 0, 1) * np.pi / 2) ** 1.2)[:, None] + wet
     design()
     fx, amb = np.zeros((N, 2)), np.zeros((N, 2))
     sing = cho
-    before(fx, sing, t)
+    lay(HITS, fx, sing)
     for d in BEDS:
         a, b = int(d['a'] * SR), min(N, int(d['b'] * SR))
         x = filt(A.B.rec(d['id'])[int(d['s'] * SR):int(d['s'] * SR) + b - a].copy(), d['hp'], d['lp'])
@@ -456,8 +434,14 @@ def main():
     np.save(OUT / 'on.npy', on[::48].astype(np.float32))
     room = lambda x, all_, mid: x * amp(-all_ * on)[:, None] - sosfiltfilt(words, x, axis=0) * (amp(-all_ * on) * (1 - amp(-mid * on)))[:, None]
     mus, sing, fx, amb = room(mus, 3.0, 7.5), room(sing, 2.0, 3.0), room(fx, 1.5, 5.0), amb * amp(-4.0 * on)[:, None]
-    f = np.cos(np.clip((t - LOGO - 2.3) / (N / SR - LOGO - 2.33), 0, 1) * np.pi / 2)[:, None] ** 1.3      # to silence with the picture
+    f = np.cos(np.clip((t - LOGO - 2.4) / (N / SR - LOGO - 2.43), 0, 1) * np.pi / 2)[:, None] ** 1.3      # to silence with the picture
     fx, sing, mus = fx * f, sing * f, mus * f
+    # one even line from the last word up to the name and down to nothing
+    lev = 10 * np.log10(uniform_filter1d((mus ** 2).mean(1), size=int(0.9 * SR)) + 1e-9)
+    top = lev[int((LOGO + 0.3) * SR)]
+    line = np.interp(t, [LOGO - 2.3, LOGO - 1.2, LOGO, LOGO + 0.5, LOGO + 1.4, LOGO + 2.4, LOGO + 3.6], [-5.5, -3.5, 0, 0, -3.5, -10, -24])
+    g = np.clip(top + line - lev, -7, 7) * np.interp(t, [LOGO - 3.0, LOGO - 2.0], [0, 1])
+    mus *= amp(uniform_filter1d(g, size=int(0.5 * SR)))[:, None]
     mix = vo + mus + sing + fx + amb
     k = amp(TARGET - loudness(mix)[0])
     mix, red = limit(mix * k, CEIL)
