@@ -4,7 +4,7 @@ sound effects and background music. Cinematic. Powerful"): nothing of the old re
 
   music    "We Will Get It" by Eugenio Mininni (Mixkit Stock Music Free License), cut to the film at bar lines (MUSIC)
   effects  real recordings, all CC0 (tools/sfx_cine_sources.json and tools/sound_v7_sources.json), on the film's frames
-  voice    "Indian 3", the client's own voice in Envato VoiceGen (public/v7/voice_raw.mp3), cut at its breaths as tools/v7_map.json
+  voice    "Indian 5", the client's own voice in Envato VoiceGen (public/v7/voice_raw.mp3), cut at its breaths as tools/v7_map.json
            says; the music and the effects step down under it
 
     python3 tools/v7_retime.py && python3 tools/build_sound_v7.py      # public/v7/soundtrack.m4a; stems in out/sound_v7

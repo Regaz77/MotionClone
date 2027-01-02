@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""V7: the bold version carried over to the new reading (Envato VoiceGen, the client's own voice "Indian 3", 2 Jan 2027).
+"""V7: the bold version carried over to the new reading (Envato VoiceGen, the client's own voice "Indian 5", 2 Jan 2027).
 
 Nothing is added to or taken out of the picture: every cut, caption and word of src/v6/edit.json moves with the word it
 belongs to. Reads tools/v7_words.json (the recording's own word times), puts a breath after some sentences (PAUSE), and writes
@@ -22,7 +22,7 @@ LATE = 0.12                                    # the voice starts this much afte
 W = [[w, a + LATE, b + LATE] for w, a, b in json.loads((ROOT / 'tools/v7_words.json').read_text())]
 LEAD = 0.8                                     # the opening clip writes its own first words: the voice waits for them
 SECOND = 'Today, we'                           # the music's second rise comes in here
-LOGO_AFTER = 1.68                              # the name lands this long after the last word: 75 beats of the music after SECOND
+LOGO_BEATS = 79                                # the church's name lands this many beats of the music after SECOND, about 2 s after the last word
 
 # seconds of breath put in after a word: (words to find, how long)
 PAUSE = [
@@ -97,6 +97,9 @@ def fit_clips(shots):
     k = (shots[b]['b'] - shots[a]['a']) / (old[b]['b'] - old[a]['a'])
     for i in range(a, b):
         shots[i]['b'] = shots[i + 1]['a'] = round(shots[a]['a'] + k * (old[i]['b'] - old[a]['a']))
+    i = 137                                                                   # two laying-on-of-hands clips in a row
+    k = (shots[i + 1]['b'] - shots[i]['a']) / (old[i + 1]['b'] - old[i]['a'])
+    shots[i]['b'] = shots[i + 1]['a'] = round(shots[i]['a'] + k * dur(old, i))
     for i, s in enumerate(shots[:-1]):
         if s['k'] not in ('vid', 'old') or i in SPARE or dur(shots, i) <= dur(old, i):
             continue
@@ -124,7 +127,7 @@ def main():
     miss = [(i, words[i]['t']) for i in range(len(words)) if i not in got]
     # the map: every read word carries its old frame to its new one; the ends are fixed
     L0, LOGO0 = V6['len'], 7600
-    logo = round((end + LOGO_AFTER) * FPS)
+    logo = round((t[find(SECOND)[0]] + LOGO_BEATS * 60 / 76.98) * FPS)
     pts = [(0, 0.0), (90, 90.0)] + [(words[i]['f'], got[i]) for i in sorted(got) if words[i]['f'] > 92]
     pts += [(LOGO0, logo), (L0, logo + L0 - LOGO0)]
     pts.sort()
@@ -147,6 +150,7 @@ def main():
     for s in E['shots']:
         s['a'], s['b'] = M(s['a']), M(s['b'])
     fit_clips(E['shots'])
+    E['shots'][-2]['b'] = E['shots'][-1]['a'] = E['len'] - (L0 - V6['shots'][-1]['a'])   # the name comes up inside this clip
     for s, n in zip(E['shots'], E['shots'][1:]):     # the last picture before the church's name must not flash by
         if s is E['shots'][139] and n['b'] - n['a'] < 16 and s['b'] - s['a'] > 50:
             s['b'] = n['a'] = n['b'] - 16
