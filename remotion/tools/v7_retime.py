@@ -21,6 +21,7 @@ V6 = json.loads((ROOT / 'src/v6/edit.json').read_text())
 LATE = 0.12                                    # the voice starts this much after the times Envato gives (measured at 71 captions)
 W = [[w, a + LATE, b + LATE] for w, a, b in json.loads((ROOT / 'tools/v7_words.json').read_text())]
 LEAD = 0.8                                     # the opening clip writes its own first words: the voice waits for them
+OPEN = 118                                     # the opening clip stands until "rising" has been said
 SECOND = 'Today, we'                           # the music's second rise comes in here
 LOGO_BEATS = 79                                # the church's name lands this many beats of the music after SECOND, about 2 s after the last word
 
@@ -84,7 +85,7 @@ NUM = {'2002': 'two thousand and two', '20': 'twenty', '3,000': 'three thousand'
 
 
 # clips with footage to spare after the frame they ended on in V6 (looked at: no other scene comes in)
-SPARE = {9, 31, 57, 58, 102, 109, 110}
+SPARE = {0, 9, 31, 57, 58, 102, 109, 110}
 
 
 def fit_clips(shots):
@@ -108,6 +109,34 @@ def fit_clips(shots):
             s['b'] = nxt['a'] = max(s['a'] + most, s['b'] - 24)
         if dur(shots, i) > dur(old, i):  # what is left over
             s['rate'] = round((dur(old, i) - 0.5) / dur(shots, i), 4)
+
+
+def opening(E, t):
+    """the client's Dzukou opening (2 Jan 2027: \"Replace the opening, put words\"): their clip without writing, its 90 frames
+    spread over OPEN with in-between frames (public/v7/opening.mp4), and the first words of the reading set on it, under
+    the cross on the hill"""
+    import sys
+    sys.argv = sys.argv[:1]
+    sys.path.insert(0, str(ROOT / 'tools'))
+    from v6_titles import WHITE, YEL, line, stack
+    a = E['shots'][0]
+    a.update(src='v7/opening.mp4', start=0)
+    w = [dict(t=x[0].upper(), f=round(s * FPS)) for x, s in zip(W[:6], t[:6])]
+    ls, bw, bh = stack([line(w[:3], 'League', 62, color=WHITE, track=0.03, anim='type'),
+                        line(w[3:5], 'Anton', 158, color=WHITE, track=-0.005, anim='mix'),
+                        line(w[5:], 'Anton', 104, color=YEL, track=0.14, anim='rise')], [28, 32])
+    for l in ls:
+        l['top'] = line_top(l)
+    x, y = 960, 1006 - bh / 2
+    E['titles'].insert(0, dict(a=w[0]['f'], out=OPEN + 3, k='open', x=x, y=y, w=bw, h=bh, s=1.0, hit=w[3]['f'],
+                               box=[x - bw / 2, y - bh / 2, x + bw / 2, y + bh / 2], lines=ls))
+
+
+def line_top(l):
+    """where the browser must put the line's box for its capitals to stand at y (as tools/v6_titles.py does)"""
+    from v6_titles import font
+    _, _, asc, desc, cap = font(l['font'])
+    return round(l['y'] - ((1 - (asc + desc)) / 2 + asc - cap) * l['size'], 1)
 
 
 def straight(titles):
@@ -142,7 +171,7 @@ def main():
     # the map: every read word carries its old frame to its new one; the ends are fixed
     L0, LOGO0 = V6['len'], 7600
     logo = round((t[find(SECOND)[0]] + LOGO_BEATS * 60 / 76.98) * FPS)
-    pts = [(0, 0.0), (90, 90.0)] + [(words[i]['f'], got[i]) for i in sorted(got) if words[i]['f'] > 92]
+    pts = [(0, 0.0), (90, float(OPEN))] + [(words[i]['f'], got[i]) for i in sorted(got) if words[i]['f'] > 92]
     pts += [(LOGO0, logo), (L0, logo + L0 - LOGO0)]
     pts.sort()
     keep = []
@@ -187,6 +216,7 @@ def main():
     for a0, b0, a, b in zip(V6['titles'], V6['titles'][1:], E['titles'], E['titles'][1:]):   # no more overlap than V6 had
         a['out'] = min(a['out'], b['a'] + max(0, a0['out'] - b0['a']))
     straight(E['titles'])
+    opening(E, t)
     (ROOT / 'src/v7').mkdir(exist_ok=True)
     (ROOT / 'src/v7/edit.json').write_text(json.dumps(E))
     src = (ROOT / 'src/v6/FilmV6.tsx').read_text()
