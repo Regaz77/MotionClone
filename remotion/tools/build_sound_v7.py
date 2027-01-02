@@ -4,44 +4,56 @@ sound effects and background music. Cinematic. Powerful"): nothing of the old re
 
   music    "We Will Get It" by Eugenio Mininni (Mixkit Stock Music Free License), cut to the film at bar lines (MUSIC)
   effects  real recordings, all CC0 (tools/sfx_cine_sources.json and tools/sound_v7_sources.json), on the film's frames
-  voice    VOICE=/path/reading.wav, already laid out to the film's length; the music and the effects step down under it
+  voice    "Indian 3", the client's own voice in Envato VoiceGen (public/v7/voice_raw.mp3), cut at its breaths as tools/v7_map.json
+           says; the music and the effects step down under it
 
-    python3 tools/build_sound_v7.py                       # music and effects alone: public/v7/music_sfx.m4a
-    VOICE=public/v7/voice.wav python3 tools/build_sound_v7.py     # with the reading: public/v7/soundtrack.m4a
+    python3 tools/v7_retime.py && python3 tools/build_sound_v7.py      # public/v7/soundtrack.m4a; stems in out/sound_v7
 """
+import json
 import os
 import subprocess
 from pathlib import Path
 
 os.environ['CUT'] = 'v6'
 import numpy as np
-from scipy.ndimage import uniform_filter1d
-from scipy.signal import resample_poly
+from scipy.ndimage import maximum_filter1d, uniform_filter1d
+from scipy.signal import butter, fftconvolve, resample_poly, sosfiltfilt
 
 import build_sfx_cine as B
-from build_sfx_cine import FPS, ROOT, SR, amp, db, env100, filt, limit, load, loudness, under_voice
+from build_sfx_cine import FPS, ROOT, SR, amp, db, env100, filt, limit, load, loudness
 
 LIB7, OUT = ROOT / 'public' / 'v7', ROOT / 'out' / 'sound_v7'
 B.OUT = OUT
-N = int(round(7708 / FPS * SR))
+MAP = json.loads((ROOT / 'tools' / 'v7_map.json').read_text())
+B.EDIT = json.loads((ROOT / 'src' / 'v7' / 'edit.json').read_text())
+N = int(round(MAP['len'] / FPS * SR))
+T2, LOGO = MAP['second'], MAP['logo'] / FPS
+
+
+def M(f):
+    """a frame of V6, where the design was made, in the film as it is now"""
+    return float(np.interp(f, MAP['old'], MAP['new']))
+
+
 TARGET, CEIL = -15.0, -1.5
+DUCK = 10.0                            # how far the music steps down under the voice, dB
 
 # ------------------------------------------------------------------ the music, cut at bar lines
 # 76.98 beats a minute; the piece has two rises with a near silence between them (its 178 to 183.9 s).
-# Each join jumps back exactly 32 beats (8 bars) to the same place in the phrase:
-#   film   0.0 to 106.4  the quiet opening and the first rise, full by TODAY (79.8)
-#   film 106.4 to 195.2  the first rise's last 8 bars again, on to the near silence under "a prophetic word"
-#   film 195.2 to 220.1  the second rise comes in on "Today we are witnessing"
-#   film 220.1 to the end  the second rise again from its first hit, on to its top, which falls on the church's name
+# Each join jumps back whole bars to the same place in the phrase:
+#   the quiet opening and the first rise; the first rise's last 12 bars again, on to the near silence under "a prophetic
+#   word"; the second rise comes in on "Today we are witnessing"; then once more from its first hit, on to its top, which
+#   falls on the church's name
 BEAT = 60 / 76.98
-JUMP = 32 * BEAT
+JUMP, JUMP1 = 32 * BEAT, 48 * BEAT
 HIT2 = 183.905                         # the second rise's first hit, in the piece
-SHIFT = 5850 / FPS - HIT2              # ... put on the cut to "Today we are witnessing"
+SHIFT = T2 - HIT2
+OVER = 127.05                          # where the first jump leaves, in the piece
 MUSIC = [  # (film from, piece from)
-    (0.0, JUMP - SHIFT),
-    (120.04 + SHIFT - JUMP, 120.04 - JUMP),
-    (HIT2 + SHIFT, HIT2),
-    (HIT2 + SHIFT + JUMP, HIT2),
+    (0.0, JUMP1 - SHIFT),
+    (OVER + SHIFT - JUMP1, OVER - JUMP1),
+    (T2, HIT2),
+    (T2 + JUMP, HIT2),
 ]
 FADES = [0.0, 0.06, 0.02, 0.02]        # how long each piece takes to come in
 RING = [0.06, 0.5, 0.9, 0]             # how long the one before it rings on under it
@@ -68,10 +80,10 @@ def music():
     # the quiet opening is brought forward so that the film starts with weight
     out *= amp(np.interp(t, [0, 12, 32, 46], [7, 5, 2.5, 0]))[:, None]
     # the long middle a little lower, the second rise above it, the last stretch on top
-    out *= amp(np.interp(t, [64, 84, 186, 194, 219, 222, 254], [0, -1.5, -1.5, 1, 1, 1.5, 2.5]))[:, None]
+    out *= amp(np.interp(t, [64, 84, T2 - 9, T2 - 1, T2 + 24, T2 + 27, LOGO], [0, -1.5, -1.5, 1, 1, 1.5, 2.5]))[:, None]
     out *= np.clip(t / 0.25, 0, 1)[:, None]
     # after the name has landed, out to silence with the picture
-    f = np.clip((t - 254.4) / (N / SR - 254.5), 0, 1)
+    f = np.clip((t - LOGO - 0.8) / (N / SR - LOGO - 0.9), 0, 1)
     return out * (np.cos(f * np.pi / 2) ** 2)[:, None]
 
 
@@ -100,8 +112,8 @@ def take(name):
 HITS, BEDS = [], []
 
 
-def hit(f, name, level, align='onset', rate=1.0, pan=0.0, fade=None):
-    HITS.append((f, name, level, align, rate, pan, fade))
+def hit(f, name, level, align='onset', rate=1.0, pan=0.0, fade=None, film=False):
+    HITS.append((f if film else M(f), name, level, align, rate, pan, fade))
 
 
 def into(f, name, level, fade=0.15):
@@ -110,7 +122,7 @@ def into(f, name, level, fade=0.15):
 
 
 def bed(a, b, rid, start, level, **k):
-    BEDS.append(dict(a=a, b=b, id=rid, s=start, db=level, **{**dict(hp=None, lp=None, fi=0.8, fo=1.0), **k}))
+    BEDS.append(dict(a=M(a), b=M(b), id=rid, s=start, db=level, **{**dict(hp=None, lp=None, fi=0.8, fo=1.0), **k}))
 
 
 def chapter(f, lv=0.0, body='imp1', rise='rise3', drop=True):
@@ -222,23 +234,54 @@ def design():
     hit(7602, 'drop', -9)
     # big drums on the music's own bar lines, once it is in full voice
     bar = 4 * BEAT
-    for a, b, lv in ((2394 / FPS, 104, -11), (5193 / FPS, 187, -10), (5850 / FPS, 219, -9), (221, 252, -8)):
-        k = int(np.ceil((a - 5850 / FPS) / bar - 1e-6))
-        while 5850 / FPS + k * bar < b:
-            t = 5850 / FPS + k * bar
-            hit(t * FPS, 'taiko', lv)
-            hit((t + 2 * BEAT) * FPS, 'drum', lv - 4, rate=0.84)
-            hit((t + 3.5 * BEAT) * FPS, 'drum', lv - 9, rate=0.9, pan=0.15)
+    for a, b, lv in ((M(2394) / FPS, 110, -12), (M(5193) / FPS, T2 - 8, -11), (T2, T2 + 24, -9), (T2 + 25.5, LOGO - 1.7, -8)):
+        k = int(np.ceil((a - T2) / bar - 1e-6))
+        while T2 + k * bar < b:
+            t = T2 + k * bar
+            hit(t * FPS, 'taiko', lv, film=True)
+            hit((t + 2 * BEAT) * FPS, 'drum', lv - 4, rate=0.84, film=True)
+            hit((t + 3.5 * BEAT) * FPS, 'drum', lv - 9, rate=0.9, pan=0.15, film=True)
             k += 1
     # the pictures sliding in: light air, every other time lower
     for i, s in enumerate(B.EDIT['shots']):
-        if s['k'] in ('prints', 'archive') or (s.get('tr') == 'flash' and s['a'] > 156):
-            hit(s['a'] + (5 if s['k'] != 'img' else 0), 'air', -15, 'peak', (1.0, 0.94, 1.06)[i % 3], (0.2, -0.2, 0.0)[i % 3])
+        if s['k'] in ('prints', 'archive') or (s.get('tr') == 'flash' and s['a'] > 150):
+            hit(s['a'] + (5 if s['k'] != 'img' else 0), 'air', -15, 'peak', (1.0, 0.94, 1.06)[i % 3], (0.2, -0.2, 0.0)[i % 3], film=True)
+
+
+def speech():
+    """the reading, cut at its breaths, a little weight below and a touch of hall around it"""
+    x = load(LIB7 / 'voice_raw.mp3').mean(1)
+    out = np.zeros(N + SR)
+    k = int(0.012 * SR)
+    for a, b, t in MAP['pieces']:
+        y = x[int(a * SR):int(b * SR) if b else None].copy()
+        y[:k] *= np.linspace(0, 1, k)
+        y[-k:] *= np.linspace(1, 0, k)
+        i = int(t * SR)
+        out[i:i + len(y)] += y[:len(out) - i]
+    out = filt(out[:N, None], 65, None)[:, 0]
+    low = filt(out[:, None], None, 190)[:, 0]
+    out = out + low * (amp(1.5) - 1)
+    # evened out: the loud words held, 2.5 to 1 over a level a little under the average
+    e = db(np.sqrt(uniform_filter1d(out ** 2, size=int(0.06 * SR)) + 1e-12))
+    th = np.percentile(e[e > -45], 55)
+    g = -np.maximum(0, e - th) * 0.6
+    out *= amp(uniform_filter1d(g, size=int(0.05 * SR)))
+    # the hall: a fading noise as its echo, dark, 1.6 s, quiet
+    r = np.random.default_rng(7)
+    n = int(1.6 * SR)
+    ir = r.standard_normal((n, 2)) * (10 ** (-3 * np.arange(n) / n))[:, None]
+    ir = filt(ir, 250, 3200)
+    ir[:int(0.022 * SR)] = 0
+    ir /= np.sqrt((ir ** 2).sum(0))
+    wet = np.stack([fftconvolve(out, ir[:, c])[:N] for c in (0, 1)], 1)
+    return np.repeat(out[:, None], 2, 1) + wet * amp(-17)
 
 
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
-    voice = os.environ.get('VOICE')
+    vo = speech()
+    vo *= amp(-16.0 - loudness(vo)[0])
     mus = music()
     i0, _, _ = loudness(mus)
     mus *= amp(TARGET - i0)
@@ -271,15 +314,26 @@ def main():
         v = env100(x)
         x *= np.minimum(1, 2.0 * np.median(v) / v)[:, None]
         amb[a:a + len(x)] += x * (w * amp(ref((a + b) // 2) + d['db'] - 10 * np.log10(np.mean(x ** 2) + 1e-14)))[:, None]
-    mix = mus + fx + amb
-    if voice:
-        raise SystemExit('the reading is not made yet: lay it under here, with the music about 10 dB down while it speaks')
+    # the voice comes first: the music steps down under it and comes up in the breaths and when it has finished
+    say = db(np.sqrt(uniform_filter1d((vo ** 2).mean(1), size=int(0.08 * SR)) + 1e-12))
+    on = maximum_filter1d(np.clip((say[::48] + 42) / 12, 0, 1), size=500)
+    on = np.interp(np.arange(N), np.arange(len(on)) * 48, uniform_filter1d(on, size=350))
+    mus *= amp(-DUCK * on)[:, None]
+    amb *= amp(-5.0 * on)[:, None]
+    # an effect keeps its weight below, but between 250 Hz and 4.5 kHz, where words live, it stays well under the voice
+    mid = sosfiltfilt(butter(2, (250, 4500), 'band', fs=SR, output='sos'), fx, axis=0)
+    fx = fx * amp(-2.0 * on)[:, None] - mid * (1 - amp(-7.0 * on))[:, None]
+    # after the last word nothing holds the music back: the church's name lands big, without leaning on the limiter
+    end = np.interp(np.arange(N) / SR, [MAP['end'] + 0.1, LOGO - 0.35], [0, 1])
+    mus *= amp(-2.5 * end)[:, None]
+    fx *= amp(-4.5 * end)[:, None]
+    mix = vo + mus + fx + amb
     k = amp(TARGET - loudness(mix)[0])
     mix, red = limit(mix * k, CEIL)
     i1, lra, tp = loudness(mix)
-    for n, x in (('mix', mix), ('fx', fx * k), ('amb', amb * k), ('music', mus * k)):
+    for n, x in (('mix', mix), ('fx', fx * k), ('amb', amb * k), ('music', mus * k), ('voice', vo * k)):
         x.astype(np.float32).tofile(OUT / f'{n}.f32')
-    dst = Path(os.environ.get('DST', LIB7 / 'music_sfx.m4a'))
+    dst = Path(os.environ.get('DST', LIB7 / 'soundtrack.m4a'))
     subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', str(OUT / 'mix.f32'),
                     '-c:a', 'aac', '-b:a', '320k', str(dst)], check=True)
     print(f'{len(HITS)} hits, {len(BEDS)} beds; {i1:.1f} LUFS, LRA {lra}, true peak {tp}; limiter at most {red:.1f} dB; {dst}')

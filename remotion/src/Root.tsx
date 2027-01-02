@@ -8,6 +8,7 @@ import {FilmRewind, REWIND_LEN} from './rewind/FilmRewind';
 import {FilmT7} from './t7/FilmT7';
 import {FilmV4, V4_LEN} from './v4/FilmV4';
 import {FilmV6, V6_LEN} from './v6/FilmV6';
+import {FilmV7, V7_LEN} from './v7/FilmV7';
 import {FilmV5, V5_LEN} from './v5/FilmV5';
 
 /* Two looks on one timeline: A "Cinematic Gold", B "Editorial Bold". */
@@ -29,6 +30,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="ShanKikonV4NoCards" component={FilmV4} defaultProps={{noCards: true, audio: 'v4/voiceover.mp3'}} durationInFrames={V4_LEN} fps={30000 / 1001} width={1920} height={1080} />
     <Composition id="ShanKikonV5" component={FilmV5} durationInFrames={V5_LEN} fps={30000 / 1001} width={1920} height={1080} />
     <Composition id="ShanKikonBold" component={FilmV6} durationInFrames={V6_LEN} fps={30000 / 1001} width={1920} height={1080} />
+    <Composition id="ShanKikonNewVoice" component={FilmV7} durationInFrames={V7_LEN} fps={30000 / 1001} width={1920} height={1080} />
     <Composition id="ShanKikonV5NoCards" component={FilmV5} defaultProps={{noCards: true, audio: 'v5/voiceover.mp3'}} durationInFrames={V5_LEN} fps={30000 / 1001} width={1920} height={1080} />
   </>
 );

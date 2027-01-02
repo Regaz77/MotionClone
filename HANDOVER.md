@@ -120,13 +120,15 @@ credentials exist anywhere in the project.
 
 ---------------------------------------------------------------------------------------------------
 
-### The third soundtrack, under way (1 Jan 2027)
+### V7 — the bold version with a new voice, music and effects (2 Jan 2027)
 
-The client: "Remove audio. Same script, use Indian male cinematic deep voice. And make sound effects and background music. Cinematic. Powerful". It is for the bold version; nothing of the old reading or its music is in it.
+The client: "Remove audio. Same script, use Indian male cinematic deep voice. And make sound effects and background music. Cinematic. Powerful", then "Record the full script with Indian 3". Nothing of the old reading or its music is in it.
 
-* **Done:** music and effects, `python3 tools/build_sound_v7.py` -> `public/v7/music_sfx.m4a` (gitignored; sources and licences in `tools/sound_v7_sources.json`). The music is "We Will Get It" (Mixkit), cut at bar lines: near silence under "a prophetic word", in again on TODAY (195.2 s), its top on the church's name (253.6 s). The client reviews it on `out/Preview - New Music and Effects (no voice yet).mp4`.
-* **Waiting:** the voice. The ElevenLabs account had 123 credits left (full again on 13 Jan 2027); the whole reading is about 3,230 on `eleven_v4`. Six voices were sent as `out/Six Indian Male Voices.mp4`: 1 Mani `HUGrrwnVKECouyf6wSZZ`, 2 Shardul `KlhjbO6ojVZPbMdaYohO`, 3 Ratnesh `cM72JG31QgJp7MvyWIY5`, 4 Ranbir `MgKG6W05zBkvXijkNguO`, 5 Lovekesh `RdIqmYG6PHfQ62pRoH08`, 6 Kundan `2W8HrWcBFzCEf5cQQdIL`.
-* **Then:** make the reading once, lay its phrases on the captions' times (or re-time the cut for a slower reader; no picture removed), finish the `VOICE` part of `build_sound_v7.py` (music about 10 dB down under the words), render, save under a new name.
+* Composition **`ShanKikonNewVoice`** (`src/v7/FilmV7.tsx`, generated), 8049 frames (268.6 s). Same 142 shots, 91 captions and 532 caption words as the bold version; `ShanKikonBold` and `ShanKikonV5` are unchanged.
+* **Voice:** "Indian 3", a custom voice the client saved in their own Envato VoiceGen account (id `7e0364fc-68a0-4128-8a34-e81593a5c848`), one reading of the whole script, generation `50afebb6-b12c-49a8-bd88-3d140e19a50c` (`public/v7/voice_raw.mp3`, gitignored: download it again with `download_generation_asset`, asset `c18c614a-8df1-4d98-bea3-5d5aa2d62fe8`). Word times: `tools/v7_words.json`. It measures about 290 Hz on average: a high, full-force preaching voice, not a low one.
+* **Re-timing:** `python3 tools/v7_retime.py` puts breaths into the reading (`PAUSE`), moves every cut, caption and light of V6 to the new words, and writes `src/v7/` and `tools/v7_map.json`. Clips that got longer than their own scene run at 0.85 to 0.97 speed (`rate` on a shot) rather than into the next scene; nothing runs faster. To change a picture or caption: change V6 (or V5) first, then run this, then the sound.
+* **Sound:** `python3 tools/build_sound_v7.py` -> `public/v7/soundtrack.m4a` (-15 LUFS, -1.4 dBTP; stems in `out/sound_v7`). Music "We Will Get It" (Mixkit 598), cut at bar lines: near silence under "a prophetic word", in again on "Today, we are witnessing", its top on the church's name. Music about 10 dB under the words. Effects are CC0; sources and licences in `tools/sound_v7_sources.json`.
+* Files: `out/Shan Kikon Ministry and Faith Harvest Church - New Voice.mp4` and `out/Preview - New Voice.mp4`.
 
 ## 00. V5 — third soundtrack and a new opening (latest)
 

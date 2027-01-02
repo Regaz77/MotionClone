@@ -35,6 +35,8 @@ type ShotT = {
   soft?: boolean;
   hold?: boolean;
   fit?: boolean;
+  /** under 1: the clip is held a little slower, where the reading gives it more time than it has footage (V7) */
+  rate?: number;
   /** how it comes in */
   tr: 'cut' | 'flash' | 'pushl' | 'pushr' | 'pushu' | 'zoom' | 'dip';
 };
@@ -231,7 +233,7 @@ const Picture: React.FC<{s: ShotT; i: number}> = ({s, i}) => {
   const t = f / Math.max(1, dur - 1);
   if (s.k === 'old')
     return (
-      <Freeze frame={s.start! + f}>
+      <Freeze frame={s.start! + Math.floor(f * (s.rate ?? 1))}>
         <Footage />
       </Freeze>
     );
@@ -243,7 +245,7 @@ const Picture: React.FC<{s: ShotT; i: number}> = ({s, i}) => {
   else if (s.crop) style = {width: 1920, height: 1080, ...cover(s.crop)};
   return (
     <AbsoluteFill style={{scale: String(z), translate: still && !s.soft && !s.hold && !s.fit ? `${dir * (t - 0.5) * 36}px 0px` : undefined}}>
-      {still ? <Img src={staticFile(s.src!)} style={style} /> : <OffthreadVideo src={staticFile(s.src!)} startFrom={s.start ?? 0} muted style={style} />}
+      {still ? <Img src={staticFile(s.src!)} style={style} /> : <OffthreadVideo src={staticFile(s.src!)} startFrom={s.start ?? 0} playbackRate={s.rate ?? 1} muted style={style} />}
     </AbsoluteFill>
   );
 };
