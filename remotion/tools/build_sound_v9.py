@@ -90,8 +90,10 @@ def music():
 R = {**{f'boom{i}': (f'boom{i}', 24, 9000) for i in range(1, 9)}, 'bighit': ('bighit', 28, None), 'imp1': ('imp1', 28, 12000),
      'imp2': ('imp2', 28, 11000), 'imp3': ('imp3', 28, 9000), 'lowex': ('lowex', 24, None), 'taiko': ('taiko', 28, None), 'smack': ('smack', 28, 9000),
      'riser': ('riser', 50, 11000), 'airy': ('airy', 60, None), 'choir': ('choir', 90, None),
+     'wh11': ('wh11', 60, None), 'imp1x': ('imp1', 28, None), 'imp3x': ('imp3', 60, None), 'smackx': ('smack', 60, None),
+     'bighitx': ('bighit', 50, None),                     # the same, with more of what a telephone can play
      **{f'wh{i}': (f'wh{i}', 55, 9000) for i in (1, 2, 3, 4, 6, 7, 8, 9, 10)}}
-LEAD = {'imp1': 0.095, 'imp3': 0.065}            # how long before their top these two strike
+LEAD = {'imp1': 0.095, 'imp3': 0.065, 'imp1x': 0.095, 'imp3x': 0.065}            # how long before their top these two strike
 OLD = ('thunder1', 'thunder2', 'drum')
 _c, HITS, BEDS = {}, [], []
 
@@ -103,6 +105,8 @@ def take(name):
         else:
             f, lo, hi = R[name]
             x = filt(load(LIB / 'env' / f'{f}.wav'), lo, hi)
+            if name.endswith('x'):
+                x = x + (amp(13) - 1) * filt(x, 300, 7000)
             if name.startswith(('boom', 'bighit', 'lowex', 'taiko', 'smack')):       # from its stroke on
                 v = np.abs(x).max(1)
                 x = x[max(0, int(np.argmax(v > 0.25 * v.max())) - int(0.004 * SR)):]
@@ -269,10 +273,16 @@ def design():
     # his promises; the music climbs; slow great drums, each a little more, and the last of them on the name
     for n, lv in ((8, -23), (6, -22), (4, -21), (3, -20), (2, -19), (1, -18)):
         hit(LOGO - n * BEAT2, 'taiko', lv, rate=(1.0, 1.03)[n % 2], pan=(0.1, -0.1)[n % 2])
-    hit(LOGO, 'taiko', -14 if END == 'hall' else -17)
-    hit(LOGO, 'boom2', -15.5 if END == 'hall' else -18)
-    if END == 'hall':
-        hit(LOGO + 0.004, 'smack', -18)
+    # the logo draws itself: air rushes into it, all of it stops for a tenth of a second, and the blow falls on the cut
+    hit(LOGO - 0.10, 'riser', -14.5, 'end', head=4.6)
+    hit(LOGO - 0.10, 'wh8', -15, 'end')
+    hit(LOGO - 0.16, 'wh11', -15, 'peak')
+    hit(LOGO, 'imp1x', -10.5, 'peak', head=0.06)
+    hit(LOGO, 'imp3x', -13, 'peak', head=0.06)
+    hit(LOGO, 'bighitx', -15)
+    hit(LOGO + 0.004, 'smackx', -15)
+    hit(LOGO, 'boom2', -17)
+    hit(LOGO + 0.55, 'airy', -21, 'peak')              # and the air goes out again
     # great drums on the music's own bar lines
     # lay: 0 a heartbeat, 1 two strokes a bar, 2 with the smaller drums, 3 all of them
     k0 = -int(T2 / BAR)
@@ -350,6 +360,44 @@ def chorus(mus):
     return out[:N]
 
 
+def lay(hits, fx, sing):
+    done = {}
+    for at, name, lv, align, rate, pan, head, fade in hits:
+        if (name, rate) not in done:
+            x = take(name)
+            if rate != 1.0:
+                x = resample_poly(x, 100, int(round(100 * rate)), axis=0)
+            v = env100(x)
+            done[name, rate] = x, int(v.argmax()), v.max()
+        x, pk, top = done[name, rate]
+        if align == 'peak':                            # the stroke itself, not the middle of its loudest tenth
+            w = np.abs(x).max(1)
+            z = max(0, pk - int(.12 * SR))
+            pk = z + int(w[z:pk + int(.05 * SR)].argmax()) - int(LEAD.get(name, 0) * SR)
+        off = {'onset': 0, 'peak': pk, 'end': len(x)}[align]
+        if head and off > head * SR:                   # only the last seconds of what leads up to it
+            d = off - int(head * SR)
+            x = x[d:].copy()
+            off -= d
+            q = min(off, int(0.7 * head * SR))
+            x[:q] *= (np.linspace(0, 1, q) ** 1.5)[:, None]
+        if fade:
+            q = int(fade * SR)
+            x = x[:q].copy()
+            x[-q // 2:] *= np.cos(np.linspace(0, np.pi / 2, len(x[-q // 2:])))[:, None]
+        x = x * amp(lv - db(top)) * np.array([np.cos((pan + 1) * np.pi / 4), np.sin((pan + 1) * np.pi / 4)]) * np.sqrt(2)
+        i = int(round(at * SR)) - off
+        a, b = max(0, i), min(N, i + len(x))
+        (sing if name == 'choir' else fx)[a:b] += x[a - i:b - i]
+
+
+def before(fx, sing, t):
+    """every sound in its place, and a tenth of a second of nothing before the last blow"""
+    lay([h for h in HITS if h[0] < LOGO - 0.005], fx, sing)
+    fx *= (1 - 0.97 * np.interp(t, [LOGO - 0.13, LOGO - 0.09, LOGO + 0.3, LOGO + 0.5], [0, 1, 1, 0]))[:, None]
+    lay([h for h in HITS if h[0] >= LOGO - 0.005], fx, sing)
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     t = np.arange(N) / SR
@@ -379,6 +427,8 @@ def main():
     for at in (said('TODAY', 83.5), said('GOD', 258.2)):
         mus *= (1 - 0.8 * np.interp(t, [at - 0.42, at - 0.3, at - 0.03, at - 0.005], [0, 1, 1, 0]))[:, None]
     mus *= np.clip(t / 0.4, 0, 1)[:, None]
+    mus *= amp(np.interp(t, [MAP['end'] - 0.6, MAP['end'] + 0.2, LOGO - 0.4, LOGO - 0.02, LOGO - 0.01], [0, -5, -3.5, -3.5, 0]))[:, None]      # held back, so that the blow is the loudest
+    mus *= (1 - 0.97 * np.interp(t, [LOGO - 0.34, LOGO - 0.14, LOGO - 0.03, LOGO - 0.005], [0, 1, 1, 0]))[:, None]
     if END == 'hall':                                  # the chord is struck, held for its beat, and the hall keeps it
         i = int((LOGO - 0.02) * SR)
         x = mus[i:].copy()
@@ -388,35 +438,9 @@ def main():
         wet *= amp(-2.0 - 10 * np.log10(np.mean(wet[int(.5 * SR):int(.9 * SR)] ** 2) / np.mean(x[int(.1 * SR):int(.6 * SR)] ** 2)))
         mus[i:] = mus[i:] * np.clip((0.02 + BEAT2 - 0.03 - z) / 0.12, 0, 1)[:, None] + wet
     design()
-    fx, amb, sing = np.zeros((N, 2)), np.zeros((N, 2)), cho
-    done = {}
-    for at, name, lv, align, rate, pan, head, fade in HITS:
-        if (name, rate) not in done:
-            x = take(name)
-            if rate != 1.0:
-                x = resample_poly(x, 100, int(round(100 * rate)), axis=0)
-            v = env100(x)
-            done[name, rate] = x, int(v.argmax()), v.max()
-        x, pk, top = done[name, rate]
-        if align == 'peak':                            # the stroke itself, not the middle of its loudest tenth
-            w = np.abs(x).max(1)
-            z = max(0, pk - int(.12 * SR))
-            pk = z + int(w[z:pk + int(.05 * SR)].argmax()) - int(LEAD.get(name, 0) * SR)
-        off = {'onset': 0, 'peak': pk, 'end': len(x)}[align]
-        if head and off > head * SR:                   # only the last seconds of what leads up to it
-            d = off - int(head * SR)
-            x = x[d:].copy()
-            off -= d
-            q = min(off, int(0.7 * head * SR))
-            x[:q] *= (np.linspace(0, 1, q) ** 1.5)[:, None]
-        if fade:
-            q = int(fade * SR)
-            x = x[:q].copy()
-            x[-q // 2:] *= np.cos(np.linspace(0, np.pi / 2, len(x[-q // 2:])))[:, None]
-        x = x * amp(lv - db(top)) * np.array([np.cos((pan + 1) * np.pi / 4), np.sin((pan + 1) * np.pi / 4)]) * np.sqrt(2)
-        i = int(round(at * SR)) - off
-        a, b = max(0, i), min(N, i + len(x))
-        (sing if name == 'choir' else fx)[a:b] += x[a - i:b - i]
+    fx, amb = np.zeros((N, 2)), np.zeros((N, 2))
+    sing = cho
+    before(fx, sing, t)
     for d in BEDS:
         a, b = int(d['a'] * SR), min(N, int(d['b'] * SR))
         x = filt(A.B.rec(d['id'])[int(d['s'] * SR):int(d['s'] * SR) + b - a].copy(), d['hp'], d['lp'])
@@ -429,6 +453,7 @@ def main():
         amb[a:a + len(x)] += x * (w * amp(d['db'] - 10 * np.log10(np.mean(x ** 2) + 1e-14)))[:, None]
     # room for the words, and only where words live: the low end and the air of the music stay
     words = butter(2, (300, 4500), 'band', fs=SR, output='sos')
+    np.save(OUT / 'on.npy', on[::48].astype(np.float32))
     room = lambda x, all_, mid: x * amp(-all_ * on)[:, None] - sosfiltfilt(words, x, axis=0) * (amp(-all_ * on) * (1 - amp(-mid * on)))[:, None]
     mus, sing, fx, amb = room(mus, 3.0, 7.5), room(sing, 2.0, 3.0), room(fx, 1.5, 5.0), amb * amp(-4.0 * on)[:, None]
     f = np.cos(np.clip((t - LOGO - 2.3) / (N / SR - LOGO - 2.33), 0, 1) * np.pi / 2)[:, None] ** 1.3      # to silence with the picture
