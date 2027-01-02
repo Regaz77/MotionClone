@@ -9,8 +9,9 @@ better. Can you improve on that? Make it 10 times better"). The same music, voic
             Spirit", goes out for the prophetic word, and is biggest at the end (SHAPE)
   voice     the music makes room only where words live (300 Hz to 4.5 kHz), so that it stays big under the reading
   choir     in the music's own key (D minor), and a choir that follows its chords in the full parts
-  ending    the piece is in the middle of a phrase when the name comes, and never got home. It now stops a beat before; a
-            real orchestra strikes F, then B flat major (its home) on the name, with a choir on "ah" (finale)
+  ending    only the piece itself (client, of a choir and an orchestra tuned to it: "that ending sound so bad, sounds
+            unnatural"). From "Today we are witnessing" it runs 1.3 % faster, like a tape, and its bars are ordered so that
+            its home chord, B flat, comes on the name (MUSIC); there it stops and rings in a hall, or (END=soft) plays on
   effects   film-trailer recordings licensed on the client's Envato plan (tools/sound_v9_sources.json) in place of the small
             web copies; three sizes only: a few big moments, deep words, touches
 
@@ -22,12 +23,12 @@ from pathlib import Path
 
 import numpy as np
 from scipy.ndimage import maximum_filter1d, uniform_filter1d
-from scipy.signal import butter, resample_poly, sosfiltfilt
+from scipy.signal import butter, fftconvolve, resample_poly, sosfiltfilt
 
 import build_sound_v7 as A
-from build_sound_v7 import BEAT, FPS, HIT2, JUMP, LOGO, MAP, N, ROOT, SHIFT, SR, T2, amp, db, env100, filt, limit, load, loudness
+from build_sound_v7 import BEAT, FPS, HIT2, LOGO, MAP, N, ROOT, SHIFT, SR, T2, amp, db, env100, filt, limit, load, loudness
 
-LIB, OUT = ROOT / 'public' / 'v9', ROOT / 'out' / 'sound_v9'
+LIB, OUT = ROOT / 'public' / 'v9', ROOT / 'out' / ('sound_v9' + os.environ.get('TAG', ''))
 A.B.OUT = OUT
 BAR = 4 * BEAT
 TARGET, CEIL = -14.0, -1.5
@@ -35,10 +36,14 @@ TARGET, CEIL = -14.0, -1.5
 # ------------------------------------------------------------------ the music: (film from, piece from), cut at bar lines
 Q0 = 110.23                                    # "the vision is the nations" has landed: back 28 bars, to the quiet strings
 Q1 = Q0 + 16 * BAR                             # "the power of the Holy Spirit": on 16 bars, in full voice again
-MUSIC = [(0.0, 12 * BAR - SHIFT), (Q0, 127.05 - 28 * BAR), (Q1, Q1 - SHIFT), (T2, HIT2), (T2 + JUMP, HIT2)]
-FADES, RING = [0, 0.06, 0.06, 0.02, 0.02], [1.6, 0.06, 0.5, 0.9, 0]
-ORCH = (0.277, 0.945)                          # the orchestra's last two strokes, in its recording
-LAST = LOGO - (ORCH[1] - ORCH[0])              # the one before the last
+END = os.environ.get('END', 'hall')
+FAST = 80 / 79                                 # 20 bars in the 19.75 there are between "Today" and the name
+BAR2, BEAT2 = BAR / FAST, BEAT / FAST
+AGAIN = T2 + 8 * BAR2                           # "to thousands of lives": its second bar again (B flat after G minor, as the first time)
+MUSIC = [(0.0, 12 * BAR - SHIFT, 1), (Q0, 127.05 - 28 * BAR, 1), (Q1, Q1 - SHIFT, 1), (T2, HIT2, FAST), (AGAIN, HIT2 + BAR, FAST)]
+if END == 'hall':                              # two bars of its last rise once more, and it is still in full voice at the name
+    MUSIC.append((T2 + 18 * BAR2, HIT2 + 9 * BAR, FAST))
+FADES, RING = [0, 0.06, 0.06, 0.02, 0.03, 0.03], [1.6, 0.06, 0.5, 0.05, 0.05, 0]
 # how loud the music is meant to be under the voice, dB (the voice is at about -18.5)
 SHAPE = [(0, -26), (14, -25), (32, -24.5), (45, -24), (66, -23.5), (84, -22.5), (110, -21.8), (114, -26), (140, -25), (154, -23.8),
          (160, -22.3), (195, -22.2), (204.4, -22.2), (228, -21.8), (240, -21.5), (258, -21), (270, -20)]
@@ -64,10 +69,12 @@ def shelf(x, f, g, high):
 def music():
     x = load(A.LIB7 / 'music_we_will_get_it.mp3')
     out = np.zeros((N + SR, 2))
-    for i, (t, s) in enumerate(MUSIC):
+    tape = resample_poly(x, 79, 80, axis=0)
+    for i, (t, s, fast) in enumerate(MUSIC):
+        src, s = (tape, s / FAST) if fast != 1 else (x, s)
         end = MUSIC[i + 1][0] + RING[i] if i + 1 < len(MUSIC) else N / SR
         pre = FADES[i] / 2
-        y = x[int(round((s - pre) * SR)):int(round((s + end - t) * SR))].copy()
+        y = src[int(round((s - pre) * SR)):int(round((s + end - t) * SR))].copy()
         k = max(1, int(FADES[i] * SR))
         y[:k] *= np.sin(np.linspace(0, np.pi / 2, k))[:, None]
         k = int(RING[i] * SR)
@@ -241,12 +248,12 @@ def design():
     bed(211.5, 217.5, A.STREAM, 30, -37, hp=200, lp=6500, fi=1.4, fo=1.6)
     move(W('RIVER', 214) - 0.5, 'airy', -22)
     big(W('RIVER', 214), -15.5, 'imp1', 'boom5', 2.0)
-    hit(W('RIVER', 214), 'choir', -25)
+    hit(W('RIVER', 214), 'choir', -25, rate=FAST)
     deep(W('NATIONS', 219.5), -17, 'boom7')
     for w, t, lv in (('CHURCHES', 222, -21), ('LEADERS', 224, -20), ('COMMUNITIES', 225.5, -19)):
         deep(W(w, t), lv)
     touch(W('GOSPEL', 228), -20)
-    roll(T2 + JUMP, -18, 2)
+    roll(AGAIN, -18, 2)
     big(W('THOUSANDS', 229.5), -13.5, 'imp2', 'boom1', 3.0)
     deep(W('THOUSANDS', 233.5), -17)
     touch(W('CHURCHES', 237.5), -21)
@@ -259,44 +266,41 @@ def design():
     roll(W('GOD', 258.2), -20, 2)
     big(W('GOD', 258.2), -14.5, 'imp1', 'boom2', 2.5)
     deep(W('FAITHFUL', 261), -18)
-    # his promises; the drums run up; "da - DAA": the last two strokes, the second on the name
-    roll(LAST, -17, 5)
-    hit(LAST - 0.02, 'riser', -17, 'end', head=5.5)
-    hit(LAST, 'taiko', -14)
-    hit(LAST, 'smack', -18)
-    hit(LOGO - 0.02, 'riser', -24, 'end', head=0.55)
-    hit(LOGO, 'imp1', -19, 'peak', head=0.5)
-    hit(LOGO, 'boom2', -18)
-    hit(LOGO, 'taiko', -18)
-    hit(LOGO + 0.005, 'smack', -18.5)
-    hit(LOGO + 0.02, 'lowex', -20)
+    # his promises; the music climbs; slow great drums, each a little more, and the last of them on the name
+    for n, lv in ((8, -23), (6, -22), (4, -21), (3, -20), (2, -19), (1, -18)):
+        hit(LOGO - n * BEAT2, 'taiko', lv, rate=(1.0, 1.03)[n % 2], pan=(0.1, -0.1)[n % 2])
+    hit(LOGO, 'taiko', -14 if END == 'hall' else -17)
+    hit(LOGO, 'boom2', -15.5 if END == 'hall' else -18)
+    if END == 'hall':
+        hit(LOGO + 0.004, 'smack', -18)
     # great drums on the music's own bar lines
     # lay: 0 a heartbeat, 1 two strokes a bar, 2 with the smaller drums, 3 all of them
     k0 = -int(T2 / BAR)
     for a, b, l0, l1, lay in ((14.5, 32, -29, -26, 0), (45.5, 66, -24, -22.5, 1), (66, 83, -22, -21, 1), (83.4, Q0, -20.5, -20, 2),
                               (127, 143, -29, -27, 0), (143, Q1 - 1, -26, -22, 1), (Q1, 195.5, -20, -20, 2),
-                              (T2 + 0.5, T2 + 24.5, -19.5, -19, 2), (T2 + 24.9, LAST - 2.5, -18.5, -17, 3)):
-        bars = [k for k in range(k0, 30) if a <= T2 + k * BAR < b]
+                              (T2 + 0.5, AGAIN - 0.1, -19.5, -19, 2), (AGAIN - 0.1, LOGO - 7, -18.5, -18, 3)):
+        bar, beat = (BAR, BEAT) if a < T2 else (BAR2, BEAT2)
+        bars = [k for k in range(k0, 30) if a <= T2 + k * bar < b]
         for n, k in enumerate(bars):
-            t, lv = T2 + k * BAR, l0 + (l1 - l0) * n / max(1, len(bars) - 1)
+            t, lv = T2 + k * bar, l0 + (l1 - l0) * n / max(1, len(bars) - 1)
             r = (1.0, 0.97, 1.03, 0.98)[k % 4]
             hit(t, 'taiko', lv, rate=r)
             if lay == 0:
-                hit(t + 0.5 * BEAT, 'taiko', lv - 6, rate=1.05 * r)
+                hit(t + 0.5 * beat, 'taiko', lv - 6, rate=1.05 * r)
                 continue
-            hit(t + 2 * BEAT, 'taiko', lv - 4, rate=1.12 * r, pan=-0.15)
+            hit(t + 2 * beat, 'taiko', lv - 4, rate=1.12 * r, pan=-0.15)
             if k % 4 == 0:                             # a phrase begins: the widest drum
                 hit(t, 'smack', lv - 2)
             if k % 4 == 3 and n < len(bars) - 1:       # and a small run leads into the next
                 for q, d, p in ((2.75, -9, -0.3), (3, -8, 0.3), (3.25, -7, -0.3), (3.5, -5.5, 0.3), (3.75, -4.5, 0)):
-                    hit(t + q * BEAT, 'drum', lv + d, rate=0.84, pan=p, fade=0.4)
+                    hit(t + q * beat, 'drum', lv + d, rate=0.84, pan=p, fade=0.4)
                 continue
             if lay >= 2:
                 for q, d, p in ((1.5, -9, 0.2), (3, -7, -0.2), (3.5, -6, 0.2)):
-                    hit(t + q * BEAT, 'drum', lv + d, rate=0.88, pan=p, fade=0.5)
+                    hit(t + q * beat, 'drum', lv + d, rate=0.88, pan=p, fade=0.5)
             if lay >= 3:
                 for q, d, p in ((0.5, -10, 0.35), (1, -8, -0.35), (2.5, -9, 0.35), (3.25, -10, -0.35), (3.75, -8, 0.35)):
-                    hit(t + q * BEAT, 'drum', lv + d, rate=0.95, pan=p, fade=0.4)
+                    hit(t + q * beat, 'drum', lv + d, rate=0.95, pan=p, fade=0.4)
     # the pictures sliding in: soft air
     for i, s in enumerate(A.B.EDIT['shots']):
         if s['k'] in ('prints', 'archive') or (s.get('tr') == 'flash' and s['a'] > 150):
@@ -304,36 +308,16 @@ def design():
                 (0.25, -0.25, 0.0)[i % 3])
 
 
-def finale():
-    """home: the orchestra's last two strokes, the choir's "ah" and the piece's own strings held, all in B flat major"""
-    out = np.zeros((N + 9 * SR, 2))
-
-    def put(x, t, lv, n=None):
-        x = x * amp(lv - db(env100(x).max()))
-        i = int(t * SR)
-        out[i:i + len(x)] += x
-    x = load(LIB / 'env' / 'orch_bflat.wav')
-    put(shelf(filt(x, 40), 4500, 3, True), LOGO - ORCH[1], -14)
-    x = filt(load(LIB / 'env' / 'ahh_bflat.wav'), 70)
-    x = x[max(0, int(np.argmax(np.abs(x).max(1) > 0.1)) - 200):]
-    put(x, LOGO, -15.5)
-    # low voices on the home note and its fifth (they sing C and G: down a tone)
-    x = resample_poly(load(LIB / 'env' / 'fifth.wav')[int(3.4 * SR):int(8.4 * SR)], 449, 400, axis=0)
-    k = int(0.12 * SR)
-    x[:k] *= np.linspace(0, 1, k)[:, None]
-    put(x, LOGO, -16)
-    # the strings: a short stretch of the piece where it rests on this chord, held still (its spectrum, in new phases)
-    y = sides(load(A.LIB7 / 'music_we_will_get_it.mp3')[int(224.5 * SR):int(225.75 * SR)])
-    w, n = SR // 3, int(5 * SR)
-    win, pad, g = np.hanning(w), np.zeros((n + w, 2)), np.random.default_rng(3)
-    for k in range(0, n, w // 4):
-        i = int((len(y) - w) * k / n)
-        ph = np.exp(2j * np.pi * g.random(w // 2 + 1))[:, None]
-        pad[k:k + w] += np.fft.irfft(np.abs(np.fft.rfft(y[i:i + w] * win[:, None], axis=0)) * ph, w, axis=0) * win[:, None]
-    t = np.arange(len(pad)) / SR
-    pad *= (np.clip(t / 0.25, 0, 1) * np.exp(-t / 3.2))[:, None]
-    put(pad, LOGO, -18.5)
-    return out[:N]
+def hall(x):
+    """what a large hall gives back: dense, darker as it fades, 5 s"""
+    g = np.random.default_rng(11)
+    n = int(3.6 * SR)
+    t = np.arange(n) / SR
+    ir = sum(filt(g.standard_normal((n, 2)), lo, hi) * np.exp(-6.9 * t / rt)[:, None]
+             for lo, hi, rt in ((70, 300, 5.4), (300, 1500, 5.0), (1500, 5000, 3.0)))
+    ir *= np.clip((t - 0.018) / 0.05, 0, 1)[:, None]
+    ir /= np.sqrt((ir ** 2).sum(0))
+    return np.stack([fftconvolve(x[:, c], ir[:, c])[:len(x)] for c in (0, 1)], 1)
 
 
 def chorus(mus):
@@ -342,9 +326,9 @@ def chorus(mus):
     out = np.zeros((N + 4 * SR, 2))
     x = mus.mean(1)
     ref = resample_poly(x, 1, 4)
-    for a, b, lv in ((92, Q0 - 1, -33), (Q1, 194, -32), (T2 + 24.9, 244, -31), (244, 266, -28.5)):
+    for a, b, lv in ((92, Q0 - 1, -33), (Q1, 194, -32), (AGAIN, 244, -32)):
         for k in range(-60, 30):
-            t = T2 + k * BAR
+            t = T2 + k * (BAR if a < T2 else BAR2)
             if not a <= t + 0.1 < b:
                 continue
             y = ref[int(t * SR / 4):int((t + BAR) * SR / 4)]
@@ -354,7 +338,7 @@ def chorus(mus):
             np.add.at(p, np.round(12 * np.log2(f[m] / 440) + 9).astype(int) % 12, X[m])
             r = int(np.argmax([p[i] + 0.8 * p[(i + 7) % 12] + 0.5 * max(p[(i + 3) % 12], p[(i + 4) % 12]) for i in range(12)]))
             s = r if r <= 6 else r - 12
-            q = 2 ** (s / 12)
+            q = 2 ** (s / 12) * (1 if a < T2 else FAST)
             n = int((BAR + 0.5) * SR)
             g = c[int(3.2 * SR):int(3.2 * SR) + int(n * q) + 8]
             at = np.arange(n) * q
@@ -395,9 +379,14 @@ def main():
     for at in (said('TODAY', 83.5), said('GOD', 258.2)):
         mus *= (1 - 0.8 * np.interp(t, [at - 0.42, at - 0.3, at - 0.03, at - 0.005], [0, 1, 1, 0]))[:, None]
     mus *= np.clip(t / 0.4, 0, 1)[:, None]
-    out = np.clip((LAST + 0.02 - t) / 0.16, 0, 1)[:, None]      # the piece stops for the last two strokes
-    mus, cho = mus * out, cho * out
-    cho = cho + finale()
+    if END == 'hall':                                  # the chord is struck, held for its beat, and the hall keeps it
+        i = int((LOGO - 0.02) * SR)
+        x = mus[i:].copy()
+        z = np.arange(len(x)) / SR
+        x *= (np.clip(z / 0.02, 0, 1) * np.clip((0.02 + BEAT2 - 0.03 - z) / 0.12, 0, 1))[:, None]
+        wet = hall(x)
+        wet *= amp(-2.0 - 10 * np.log10(np.mean(wet[int(.5 * SR):int(.9 * SR)] ** 2) / np.mean(x[int(.1 * SR):int(.6 * SR)] ** 2)))
+        mus[i:] = mus[i:] * np.clip((0.02 + BEAT2 - 0.03 - z) / 0.12, 0, 1)[:, None] + wet
     design()
     fx, amb, sing = np.zeros((N, 2)), np.zeros((N, 2)), cho
     done = {}
